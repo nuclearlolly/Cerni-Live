@@ -94,6 +94,10 @@ return [
                 'name' => 'Item Grants',
                 'url' => 'admin/grants/items'
             ],
+            [
+                'name' => 'Patreon Rewards',
+                'url' => 'admin/patreon/rewards'
+            ]
         ]
     ],
     'Masterlist' => [

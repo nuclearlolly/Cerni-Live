@@ -1,0 +1,252 @@
+<?php namespace App\Services\Patreon;
+
+use App\Services\Service;
+
+use DB;
+use Carbon\Carbon;
+
+use Patreon\API;
+use Patreon\OAuth;
+
+use App\Models\User\User;
+use App\Models\User\UserItem;
+use App\Models\Item\Item;
+use App\Models\Character\Character;
+use App\Models\Character\CharacterItem;
+use App\Services\InventoryManager;
+
+use App\Models\User\UserPatreon;
+
+class PatreonManager extends Service
+{
+    public function __construct() {
+        $this->clientId = ENV('PATREON_CLIENT_ID');
+        $this->clientSecret = ENV('PATREON_CLIENT_SECRET');
+        $this->accessToken = ENV('PATREON_ACCESS_TOKEN');
+        $this->redirect = 'http://127.0.0.1:8000/patreon/link';
+
+        $this->api = new Api($this->accessToken);
+        $this->oauth = new OAuth($this->clientId, $this->clientSecret);	
+    }
+
+    /**
+     * first time link
+     */
+    public function link($user, $patron, $accessToken, $refreshToken)
+    {
+        DB::beginTransaction();
+
+        try {
+
+            if(!is_array($patron)) throw new \Exception('No data found.');
+            if(!in_array('included', $patron)) throw new \Exception('You are not a patron.');
+            // getting info
+            $data = $this->getInfo($patron);
+
+            $user->patreon()->update([
+                'pledge_start' => carbon::parse($data['pledge_start']),
+                'last_charge_date' => $data['last_paid'] == null ? null : carbon::parse($data['last_paid']),
+                'patron_status' => $data['status'],
+                'last_charge_status' => $data['last_status'],
+                'membership' => $data['membership_type'],
+                'avatar_url' => $data['avatar'],
+                'access_token' =>  $accessToken,
+                'refresh_token' => $refreshToken,
+                'allow_login' => 0
+            ]);
+
+            return $this->commitReturn(true);
+        } catch(\Exception $e) {
+            $this->setError('error', $e->getMessage());
+        }
+        return $this->rollbackReturn(false);
+    }
+
+    /**
+     * 
+     * Refreshes
+     * 
+     */
+    public function refresh($user)
+    {
+        DB::beginTransaction();
+
+        try {
+            $patron = $user->patreon;
+            $refreshToken = $patron->refresh_token;
+            $accessToken = $patron->access_token;
+
+
+            if($accessToken)
+            {
+                $client = new API($accessToken);
+
+                $patron = $client->fetch_user();
+
+                if(!in_array('included', $patron)) throw new \Exception('You are not a patron.');
+
+                if(is_array($patron)) {
+                    $data = $this->getInfo($patron);
+
+                    $user->patreon()->update([
+                        'pledge_start' => carbon::parse($data['pledge_start']),
+                        'last_charge_date' => $data['last_paid'] == null ? null : carbon::parse($data['last_paid']),
+                        'patron_status' => $data['status'],
+                        'last_charge_status' => $data['last_status'],
+                        'membership' => $data['membership_type'],
+                        'avatar_url' => $data['avatar'],
+                        'last_refresh' => Carbon::now()
+                    ]);
+                }
+                // if patron could not be found
+                else {
+                    if(!$refreshToken) throw new \Exception('No valid tokens for refresh.');
+
+                    $refresh = $this->oauth->refresh_token($refreshToken, $this->redirect);
+                    //  getting new tokens
+                    if(!is_array($refresh)) {
+                        // set it so they can login again
+                        $user->patreon()->update([
+                            'allow_login' => 1
+                        ]);
+                        flash('Desync occured, we have set it so you can login to patreon again.')->error();
+                    }
+                    
+                    $accessNewToken = $refresh['access_token'];
+                    $refreshNewToken = $refresh['refresh_token'];
+
+                    if(!$accessNewToken || !$refreshNewToken) throw new \Exception('Could not refresh tokens.');
+
+                    // connecting again
+                    $refreshClient = new API($accessNewToken);
+                    $refreshPatron = $refreshClient->fetch_user();
+
+                    if(!in_array('included', $refreshPatron)) throw new \Exception('You are not a patron.');
+
+                    if(is_array($patron)) {
+                        $data = $this->getInfo($refreshPatron);
+    
+                        $user->patreon()->update([
+                            'pledge_start' => carbon::parse($data['pledge_start']),
+                            'last_charge_date' => $data['last_paid'] == null ? null : carbon::parse($data['last_paid']),
+                            'patron_status' => $data['status'],
+                            'last_charge_status' => $data['last_status'],
+                            'membership' => $data['membership_type'],
+                            'avatar_url' => $data['avatar'],
+                            'access_token' => $accessNewToken,
+                            'refresh_token' => $refreshNewToken,
+                            'last_refresh' => Carbon::now()
+                        ]);
+                    }
+                    else {
+                        $user->patreon()->update([
+                            'allow_login' => 1
+                        ]);
+                        flash('Desync occured, we have set it so you can login to patreon again.')->error();
+                    }
+                }
+            }
+            // if no access token, there should ALWAYS be an access token, but we'll add a safeguard anyways
+            else {
+                throw new \Exception('No access token.');
+            }
+
+            return $this->commitReturn(true);
+        } catch(\Exception $e) {
+            $this->setError('error', $e->getMessage());
+        }
+        return $this->rollbackReturn(false);
+    }
+
+    /**
+     * Gets info - extra code reduction
+     */
+    private function getInfo($patron)
+    {
+        $data = [];
+        // getting info
+        $data['pledge_start'] = $patron['included'][0]['attributes']['pledge_relationship_start'];
+        $data['status'] = $patron['included'][0]['attributes']['patron_status'];
+        $data['last_paid'] = $patron['included'][0]['attributes']['last_charge_date'];
+        $data['last_status'] = $patron['included'][0]['attributes']['last_charge_status'];
+        $data['avatar'] = $patron['data']['attributes']['image_url'];
+        $data['membership_type'] = $patron['included'][0]['attributes']['currently_entitled_amount_cents'];
+
+        return $data;
+    }
+
+    /**
+     * Claims
+     */
+    public function claim($user)
+    {
+        DB::beginTransaction();
+
+        try {
+
+            $month = Carbon\Carbon::now()->month;
+            $rawRewards = PatreonRewards::where('month', $month)->where('tier', '<=', $user->patreon->tier)->get();
+
+            if(!$rawRewards) throw new \Exception('No rewards for this month!');
+
+            $rewards = $this->processRewards($rawRewards, true);
+
+            $logType = 'Patreon Rewards';
+            $data = [
+                'data' => 'Received rewards for pledging.'
+            ];
+
+            if(!$rewards = fillUserAssets($rewards, null, $user, $logType, $data)) throw new \Exception("Failed to distribute rewards to user.");
+
+            $user->patreon->has_claimed = 1;
+            $user->patreon->save();
+
+            return $this->commitReturn(true);
+        } catch(\Exception $e) {
+            $this->setError('error', $e->getMessage());
+        }
+        return $this->rollbackReturn(false);
+    }
+
+    /**
+     * Processes reward data into a format that can be used for distribution.
+     *
+     * @param  array $data
+     * @param  bool  $isCharacter
+     * @param  bool  $isStaff
+     * @return array
+     */
+    private function processRewards($data, $isStaff = false)
+    {
+        $assets = createAssetsArray(false);
+        // Process the additional rewards
+        if(isset($data['rewardable_type']) && $data['rewardable_type'])
+        {
+            foreach($data['rewardable_type'] as $key => $type)
+            {
+                $reward = null;
+                switch($type)
+                {
+                    case 'Item':
+                        $reward = Item::find($data['rewardable_id'][$key]);
+                        break;
+                    case 'Currency':
+                        $reward = Currency::find($data['rewardable_id'][$key]);
+                        if(!$reward->is_user_owned) throw new \Exception("Invalid currency selected.");
+                        break;
+                    case 'LootTable':
+                        if (!$isStaff) break;
+                        $reward = LootTable::find($data['rewardable_id'][$key]);
+                        break;
+                    case 'Raffle':
+                        if (!$isStaff) break;
+                        $reward = Raffle::find($data['rewardable_id'][$key]);
+                        break;
+                }
+                if(!$reward) continue;
+                addAsset($assets, $reward, $data['quantity'][$key]);
+            }
+        }
+        return $assets;
+    }
+}

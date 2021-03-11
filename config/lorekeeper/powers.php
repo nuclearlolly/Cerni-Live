@@ -50,7 +50,9 @@ return [
     'manage_reports' => [
         'name' => 'Manage Reports',
         'description' => 'Allow rank to view the reports queue.'
+    ],
+    'manage_patreon' => [
+        'name' => 'Manage Patreon',
+        'description' => 'Allow rank to edit the patreon monthly rewards.'
     ]
-
-
 ];

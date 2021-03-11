@@ -190,3 +190,14 @@ Route::group(['prefix' => 'comments', 'namespace' => 'Comments'], function() {
     Route::post('/{comment}', 'CommentController@reply')->name('comments.reply');
     Route::post('/{id}/feature', 'CommentController@feature')->name('comments.feature');
 });
+
+/**************************************************************************************************
+    Patreon
+**************************************************************************************************/
+Route::group(['prefix' => 'patreon', 'namespace' => 'Users'], function() {
+    Route::get('/', 'PatreonController@getIndex');
+    Route::get('/refresh', 'PatreonController@getRefresh');
+    Route::post('/refresh', 'PatreonController@postRefresh');
+    Route::get('/link', 'PatreonController@link');
+    Route::post('/claim', 'PatreonController@claim');
+});

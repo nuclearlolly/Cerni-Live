@@ -149,6 +149,14 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
+     * Get the user's rank data.
+     */
+    public function patreon()
+    {
+        return $this->hasOne('App\Models\User\UserPatreon');
+    }
+
+    /**
      * Get the user's items.
      */
     public function items()
