@@ -4,7 +4,7 @@ namespace App\Console;
 
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
-
+use Illuminate\Support\Stringable;
 class Kernel extends ConsoleKernel
 {
     /**
@@ -30,7 +30,16 @@ class Kernel extends ConsoleKernel
                 ->daily();
         $schedule->command('check-sales')
                 ->everyMinute();
-
+        $schedule->command('reset-patron-claim')
+                ->monthly()
+                ->onSuccess(function (Stringable $output) {
+                    $this->line('The task succeeded...');
+                });
+        $schedule->command('refresh-patrons')
+                ->everyMinute()
+                ->onSuccess(function (Stringable $output) {
+                    $this->line('The task succeeded...');
+                });
     }
 
     /**

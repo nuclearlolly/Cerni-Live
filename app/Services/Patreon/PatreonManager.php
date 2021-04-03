@@ -16,19 +16,10 @@ use App\Models\Character\CharacterItem;
 use App\Services\InventoryManager;
 
 use App\Models\User\UserPatreon;
+use App\Models\User\PatreonReward;
 
 class PatreonManager extends Service
 {
-    public function __construct() {
-        $this->clientId = ENV('PATREON_CLIENT_ID');
-        $this->clientSecret = ENV('PATREON_CLIENT_SECRET');
-        $this->accessToken = ENV('PATREON_ACCESS_TOKEN');
-        $this->redirect = 'http://127.0.0.1:8000/patreon/link';
-
-        $this->api = new Api($this->accessToken);
-        $this->oauth = new OAuth($this->clientId, $this->clientSecret);	
-    }
-
     /**
      * first time link
      */
@@ -39,7 +30,7 @@ class PatreonManager extends Service
         try {
 
             if(!is_array($patron)) throw new \Exception('No data found.');
-            if(!in_array('included', $patron)) throw new \Exception('You are not a patron.');
+            if(!array_key_exists('included', $patron)) throw new \Exception('You are not a patron.');
             // getting info
             $data = $this->getInfo($patron);
 
@@ -72,18 +63,19 @@ class PatreonManager extends Service
         DB::beginTransaction();
 
         try {
+            
             $patron = $user->patreon;
             $refreshToken = $patron->refresh_token;
             $accessToken = $patron->access_token;
 
-
+            
             if($accessToken)
             {
                 $client = new API($accessToken);
 
                 $patron = $client->fetch_user();
 
-                if(!in_array('included', $patron)) throw new \Exception('You are not a patron.');
+                if(!array_key_exists('included', $patron)) throw new \Exception('You are not a patron.');
 
                 if(is_array($patron)) {
                     $data = $this->getInfo($patron);
@@ -101,8 +93,9 @@ class PatreonManager extends Service
                 // if patron could not be found
                 else {
                     if(!$refreshToken) throw new \Exception('No valid tokens for refresh.');
+                    $oAuth = new OAuth;
 
-                    $refresh = $this->oauth->refresh_token($refreshToken, $this->redirect);
+                    $refresh = $oAuth->refresh_token($refreshToken, 'http://127.0.0.1:8000/patreon/link');
                     //  getting new tokens
                     if(!is_array($refresh)) {
                         // set it so they can login again
@@ -151,8 +144,8 @@ class PatreonManager extends Service
                 throw new \Exception('No access token.');
             }
 
-            return $this->commitReturn(true);
-        } catch(\Exception $e) {
+            return $this->commitReturn($user);
+        } catch(\Exception $e) { 
             $this->setError('error', $e->getMessage());
         }
         return $this->rollbackReturn(false);
@@ -184,16 +177,24 @@ class PatreonManager extends Service
 
         try {
 
-            $month = Carbon\Carbon::now()->month;
-            $rawRewards = PatreonRewards::where('month', $month)->where('tier', '<=', $user->patreon->tier)->get();
+            $month = Carbon::now()->month;
+            $rawRewards = PatreonReward::where('month', $month)->where('tier', '<=', $user->patreon->membership)->get(['rewardable_id', 'rewardable_type', 'quantity']);
 
             if(!$rawRewards) throw new \Exception('No rewards for this month!');
+            // get rewards in a format we can use
+            $processedRewards = [];
+            foreach($rawRewards as $raw)
+            {
+                $processedRewards['rewardable_type'][] = $raw->rewardable_type;
+                $processedRewards['rewardable_id'][] = $raw->rewardable_id;
+                $processedRewards['quantity'][] = $raw->quantity;
+            }
 
-            $rewards = $this->processRewards($rawRewards, true);
+            $rewards = $this->processRewards($processedRewards, true);
 
             $logType = 'Patreon Rewards';
             $data = [
-                'data' => 'Received rewards for pledging.'
+                'data' => 'Received rewards for pledging'
             ];
 
             if(!$rewards = fillUserAssets($rewards, null, $user, $logType, $data)) throw new \Exception("Failed to distribute rewards to user.");
@@ -220,6 +221,7 @@ class PatreonManager extends Service
     {
         $assets = createAssetsArray(false);
         // Process the additional rewards
+
         if(isset($data['rewardable_type']) && $data['rewardable_type'])
         {
             foreach($data['rewardable_type'] as $key => $type)

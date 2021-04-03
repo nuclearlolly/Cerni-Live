@@ -59,7 +59,8 @@ class PatreonController extends Controller
             'user' => Auth::user(),
             'href' => $href,
             'patreon' => Auth::user()->patreon,
-            'rewards' => PatreonReward::where('month', Carbon::now()->month)->get()
+            'rewards' => PatreonReward::where('month', Carbon::now()->month)->get(),
+            'month' => Carbon::now()->format('F')
         ]);
     }
 
@@ -68,48 +69,53 @@ class PatreonController extends Controller
      */
     public function link(Request $request, PatreonManager $service)
     {   
-        $code = $_GET['code'];
-        if(isset($code) && $code != '') {
-            $oauth = new OAuth($this->clientId, $this->clientSecret);	
-        
-            $tokens = $oauth->get_tokens($code, $this->redirect);
-            
-            // store these, check to make sure they're unique
-            $accessToken = $tokens['access_token'];
-            $refreshToken = $tokens['refresh_token'];
-
-            if($accessToken)
-            {
-                $client = new API($accessToken);
-
-                $patron = $client->fetch_user();
-
-                if(is_array($patron)) {
-
-                    $info = Auth::user()->patreon;
-
-                    if(!$info)
-                    {
-                        Auth::user()->patreon()->create([
-                            'user_id' => Auth::user()->id
-                        ]);
-                    }
-
-                    // here we go into the manager just in case
-                    if($service->link(Auth::user(), $patron, $accessToken, $refreshToken)) {
-                        flash('Successfully linked!')->success();
-                    }
-                    else {
-                        foreach($service->errors()->getMessages()['error'] as $error) flash($error)->error();
-                    }
-                    return redirect()->to('patreon');
-                }
-            }
-            
-        }
-        else {
+        if(!isset($_GET['code'])) {
             flash('Something went wrong :(')->error();
             return redirect()->to('patreon');
+        }
+        else {
+            $code = $_GET['code'];
+            if(isset($code) && $code != '') {
+                $oauth = new OAuth($this->clientId, $this->clientSecret);	
+            
+                $tokens = $oauth->get_tokens($code, $this->redirect);
+                
+                // store these
+                $accessToken = $tokens['access_token'];
+                $refreshToken = $tokens['refresh_token'];
+
+                if($accessToken)
+                {
+                    $client = new API($accessToken);
+
+                    $patron = $client->fetch_user();
+
+                    if(is_array($patron)) {
+
+                        $info = Auth::user()->patreon;
+
+                        if(!$info)
+                        {
+                            Auth::user()->patreon()->create([
+                                'user_id' => Auth::user()->id
+                            ]);
+                        }
+
+                        // here we go into the manager just in case
+                        if($service->link(Auth::user(), $patron, $accessToken, $refreshToken)) {
+                            flash('Successfully linked!')->success();
+                        }
+                        else {
+                            foreach($service->errors()->getMessages()['error'] as $error) flash($error)->error();
+                        }
+                        return redirect()->to('patreon');
+                    }
+                }
+            }
+            else {
+                flash('Something went wrong :(')->error();
+                return redirect()->to('patreon');
+            }
         }
     }
 
@@ -139,7 +145,7 @@ class PatreonController extends Controller
         CLAIMS
     **************************************************************************************************/
     
-    public function claim()
+    public function claim(PatreonManager $service)
     {
         if($service->claim(Auth::user())) {
             flash('Successfully claimed!')->success();

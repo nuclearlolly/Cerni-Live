@@ -21,7 +21,7 @@ class AddPatreonTables extends Migration
             $table->integer('quantity')->unsigned();
 
             // if you want to tier lock
-            $table->integer('tier')->unsigned()->nullable()->default(null);
+            $table->integer('tier')->unsigned()->default(0);
             //$table->foreign('prompt_id')->references('id')->on('prompts');
         });
 

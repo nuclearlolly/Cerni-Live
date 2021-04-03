@@ -49,7 +49,7 @@
                 </div>
                 <div class="row">
                     <div class="col-4"><h5>Paid?:</h5></div>
-                    <div class="col-6">{{ $patreon->last_charge_status == 'paid' ? 'Yes' : 'No'}}</div>
+                    <div class="col-6">{!! $patreon->last_charge_status == 'Paid' ? '<div class="text-success">Yes</div>' : '<div class="text-danger">No</div>'!!}</div>
                 </div>
                 @if($patreon->last_charge_status !== 'Paid' && $patreon->checkIfDatePaid == false)
                 <div class="alert alert-danger">You are currently not eligible for this month's rewards. If this is a mistake, please press the refresh. You may refresh once every 24 hours.</div>
@@ -59,7 +59,7 @@
     </div>
     <hr class="width: 70%;">
     <div class="container text-center">
-        <h4>{{ Carbon\Carbon::now()->format('F') }} rewards:</h4>
+        <h4>{{ $month }} rewards:</h4>
         <p>Note that if you claim and then increase your tier you will not be able to claim the rewards you missed.</p>
         <div class="card">
             <div class="card-body text-center">
@@ -95,11 +95,15 @@
                 @endforeach
             </table>
                 @if($patreon->last_charge_status !== 'Paid' && $patreon->checkIfDatePaid == false || $patreon->allow_login)
-                <p class="text-danger">You cannot currently claim these rewards.</p>
-                @elseif($patron->has_claimed)
-                <p class="text-info">You have already claimed these rewards.</p>
+                    <p class="text-danger">You cannot currently claim these rewards.</p>
+                @elseif($patreon->has_claimed)
+                    <p class="text-info">You have already claimed these rewards.</p>
                 @else
-                <a class="btn btn-primary" href="{{ url('patreon/claim')}}">Claim {{ Carbon\Carbon::now()->format('F') }}'s rewards</a>
+                    {!! Form::open(['url' => 'patreon/claim']) !!}
+
+                        {!! Form::button('Claim Rewards', array('class' => 'btn btn-primary', 'type' => 'submit')) !!}
+
+                    {!! Form::close() !!}
                 @endif
             </div>
         </div>
