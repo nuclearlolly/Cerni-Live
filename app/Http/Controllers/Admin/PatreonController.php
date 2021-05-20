@@ -115,7 +115,7 @@ class PatreonController extends Controller
     public function postCreateReward(Request $request, PatreonService $service)
     {
         $data = $request->only([
-            'month', 'rewardable_type', 'rewardable_id', 'quantity', 'tier'
+            'month', 'rewardable_type', 'rewardable_id', 'quantity', 'tier', 'lock_tier'
         ]);
         if($service->createMonth($data)) {
             flash('Rewards updated successfully.')->success();
@@ -137,7 +137,7 @@ class PatreonController extends Controller
     public function postEditReward($id, Request $request, PatreonService $service)
     {
         $data = $request->only([
-            'rewardable_type', 'rewardable_id', 'quantity', 'tier'
+            'rewardable_type', 'rewardable_id', 'quantity', 'tier', 'lock_tier'
         ]);
         if($service->editMonth($id, $data)) {
             flash('Rewards updated successfully.')->success();

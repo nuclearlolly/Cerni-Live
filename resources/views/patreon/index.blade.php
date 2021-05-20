@@ -85,10 +85,14 @@
                         @if($reward->tier) ${!! number_format($reward->tier/100, 2, '.', ' ') !!} Tier @else All Tiers @endif
                     </td>
                     <td>
-                        @if($reward->tier) 
+                        @if($reward->tier && !$reward->lock_tier) 
                             @if($patreon->membership >= $reward->tier) <div class="text-success"><i class="fas fa-check"></i></div>
                             @else <div class="text-danger"><i class="fas fa-times"></i></div>
                             @endif
+                        @elseif($reward->tier && $reward->lock_tier)
+                            @if($patreon->membership == $reward->tier) <div class="text-success"><i class="fas fa-check"></i></div>
+                            @else <div class="text-danger"><i class="fas fa-times"></i></div>
+                            @endif                            
                         @else <div class="text-success"><i class="fas fa-check"></i></div> @endif
                     </td>
                 </tr>

@@ -178,7 +178,10 @@ class PatreonManager extends Service
         try {
 
             $month = Carbon::now()->month;
-            $rawRewards = PatreonReward::where('month', $month)->where('tier', '<=', $user->patreon->membership)->get(['rewardable_id', 'rewardable_type', 'quantity']);
+            $rawRewards = PatreonReward::where('month', $month)->where(function ($query) use($user) {
+                $query->where('lock_tier', 0)->where('tier', '<=', $user->patreon->membership)
+                      ->orWhere('lock_tier', 1)->where('tier', $user->patreon->membership);
+            })->get(['rewardable_id', 'rewardable_type', 'quantity']);
 
             if(!$rawRewards) throw new \Exception('No rewards for this month!');
             // get rewards in a format we can use

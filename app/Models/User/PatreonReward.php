@@ -13,7 +13,7 @@ class PatreonReward extends Model
      * @var array
      */
     protected $fillable = [
-        'month', 'rewardable_type', 'rewardable_id', 'quantity', 'tier'
+        'month', 'rewardable_type', 'rewardable_id', 'quantity', 'tier', 'lock_tier'
     ];
 
     /**
