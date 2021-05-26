@@ -12,13 +12,6 @@ use App\Models\User\User;
 use App\Models\User\UserPatreon;
 use App\Models\User\PatreonReward;
 
-use App\Models\User\UserItem;
-use App\Models\Item\Item;
-use App\Models\Currency\Currency;
-use App\Models\Character\Character;
-use App\Models\Character\CharacterItem;
-use App\Services\InventoryManager;
-
 class PatreonService extends Service
 {
 
