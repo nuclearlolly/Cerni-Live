@@ -31,7 +31,7 @@ class PatreonController extends Controller
     public function __construct() {
         $this->clientId = ENV('PATREON_CLIENT_ID');
         $this->clientSecret = ENV('PATREON_CLIENT_SECRET');
-        $this->accessToken = ENV('PATREON_ACCESS_TOKEN');
+        $this->accessToken = UserPatreon::where('user_id', 0)->first()->access_token;
         $this->redirect = 'http://127.0.0.1:8000/patreon/link';
 
         $this->api = new Api($this->accessToken);

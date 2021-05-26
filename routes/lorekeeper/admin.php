@@ -447,4 +447,5 @@ Route::group(['prefix' => 'patreon', 'middleware' => 'power:manage_patreon'], fu
     Route::post('rewards/create', 'PatreonController@postCreateReward');
     Route::post('patreons/edit/{id?}', 'PatreonController@postCreateEditPatreon');
     Route::post('rewards/edit/{id}', 'PatreonController@postEditReward');
+    Route::post('creator', 'PatreonController@postCreator');
 });

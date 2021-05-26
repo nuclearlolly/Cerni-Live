@@ -96,7 +96,7 @@ class PatreonManager extends Service
                 // if patron could not be found
                 else {
                     if(!$refreshToken) throw new \Exception('No valid tokens for refresh.');
-                    $oAuth = new OAuth;
+                    $oAuth = new OAuth();
 
                     $refresh = $oAuth->refresh_token($refreshToken, 'http://127.0.0.1:8000/patreon/link');
                     //  getting new tokens
@@ -148,6 +148,65 @@ class PatreonManager extends Service
             }
 
             return $this->commitReturn($user);
+        } catch(\Exception $e) { 
+            $this->setError('error', $e->getMessage());
+        }
+        return $this->rollbackReturn(false);
+    }
+
+    /**
+     * Refresh creator tokens
+     */
+    public function creatorRefresh($isCommand = false, $data) 
+    {
+        DB::beginTransaction();
+
+        try {
+            // CREATE in case command hasnt been ran
+            if(!UserPatreon::where('user_id', 0)->first()) {
+                $patreon = UserPatreon::create([
+                    'user_id' => 0,
+                    'access_token' => env('PATREON_ACCESS_TOKEN', null),
+                    'refresh_token' => env('PATREON_REFRESH_TOKEN', null),
+                    'last_refresh' => Carbon::now()
+                ]);
+            }
+
+            $patreon = UserPatreon::where('user_id', 0)->first();
+            // If no access tokens or refresh get from env and set.
+            if(!isset($patreon->access_token, $patreon->refresh_token)) {
+                $patreon->access_token = env('PATREON_ACCESS_TOKEN', null);
+                $patreon->refresh_token = env('PATREON_REFRESH_TOKEN', null);
+                $patreon->last_refresh = Carbon::now();
+                $patreon->save();
+            }
+
+            if($isCommand || !isset($data['access']) && !isset($data['refresh_token'])) {
+                // IF NO TOKENS SAVED
+                if(!isset($patreon->access_token, $patreon->refresh_token))  throw new \Exception('No valid credentials saved.');
+
+                $oauth = new OAuth(ENV('PATREON_CLIENT_ID'), ENV('PATREON_CLIENT_SECRET'));
+                $refresh = $oauth->refresh_token($patreon->refresh_token, null);
+                
+                if(!isset($refresh['access_token']) || !isset($refresh['refresh_token'])) throw new \Exception('Could not refresh tokens. This means you will have to manually regenerate.');
+
+                $patreon->access_token = $refresh['access_token'];
+                $patreon->refresh_token = $refresh['refresh_token'];
+                $patreon->last_refresh = Carbon::now();
+                $patreon->save();
+            }
+            elseif($data) {
+                //////////////////////
+
+                $patreon->access_token = $data['access'];
+                $patreon->refresh_token = $data['refresh'];
+                $patreon->last_refresh = Carbon::now();
+                $patreon->save();
+
+                //////////////////////
+            }
+            else throw new \Exception('Error occurred.');
+            return $this->commitReturn($patreon);
         } catch(\Exception $e) { 
             $this->setError('error', $e->getMessage());
         }

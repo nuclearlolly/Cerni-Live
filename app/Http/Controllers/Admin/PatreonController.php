@@ -17,6 +17,7 @@ use App\Models\Loot\LootTable;
 use App\Models\Raffle\Raffle;
 
 use App\Services\Patreon\PatreonService;
+use App\Services\Patreon\PatreonManager;
 
 use App\Http\Controllers\Controller;
 
@@ -61,6 +62,7 @@ class PatreonController extends Controller
     public function getRewardIndex(Request $request)
     {
         return view('admin.patreon.reward_index', [
+            'creator' => UserPatreon::where('user_id', 0)->first(),
             'rewards' => PatreonReward::all()->groupBy('month'),
             'rewardsNow' => PatreonReward::where('month', $this->monthId)->get(),
             'items' => Item::orderBy('name')->pluck('name', 'id'),
@@ -141,6 +143,28 @@ class PatreonController extends Controller
         ]);
         if($service->editMonth($id, $data)) {
             flash('Rewards updated successfully.')->success();
+        }
+        else {
+            foreach($service->errors()->getMessages()['error'] as $error) flash($error)->error();
+        }
+        return redirect()->back();
+    }
+
+        /**
+     * edits a reward.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  App\Services\RewardService  $service
+     * @param  int|null                  $id
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function postCreator(Request $request, PatreonManager $service)
+    {
+        $data = $request->only([
+            'refresh', 'access'
+        ]);
+        if($service->creatorRefresh(false, $data)) {
+            flash('Credentials updated successfully.')->success();
         }
         else {
             foreach($service->errors()->getMessages()['error'] as $error) flash($error)->error();

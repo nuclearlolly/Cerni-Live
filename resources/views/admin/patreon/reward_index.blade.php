@@ -87,7 +87,20 @@
     @endforeach
 </div>
 @endif
+<hr>
+<h2>Creator Details</h2>
+{!! Form::open(['url' => 'admin/patreon/creator']) !!}
+<p>Only update if the refresh hasn't occurred.</p>
+<p>Last refresh: @if($creator && isset($creator->last_refresh)) {!! pretty_date($creator->last_refresh) !!}@else No Data @endif</p>
+<p>These fields are optional, press button for automatic refresh. <span class="text-danger">If you want to manually update you must input both fields</span></p>
+{!! Form::text('access', null, ['class' => 'form-control m-1', 'placeholder' => 'Access Token']) !!}
+{!! Form::text('refresh', null, ['class' => 'form-control m-1', 'placeholder' => 'Refresh Token']) !!}
 
+<div class="text-right">
+    {!! Form::submit('Post', ['class' => 'btn btn-primary mb-2']) !!}
+</div>
+
+{!! Form::close() !!}
 @endsection
 
 @section('scripts')
