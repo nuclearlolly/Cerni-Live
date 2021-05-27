@@ -63,13 +63,14 @@ class PatreonService extends Service
         if(isset($data['rewardable_type'])) {
             foreach($data['rewardable_type'] as $key => $type)
             {
+                if(!isset($data['lock_tier'][$key])) $data['lock_tier'][$key] = 0;
                 PatreonReward::create([
                     'month'           => $data['month'],
                     'rewardable_type' => $type,
                     'rewardable_id'   => $data['rewardable_id'][$key],
                     'quantity'        => $data['quantity'][$key],
                     'tier'            => $data['tier'][$key],
-                    'lock_tier'       => isset($data['lock_tier'][$key]) ? $data['lock_tier'][$key] : 0
+                    'lock_tier'       => $data['lock_tier'][$key]
                 ]);
             }
         }
