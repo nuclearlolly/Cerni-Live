@@ -78,7 +78,7 @@ class PatreonManager extends Service
 
                 $patron = $client->fetch_user();
 
-                if(!array_key_exists('included', $patron)) throw new \Exception('You are not a patron.');
+                if(is_string($patron) || !array_key_exists('included', $patron)) throw new \Exception('You are not a patron.');
 
                 if(is_array($patron)) {
                     $data = $this->getInfo($patron);

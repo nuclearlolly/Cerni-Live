@@ -15,7 +15,7 @@ class UserPatreon extends Model
      */
     protected $fillable = [
         'user_id', 'pledge_start', 'membership', 'last_charge_date', 'last_charge_status', 'patron_status', 'avatar_url', 'access_token', 'refresh_token',
-        'last_refresh',
+        'last_refresh', 'has_claimed'
     ];
 
     /**
