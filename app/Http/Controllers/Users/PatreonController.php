@@ -92,9 +92,7 @@ class PatreonController extends Controller
 
                     if(is_array($patron)) {
 
-                        $info = Auth::user()->patreon;
-
-                        if(!$info)
+                        if(!Auth::user()->patreon)
                         {
                             Auth::user()->patreon()->create([
                                 'user_id' => Auth::user()->id

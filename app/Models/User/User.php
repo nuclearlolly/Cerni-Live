@@ -162,7 +162,7 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     public function patreon()
     {
-        return $this->hasOne('App\Models\User\UserPatreon');
+        return $this->hasOne('App\Models\User\UserPatreon', 'user_id');
     }
 
     /**
