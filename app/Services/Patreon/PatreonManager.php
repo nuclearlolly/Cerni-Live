@@ -17,6 +17,7 @@ use App\Models\Raffle\Raffle;
 use App\Models\Character\Character;
 use App\Models\Character\CharacterItem;
 use App\Services\InventoryManager;
+use App\Services\CurrencyManager;
 
 use App\Models\User\UserPatreon;
 use App\Models\User\PatreonReward;
@@ -77,7 +78,14 @@ class PatreonManager extends Service
                 $client = new API($accessToken);
 
                 $patron = $client->fetch_user();
-
+                // if $patron is a string and includes 'errors'
+                if(is_string($patron) && strpos($patron, 'errors') !== false) {
+                    $user->patreon()->update([
+                        'allow_login' => 1
+                    ]);
+                    flash('Desync occured, we have set it so you can login to patreon again.')->error();
+                    return $this->commitReturn(true);
+                }
                 if(is_string($patron) || !array_key_exists('included', $patron)) throw new \Exception('You are not a patron.');
 
                 if(is_array($patron)) {
@@ -98,7 +106,6 @@ class PatreonManager extends Service
                     if(!$refreshToken) throw new \Exception('No valid tokens for refresh.');
                     $oAuth = new OAuth();
 
-                    $refresh = $oAuth->refresh_token($refreshToken, 'http://127.0.0.1:8000/patreon/link');
                     //  getting new tokens
                     if(!is_array($refresh)) {
                         // set it so they can login again
@@ -139,6 +146,7 @@ class PatreonManager extends Service
                             'allow_login' => 1
                         ]);
                         flash('Desync occured, we have set it so you can login to patreon again.')->error();
+                        return $this->commitReturn(true);
                     }
                 }
             }
