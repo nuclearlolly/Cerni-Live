@@ -106,6 +106,7 @@ class PatreonManager extends Service
                     if(!$refreshToken) throw new \Exception('No valid tokens for refresh.');
                     $oAuth = new OAuth();
 
+                    $refresh = $oAuth->refresh_token($refreshToken, 'http://127.0.0.1:8000/patreon/link');
                     //  getting new tokens
                     if(!is_array($refresh)) {
                         // set it so they can login again
