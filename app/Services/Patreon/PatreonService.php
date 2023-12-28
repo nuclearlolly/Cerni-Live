@@ -15,6 +15,12 @@ use App\Models\User\PatreonReward;
 class PatreonService extends Service
 {
 
+    /**
+     * Creates a specific month's rewards.
+     * 
+     * @param  array  $data
+     * @return bool
+     */
     public function createMonth($data)
     {
         DB::beginTransaction();
@@ -30,6 +36,13 @@ class PatreonService extends Service
         return $this->rollbackReturn(false);
     }
 
+    /**
+     * Updates a specific month's rewards.
+     * 
+     * @param  int    $id
+     * @param  array  $data
+     * @return bool
+     */
     public function editMonth($id, $data)
     {
         DB::beginTransaction();

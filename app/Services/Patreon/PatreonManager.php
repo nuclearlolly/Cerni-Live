@@ -25,7 +25,12 @@ use App\Models\User\PatreonReward;
 class PatreonManager extends Service
 {
     /**
-     * first time link
+     * User's Initial patreon link
+     * 
+     * @param  User   $user
+     * @param  array  $patron
+     * @param  string $accessToken
+     * @param  string $refreshToken
      */
     public function link($user, $patron, $accessToken, $refreshToken)
     {
