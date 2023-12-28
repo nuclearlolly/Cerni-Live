@@ -5,8 +5,7 @@ namespace App\Console\Commands;
 use DB;
 use Illuminate\Console\Command;
 
-class ResetPatronClaim extends Command
-{
+class ResetPatronClaim extends Command {
     /**
      * The name and signature of the console command.
      *
@@ -23,11 +22,8 @@ class ResetPatronClaim extends Command
 
     /**
      * Create a new command instance.
-     *
-     * @return void
      */
-    public function __construct()
-    {
+    public function __construct() {
         parent::__construct();
     }
 
@@ -36,9 +32,8 @@ class ResetPatronClaim extends Command
      *
      * @return mixed
      */
-    public function handle()
-    {
+    public function handle() {
         //
-        DB::table('user_patreons')->where('has_claimed', '=', 1)->update(['has_claimed' => 0 ]);
+        DB::table('user_patreons')->where('has_claimed', '=', 1)->update(['has_claimed' => 0]);
     }
 }

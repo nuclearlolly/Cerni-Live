@@ -4,15 +4,11 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddTierLimit extends Migration
-{
+class AddTierLimit extends Migration {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
-    {
+    public function up() {
         //
         Schema::table('patreon_rewards', function (Blueprint $table) {
             $table->boolean('lock_tier')->default(0);
@@ -21,11 +17,8 @@ class AddTierLimit extends Migration
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
-    {
+    public function down() {
         //
         Schema::table('patreon_rewards', function (Blueprint $table) {
             $table->dropColumn('lock_tier');

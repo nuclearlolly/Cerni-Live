@@ -4,15 +4,11 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddPatreonTables extends Migration
-{
+class AddPatreonTables extends Migration {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
-    {
+    public function up() {
         //
         Schema::create('patreon_rewards', function (Blueprint $table) {
             $table->integer('month')->unsigned()->default(1);
@@ -52,11 +48,8 @@ class AddPatreonTables extends Migration
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
-    {
+    public function down() {
         //
         Schema::dropifExists('user_patreons');
         Schema::dropifExists('patreon_rewards');

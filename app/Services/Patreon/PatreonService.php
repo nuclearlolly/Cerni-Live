@@ -1,89 +1,80 @@
-<?php namespace App\Services\Patreon;
+<?php
 
-use App\Services\Service;
+namespace App\Services\Patreon;
 
-use DB;
-use Config;
-
-use Illuminate\Support\Arr;
-
-
-use App\Models\User\User;
-use App\Models\User\UserPatreon;
 use App\Models\User\PatreonReward;
+use App\Models\User\User;
+use App\Services\Service;
+use DB;
 
-class PatreonService extends Service
-{
-
+class PatreonService extends Service {
     /**
      * Creates a specific month's rewards.
-     * 
-     * @param  array  $data
+     *
+     * @param array $data
+     *
      * @return bool
      */
-    public function createMonth($data)
-    {
+    public function createMonth($data) {
         DB::beginTransaction();
 
         try {
-
             $this->populateRewards($data);
 
             return $this->commitReturn(true);
-        } catch(\Exception $e) {
+        } catch (\Exception $e) {
             $this->setError('error', $e->getMessage());
         }
+
         return $this->rollbackReturn(false);
     }
 
     /**
      * Updates a specific month's rewards.
-     * 
-     * @param  int    $id
-     * @param  array  $data
+     *
+     * @param int   $id
+     * @param array $data
+     *
      * @return bool
      */
-    public function editMonth($id, $data)
-    {
+    public function editMonth($id, $data) {
         DB::beginTransaction();
 
         try {
-
             $data['month'] = $id;
 
             $this->populateRewards($data);
 
             return $this->commitReturn(true);
-        } catch(\Exception $e) {
+        } catch (\Exception $e) {
             $this->setError('error', $e->getMessage());
         }
+
         return $this->rollbackReturn(false);
     }
-
 
     /**
      * Processes user input for creating/updating rewards.
      *
-     * @param  array                      $data
-     * @param  \App\Models\Prompt\Prompt  $prompt
+     * @param array $data
      */
-    private function populateRewards($data)
-    {
+    private function populateRewards($data) {
         // Clear the old rewards...
         $rewards = PatreonReward::where('month', $data['month']);
         $rewards->delete();
 
-        if(isset($data['rewardable_type'])) {
-            foreach($data['rewardable_type'] as $key => $type)
-            {
-                if(!isset($data['lock_tier'][$key])) $data['lock_tier'][$key] = 0;
+        if (isset($data['rewardable_type'])) {
+            foreach ($data['rewardable_type'] as $key => $type) {
+                if (!isset($data['lock_tier'][$key])) {
+                    $data['lock_tier'][$key] = 0;
+                }
                 PatreonReward::create([
                     'month'           => $data['month'],
                     'rewardable_type' => $type,
                     'rewardable_id'   => $data['rewardable_id'][$key],
                     'quantity'        => $data['quantity'][$key],
                     'tier'            => $data['tier'][$key],
-                    'lock_tier'       => $data['lock_tier'][$key]
+                    'lock_tier'       => $data['lock_tier'][$key],
                 ]);
             }
         }

@@ -442,8 +442,8 @@ Route::group(['prefix' => 'designs', 'middleware' => 'power:manage_characters'],
 });
 Route::get('{type}/{status}', 'DesignController@getDesignIndex')->where('type', 'myo-approvals|design-approvals')->where('status', 'pending|approved|rejected');
 
-# PATREON REWARDS
-Route::group(['prefix' => 'patreon', 'middleware' => 'power:manage_patreon'], function() {
+// PATREON REWARDS
+Route::group(['prefix' => 'patreon', 'middleware' => 'power:manage_patreon'], function () {
     Route::get('rewards', 'PatreonController@getRewardIndex');
     Route::get('rewards/create', 'PatreonController@getCreateReward');
     Route::get('rewards/edit/{id}', 'PatreonController@getEditReward');
@@ -451,5 +451,4 @@ Route::group(['prefix' => 'patreon', 'middleware' => 'power:manage_patreon'], fu
     Route::post('rewards/create', 'PatreonController@postCreateReward');
     Route::post('patreons/edit/{id?}', 'PatreonController@postCreateEditPatreon');
     Route::post('rewards/edit/{id}', 'PatreonController@postEditReward');
-    Route::post('creator', 'PatreonController@postCreator');
 });

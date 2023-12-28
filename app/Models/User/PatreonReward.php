@@ -2,18 +2,16 @@
 
 namespace App\Models\User;
 
-use Config;
 use App\Models\Model;
 
-class PatreonReward extends Model
-{
+class PatreonReward extends Model {
     /**
      * The attributes that are mass assignable.
      *
      * @var array
      */
     protected $fillable = [
-        'month', 'rewardable_type', 'rewardable_id', 'quantity', 'tier', 'lock_tier'
+        'month', 'rewardable_type', 'rewardable_id', 'quantity', 'tier', 'lock_tier',
     ];
 
     /**
@@ -22,7 +20,7 @@ class PatreonReward extends Model
      * @var string
      */
     protected $table = 'patreon_rewards';
-    
+
     /**
      * Validation rules for creation.
      *
@@ -30,10 +28,10 @@ class PatreonReward extends Model
      */
     public static $createRules = [
         'rewardable_type' => 'required',
-        'rewardable_id' => 'required',
-        'quantity' => 'required',
+        'rewardable_id'   => 'required',
+        'quantity'        => 'required',
     ];
-    
+
     /**
      * Validation rules for updating.
      *
@@ -41,23 +39,21 @@ class PatreonReward extends Model
      */
     public static $updateRules = [
         'rewardable_type' => 'required',
-        'rewardable_id' => 'required',
-        'quantity' => 'required',
+        'rewardable_id'   => 'required',
+        'quantity'        => 'required',
     ];
 
     /**********************************************************************************************
-    
+
         RELATIONS
 
     **********************************************************************************************/
-    
+
     /**
      * Get the reward attached to the prompt reward.
      */
-    public function reward() 
-    {
-        switch ($this->rewardable_type)
-        {
+    public function reward() {
+        switch ($this->rewardable_type) {
             case 'Item':
                 return $this->belongsTo('App\Models\Item\Item', 'rewardable_id');
                 break;
@@ -71,6 +67,7 @@ class PatreonReward extends Model
                 return $this->belongsTo('App\Models\Raffle\Raffle', 'rewardable_id');
                 break;
         }
+
         return null;
     }
 }

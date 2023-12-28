@@ -4,8 +4,6 @@ namespace App\Console;
 
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
-use Illuminate\Support\Stringable;
-use Log;
 
 class Kernel extends ConsoleKernel {
     /**
@@ -36,9 +34,7 @@ class Kernel extends ConsoleKernel {
         $schedule->command('reset-patron-claim')
             ->monthly();
         $schedule->command('refresh-patrons')
-            ->twiceMonthly(1, 28);
-        $schedule->command('refresh-patreon-creator-token')
-            ->twiceMonthly(1, 28);
+            ->daily();
         // End Patreon
     }
 

@@ -160,8 +160,7 @@ class User extends Authenticatable implements MustVerifyEmail {
     /**
      * Get the user's rank data.
      */
-    public function patreon()
-    {
+    public function patreon() {
         return $this->hasOne('App\Models\User\UserPatreon', 'user_id');
     }
 
@@ -334,7 +333,12 @@ class User extends Authenticatable implements MustVerifyEmail {
      * @return string
      */
     public function getDisplayNameAttribute() {
-        return ($this->is_banned ? '<strike>' : '').'<a href="'.$this->url.'" class="display-user" style="'.($this->rank->color ? 'color: #'.$this->rank->color.';' : '').($this->is_deactivated ? 'opacity: 0.5;' : '').'"><i class="'.($this->rank->icon ? $this->rank->icon : 'fas fa-user').' mr-1" style="opacity: 50%;"></i>'.$this->name.'</a>'.($this->is_banned ? '</strike>' : '');
+        return ($this->is_banned ? '<strike>' : '').'<a href="'.$this->url.'" class="display-user" style="'.
+            ($this->rank->color ? 'color: #'.$this->rank->color.';' : '').
+            ($this->is_deactivated ? 'opacity: 0.5;' : '').'">'.
+            ($this->patreon?->active && $this->rank->id != config('lorekeeper.supporters.supporter_rank_id') ? '<i class="'.
+            Rank::find(config('lorekeeper.supporters.supporter_rank_id'))?->icon.' mr-1" data-toggle="tooltip" data-title="Supporter"></i>' : '').
+            '<i class="'.($this->rank->icon ? $this->rank->icon : 'fas fa-user').' mr-1" style="opacity: 50%;"></i>'.$this->name.'</a>'.($this->is_banned ? '</strike>' : '');
     }
 
     /**

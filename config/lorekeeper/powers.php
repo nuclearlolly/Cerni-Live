@@ -68,7 +68,7 @@ return [
         'description' => 'Allow rank to comment on sales in preview mode.',
     ],
     'manage_patreon' => [
-        'name' => 'Manage Patreon',
-        'description' => 'Allow rank to edit the patreon monthly rewards.'
+        'name'        => 'Manage Patreon',
+        'description' => 'Allow rank to edit the patreon monthly rewards.',
     ],
 ];

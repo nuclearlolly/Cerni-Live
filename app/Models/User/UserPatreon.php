@@ -2,12 +2,10 @@
 
 namespace App\Models\User;
 
-use Carbon\Carbon;
 use App\Models\Model;
+use Carbon\Carbon;
 
-class UserPatreon extends Model
-{
-
+class UserPatreon extends Model {
     /**
      * The attributes that are mass assignable.
      *
@@ -15,15 +13,8 @@ class UserPatreon extends Model
      */
     protected $fillable = [
         'user_id', 'pledge_start', 'membership', 'last_charge_date', 'last_charge_status', 'patron_status', 'avatar_url', 'access_token', 'refresh_token',
-        'last_refresh', 'has_claimed'
+        'last_refresh', 'has_claimed',
     ];
-
-    /**
-     * Whether the model contains timestamps to be saved and updated.
-     *
-     * @var string
-     */
-    public $dates = ['pledge_start', 'last_charge_date', 'last_refresh'];
 
     /**
      * The table associated with the model.
@@ -33,6 +24,17 @@ class UserPatreon extends Model
     protected $table = 'user_patreons';
 
     /**
+     * Whether the model contains timestamps to be saved and updated.
+     *
+     * @var string
+     */
+    public $casts = [
+        'pledge_start'     => 'datetime',
+        'last_charge_date' => 'datetime',
+        'last_refresh'     => 'datetime',
+    ];
+
+    /**
      * The primary key of the model.
      *
      * @var string
@@ -40,34 +42,47 @@ class UserPatreon extends Model
     public $primaryKey = 'user_id';
 
     /**********************************************************************************************
-    
+
         RELATIONS
 
     **********************************************************************************************/
 
     /**
-     * Get the user who owns this info
+     * Get the user who owns this info.
      */
-    public function user() 
-    {
+    public function user() {
         return $this->belongsTo('App\Models\User\User');
     }
 
     /**********************************************************************************************
-    
-        ACCESSORS
+
+        ATTRIBUTES
 
     **********************************************************************************************/
 
-    public function getAvatarAttribute()
-    {
-        if($this->avatar_url != null)
-        return '<img src="' . $this->avatar_url . '" style="width:125px; height:125px; float:left; border-radius:50%; margin-right:25px;">';
-        else return null;
+    /**
+     * Gets the user's patreon avatar.
+     */
+    public function getAvatarAttribute() {
+        if ($this->avatar_url != null) {
+            return '<img src="'.$this->avatar_url.'" style="width:125px; height:125px; float:left; border-radius:50%; margin-right:25px;">';
+        } else {
+            return null;
+        }
     }
 
-    public function checkIfDatePaidAttribute()
-    {
-        return Carbon::parse($this->last_charge_date)->isCurrentMonth();
+    /**
+     * Checks if the last payment was made within the last month.
+     */
+    public function getCheckIfDatePaidAttribute() {
+        return (($this->last_charge_date->diffInDays(Carbon::now()) <= 31) && ($this->last_charge_status == 'Paid'));
+    }
+
+    /**
+     * Returns if the user is an actively supporting member.
+     */
+    public function getActiveAttribute() {
+        return (($this->patron_status == 'active_patron' || (config('lorekeeper.supporters.supporter_rank_reset') ? false : $this->patron_status == 'former_patron'))
+        && (config('lorekeeper.supporters.supporter_rank_reset') ? $this->checkIfDatePaid : true));
     }
 }

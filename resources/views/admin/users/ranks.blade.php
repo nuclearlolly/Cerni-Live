@@ -33,7 +33,9 @@
                         @endif
                     </td>
                     <td><i class="{!! $rank->icon ? $rank->icon . ' mr-2' : '' !!} "></i>{!! $rank->displayName !!}</td>
-                    <td>{!! $rank->parsed_description !!}</td>
+                    <td>
+                        {!! $rank->parsed_description !!} <small>(Rank ID: {{ $rank->id }})</small>
+                    </td>
                     <td>
                         @foreach ($rank->getPowers() as $power)
                             <div>{{ $power['name'] }}</div>

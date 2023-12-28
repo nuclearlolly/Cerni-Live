@@ -104,8 +104,8 @@ return [
             ],
             [
                 'name' => 'Patreon Rewards',
-                'url' => 'admin/patreon/rewards'
-            ]
+                'url'  => 'admin/patreon/rewards',
+            ],
         ],
     ],
     'Masterlist' => [

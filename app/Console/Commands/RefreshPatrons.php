@@ -2,14 +2,11 @@
 
 namespace App\Console\Commands;
 
+use App\Models\User\UserPatreon;
+use App\Services\Patreon\PatreonManager;
 use Illuminate\Console\Command;
 
-use App\Models\User\UserPatreon;
-
-use App\Services\Patreon\PatreonManager;
-
-class RefreshPatrons extends Command
-{
+class RefreshPatrons extends Command {
     /**
      * The name and signature of the console command.
      *
@@ -26,11 +23,8 @@ class RefreshPatrons extends Command
 
     /**
      * Create a new command instance.
-     *
-     * @return void
      */
-    public function __construct()
-    {
+    public function __construct() {
         parent::__construct();
     }
 
@@ -39,14 +33,12 @@ class RefreshPatrons extends Command
      *
      * @return mixed
      */
-    public function handle()
-    {
+    public function handle() {
         //
         $service = new PatreonManager;
         $patrons = UserPatreon::where('access_token', '!=', null)->get();
-        
-        foreach($patrons as $patron)
-        {
+
+        foreach ($patrons as $patron) {
             $service->refresh($patron->user);
         }
     }

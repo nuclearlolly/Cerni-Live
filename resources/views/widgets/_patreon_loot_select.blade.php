@@ -29,7 +29,7 @@
                         @endif
                     </td>
                     <td>{!! Form::text('quantity[]', $loot->quantity, ['class' => 'form-control']) !!}</td>
-                    <td>{!! Form::text('tier[]', $loot->tier, ['class' => 'form-control']) !!}</td>
+                    <td>{!! Form::number('tier[]', $loot->tier, ['class' => 'form-control', 'placeholder' => 'Leave Blank for All Tiers']) !!}</td>
                     <td>{!! Form::checkbox('lock_tier[]', 1, $loot->lock_tier,['class' => 'form-check-input', 'data-toggle' => 'toggle']) !!}</td>
                     <td class="text-right"><a href="#" class="btn btn-danger remove-loot-button">Remove</a></td>
                 </tr>

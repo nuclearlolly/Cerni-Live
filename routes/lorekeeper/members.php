@@ -227,9 +227,21 @@ Route::group(['prefix' => 'comments', 'namespace' => 'Comments'], function () {
 });
 
 /**************************************************************************************************
+    Supporters
+**************************************************************************************************/
+Route::group(['prefix' => 'supporter', 'namespace' => 'Users'], function () {
+    Route::get('/', 'SupporterController@getIndex');
+    Route::get('patreon', 'PatreonController@getIndex');
+    Route::get('patreon/refresh', 'PatreonController@getRefresh');
+    Route::post('patreon/refresh', 'PatreonController@postRefresh');
+    Route::get('patreon/link', 'PatreonController@link');
+    Route::post('patreon/claim', 'PatreonController@claim');
+});
+
+/**************************************************************************************************
     Patreon
 **************************************************************************************************/
-Route::group(['prefix' => 'patreon', 'namespace' => 'Users'], function() {
+Route::group(['prefix' => 'patreon', 'namespace' => 'Users'], function () {
     Route::get('/', 'PatreonController@getIndex');
     Route::get('/refresh', 'PatreonController@getRefresh');
     Route::post('/refresh', 'PatreonController@postRefresh');
