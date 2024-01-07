@@ -32,7 +32,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @if(!count($rewards))
+                        @if (!count($rewards))
                             <tr>
                                 <td colspan="4">
                                     <div class="alert alert-info">
@@ -64,7 +64,7 @@
                                             @else
                                                 <div class="text-danger"><i class="fas fa-times"></i></div>
                                             @endif
-                                        {{-- if tiered and locked (aka must exactly match tier) --}}
+                                            {{-- if tiered and locked (aka must exactly match tier) --}}
                                         @elseif($reward->tier && $reward->lock_tier)
                                             @if ($subscription && $subscription->data['amount'] == $reward->tier)
                                                 <div class="text-success"><i class="fas fa-check"></i></div>
@@ -126,7 +126,7 @@
                 </tr>
             </thead>
             <tbody>
-                @if(!count($kofis))
+                @if (!count($kofis))
                     <tr>
                         <td colspan="4">
                             <div class="alert alert-info mb-0">
@@ -135,7 +135,7 @@
                         </td>
                     </tr>
                 @else
-                    @foreach($kofis as $log)
+                    @foreach ($kofis as $log)
                         <tr>
                             <td>
                                 {{ $log->type }}
@@ -147,7 +147,7 @@
                                 {!! $log->created_at->diffForHumans() !!}
                             </td>
                             <td>
-                                @if($log->has_claimed)
+                                @if ($log->has_claimed)
                                     <div class="text-success"><i class="fas fa-check"></i></div>
                                 @endif
                             </td>

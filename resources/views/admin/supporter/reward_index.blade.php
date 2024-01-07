@@ -19,7 +19,8 @@
                     <br />If their rank does outrank it, they will keep their current rank, however the supporter icon will be displayed next to their name.
                     <br />This rank is given to all users who have pledged, regardless of the amount pledged.
                     <br />Currently, supporter ranks {{ config('lorekeeper.supporters.supporter_rank_reset') ? 'are' : 'are not' }} reset if a user stops pledging.
-                    <br /><h5><b>Current Supporter Rank:</b> {!! $rank ? $rank->displayName : 'None' !!}</h5>
+                    <br />
+                <h5><b>Current Supporter Rank:</b> {!! $rank ? $rank->displayName : 'None' !!}</h5>
                 </p>
             </div>
 
@@ -63,7 +64,7 @@
                                             </td>
                                             <td>
                                                 @if ($reward->tier)
-                                                    {{ config('lorekeeper.settings.currency_symbol') }}{{$reward->tier}} Tier
+                                                    {{ config('lorekeeper.settings.currency_symbol') }}{{ $reward->tier }} Tier
                                                 @else
                                                     All Tiers
                                                 @endif
@@ -151,7 +152,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach($shopOrders as $link => $rewards)
+                            @foreach ($shopOrders as $link => $rewards)
                                 <tr>
                                     <td>
                                         <a href="https://ko-fi.com/s/{{ $link }}" target="_blank" data-toggle="tooltip" data-placement="top" title="Unfortunately, the Ko-Fi API does not allow us to get the name of the item.">

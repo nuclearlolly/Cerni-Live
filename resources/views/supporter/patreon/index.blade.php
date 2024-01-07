@@ -59,7 +59,7 @@
                         <div class="col-4">
                             <h5>Membership:</h5>
                         </div>
-                        <div class="col-6">{{ config('lorekeeper.settings.currency_symbol') }}{{$patreon->membership}} Tier</div>
+                        <div class="col-6">{{ config('lorekeeper.settings.currency_symbol') }}{{ $patreon->membership }} Tier</div>
                     </div>
                     <div class="row">
                         <div class="col-4">
@@ -78,7 +78,7 @@
                         <div class="col-6">
                             <div class="text-{{ $patreon->last_charge_status == 'Paid' ? 'success' : 'danger' }}">
                                 {!! $patreon->last_charge_status !!}
-                                <span class="badge badge-primary p-1 ml-1"> {!! $patreon->last_charge_date ? '('.pretty_date($patreon->last_charge_date).')' : '' !!}</span>
+                                <span class="badge badge-primary p-1 ml-1"> {!! $patreon->last_charge_date ? '(' . pretty_date($patreon->last_charge_date) . ')' : '' !!}</span>
                             </div>
                         </div>
                     </div>
@@ -110,7 +110,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @if(!count($rewards))
+                                @if (!count($rewards))
                                     <tr>
                                         <td colspan="4">
                                             <div class="alert alert-info">
@@ -159,9 +159,9 @@
                                         <div class="alert alert-info">You have already claimed these rewards.</div>
                                     @else
                                         {!! Form::open(['url' => 'supporter/patreon/claim']) !!}
-            
+
                                         {!! Form::button('Claim Rewards', ['class' => 'btn btn-primary mb-3', 'type' => 'submit']) !!}
-            
+
                                         {!! Form::close() !!}
                                     @endif
                                 @endif

@@ -13,7 +13,7 @@
     <p>Here you can create an association between a Ko-Fi Shop item and an on-site reward.</p>
 
     <div class="form-group">
-        {!! Form::label('direct_link_code', 'Direct Link Code') !!} {!! add_help('This is the numbers in a Ko-Fi shop item url. Example: https://ko-fi.com/s/723d885b82 -> 723d885b82') !!}
+        {!! Form::label('direct_link_code', 'Direct Link Code') !!} {!! add_help('This is the numbers in a Ko-Fi shop item url. Example: https://ko-fi.com/s/723d885b82->723d885b82') !!}
         {!! Form::text('direct_link_code', $order->direct_link_code, ['class' => 'form-control', 'placeholder' => 'Direct Link Code (Example: 723d885b82)']) !!}
     </div>
 

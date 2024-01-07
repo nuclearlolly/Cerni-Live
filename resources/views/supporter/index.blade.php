@@ -5,7 +5,6 @@
 @endsection
 
 @section('home-content')
-
     {!! breadcrumbs(['Supporter' => 'supporter']) !!}
 
     <h1>Supporter Page</h1>
@@ -14,7 +13,7 @@
     </p>
 
     <div class="row">
-        @if(config('lorekeeper.supporters.patreon.enabled'))
+        @if (config('lorekeeper.supporters.patreon.enabled'))
             <div class="col-md-6">
                 <div class="card">
                     <div class="card-header h2"><i class="fab fa-patreon"></i> Patreon</div>
@@ -43,5 +42,4 @@
             </div>
         @endif
     </div>
-
 @endsection
