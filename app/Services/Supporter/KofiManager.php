@@ -64,17 +64,15 @@ class KofiManager extends Service {
             $month = Carbon::now()->month;
 
             // find the current ko-fi subscription log
-            $log = KofiLog::where('user_id', $user->id)->where('type', 'Subscription')
-                ->where('created_at', '>=', Carbon::now()->startOfMonth())
-                ->where('created_at', '<=', Carbon::now()->endOfMonth())->first();
-            
-            if (!$log) {
+            $log = KofiLog::where('user_id', $user->id)->where('type', 'Subscription')->orderBy('created_at', 'desc')->first();
+            $date = Carbon::now()->subMonth();
+            if (!$log || $log->created_at->lt($date)) {
                 throw new \Exception('There is no subscription payment logged for this month. If you have subscribed this month, please wait a few minutes and try again.');
             }
 
             $raw_rewards = SupporterReward::where('month', $month)->where(function ($query) use ($user) {
-                $query->where('lock_tier', 0)->where('tier', '<=', $user->patreon->membership)
-                    ->orWhere('lock_tier', 1)->where('tier', $user->patreon->membership)
+                $query->where('lock_tier', 0)->where('tier', '<=', $log->data['amount'])
+                    ->orWhere('lock_tier', 1)->where('tier', $log->data['amount'])
                     ->orWhereNull('tier');
             })->get();
 
@@ -98,6 +96,16 @@ class KofiManager extends Service {
 
             $log->has_claimed = true;
             $log->save();
+
+            // granting rank
+            if (config('lorekeeper.supporters.supporter_rank_id') && Rank::find(config('lorekeeper.supporters.supporter_rank_id'))) {
+                $rank = Rank::find(config('lorekeeper.supporters.supporter_rank_id'));
+                // first check if user already has rank greater than supporter rank
+                if (!$user->rank->sort > $rank->sort) {
+                    $user->rank_id = $rank->id;
+                    $user->save();
+                }
+            }
 
             return $this->commitReturn(true);
         } catch (\Exception $e) {

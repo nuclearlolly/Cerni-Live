@@ -55,6 +55,11 @@ class SupporterController extends Controller {
      * @return \Illuminate\Contracts\Support\Renderable
      */
     public function getPatreonIndex() {
+        if (!config('lorekeeper.supporters.patreon.enabled')) {
+            flash('Patreon is not supported.')->error();
+            return redirect()->to('supporter');
+        }
+
         // any vars we want to send to patreon
         $state = [];
         $state['final_page'] = url('supporter/patreon');
@@ -148,6 +153,11 @@ class SupporterController extends Controller {
      * @return \Illuminate\Contracts\Support\Renderable
      */
     public function getKofiIndex(Request $request) {
+        if (!config('lorekeeper.supporters.kofi.enabled')) {
+            flash('Ko-Fi is not supported.')->error();
+            return redirect()->to('supporter');
+        }
+
         // update user kofis
         $user = Auth::user();
         $user->updateKofis();

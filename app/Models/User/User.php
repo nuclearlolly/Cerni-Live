@@ -346,7 +346,7 @@ class User extends Authenticatable implements MustVerifyEmail {
         return ($this->is_banned ? '<strike>' : '').'<a href="'.$this->url.'" class="display-user" style="'.
             ($this->rank->color ? 'color: #'.$this->rank->color.';' : '').
             ($this->is_deactivated ? 'opacity: 0.5;' : '').'">'.
-            ($this->patreon?->active && $this->rank->id != config('lorekeeper.supporters.supporter_rank_id') ? '<i class="'.
+            (($this->patreon?->active || $this->checkKofiSubscription) && $this->rank->id != config('lorekeeper.supporters.supporter_rank_id') ? '<i class="'.
             Rank::find(config('lorekeeper.supporters.supporter_rank_id'))?->icon.' mr-1" data-toggle="tooltip" data-title="Supporter"></i>' : '').
             '<i class="'.($this->rank->icon ? $this->rank->icon : 'fas fa-user').' mr-1" style="opacity: 50%;"></i>'.$this->name.'</a>'.($this->is_banned ? '</strike>' : '');
     }
@@ -671,6 +671,28 @@ class User extends Authenticatable implements MustVerifyEmail {
                 }
             }
         }
+    }
+
+    /**
+     * Checks if the user has an active Ko-Fi subscription for this month.
+     */
+    public function checkKofiSubscription() {
+        if (!config('lorekeeper.supporters.kofi.enabled')) {
+            return false;
+        }
+
+        $log = KofiLog::where('user_id', $this->id)->where('type', 'Subscription')->orderBy('created_at', 'DESC')->first();
+        if (!$log) {
+            return false;
+        }
+
+        // check if $log->created_at - 1 month is before now
+        $date = Carbon::now()->subMonth();
+        if ($log->created_at->lt($date)) {
+            return false;
+        }
+
+        return true;
     }
 
     /**
