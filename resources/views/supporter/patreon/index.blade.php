@@ -1,17 +1,15 @@
-@extends('user.layout')
+@extends('home.layout')
 
-@section('profile-title')
-    {{ $user->name }}'s Profile
+@section('home-title')
+    Patreon Supporter Pagee
 @endsection
 
-@section('meta-img')
-    {{ asset('/images/avatars/' . $user->avatar) }}
-@endsection
+@section('home-content')
+    {!! breadcrumbs(['Supporter' => 'supporter', 'Patreon' => 'patreon']) !!}
 
-@section('profile-content')
-    {!! breadcrumbs(['Users' => 'users', 'Patreon' => 'patreon']) !!}
-
-    <h1>Patreon</h1>
+    <h1>
+        <i class="fab fa-patreon"></i> Patreon
+    </h1>
 
     @if (!$patreon)
         <div class="text-center">
@@ -160,9 +158,9 @@
                                     @elseif($patreon->has_claimed)
                                         <div class="alert alert-info">You have already claimed these rewards.</div>
                                     @else
-                                        {!! Form::open(['url' => 'patreon/claim']) !!}
+                                        {!! Form::open(['url' => 'supporter/patreon/claim']) !!}
             
-                                        {!! Form::button('Claim Rewards', ['class' => 'btn btn-primary', 'type' => 'submit']) !!}
+                                        {!! Form::button('Claim Rewards', ['class' => 'btn btn-primary mb-3', 'type' => 'submit']) !!}
             
                                         {!! Form::close() !!}
                                     @endif
@@ -172,7 +170,7 @@
                 </div>
             </div>
         @else
-            <div class="alert alert-danger">
+            <div class="alert alert-warning">
                 You are not currently an active patron, you cannot claim rewards.
             </div>
         @endif
@@ -192,7 +190,7 @@
         $(document).ready(function() {
             $('.refresh').on('click', function(e) {
                 e.preventDefault();
-                loadModal("{{ url('patreon/refresh') }}", 'Refresh Details?');
+                loadModal("{{ url('supporter/patreon/refresh') }}", 'Refresh Details?');
             });
         });
     </script>

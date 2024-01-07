@@ -103,8 +103,8 @@ return [
                 'url'  => 'admin/grants/items',
             ],
             [
-                'name' => 'Patreon Rewards',
-                'url'  => 'admin/patreon/rewards',
+                'name' => 'Supporter Rewards',
+                'url'  => 'admin/supporter/rewards',
             ],
         ],
     ],

@@ -231,20 +231,15 @@ Route::group(['prefix' => 'comments', 'namespace' => 'Comments'], function () {
 **************************************************************************************************/
 Route::group(['prefix' => 'supporter', 'namespace' => 'Users'], function () {
     Route::get('/', 'SupporterController@getIndex');
-    Route::get('patreon', 'PatreonController@getIndex');
-    Route::get('patreon/refresh', 'PatreonController@getRefresh');
-    Route::post('patreon/refresh', 'PatreonController@postRefresh');
-    Route::get('patreon/link', 'PatreonController@link');
-    Route::post('patreon/claim', 'PatreonController@claim');
-});
-
-/**************************************************************************************************
-    Patreon
-**************************************************************************************************/
-Route::group(['prefix' => 'patreon', 'namespace' => 'Users'], function () {
-    Route::get('/', 'PatreonController@getIndex');
-    Route::get('/refresh', 'PatreonController@getRefresh');
-    Route::post('/refresh', 'PatreonController@postRefresh');
-    Route::get('/link', 'PatreonController@link');
-    Route::post('/claim', 'PatreonController@claim');
+    // Patreon
+    Route::get('patreon', 'SupporterController@getPatreonIndex');
+    Route::get('patreon/refresh', 'SupporterController@getRefresh');
+    Route::post('patreon/refresh', 'SupporterController@postRefresh');
+    Route::get('patreon/link', 'SupporterController@link');
+    Route::post('patreon/claim', 'SupporterController@claimPatreonRewards');
+    // Ko-fi
+    Route::get('ko-fi', 'SupporterController@getKofiIndex');
+    Route::post('ko-fi/claim', 'SupporterController@claimKofiRewards');
+    Route::post('ko-fi/subscription-claim', 'SupporterController@claimKofiSubRewards');
+    // webhook route in browse
 });

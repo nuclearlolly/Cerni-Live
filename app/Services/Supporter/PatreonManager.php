@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Services\Patreon;
+namespace App\Services\Supporter;
 
 use App\Models\Currency\Currency;
 use App\Models\Item\Item;
 use App\Models\Loot\LootTable;
 use App\Models\Raffle\Raffle;
-use App\Models\User\PatreonReward;
+use App\Models\Supporter\SupporterReward;
 use App\Models\User\User;
 use App\Models\User\UserPatreon;
 use App\Models\Rank\Rank;
@@ -134,7 +134,7 @@ class PatreonManager extends Service {
                         flash('Could not use refresh token. Please login again.')->warning();
                     } else {
                         $oAuth = new OAuth();
-                        $refresh = $oAuth->refresh_token($patron_info->refresh_token, url('patreon/link'));
+                        $refresh = $oAuth->refresh_token($patron_info->refresh_token, url('supporter/patreon/link'));
 
                         $new_access_token = $refresh['access_token'] ?? null;
                         $new_refresh_token = $refresh['refresh_token'] ?? null;
@@ -201,12 +201,12 @@ class PatreonManager extends Service {
      *
      * @param mixed $user
      */
-    public function claim($user) {
+    public function claimPatreonRewards($user) {
         DB::beginTransaction();
 
         try {
             $month = Carbon::now()->month;
-            $raw_rewards = PatreonReward::where('month', $month)->where(function ($query) use ($user) {
+            $raw_rewards = SupporterReward::where('month', $month)->where(function ($query) use ($user) {
                 $query->where('lock_tier', 0)->where('tier', '<=', $user->patreon->membership)
                     ->orWhere('lock_tier', 1)->where('tier', $user->patreon->membership)
                     ->orWhereNull('tier');

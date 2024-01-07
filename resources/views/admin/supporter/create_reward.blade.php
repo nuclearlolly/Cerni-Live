@@ -5,14 +5,20 @@
 @endsection
 
 @section('admin-content')
-    {!! breadcrumbs(['Admin Panel' => 'admin', 'Rewards' => 'admin/patreon/rewards', 'Create Rewards' => 'admin/patreon/rewards/edit/' . $id]) !!}
+    {!! breadcrumbs(['Admin Panel' => 'admin', 'Rewards' => 'admin/supporter/rewards', 'Create Rewards' => 'admin/supporter/rewards/create']) !!}
 
-    {!! Form::open(['url' => 'admin/patreon/rewards/edit/' . $id]) !!}
+    {!! Form::open(['url' => 'admin/supporter/rewards/create']) !!}
 
-    <h3>{{ Carbon\Carbon::create()->month($id)->format('F') }} Rewards</h3>
+    <div class="form-group">
+        <h3>Month</h3>
+        <p>Defaults to the current month.</p>
+        {!! Form::select('month', $months, Carbon\Carbon::now()->month, ['class' => 'form-control', 'placeholder' => 'Select Month']) !!}
+    </div>
+
+    <h3>Rewards</h3>
     <p>Rewards are credited on a per-user basis on the first of every month. Users who join after the month beginning will also have rewards granted of that month.</p>
     <p>You can add loot tables containing any kind of currencies (both user- and character-attached), but be sure to keep track of which are being distributed! Character-only currencies cannot be given to users.</p>
-    @include('widgets._patreon_loot_select', ['loots' => $rewards, 'showLootTables' => true, 'showRaffles' => true])
+    @include('widgets._patreon_loot_select', ['loots' => null, 'showLootTables' => true, 'showRaffles' => true])
 
     <div class="text-right">
         {!! Form::submit('Create', ['class' => 'btn btn-primary']) !!}
@@ -20,10 +26,11 @@
 
     {!! Form::close() !!}
 
-    @include('widgets._patreon_loot_select_row', ['items' => $items, 'currencies' => $currencies, 'tables' => $tables, 'raffles' => $raffles, 'showLootTables' => true, 'showRaffles' => true])
+    @include('widgets._patreon_loot_select_row', ['showLootTables' => true, 'showRaffles' => true])
 @endsection
 
 @section('scripts')
     @parent
     @include('js._patreon_loot_js', ['showLootTables' => true, 'showRaffles' => true])
+    <script></script>
 @endsection

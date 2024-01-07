@@ -1,4 +1,4 @@
-{!! Form::open(['url' => 'patreon/refresh']) !!}
+{!! Form::open(['url' => 'supporter/patreon/refresh']) !!}
 
 <p>You are about to refresh your details. You will not be able to do this for another 24 hours, even if your payment information has updated.</p>
 <strong>

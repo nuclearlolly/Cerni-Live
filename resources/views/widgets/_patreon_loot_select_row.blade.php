@@ -1,3 +1,25 @@
+@php
+    // This file represents a common source and definition for assets used in loot_select
+    // While it is not per se as tidy as defining these in the controller(s),
+    // doing so this way enables better compatibility across disparate extensions
+    $characterCurrencies = \App\Models\Currency\Currency::where('is_character_owned', 1)
+        ->orderBy('sort_character', 'DESC')
+        ->pluck('name', 'id');
+    $items = \App\Models\Item\Item::orderBy('name')->pluck('name', 'id');
+    $currencies = \App\Models\Currency\Currency::where('is_user_owned', 1)
+        ->orderBy('name')
+        ->pluck('name', 'id');
+    if ($showLootTables) {
+        $tables = \App\Models\Loot\LootTable::orderBy('name')->pluck('name', 'id');
+    }
+    if ($showRaffles) {
+        $raffles = \App\Models\Raffle\Raffle::where('rolled_at', null)
+            ->where('is_active', 1)
+            ->orderBy('name')
+            ->pluck('name', 'id');
+    }
+@endphp
+
 <div id="lootRowData" class="hide">
     <table class="table table-sm">
         <tbody id="lootRow">
@@ -5,8 +27,8 @@
                 <td>{!! Form::select('rewardable_type[]', ['Item' => 'Item', 'Currency' => 'Currency'] + ($showLootTables ? ['LootTable' => 'Loot Table'] : []) + ($showRaffles ? ['Raffle' => 'Raffle Ticket'] : []), null, ['class' => 'form-control reward-type', 'placeholder' => 'Select Reward Type']) !!}</td>
                 <td class="loot-row-select"></td>
                 <td>{!! Form::text('quantity[]', 1, ['class' => 'form-control']) !!}</td>
-                <td>{!! Form::number('tier[]', null, ['class' => 'form-control', 'placeholder' => 'Leave Blank for All Tiers']) !!}</td>
-                <td>{!! Form::checkbox('lock_tier[]', 1, 0,['class' => 'form-check-input', 'data-toggle' => 'toggle']) !!}</td>
+                <td>{!! Form::text('tier[]', null, ['class' => 'form-control', 'placeholder' => 'Leave Blank for All Tiers']) !!}</td>
+                <td>{!! Form::select('lock_tier[]', [0 => 'No', 1 => 'Yes'], 0, ['class' => 'form-control']) !!}</td>
                 <td class="text-right"><a href="#" class="btn btn-danger remove-loot-button">Remove</a></td>
             </tr>
         </tbody>

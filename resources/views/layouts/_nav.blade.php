@@ -47,7 +47,7 @@
                             <a class="dropdown-item" href="{{ url('comments/liked') }}">
                                 Liked Comments
                             </a>
-                            <a class="dropdown-item" href="{{ url('support') }}">
+                            <a class="dropdown-item" href="{{ url('supporter') }}">
                                 Supporter Status
                             </a>
                         </div>

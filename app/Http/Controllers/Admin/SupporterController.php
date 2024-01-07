@@ -7,18 +7,18 @@ use App\Models\Currency\Currency;
 use App\Models\Item\Item;
 use App\Models\Loot\LootTable;
 use App\Models\Raffle\Raffle;
-use App\Models\User\PatreonReward;
+use App\Models\Supporter\SupporterReward;
 use App\Models\User\UserPatreon;
 use App\Models\Rank\Rank;
-use App\Services\Patreon\PatreonManager;
-use App\Services\Patreon\PatreonService;
+use App\Services\Supporter\SupporterService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
-class PatreonController extends Controller {
+class SupporterController extends Controller {
+
     /*
     |--------------------------------------------------------------------------
-    | Admin / Patreon Controller
+    | Admin / Supporter Controller
     |--------------------------------------------------------------------------
     |
     | Handles creation/editing of rewards.
@@ -49,14 +49,15 @@ class PatreonController extends Controller {
      * @return \Illuminate\Contracts\Support\Renderable
      */
     public function getRewardIndex(Request $request) {
-        return view('admin.patreon.reward_index', [
-            'rewards'    => PatreonReward::all()->groupBy('month')->sortBy('month')->reverse(),
-            'rewardsNow' => PatreonReward::where('month', Carbon::now()->month)->get(),
+        return view('admin.supporter.reward_index', [
+            'rewards'    => SupporterReward::where('type', 'Subscription')->orderBy('month')->get()->groupBy('month')->reverse(),
+            'rewardsNow' => SupporterReward::where('month', Carbon::now()->month)->get(),
             'items'      => Item::orderBy('name')->pluck('name', 'id'),
             'currencies' => Currency::where('is_user_owned', 1)->orderBy('name')->pluck('name', 'id'),
             'tables'     => LootTable::orderBy('name')->pluck('name', 'id'),
             'raffles'    => Raffle::where('rolled_at', null)->where('is_active', 1)->orderBy('name')->pluck('name', 'id'),
             'rank'       => Rank::find(config('lorekeeper.supporters.supporter_rank_id')),
+            'shopOrders' => SupporterReward::where('type', 'Shop Order')->get()->groupBy('direct_link_code'),
         ]);
     }
 
@@ -66,7 +67,7 @@ class PatreonController extends Controller {
      * @return \Illuminate\Contracts\Support\Renderable
      */
     public function getCreateReward() {
-        return view('admin.patreon.create_reward', [
+        return view('admin.supporter.create_reward', [
             'months'     => $this->months,
             'items'      => Item::orderBy('name')->pluck('name', 'id'),
             'currencies' => Currency::where('is_user_owned', 1)->orderBy('name')->pluck('name', 'id'),
@@ -83,8 +84,8 @@ class PatreonController extends Controller {
      * @return \Illuminate\Contracts\Support\Renderable
      */
     public function getEditReward($id) {
-        return view('admin.patreon.edit_reward', [
-            'rewards'    => $rewards = PatreonReward::where('month', $id)->get(),
+        return view('admin.supporter.edit_reward', [
+            'rewards'    => $rewards = SupporterReward::where('month', $id)->get(),
             'id'         => $id,
             'items'      => Item::orderBy('name')->pluck('name', 'id'),
             'currencies' => Currency::where('is_user_owned', 1)->orderBy('name')->pluck('name', 'id'),
@@ -100,7 +101,7 @@ class PatreonController extends Controller {
      *
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function postCreateReward(Request $request, PatreonService $service) {
+    public function postCreateReward(Request $request, SupporterService $service) {
         $data = $request->only([
             'month', 'rewardable_type', 'rewardable_id', 'quantity', 'tier', 'lock_tier',
         ]);
@@ -112,18 +113,18 @@ class PatreonController extends Controller {
             }
         }
 
-        return redirect()->to('admin/patreon/rewards');
+        return redirect()->to('admin/supporter/rewards');
     }
 
     /**
-     * edits a reward.
+     * Edits a reward.
      *
      * @param App\Services\RewardService $service
      * @param int|null                   $id
      *
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function postEditReward($id, Request $request, PatreonService $service) {
+    public function postEditReward(Request $request, SupporterService $service, $id) {
         $data = $request->only([
             'rewardable_type', 'rewardable_id', 'quantity', 'tier', 'lock_tier',
         ]);
@@ -136,5 +137,49 @@ class PatreonController extends Controller {
         }
 
         return redirect()->back();
+    }
+
+    /**************************************************************************************************
+     *
+     * SITE SPECIFIC
+     * 
+    **************************************************************************************************/
+
+    /**
+     * Creates or Edits a Ko-Fi shop order association
+     * 
+     * @param int $id
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function getCreateEditKofiShopOrder($id = null) {
+        if ($id) {
+            $order = SupporterReward::findOrFail($id);
+        }
+
+        return view('admin.supporter.kofi.create_edit_shop_order', [
+            'order' => $order ?? new SupporterReward,
+        ]);
+    }
+
+    /**
+     * Creates or Edits a Ko-Fi shop order association
+     * 
+     * @param int $id
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function postCreateEditKofiShopOrder(Request $request, SupporterService $service, $id = null) {
+        $data = $request->only([
+            'rewardable_type', 'rewardable_id', 'quantity', 'direct_link_code',
+        ]);
+
+        if ($service->createEditKofiShopOrder($data, $id)) {
+            flash('Shop Order ' . ($id ? 'updated' : 'created') . ' successfully.')->success();
+        } else {
+            foreach ($service->errors()->getMessages()['error'] as $error) {
+                flash($error)->error();
+            }
+        }
+
+        return redirect()->to('admin/supporter/rewards');
     }
 }

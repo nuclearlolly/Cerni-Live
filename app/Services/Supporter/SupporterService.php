@@ -1,13 +1,14 @@
 <?php
 
-namespace App\Services\Patreon;
+namespace App\Services\Supporter;
 
-use App\Models\User\PatreonReward;
+use App\Models\Supporter\SupporterReward;
 use App\Models\User\User;
 use App\Services\Service;
 use DB;
 
-class PatreonService extends Service {
+class SupporterService extends Service {
+
     /**
      * Creates a specific month's rewards.
      *
@@ -60,7 +61,7 @@ class PatreonService extends Service {
      */
     private function populateRewards($data) {
         // Clear the old rewards...
-        $rewards = PatreonReward::where('month', $data['month']);
+        $rewards = SupporterReward::where('month', $data['month']);
         $rewards->delete();
 
         if (isset($data['rewardable_type'])) {
@@ -68,15 +69,55 @@ class PatreonService extends Service {
                 if (!isset($data['lock_tier'][$key])) {
                     $data['lock_tier'][$key] = 0;
                 }
-                PatreonReward::create([
+                SupporterReward::create([
                     'month'           => $data['month'],
                     'rewardable_type' => $type,
                     'rewardable_id'   => $data['rewardable_id'][$key],
                     'quantity'        => $data['quantity'][$key],
                     'tier'            => $data['tier'][$key],
-                    'lock_tier'       => $data['lock_tier'][$key],
+                    'lock_tier'       => $data['tier'][$key] ? $data['lock_tier'][$key] : 0,
                 ]);
             }
         }
+    }
+
+    /**********************************************************************************************
+     *
+     *   SITE SPECIFIC
+     *
+    **********************************************************************************************/
+
+    /**
+     * Creates or Edits a Ko-Fi shop order association
+     * 
+     * @param int $id
+     */
+    public function createEditKofiShopOrder($data, $id = null) {
+        DB::beginTransaction();
+
+        try {
+
+            // Clear the old rewards...
+            $rewards = SupporterReward::where('type', 'Shop Order')->where('direct_link_code', $data['direct_link_code']);
+            $rewards->delete();
+
+            if (isset($data['rewardable_type'])) {
+                foreach ($data['rewardable_type'] as $key => $type) {
+                    SupporterReward::create([
+                        'type'             => 'Shop Order',
+                        'rewardable_type'  => $type,
+                        'rewardable_id'    => $data['rewardable_id'][$key],
+                        'quantity'         => $data['quantity'][$key],
+                        'direct_link_code' => $data['direct_link_code'],
+                    ]);
+                }
+            }
+
+            return $this->commitReturn(true);
+        } catch (\Exception $e) {
+            $this->setError('error', $e->getMessage());
+        }
+
+        return $this->rollbackReturn(false);
     }
 }

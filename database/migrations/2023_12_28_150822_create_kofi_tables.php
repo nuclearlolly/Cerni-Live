@@ -11,15 +11,36 @@ class CreateKofiTables extends Migration
      */
     public function up(): void
     {
-        Schema::table('patreon_rewards', function (Blueprint $table) {
-            // make tier nullable & decimal
-            $table->decimal('tier', 13, 2)->nullable()->default(null)->change();
-        });
+        // rename patreon_rewards to supporter_rewards
+        if (Schema::hasTable('patreon_rewards')) {
+            Schema::table('patreon_rewards', function (Blueprint $table) {
+                // make tier nullable & decimal
+                $table->decimal('tier', 13, 2)->nullable()->default(null)->change();
+            });
+            Schema::rename('patreon_rewards', 'supporter_rewards');
+        }
+
         Schema::table('user_patreons', function (Blueprint $table) {
             $table->integer('user_id')->nullable()->change();
         });
-        Schema::create('user_kofis', function (Blueprint $table) {
+
+        // modify supporter_rewards to support kofi
+        Schema::table('supporter_rewards', function (Blueprint $table) {
             $table->id();
+            // make month nullable
+            $table->integer('month')->nullable()->default(null)->change();
+            // add reward type
+            $table->enum('type', ['Subscription', 'Donation', 'Shop Order'])->default('Subscription')->after('id');
+
+            $table->string('direct_link_code')->nullable()->default(null);
+        });
+
+        Schema::create('kofi_logs', function (Blueprint $table) {
+            $table->id();
+            $table->enum('type', ['Donation', 'Subscription', 'Shop Order'])->default('Donation');
+            $table->integer('user_id')->nullable()->default(null);
+            $table->json('data');
+            $table->boolean('has_claimed')->default(false);
             $table->timestamps();
         });
     }
@@ -29,10 +50,16 @@ class CreateKofiTables extends Migration
      */
     public function down(): void
     {
-        Schema::table('patreon_rewards', function (Blueprint $table) {
-            // make tier nullable & decimal
-            $table->integer('tier')->unsigned()->default(0)->change();
+        // make tier nullable & decimal is permanent
+        Schema::table('user_patreons', function (Blueprint $table) {
+            $table->integer('user_id')->nullable(false)->change();
         });
-        Schema::dropIfExists('kofi_tables');
+
+        Schema::table('supporter_rewards', function (Blueprint $table) {
+            $table->dropColumn('type');
+            $table->dropColumn('data');
+        });
+
+        Schema::dropIfExists('kofi_logs');
     }
 };

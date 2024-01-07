@@ -1,3 +1,25 @@
+@php
+    // This file represents a common source and definition for assets used in loot_select
+    // While it is not per se as tidy as defining these in the controller(s),
+    // doing so this way enables better compatibility across disparate extensions
+    $characterCurrencies = \App\Models\Currency\Currency::where('is_character_owned', 1)
+        ->orderBy('sort_character', 'DESC')
+        ->pluck('name', 'id');
+    $items = \App\Models\Item\Item::orderBy('name')->pluck('name', 'id');
+    $currencies = \App\Models\Currency\Currency::where('is_user_owned', 1)
+        ->orderBy('name')
+        ->pluck('name', 'id');
+    if ($showLootTables) {
+        $tables = \App\Models\Loot\LootTable::orderBy('name')->pluck('name', 'id');
+    }
+    if ($showRaffles) {
+        $raffles = \App\Models\Raffle\Raffle::where('rolled_at', null)
+            ->where('is_active', 1)
+            ->orderBy('name')
+            ->pluck('name', 'id');
+    }
+@endphp
+
 <div class="text-right mb-3">
     <a href="#" class="btn btn-outline-info" id="addLoot">Add Reward</a>
 </div>
@@ -7,7 +29,7 @@
             <th width="20%">Reward Type</th>
             <th width="20%">Reward</th>
             <th width="20%">Quantity</th>
-            <th width="20%">Tier {!! add_help('Enter in cents the tier it should be locked at. Leave blank for all tiers.') !!}</th>
+            <th width="20%">Tier {!! add_help('Enter the tier in the format \'0.00\'. Leave blank for all tiers.') !!}</th>
             <th width="10%">Lock to Tier? {!! add_help('If locked only users exactly matching the tier will receive this reward.') !!}</th>
             <th width="10%"></th>
         </tr>
@@ -29,8 +51,8 @@
                         @endif
                     </td>
                     <td>{!! Form::text('quantity[]', $loot->quantity, ['class' => 'form-control']) !!}</td>
-                    <td>{!! Form::number('tier[]', $loot->tier, ['class' => 'form-control', 'placeholder' => 'Leave Blank for All Tiers']) !!}</td>
-                    <td>{!! Form::checkbox('lock_tier[]', 1, $loot->lock_tier,['class' => 'form-check-input', 'data-toggle' => 'toggle']) !!}</td>
+                    <td>{!! Form::text('tier[]', $loot->tier, ['class' => 'form-control', 'placeholder' => 'Leave Blank for All Tiers']) !!}</td>
+                    <td>{!! Form::select('lock_tier[]', [0 => 'No', 1 => 'Yes'], $loot->lock_tier, ['class' => 'form-control']) !!}</td>
                     <td class="text-right"><a href="#" class="btn btn-danger remove-loot-button">Remove</a></td>
                 </tr>
             @endforeach

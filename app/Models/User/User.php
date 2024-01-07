@@ -18,8 +18,11 @@ use App\Models\Rank\Rank;
 use App\Models\Rank\RankPower;
 use App\Models\Shop\ShopLog;
 use App\Models\Submission\Submission;
+use App\Models\Supporter\KofiLog;
+use App\Services\Supporter\KofiManager;
 use App\Traits\Commenter;
 use Carbon\Carbon;
+use DB;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -200,6 +203,13 @@ class User extends Authenticatable implements MustVerifyEmail {
      */
     public function commentLikes() {
         return $this->hasMany(CommentLike::class);
+    }
+
+    /**
+     * Gets all of the user's KoFi contributions
+     */
+    public function kofis() {
+        return $this->hasMany(KofiLog::class);
     }
 
     /**********************************************************************************************
@@ -658,6 +668,29 @@ class User extends Authenticatable implements MustVerifyEmail {
             foreach ($matches as $key=> $match) {
                 if ($match[1] != [] && strtolower($match[1][0]) == strtolower($alias->alias)) {
                     CharacterImageCreator::find($key)->update(['url' => null, 'user_id' => $this->id]);
+                }
+            }
+        }
+    }
+
+    /**
+     * Checks if there are any KoFi contributions credited to the user's email and assigns them to their account accordingly.
+     */
+    public function updateKofis() {
+        // Pluck alias from url and check for matches
+        $kofis = KofiLog::where('user_id', null)->where('data->email', $this->email)->get();
+
+        foreach ($kofis as $kofi) {
+            $kofi->update(['user_id' => $this->id]);
+        }
+
+        // get the user kofis that are shop orders and distribute them if they haven't been claimed
+        $service = new KofiManager;
+        $kofis = $this->kofis()->where('type', 'Shop Order')->where('has_claimed', 0)->get();
+        foreach ($kofis as $kofi) {
+            if(!$service->claimKofiShopOrder($kofi)) {
+                foreach ($service->errors()->getMessages()['error'] as $error) {
+                    flash($error)->error();
                 }
             }
         }

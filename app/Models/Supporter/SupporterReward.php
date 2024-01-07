@@ -1,17 +1,18 @@
 <?php
 
-namespace App\Models\User;
+namespace App\Models\Supporter;
 
 use App\Models\Model;
 
-class PatreonReward extends Model {
+class SupporterReward extends Model {
+
     /**
      * The attributes that are mass assignable.
      *
      * @var array
      */
     protected $fillable = [
-        'month', 'rewardable_type', 'rewardable_id', 'quantity', 'tier', 'lock_tier',
+        'type', 'month', 'rewardable_type', 'rewardable_id', 'quantity', 'tier', 'lock_tier', 'direct_link_code'
     ];
 
     /**
@@ -19,7 +20,7 @@ class PatreonReward extends Model {
      *
      * @var string
      */
-    protected $table = 'patreon_rewards';
+    protected $table = 'supporter_rewards';
 
     /**
      * Validation rules for creation.
