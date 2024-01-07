@@ -2,30 +2,24 @@
 
 namespace App\Services\Supporter;
 
-use App\Models\Currency\Currency;
-use App\Models\Item\Item;
-use App\Models\Loot\LootTable;
-use App\Models\Raffle\Raffle;
+use App\Models\Rank\Rank;
 use App\Models\Supporter\SupporterReward;
 use App\Models\User\User;
-use App\Models\User\UserPatreon;
-use App\Models\Rank\Rank;
 use App\Services\Service;
+use Auth;
 use Carbon\Carbon;
 use DB;
-use Auth;
 use Patreon\API;
 use Patreon\OAuth;
 
 class PatreonManager extends Service {
-
     /**
-     *  Links a user's patreon
+     *  Links a user's patreon.
      *
-     * @param User   $user
-     * @param array  $patron
-     * @param string $accessToken
-     * @param string $refreshToken
+     * @param User  $user
+     * @param mixed $patron_info
+     * @param mixed $access_token
+     * @param mixed $refresh_token
      */
     public function linkPatreon($user, $patron_info, $access_token, $refresh_token) {
         DB::beginTransaction();
@@ -40,13 +34,13 @@ class PatreonManager extends Service {
             // we can get access and token from patron info but whatever
             if (!Auth::user()->patreon) {
                 Auth::user()->patreon()->create([
-                    'user_id' => Auth::user()->id,
-                    'access_token' => $access_token,
+                    'user_id'       => Auth::user()->id,
+                    'access_token'  => $access_token,
                     'refresh_token' => $refresh_token,
                 ]);
             } else {
                 Auth::user()->patreon()->update([
-                    'access_token' => $access_token,
+                    'access_token'  => $access_token,
                     'refresh_token' => $refresh_token,
                 ]);
             }
@@ -143,7 +137,6 @@ class PatreonManager extends Service {
                         if (!is_array($refresh) || !isset($refresh['access_token']) || !isset($refresh['refresh_token'])) {
                             flash('Could not use refresh token. Please login again.')->warning();
                         } else {
-
                             // connecting again
                             $refresh_client = new API($new_access_token);
                             $new_patron_info = $refresh_client->fetch_user();
@@ -183,7 +176,7 @@ class PatreonManager extends Service {
                     }
                 }
             }
-            
+
             $user->patreon()->update([
                 'allow_login' => 1,
             ]);

@@ -7,15 +7,13 @@ use App\Models\Currency\Currency;
 use App\Models\Item\Item;
 use App\Models\Loot\LootTable;
 use App\Models\Raffle\Raffle;
-use App\Models\Supporter\SupporterReward;
-use App\Models\User\UserPatreon;
 use App\Models\Rank\Rank;
+use App\Models\Supporter\SupporterReward;
 use App\Services\Supporter\SupporterService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class SupporterController extends Controller {
-
     /*
     |--------------------------------------------------------------------------
     | Admin / Supporter Controller
@@ -142,13 +140,14 @@ class SupporterController extends Controller {
     /**************************************************************************************************
      *
      * SITE SPECIFIC
-     * 
+     *
     **************************************************************************************************/
 
     /**
-     * Creates or Edits a Ko-Fi shop order association
-     * 
+     * Creates or Edits a Ko-Fi shop order association.
+     *
      * @param int $id
+     *
      * @return \Illuminate\Contracts\Support\Renderable
      */
     public function getCreateEditKofiShopOrder($id = null) {
@@ -162,9 +161,10 @@ class SupporterController extends Controller {
     }
 
     /**
-     * Creates or Edits a Ko-Fi shop order association
-     * 
+     * Creates or Edits a Ko-Fi shop order association.
+     *
      * @param int $id
+     *
      * @return \Illuminate\Contracts\Support\Renderable
      */
     public function postCreateEditKofiShopOrder(Request $request, SupporterService $service, $id = null) {
@@ -173,7 +173,7 @@ class SupporterController extends Controller {
         ]);
 
         if ($service->createEditKofiShopOrder($data, $id)) {
-            flash('Shop Order ' . ($id ? 'updated' : 'created') . ' successfully.')->success();
+            flash('Shop Order '.($id ? 'updated' : 'created').' successfully.')->success();
         } else {
             foreach ($service->errors()->getMessages()['error'] as $error) {
                 flash($error)->error();

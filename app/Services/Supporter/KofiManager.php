@@ -2,31 +2,25 @@
 
 namespace App\Services\Supporter;
 
-use App\Models\Currency\Currency;
-use App\Models\Item\Item;
-use App\Models\Loot\LootTable;
-use App\Models\Raffle\Raffle;
+use App\Models\Rank\Rank;
 use App\Models\Supporter\KofiLog;
 use App\Models\Supporter\SupporterReward;
 use App\Models\User\User;
-use App\Models\Rank\Rank;
 use App\Services\Service;
 use Carbon\Carbon;
 use DB;
-use Auth;
 use Log;
-class KofiManager extends Service {
 
+class KofiManager extends Service {
     /**
      * Adds a log to the database.
-     * 
+     *
      * @param array $data
      */
     public function addKofiLog($data) {
         DB::beginTransaction();
 
         try {
-
             if ($data['verification_token'] != config('lorekeeper.supporters.kofi.verification_token')) {
                 throw new \Exception('Verification token does not match.');
             }
@@ -70,7 +64,7 @@ class KofiManager extends Service {
                 throw new \Exception('There is no subscription payment logged for this month. If you have subscribed this month, please wait a few minutes and try again.');
             }
 
-            $raw_rewards = SupporterReward::where('month', $month)->where(function ($query) use ($user) {
+            $raw_rewards = SupporterReward::where('month', $month)->where(function ($query) {
                 $query->where('lock_tier', 0)->where('tier', '<=', $log->data['amount'])
                     ->orWhere('lock_tier', 1)->where('tier', $log->data['amount'])
                     ->orWhereNull('tier');
@@ -117,13 +111,15 @@ class KofiManager extends Service {
 
     /**
      * Claims a Ko-Fi shop order.
+     *
+     * @param mixed $kofi
      */
     public function claimKofiShopOrder($kofi) {
         DB::beginTransaction();
 
         try {
             $codes = [];
-            foreach($kofi->data['shop_items'] as $item) {
+            foreach ($kofi->data['shop_items'] as $item) {
                 $rewards = SupporterReward::where('type', 'Shop Order')->where('direct_link_code', $item['direct_link_code'])->get();
 
                 if (!$rewards->count()) {
@@ -141,7 +137,7 @@ class KofiManager extends Service {
 
             $logType = 'Ko-Fi Rewards';
             $data = [
-                'data' => 'Received rewards for Ko-Fi Shop Order [' . implode(', ', $codes) . ']',
+                'data' => 'Received rewards for Ko-Fi Shop Order ['.implode(', ', $codes).']',
             ];
 
             if (!$rewards = fillUserAssets($assets, null, $kofi->user, $logType, $data)) {

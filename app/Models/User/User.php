@@ -22,7 +22,6 @@ use App\Models\Supporter\KofiLog;
 use App\Services\Supporter\KofiManager;
 use App\Traits\Commenter;
 use Carbon\Carbon;
-use DB;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -206,7 +205,7 @@ class User extends Authenticatable implements MustVerifyEmail {
     }
 
     /**
-     * Gets all of the user's KoFi contributions
+     * Gets all of the user's KoFi contributions.
      */
     public function kofis() {
         return $this->hasMany(KofiLog::class);
@@ -710,7 +709,7 @@ class User extends Authenticatable implements MustVerifyEmail {
         $service = new KofiManager;
         $kofis = $this->kofis()->where('type', 'Shop Order')->where('has_claimed', 0)->get();
         foreach ($kofis as $kofi) {
-            if(!$service->claimKofiShopOrder($kofi)) {
+            if (!$service->claimKofiShopOrder($kofi)) {
                 foreach ($service->errors()->getMessages()['error'] as $error) {
                     flash($error)->error();
                 }

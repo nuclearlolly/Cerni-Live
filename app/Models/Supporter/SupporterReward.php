@@ -5,14 +5,13 @@ namespace App\Models\Supporter;
 use App\Models\Model;
 
 class SupporterReward extends Model {
-
     /**
      * The attributes that are mass assignable.
      *
      * @var array
      */
     protected $fillable = [
-        'type', 'month', 'rewardable_type', 'rewardable_id', 'quantity', 'tier', 'lock_tier', 'direct_link_code'
+        'type', 'month', 'rewardable_type', 'rewardable_id', 'quantity', 'tier', 'lock_tier', 'direct_link_code',
     ];
 
     /**

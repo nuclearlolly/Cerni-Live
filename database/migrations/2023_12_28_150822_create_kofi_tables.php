@@ -4,13 +4,11 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateKofiTables extends Migration
-{
+class CreateKofiTables extends Migration {
     /**
      * Run the migrations.
      */
-    public function up(): void
-    {
+    public function up(): void {
         // rename patreon_rewards to supporter_rewards
         if (Schema::hasTable('patreon_rewards')) {
             Schema::table('patreon_rewards', function (Blueprint $table) {
@@ -48,8 +46,7 @@ class CreateKofiTables extends Migration
     /**
      * Reverse the migrations.
      */
-    public function down(): void
-    {
+    public function down(): void {
         // make tier nullable & decimal is permanent
         Schema::table('user_patreons', function (Blueprint $table) {
             $table->integer('user_id')->nullable(false)->change();
@@ -62,4 +59,4 @@ class CreateKofiTables extends Migration
 
         Schema::dropIfExists('kofi_logs');
     }
-};
+}

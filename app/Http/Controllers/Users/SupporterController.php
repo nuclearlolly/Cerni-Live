@@ -5,18 +5,16 @@ namespace App\Http\Controllers\Users;
 use App\Http\Controllers\Controller;
 use App\Models\Supporter\KofiLog;
 use App\Models\Supporter\SupporterReward;
-use App\Models\User\UserPatreon;
-use App\Services\Supporter\PatreonManager;
 use App\Services\Supporter\KofiManager;
+use App\Services\Supporter\PatreonManager;
 use Auth;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Log;
 use Patreon\API;
 use Patreon\OAuth;
-use Log;
 
 class SupporterController extends Controller {
-
     /**
      * Setup.
      */
@@ -30,7 +28,7 @@ class SupporterController extends Controller {
 
     /**
      * Gets supporter index page.
-     * 
+     *
      * @return \Illuminate\Contracts\Support\Renderable
      */
     public function getIndex() {
@@ -44,19 +42,20 @@ class SupporterController extends Controller {
     }
 
     /**************************************************************************************************
-     * 
+     *
      * PATREON
-     * 
+     *
     **************************************************************************************************/
 
     /**
      * Index page, shows stats and an area to connect patreon.
-     * 
+     *
      * @return \Illuminate\Contracts\Support\Renderable
      */
     public function getPatreonIndex() {
         if (!config('lorekeeper.supporters.patreon.enabled')) {
             flash('Patreon is not supported.')->error();
+
             return redirect()->to('supporter');
         }
 
@@ -81,9 +80,6 @@ class SupporterController extends Controller {
 
     /**
      * Links an account when the user clicks the link button.
-     * 
-     * @param Request        $request
-     * @param PatreonManager $service
      */
     public function link(Request $request, PatreonManager $service) {
         $code = $request->code;
@@ -111,12 +107,13 @@ class SupporterController extends Controller {
 
         // if we get here, something went wrong
         flash('Something went wrong :(')->error();
+
         return redirect()->to('supporter/patreon');
     }
 
     /**
      * Shows refresh modal.
-     * 
+     *
      * @return \Illuminate\Contracts\Support\Renderable
      */
     public function getRefresh() {
@@ -125,8 +122,7 @@ class SupporterController extends Controller {
 
     /**
      * Refreshes the user's patreon info.
-     * 
-     * @param PatreonManager $service
+     *
      * @return \Illuminate\Http\RedirectResponse
      */
     public function postRefresh(PatreonManager $service) {
@@ -142,19 +138,20 @@ class SupporterController extends Controller {
     }
 
     /**************************************************************************************************
-     * 
+     *
      * Ko-Fi
-     * 
+     *
     **************************************************************************************************/
 
     /**
      * Index page, shows stats. Ko-Fi does not have oAuth so there is no linking.
-     * 
+     *
      * @return \Illuminate\Contracts\Support\Renderable
      */
     public function getKofiIndex(Request $request) {
         if (!config('lorekeeper.supporters.kofi.enabled')) {
             flash('Ko-Fi is not supported.')->error();
+
             return redirect()->to('supporter');
         }
 
@@ -168,10 +165,10 @@ class SupporterController extends Controller {
         }
 
         return view('supporter.kofi.index', [
-            'user'    => $user,
-            'kofis'   => $query->paginate(24)->appends($request->query()),
-            'month'   => Carbon::now()->format('F'),
-            'rewards' => SupporterReward::where('month', Carbon::now()->month)->get(),
+            'user'         => $user,
+            'kofis'        => $query->paginate(24)->appends($request->query()),
+            'month'        => Carbon::now()->format('F'),
+            'rewards'      => SupporterReward::where('month', Carbon::now()->month)->get(),
             'subscription' => $user->kofis()->where('type', 'Subscription')
                 ->where('created_at', '>=', Carbon::now()->startOfMonth())
                 ->where('created_at', '<=', Carbon::now()->endOfMonth())->first(),
@@ -180,9 +177,6 @@ class SupporterController extends Controller {
 
     /**
      * Stores a kofi log.
-     * 
-     * @param Request     $request
-     * @param KoFiManager $service
      */
     public function postKofiWebhook(Request $request, KofiManager $service) {
         $data = json_decode($request->only('data')['data'], true);
@@ -190,9 +184,10 @@ class SupporterController extends Controller {
             return response(200);
         } else {
             foreach ($service->errors()->getMessages()['error'] as $error) {
-                Log::error(Carbon::now()->format('Y-m-d H:i:s') . " - KOFI ERROR: " . $error);
-                Log::error(Carbon::now()->format('Y-m-d H:i:s') . " - KOFI DATA: " . json_encode($data));
+                Log::error(Carbon::now()->format('Y-m-d H:i:s').' - KOFI ERROR: '.$error);
+                Log::error(Carbon::now()->format('Y-m-d H:i:s').' - KOFI DATA: '.json_encode($data));
             }
+
             return response(500);
         }
     }
@@ -200,12 +195,12 @@ class SupporterController extends Controller {
     /**************************************************************************************************
      *
      * REWARD CLAIMS
-     * 
+     *
     **************************************************************************************************/
 
     /**
      * Claims a reward from the user's patreon.
-     * 
+     *
      * Patreon does not have donation / shop options, so we only have subscriptions.
      */
     public function claimPatreonRewards(PatreonManager $service) {
@@ -222,7 +217,7 @@ class SupporterController extends Controller {
 
     /**
      * Claims a reward from the user's kofi.
-     * 
+     *
      * This is for subscriptions only.
      */
     public function claimKofiSubRewards(Request $request, KofiManager $service) {

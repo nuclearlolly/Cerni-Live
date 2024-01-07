@@ -75,14 +75,14 @@ class UserPatreon extends Model {
      * Checks if the last payment was made within the last month.
      */
     public function getCheckIfDatePaidAttribute() {
-        return (($this->last_charge_date->diffInDays(Carbon::now()) <= 31) && ($this->last_charge_status == 'Paid'));
+        return ($this->last_charge_date->diffInDays(Carbon::now()) <= 31) && ($this->last_charge_status == 'Paid');
     }
 
     /**
      * Returns if the user is an actively supporting member.
      */
     public function getActiveAttribute() {
-        return (($this->patron_status == 'active_patron' || (config('lorekeeper.supporters.supporter_rank_reset') ? false : $this->patron_status == 'former_patron'))
-        && (config('lorekeeper.supporters.supporter_rank_reset') ? $this->checkIfDatePaid : true));
+        return ($this->patron_status == 'active_patron' || (config('lorekeeper.supporters.supporter_rank_reset') ? false : $this->patron_status == 'former_patron'))
+        && (config('lorekeeper.supporters.supporter_rank_reset') ? $this->checkIfDatePaid : true);
     }
 }

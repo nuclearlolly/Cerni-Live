@@ -7,7 +7,6 @@ use App\Services\Supporter\PatreonManager;
 use Illuminate\Console\Command;
 
 class RefreshPatrons extends Command {
-
     /**
      * The name and signature of the console command.
      *

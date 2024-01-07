@@ -8,7 +8,6 @@ use App\Services\Service;
 use DB;
 
 class SupporterService extends Service {
-
     /**
      * Creates a specific month's rewards.
      *
@@ -54,6 +53,46 @@ class SupporterService extends Service {
         return $this->rollbackReturn(false);
     }
 
+    /**********************************************************************************************
+     *
+     *   SITE SPECIFIC
+     *
+    **********************************************************************************************/
+
+    /**
+     * Creates or Edits a Ko-Fi shop order association.
+     *
+     * @param int   $id
+     * @param mixed $data
+     */
+    public function createEditKofiShopOrder($data, $id = null) {
+        DB::beginTransaction();
+
+        try {
+            // Clear the old rewards...
+            $rewards = SupporterReward::where('type', 'Shop Order')->where('direct_link_code', $data['direct_link_code']);
+            $rewards->delete();
+
+            if (isset($data['rewardable_type'])) {
+                foreach ($data['rewardable_type'] as $key => $type) {
+                    SupporterReward::create([
+                        'type'             => 'Shop Order',
+                        'rewardable_type'  => $type,
+                        'rewardable_id'    => $data['rewardable_id'][$key],
+                        'quantity'         => $data['quantity'][$key],
+                        'direct_link_code' => $data['direct_link_code'],
+                    ]);
+                }
+            }
+
+            return $this->commitReturn(true);
+        } catch (\Exception $e) {
+            $this->setError('error', $e->getMessage());
+        }
+
+        return $this->rollbackReturn(false);
+    }
+
     /**
      * Processes user input for creating/updating rewards.
      *
@@ -79,45 +118,5 @@ class SupporterService extends Service {
                 ]);
             }
         }
-    }
-
-    /**********************************************************************************************
-     *
-     *   SITE SPECIFIC
-     *
-    **********************************************************************************************/
-
-    /**
-     * Creates or Edits a Ko-Fi shop order association
-     * 
-     * @param int $id
-     */
-    public function createEditKofiShopOrder($data, $id = null) {
-        DB::beginTransaction();
-
-        try {
-
-            // Clear the old rewards...
-            $rewards = SupporterReward::where('type', 'Shop Order')->where('direct_link_code', $data['direct_link_code']);
-            $rewards->delete();
-
-            if (isset($data['rewardable_type'])) {
-                foreach ($data['rewardable_type'] as $key => $type) {
-                    SupporterReward::create([
-                        'type'             => 'Shop Order',
-                        'rewardable_type'  => $type,
-                        'rewardable_id'    => $data['rewardable_id'][$key],
-                        'quantity'         => $data['quantity'][$key],
-                        'direct_link_code' => $data['direct_link_code'],
-                    ]);
-                }
-            }
-
-            return $this->commitReturn(true);
-        } catch (\Exception $e) {
-            $this->setError('error', $e->getMessage());
-        }
-
-        return $this->rollbackReturn(false);
     }
 }
