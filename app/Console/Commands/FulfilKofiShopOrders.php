@@ -41,7 +41,7 @@ class FulfilKofiShopOrders extends Command {
         $bar = $this->output->createProgressBar(count($logs));
 
         $bar->start();
-        foreach($logs as $log) {
+        foreach ($logs as $log) {
             // get the shop order
             (new KofiManager)->claimKofiShopOrder($log);
 

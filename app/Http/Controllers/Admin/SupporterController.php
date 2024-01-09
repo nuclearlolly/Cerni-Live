@@ -53,10 +53,11 @@ class SupporterController extends Controller {
             if ($key == null) {
                 $key = 'all';
             }
+
             // Return the item with the new key.
             return [$key => $item];
         });
-    
+
         return view('admin.supporter.reward_index', [
             'rewards'    => $rewards,
             'rewardsNow' => SupporterReward::where('month', Carbon::now()->month)->get(),
@@ -97,6 +98,7 @@ class SupporterController extends Controller {
         } else {
             $rewards = SupporterReward::where('month', $id)->get();
         }
+
         return view('admin.supporter.edit_reward', [
             'rewards'    => $rewards,
             'id'         => $id,

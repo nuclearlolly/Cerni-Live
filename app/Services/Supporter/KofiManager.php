@@ -68,7 +68,7 @@ class KofiManager extends Service {
 
             $raw_rewards = SupporterReward::where(function ($query) use ($month) {
                 $query->where('month', $month)
-                ->orwhereNull('month');
+                    ->orwhereNull('month');
             })->where(function ($query) use ($log) {
                 $query->where('lock_tier', 0)->where('tier', '<=', $log->data['amount'])
                     ->orWhere('lock_tier', 1)->where('tier', $log->data['amount'])
