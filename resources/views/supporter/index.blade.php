@@ -12,7 +12,7 @@
         Here you can find your supporter information and claim supporter rewards.
     </p>
 
-    @if(config('lorekeeper.supporters.patreon.enabled') && config('lorekeeper.supporters.kofi.enabled'))
+    @if (config('lorekeeper.supporters.patreon.enabled') && config('lorekeeper.supporters.kofi.enabled'))
         <div class="alert alert-info">
             <i class="fas fa-info-circle"></i>
             Unlike Ko-Fi rewards, Patreon rewards are not automatically applied to your account and must be claimed manually after your pledge has been processed.
