@@ -92,8 +92,13 @@ class SupporterController extends Controller {
      * @return \Illuminate\Contracts\Support\Renderable
      */
     public function getEditReward($id) {
+        if ($id == 'all') {
+            $rewards = SupporterReward::whereNull('month')->get();
+        } else {
+            $rewards = SupporterReward::where('month', $id)->get();
+        }
         return view('admin.supporter.edit_reward', [
-            'rewards'    => $rewards = SupporterReward::where('month', $id)->get(),
+            'rewards'    => $rewards,
             'id'         => $id,
             'items'      => Item::orderBy('name')->pluck('name', 'id'),
             'currencies' => Currency::where('is_user_owned', 1)->orderBy('name')->pluck('name', 'id'),

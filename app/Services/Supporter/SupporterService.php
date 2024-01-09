@@ -45,7 +45,7 @@ class SupporterService extends Service {
         DB::beginTransaction();
 
         try {
-            $data['month'] = $id;
+            $data['month'] = ($id == 'all') ? null : $id;
 
             $this->populateRewards($data);
 
