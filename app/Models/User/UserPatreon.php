@@ -75,7 +75,12 @@ class UserPatreon extends Model {
      * Checks if the last payment was made within this month.
      */
     public function getCheckIfDatePaidAttribute() {
-        return (Carbon::now()->month == $this->last_charge_date->month && Carbon::now()->year == $this->last_charge_date->year);
+        if (config('lorekeeper.supporters.patreon.date_check')) {
+            return ($this->last_charge_date->diffInDays(Carbon::now()) <= 30) && ($this->last_charge_status == 'Paid') 
+            // make sure the date is > today, ex if the last charge was on the 15th we want to make sure its < the 15th of the next month
+            && ($this->last_charge_date->addMonth()->gt(Carbon::now()));
+        }
+        return (Carbon::now()->month == $this->last_charge_date->month && Carbon::now()->year == $this->last_charge_date->year) && ($this->last_charge_status == 'Paid');
     }
 
     /**

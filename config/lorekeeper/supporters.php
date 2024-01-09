@@ -18,6 +18,18 @@ return [
         'client_secret' => env('PATREON_CLIENT_SECRET'),
 
         'widget'        => '', // https://www.patreon.com/dashboard/widgets
+
+        /**
+         * If set to 0, the date check will ensure that the user has been charged within the current month.
+         * If set to 1, the date check will ensure that the user has been charged within the last 30 days.
+         * 
+         * Option 0 is best for Patreons where users are charged on the 1st of the month.
+         * Option 1 is best for Patreons where users are charged on the day they pledge.
+         * 
+         * Be aware that option 1 could potentially allow a user to claim rewards and then cancel their pledge before the end of the month.
+         * Option 0 will not allow this, but users may potentially have a smaller window to claim rewards.
+         */
+        'date_check'    => 0,
     ],
 
     /**************************************************************
