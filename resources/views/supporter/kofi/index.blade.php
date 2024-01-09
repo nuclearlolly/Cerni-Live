@@ -115,7 +115,8 @@
         {!! Form::close() !!}
     </div>
 
-    <div class="card text-center">
+    {!! $kofis->render() !!}
+    <div class="card text-center mb-3">
         <table class="table table-sm category-table mb-0">
             <thead>
                 <tr>
@@ -156,4 +157,5 @@
                 @endif
         </table>
     </div>
+    {!! $kofis->render() !!}
 @endsection

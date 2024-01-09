@@ -47,8 +47,18 @@ class SupporterController extends Controller {
      * @return \Illuminate\Contracts\Support\Renderable
      */
     public function getRewardIndex(Request $request) {
+        // groupBy month, and set all rewards that have no month to "All"
+        $rewards = SupporterReward::where('type', 'Subscription')->orderBy('month')->get()->groupBy('month')->reverse()->mapWithKeys(function ($item, $key) {
+            // If the key is null, set it to 'all'.
+            if ($key == null) {
+                $key = 'all';
+            }
+            // Return the item with the new key.
+            return [$key => $item];
+        });
+    
         return view('admin.supporter.reward_index', [
-            'rewards'    => SupporterReward::where('type', 'Subscription')->orderBy('month')->get()->groupBy('month')->reverse(),
+            'rewards'    => $rewards,
             'rewardsNow' => SupporterReward::where('month', Carbon::now()->month)->get(),
             'items'      => Item::orderBy('name')->pluck('name', 'id'),
             'currencies' => Currency::where('is_user_owned', 1)->orderBy('name')->pluck('name', 'id'),

@@ -67,8 +67,8 @@ return [
         'name'        => 'Comment on Sales',
         'description' => 'Allow rank to comment on sales in preview mode.',
     ],
-    'manage_patreon' => [
-        'name'        => 'Manage Patreon',
-        'description' => 'Allow rank to edit the patreon monthly rewards.',
+    'manage_supporter' => [
+        'name'        => 'Manage Supporter Rewards',
+        'description' => 'Allow rank to edit the Patreon / Ko-Fi rewards.',
     ],
 ];

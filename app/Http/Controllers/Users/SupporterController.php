@@ -164,6 +164,8 @@ class SupporterController extends Controller {
             $query->where('type', $request->get('type'));
         }
 
+        $query->orderBy('created_at', 'desc');
+
         return view('supporter.kofi.index', [
             'user'         => $user,
             'kofis'        => $query->paginate(24)->appends($request->query()),

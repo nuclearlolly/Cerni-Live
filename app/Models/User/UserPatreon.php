@@ -72,10 +72,10 @@ class UserPatreon extends Model {
     }
 
     /**
-     * Checks if the last payment was made within the last month.
+     * Checks if the last payment was made within this month.
      */
     public function getCheckIfDatePaidAttribute() {
-        return ($this->last_charge_date->diffInDays(Carbon::now()) <= 31) && ($this->last_charge_status == 'Paid');
+        return (Carbon::now()->month == $this->last_charge_date->month && Carbon::now()->year == $this->last_charge_date->year);
     }
 
     /**

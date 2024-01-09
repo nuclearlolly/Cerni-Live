@@ -12,7 +12,7 @@
     <div class="form-group">
         <h3>Month</h3>
         <p>Defaults to the current month.</p>
-        {!! Form::select('month', $months, Carbon\Carbon::now()->month, ['class' => 'form-control', 'placeholder' => 'Select Month']) !!}
+        {!! Form::select('month', $months + ['all' => 'All Months'], Carbon\Carbon::now()->month, ['class' => 'form-control', 'placeholder' => 'Select Month']) !!}
     </div>
 
     <h3>Rewards</h3>

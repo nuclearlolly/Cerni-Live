@@ -199,7 +199,10 @@ class PatreonManager extends Service {
 
         try {
             $month = Carbon::now()->month;
-            $raw_rewards = SupporterReward::where('month', $month)->where(function ($query) use ($user) {
+            $raw_rewards = SupporterReward::where(function ($query) use ($month) {
+                $query->where('month', $month)
+                ->orwhereNull('month');
+            })->where(function ($query) use ($user) {
                 $query->where('lock_tier', 0)->where('tier', '<=', $user->patreon->membership)
                     ->orWhere('lock_tier', 1)->where('tier', $user->patreon->membership)
                     ->orWhereNull('tier');

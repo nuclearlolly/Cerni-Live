@@ -19,6 +19,10 @@ class SupporterService extends Service {
         DB::beginTransaction();
 
         try {
+            if ($data['month'] == 'all') {
+                $data['month'] = null;
+            }
+
             $this->populateRewards($data);
 
             return $this->commitReturn(true);
@@ -100,7 +104,11 @@ class SupporterService extends Service {
      */
     private function populateRewards($data) {
         // Clear the old rewards...
-        $rewards = SupporterReward::where('month', $data['month']);
+        if ($data['month'] == null) {
+            $rewards = SupporterReward::whereNull('month');
+        } else {
+            $rewards = SupporterReward::where('month', $data['month']);
+        }
         $rewards->delete();
 
         if (isset($data['rewardable_type'])) {
@@ -109,7 +117,7 @@ class SupporterService extends Service {
                     $data['lock_tier'][$key] = 0;
                 }
                 SupporterReward::create([
-                    'month'           => $data['month'],
+                    'month'           => $data['month'] ?? null,
                     'rewardable_type' => $type,
                     'rewardable_id'   => $data['rewardable_id'][$key],
                     'quantity'        => $data['quantity'][$key],

@@ -32,7 +32,10 @@
 
             <div class="collapse" id="subs">
                 <h4>Current month: {{ Carbon\Carbon::now()->format('F') }}</h4>
-                <p>You can edit rewards by what month they are in.</p>
+                <p>
+                    You can edit rewards by what month they are in.
+                    <br/>You can also create "repeated" rewards that will be given out every month.
+                </p>
 
                 <div class="text-right mb-3">
                     <a class="btn btn-primary" href="{{ url('admin/supporter/rewards/create') }}"><i class="fas fa-plus"></i> Create New Rewards</a>
@@ -85,7 +88,7 @@
                         @foreach ($rewards as $key => $group)
                             <div class="card m-1 col-md-4">
                                 <div class="card-body text-center">
-                                    <h5>{{ Carbon\Carbon::create()->month($key)->format('F') }} Rewards</h5>
+                                    <h5>{{ $key != 'all' ? Carbon\Carbon::create()->month($key)->format('F') : 'Repeated' }} Rewards</h5>
                                     <table class="table table-sm category-table">
                                         <thead>
                                             <tr>

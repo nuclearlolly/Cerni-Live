@@ -27,6 +27,6 @@ return [
         'enabled'            => 1,
         'verification_token' => env('KOFI_VERIFICATION_TOKEN'),
 
-        'widget' => '', // https://ko-fi.com/manage/widgets
+        'widget' => "", // https://ko-fi.com/manage/widgets
     ],
 ];

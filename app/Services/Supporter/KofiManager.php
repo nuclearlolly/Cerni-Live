@@ -32,6 +32,8 @@ class KofiManager extends Service {
                 'created_at' => Carbon::parse($data['timestamp']),
             ]);
 
+            Log::info('Ko-Fi Log: '.$data['type'].' log');
+
             if ($log->type == 'Subscription') {
                 $this->claimKofiSubRewards($log->user);
             } elseif ($log->type == 'Shop Order') {
@@ -64,7 +66,10 @@ class KofiManager extends Service {
                 throw new \Exception('There is no subscription payment logged for this month. If you have subscribed this month, please wait a few minutes and try again.');
             }
 
-            $raw_rewards = SupporterReward::where('month', $month)->where(function ($query) {
+            $raw_rewards = SupporterReward::where(function ($query) use ($month) {
+                $query->where('month', $month)
+                ->orwhereNull('month');
+            })->where(function ($query) use ($log) {
                 $query->where('lock_tier', 0)->where('tier', '<=', $log->data['amount'])
                     ->orWhere('lock_tier', 1)->where('tier', $log->data['amount'])
                     ->orWhereNull('tier');
@@ -119,20 +124,27 @@ class KofiManager extends Service {
 
         try {
             $codes = [];
+            $assets = createAssetsArray(false);
+            $has_rewards = false;
             foreach ($kofi->data['shop_items'] as $item) {
                 $rewards = SupporterReward::where('type', 'Shop Order')->where('direct_link_code', $item['direct_link_code'])->get();
 
                 if (!$rewards->count()) {
                     // no rewards to claim
                     continue;
+                } else {
+                    $has_rewards = true;
                 }
 
                 $codes[] = $item['direct_link_code'];
 
-                $assets = createAssetsArray(false);
                 foreach ($rewards as $reward) {
                     addAsset($assets, $reward->reward, $reward->quantity);
                 }
+            }
+
+            if (!$has_rewards) {
+                return $this->commitReturn(true);
             }
 
             $logType = 'Ko-Fi Rewards';
@@ -140,7 +152,7 @@ class KofiManager extends Service {
                 'data' => 'Received rewards for Ko-Fi Shop Order ['.implode(', ', $codes).']',
             ];
 
-            if (!$rewards = fillUserAssets($assets, null, $kofi->user, $logType, $data)) {
+            if (!fillUserAssets($assets, null, $kofi->user, $logType, $data)) {
                 throw new \Exception('Failed to distribute rewards to user.');
             }
 
