@@ -2,6 +2,7 @@
 
 namespace App\Services\Supporter;
 
+use App\Facades\Notifications;
 use App\Models\Rank\Rank;
 use App\Models\Supporter\KofiLog;
 use App\Models\Supporter\SupporterReward;
@@ -25,12 +26,18 @@ class KofiManager extends Service {
                 throw new \Exception('Verification token does not match.');
             }
 
+            $user = User::where('email', $data['email'])->first() ? User::where('email', $data['email'])->first() : null;
+
             $log = KofiLog::create([
                 'type'       => $data['type'],
-                'user_id'    => User::where('email', $data['email'])->first() ? User::where('email', $data['email'])->first()->id : null,
+                'user_id'    => $user ? $user->id : null,
                 'data'       => json_encode($data),
                 'created_at' => Carbon::parse($data['timestamp']),
             ]);
+
+            if ($user) {
+                Notifications::create('KOFI_REWARD', $user, []);
+            }
 
             Log::info('Ko-Fi Log: '.$data['type'].' log');
 

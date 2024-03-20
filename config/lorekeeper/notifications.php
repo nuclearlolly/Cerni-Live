@@ -347,6 +347,13 @@ return [
         'url'     => '',
     ],
 
+    // KO-FI REWARD
+    500 => [
+        'name'    => 'Ko-Fi Reward',
+        'message' => 'You have received this month\'s Ko-Fi reward. Thank you for your support! (<a href="{url}">View Inventory</a>)',
+        'url'     => 'inventory',
+    ],
+
     // CHARACTER_ITEM_GRANT
     501 => [
         'name'    => 'Character Item Grant',

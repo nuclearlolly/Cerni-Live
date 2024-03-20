@@ -166,11 +166,13 @@ class SupporterController extends Controller {
 
         $query->orderBy('created_at', 'desc');
 
+        $rewards = SupporterReward::where('month', Carbon::now()->month)->orWhereNull('month')->get();
+
         return view('supporter.kofi.index', [
             'user'         => $user,
             'kofis'        => $query->paginate(24)->appends($request->query()),
             'month'        => Carbon::now()->format('F'),
-            'rewards'      => SupporterReward::where('month', Carbon::now()->month)->get(),
+            'rewards'      => $rewards,
             'subscription' => $user->kofis()->where('type', 'Subscription')
                 ->where('created_at', '>=', Carbon::now()->startOfMonth())
                 ->where('created_at', '<=', Carbon::now()->endOfMonth())->first(),
