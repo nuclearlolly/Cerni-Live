@@ -350,7 +350,7 @@ return [
     // KO-FI REWARD
     500 => [
         'name'    => 'Ko-Fi Reward',
-        'message' => 'You have received this month\'s Ko-Fi reward. Thank you for your support! (<a href="{url}">View Inventory</a>)',
+        'message' => 'You have received a Ko-Fi reward. Thank you for your support! (<a href="{url}">View Inventory</a>)',
         'url'     => 'inventory',
     ],
 
