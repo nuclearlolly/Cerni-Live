@@ -146,7 +146,7 @@ class KofiManager extends Service {
                 $codes[] = $item['direct_link_code'];
 
                 foreach ($rewards as $reward) {
-                    addAsset($assets, $reward->reward, $reward->quantity);
+                    addAsset($assets, $reward->reward, $reward->quantity * $item['quantity']);
                 }
             }
 
