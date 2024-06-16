@@ -73,7 +73,7 @@ class KofiManager extends Service {
                 throw new \Exception('There is no subscription payment logged for this month. If you have subscribed this month, please wait a few minutes and try again.');
             }
 
-            $raw_rewards = SupporterReward::where(function ($query) use ($month) {
+            $raw_rewards = SupporterReward::where('type', 'Subscription')->where(function ($query) use ($month) {
                 $query->where('month', $month)
                     ->orwhereNull('month');
             })->where(function ($query) use ($log) {

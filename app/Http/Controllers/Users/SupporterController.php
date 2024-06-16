@@ -69,12 +69,17 @@ class SupporterController extends Controller {
         // define oAuth redirect
         $href = 'https://www.patreon.com/oauth2/authorize?response_type=code&client_id='.$this->client_id.'&redirect_uri='.urlencode($this->redirect).$state_param;
 
+        $rewards = SupporterReward::where('type', 'Subscription')->where(function ($query) {
+            $query->where('month', Carbon::now()->month())
+                ->orwhereNull('month');
+        })->get();
+
         return view('supporter.patreon.index', [
             'user'    => Auth::user(),
             'href'    => $href,
             'month'   => Carbon::now()->format('F'),
             'patreon' => Auth::user()->patreon,
-            'rewards' => SupporterReward::where('month', Carbon::now()->month)->get(),
+            'rewards' => $rewards,
         ]);
     }
 
@@ -166,7 +171,10 @@ class SupporterController extends Controller {
 
         $query->orderBy('created_at', 'desc');
 
-        $rewards = SupporterReward::where('month', Carbon::now()->month)->orWhereNull('month')->get();
+        $rewards = SupporterReward::where('type', 'Subscription')->where(function ($query) {
+            $query->where('month', Carbon::now()->month())
+                ->orwhereNull('month');
+        })->get();
 
         return view('supporter.kofi.index', [
             'user'         => $user,
