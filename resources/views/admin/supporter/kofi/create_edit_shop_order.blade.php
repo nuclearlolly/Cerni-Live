@@ -17,10 +17,10 @@
         {!! Form::text('direct_link_code', $order->direct_link_code, ['class' => 'form-control', 'placeholder' => 'Direct Link Code (Example: 723d885b82)']) !!}
     </div>
 
-    @include('widgets._loot_select', ['loots' => $order->id ? $order->reward : null, 'showLootTables' => true, 'showRaffles' => true])
+    @include('widgets._loot_select', ['loots' => $loots, 'showLootTables' => true, 'showRaffles' => true])
 
     <div class="text-right">
-        {!! Form::submit('Create', ['class' => 'btn btn-primary']) !!}
+        {!! Form::submit($order->id ? 'Edit' : 'Create', ['class' => 'btn btn-primary']) !!}
     </div>
 
     {!! Form::close() !!}

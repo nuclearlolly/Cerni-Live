@@ -152,6 +152,7 @@
                             <tr>
                                 <th>Link</th>
                                 <th>Rewards</th>
+                                <th></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -166,6 +167,11 @@
                                         @foreach ($rewards as $reward)
                                             {!! $reward->reward->displayName !!} x {{ $reward->quantity }}{{ $loop->last ? '' : ', ' }}
                                         @endforeach
+                                    </td>
+                                    <td>
+                                        <a class="btn btn-primary float-right" href="{{ url('admin/supporter/rewards/ko-fi/shop-order/edit/' . $reward->id) }}">
+                                            Edit
+                                        </a>
                                     </td>
                                 </tr>
                             @endforeach

@@ -170,10 +170,13 @@ class SupporterController extends Controller {
     public function getCreateEditKofiShopOrder($id = null) {
         if ($id) {
             $order = SupporterReward::findOrFail($id);
+
+            $loots = SupporterReward::where('type', 'Shop Order')->where('direct_link_code', $order->direct_link_code)->get();
         }
 
         return view('admin.supporter.kofi.create_edit_shop_order', [
             'order' => $order ?? new SupporterReward,
+            'loots' => $loots ?? null,
         ]);
     }
 
