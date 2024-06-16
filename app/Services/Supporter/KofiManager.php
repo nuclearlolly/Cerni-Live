@@ -35,10 +35,6 @@ class KofiManager extends Service {
                 'created_at' => Carbon::parse($data['timestamp']),
             ]);
 
-            if ($user) {
-                Notifications::create('KOFI_REWARD', $user, []);
-            }
-
             Log::info('Ko-Fi Log: '.$data['type'].' log');
 
             if ($log->type == 'Subscription') {
@@ -103,6 +99,8 @@ class KofiManager extends Service {
             $log->has_claimed = true;
             $log->save();
 
+            Notifications::create('KOFI_REWARD', $kofi->user, []);
+
             // granting rank
             if (config('lorekeeper.supporters.supporter_rank_id') && Rank::find(config('lorekeeper.supporters.supporter_rank_id'))) {
                 $rank = Rank::find(config('lorekeeper.supporters.supporter_rank_id'));
@@ -162,6 +160,8 @@ class KofiManager extends Service {
             if (!fillUserAssets($assets, null, $kofi->user, $logType, $data)) {
                 throw new \Exception('Failed to distribute rewards to user.');
             }
+
+            Notifications::create('KOFI_REWARD', $kofi->user, []);
 
             $kofi->has_claimed = 1;
             $kofi->save();
