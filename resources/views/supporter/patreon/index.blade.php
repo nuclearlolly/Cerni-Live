@@ -59,7 +59,7 @@
                         <div class="col-4">
                             <h5>Membership:</h5>
                         </div>
-                        <div class="col-6">{{ config('lorekeeper.settings.currency_symbol') }}{{ $patreon->membership }} Tier</div>
+                        <div class="col-6">{{ config('lorekeeper.settings.currency_symbol') }}{{ number_format($patreon->membership / 100, 2) }} Tier</div>
                     </div>
                     <div class="row">
                         <div class="col-4">
@@ -136,13 +136,13 @@
                                             </td>
                                             <td>
                                                 @if ($reward->tier && !$reward->lock_tier)
-                                                    @if ($patreon->membership >= $reward->tier)
+                                                    @if (number_format($patreon->membership / 100, 2) >= $reward->tier)
                                                         <div class="text-success"><i class="fas fa-check"></i></div>
                                                     @else
                                                         <div class="text-danger"><i class="fas fa-times"></i></div>
                                                     @endif
                                                 @elseif($reward->tier && $reward->lock_tier)
-                                                    @if ($patreon->membership == $reward->tier)
+                                                    @if (number_format($patreon->membership / 100, 2) == $reward->tier)
                                                         <div class="text-success"><i class="fas fa-check"></i></div>
                                                     @else
                                                         <div class="text-danger"><i class="fas fa-times"></i></div>
