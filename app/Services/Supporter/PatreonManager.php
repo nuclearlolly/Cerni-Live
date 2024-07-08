@@ -203,8 +203,8 @@ class PatreonManager extends Service {
                 $query->where('month', $month)
                     ->orwhereNull('month');
             })->where(function ($query) use ($user) {
-                $query->where('lock_tier', 0)->where('tier', '<=', $user->patreon->membership)
-                    ->orWhere('lock_tier', 1)->where('tier', $user->patreon->membership)
+                $query->where('lock_tier', 0)->where('tier', '<=', number_format($user->patreon->membership / 100, 2))
+                    ->orWhere('lock_tier', 1)->where('tier', number_format($user->patreon->membership / 100, 2))
                     ->orWhereNull('tier');
             })->get();
 
