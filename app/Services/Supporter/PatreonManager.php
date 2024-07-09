@@ -274,8 +274,11 @@ class PatreonManager extends Service {
 
         // we'll still convert the yearly to monthly equivalent and check if it matches.
         // this is to be sure that we're not instead on a tier without any rewards.
+        $membership = $data['membership_type'];
+        $membership = ceil((($membership / 12) / 100) * 1.1);
+        $membership = number_format($membership, 2);
         foreach ($tiers as $tier) {
-            if (number_format(ceil((($data['membership_type'] / 12) * 1.1) / 100), 2) == $tier) {
+            if ($membership == $tier) {
                 $data['is_monthly'] = false;
                 break;
             }

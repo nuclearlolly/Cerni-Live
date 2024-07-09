@@ -105,6 +105,7 @@ class UserPatreon extends Model {
         $membership = $this->membership;
         if (isset($this->data['data']['is_monthly']) && !$this->data['data']['is_monthly']) {
             $membership = ceil((($membership / 12) / 100) * 1.1);
+            return number_format($membership, 2);
         }
 
         return number_format($membership / 100, 2);
