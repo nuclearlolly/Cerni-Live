@@ -64,7 +64,9 @@
                             @if (isset($patreon->data['data']['is_monthly']) && $patreon->data['data']['is_monthly'])
                                 <span class="badge badge-primary p-1 ml-1">Monthly</span>
                             @else
-                                <span class="badge badge-primary p-1 ml-1">Yearly</span>
+                                <span class="badge badge-primary p-1 ml-1">
+                                    Yearly ({{ config('lorekeeper.settings.currency_symbol') }}{{ $patreon->tier() }} Tier)
+                                </span>
                             @endif
                         </div>
                     </div>
@@ -143,13 +145,13 @@
                                             </td>
                                             <td>
                                                 @if ($reward->tier && !$reward->lock_tier)
-                                                    @if (number_format($patreon->membership / 100, 2) >= $reward->tier)
+                                                    @if ($patreon->tier() >= $reward->tier)
                                                         <div class="text-success"><i class="fas fa-check"></i></div>
                                                     @else
                                                         <div class="text-danger"><i class="fas fa-times"></i></div>
                                                     @endif
                                                 @elseif($reward->tier && $reward->lock_tier)
-                                                    @if (number_format($patreon->membership / 100, 2) == $reward->tier)
+                                                    @if ($patreon->tier() == $reward->tier)
                                                         <div class="text-success"><i class="fas fa-check"></i></div>
                                                     @else
                                                         <div class="text-danger"><i class="fas fa-times"></i></div>

@@ -55,10 +55,10 @@ class PatreonManager extends Service {
                 'membership'         => $data['membership_type'],
                 'avatar_url'         => $data['avatar'],
                 'allow_login'        => 0,
-                'data'               => json_encode([
+                'data'               => [
                     'raw_info' => $patron_info,
                     'data'     => $data,
-                ]),
+                ],
             ]);
 
             // granting rank
@@ -112,10 +112,10 @@ class PatreonManager extends Service {
                         'membership'         => $data['membership_type'],
                         'avatar_url'         => $data['avatar'],
                         'last_refresh'       => Carbon::now(),
-                        'data'               => json_encode([
+                        'data'               => [
                             'raw_info' => $patron_info,
                             'data'     => $data,
-                        ]),
+                        ],
                     ]);
 
                     // granting rank
@@ -166,10 +166,10 @@ class PatreonManager extends Service {
                                     'access_token'       => $new_access_token,
                                     'refresh_token'      => $new_refresh_token,
                                     'last_refresh'       => Carbon::now(),
-                                    'data'               => json_encode([
+                                    'data'               => [
                                         'raw_info' => $new_patron_info,
                                         'data'     => $data,
-                                    ]),
+                                    ],
                                 ]);
 
                                 // granting rank
