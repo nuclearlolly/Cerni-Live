@@ -2,15 +2,14 @@
 
 namespace App\Console\Commands;
 
-use Carbon\Carbon;
-use Illuminate\Console\Command;
-use Illuminate\Support\Facades\Log;
 use App\Facades\Notifications;
 use App\Models\User\UserPatreon;
 use App\Services\Supporter\PatreonManager;
+use Carbon\Carbon;
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Log;
 
-class ClaimPatreonRewards extends Command
-{
+class ClaimPatreonRewards extends Command {
     /**
      * The name and signature of the console command.
      *
@@ -28,8 +27,7 @@ class ClaimPatreonRewards extends Command
     /**
      * Execute the console command.
      */
-    public function handle()
-    {
+    public function handle() {
         // make sure last charge date is within this month and also has passed
         $patrons = UserPatreon::where('last_charge_date', '>=', Carbon::now()->startOfMonth())
             ->where('last_charge_date', '<=', Carbon::now()->endOfMonth())
@@ -41,13 +39,13 @@ class ClaimPatreonRewards extends Command
         $service = new PatreonManager;
         foreach ($patrons as $patron) {
             if (!$service->claimPatreonRewards($patron->user)) {
-                $this->error('Failed to claim rewards for ' . $patron->user->username);
-                Log::error('Failed to claim rewards for ' . $patron->user->username);
+                $this->error('Failed to claim rewards for '.$patron->user->username);
+                Log::error('Failed to claim rewards for '.$patron->user->username);
             }
 
             Notifications::create('PATREON_REWARD', $patron->user, []);
         }
 
-        $this->info('Claimed rewards for ' . count($patrons) . ' patrons.');
+        $this->info('Claimed rewards for '.count($patrons).' patrons.');
     }
 }
