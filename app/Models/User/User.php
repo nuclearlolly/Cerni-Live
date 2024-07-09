@@ -20,6 +20,7 @@ use App\Models\Shop\ShopLog;
 use App\Models\Submission\Submission;
 use App\Models\Supporter\KofiLog;
 use App\Services\Supporter\KofiManager;
+use App\Services\Supporter\PatreonManager;
 use App\Traits\Commenter;
 use Carbon\Carbon;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -713,6 +714,30 @@ class User extends Authenticatable implements MustVerifyEmail {
                 foreach ($service->errors()->getMessages()['error'] as $error) {
                     flash($error)->error();
                 }
+            }
+        }
+    }
+
+    /**
+     * Checks if the user has claimed their Patreon rewards for the month.
+     */
+    public function checkPatreonRewards() {
+        if (!config('lorekeeper.supporters.patreon.enabled')) {
+            return;
+        }
+
+        $patron = $this->patreon()->where('last_charge_date', '>=', Carbon::now()->startOfMonth())
+            ->where('last_charge_date', '<=', Carbon::now()->endOfMonth())
+            ->where('last_charge_status', 'Paid')
+            ->where('has_claimed', false)->first();
+        if (!$patron) {
+            return;
+        }
+
+        $service = new PatreonManager;
+        if (!$service->claimPatreonRewards($this)) {
+            foreach ($service->errors()->getMessages()['error'] as $error) {
+                flash($error)->error();
             }
         }
     }

@@ -52,9 +52,13 @@ class PatreonManager extends Service {
                 'last_charge_date'   => $data['last_paid'] ? Carbon::parse($data['last_paid']) : null,
                 'patron_status'      => $data['status'],
                 'last_charge_status' => $data['last_status'],
-                'membership'         => $data['is_monthly'] ? $data['membership_type'] : ceil(($data['membership_type'] / 12) * 1.1),
+                'membership'         => $data['membership_type'],
                 'avatar_url'         => $data['avatar'],
                 'allow_login'        => 0,
+                'data'               => json_encode([
+                    'raw_info' => $patron_info,
+                    'data'     => $data,
+                ]),
             ]);
 
             // granting rank
@@ -105,9 +109,13 @@ class PatreonManager extends Service {
                         'last_charge_date'   => $data['last_paid'] ? Carbon::parse($data['last_paid']) : null,
                         'patron_status'      => $data['status'],
                         'last_charge_status' => $data['last_status'],
-                        'membership'         => $data['is_monthly'] ? $data['membership_type'] : ceil(($data['membership_type'] / 12) * 1.1),
+                        'membership'         => $data['membership_type'],
                         'avatar_url'         => $data['avatar'],
                         'last_refresh'       => Carbon::now(),
+                        'data'               => json_encode([
+                            'raw_info' => $patron_info,
+                            'data'     => $data,
+                        ]),
                     ]);
 
                     // granting rank
@@ -158,6 +166,10 @@ class PatreonManager extends Service {
                                     'access_token'       => $new_access_token,
                                     'refresh_token'      => $new_refresh_token,
                                     'last_refresh'       => Carbon::now(),
+                                    'data'               => json_encode([
+                                        'raw_info' => $new_patron_info,
+                                        'data'     => $data,
+                                    ]),
                                 ]);
 
                                 // granting rank
@@ -203,8 +215,8 @@ class PatreonManager extends Service {
                 $query->where('month', $month)
                     ->orwhereNull('month');
             })->where(function ($query) use ($user) {
-                $query->where('lock_tier', 0)->where('tier', '<=', number_format($user->patreon->membership / 100, 2))
-                    ->orWhere('lock_tier', 1)->where('tier', number_format($user->patreon->membership / 100, 2))
+                $query->where('lock_tier', 0)->where('tier', '<=', $user->patreon->tier())
+                    ->orWhere('lock_tier', 1)->where('tier', $user->patreon->tier())
                     ->orWhereNull('tier');
             })->get();
 
@@ -251,7 +263,23 @@ class PatreonManager extends Service {
         $data['last_status'] = $patron_info['included'][0]['attributes']['last_charge_status'];
         $data['avatar'] = $patron_info['data']['attributes']['image_url'];
         $data['membership_type'] = $patron_info['included'][0]['attributes']['currently_entitled_amount_cents'];
-        $data['is_monthly'] = $patron_info['included'][0]['attributes']['is_monthly'] ? 1 : 0;
+
+        $data['is_monthly'] = true;
+        // is_monthly is a weird one since its not directly supplied by the api.
+        // Instead, we'll gather the existing monthly tiers from the rewards table and calculate if the user is on a yearly tier.
+        $tiers = SupporterReward::where('type', 'Subscription')->pluck('tier')->toArray();
+        if ($data['membership_type'] && in_array(number_format($data['membership_type'] / 100, 2), $tiers)) {
+            return $data;
+        }
+
+        // we'll still convert the yearly to monthly equivalent and check if it matches.
+        // this is to be sure that we're not instead on a tier without any rewards.
+        foreach ($tiers as $tier) {
+            if (number_format(ceil((($data['membership_type'] / 12) * 1.1) / 100), 2) == $tier) {
+                $data['is_monthly'] = false;
+                break;
+            }
+        }
 
         return $data;
     }

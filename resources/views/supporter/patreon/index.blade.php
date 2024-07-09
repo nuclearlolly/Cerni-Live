@@ -59,7 +59,14 @@
                         <div class="col-4">
                             <h5>Membership:</h5>
                         </div>
-                        <div class="col-6">{{ config('lorekeeper.settings.currency_symbol') }}{{ number_format($patreon->membership / 100, 2) }} Tier</div>
+                        <div class="col-6">
+                            {{ config('lorekeeper.settings.currency_symbol') }}{{ number_format($patreon->membership / 100, 2) }} Tier
+                            @if (isset($patreon->data['data']['is_monthly']) && $patreon->data['data']['is_monthly'])
+                                <span class="badge badge-primary p-1 ml-1">Monthly</span>
+                            @else
+                                <span class="badge badge-primary p-1 ml-1">Yearly</span>
+                            @endif
+                        </div>
                     </div>
                     <div class="row">
                         <div class="col-4">

@@ -347,6 +347,13 @@ return [
         'url'     => '',
     ],
 
+    // PATREON REWARD
+    499 => [
+        'name'    => 'Patreon Reward',
+        'message' => 'You have received a Patreon reward. Thank you for your support! (<a href="{url}">View Inventory</a>)',
+        'url'     => 'inventory',
+    ],
+
     // KO-FI REWARD
     500 => [
         'name'    => 'Ko-Fi Reward',

@@ -13,7 +13,7 @@ class UserPatreon extends Model {
      */
     protected $fillable = [
         'user_id', 'pledge_start', 'membership', 'last_charge_date', 'last_charge_status', 'patron_status', 'avatar_url', 'access_token', 'refresh_token',
-        'last_refresh', 'has_claimed',
+        'last_refresh', 'has_claimed', 'data',
     ];
 
     /**
@@ -32,6 +32,7 @@ class UserPatreon extends Model {
         'pledge_start'     => 'datetime',
         'last_charge_date' => 'datetime',
         'last_refresh'     => 'datetime',
+        'data'             => 'array',
     ];
 
     /**
@@ -90,5 +91,17 @@ class UserPatreon extends Model {
     public function getActiveAttribute() {
         return ($this->patron_status == 'active_patron' || (config('lorekeeper.supporters.supporter_rank_reset') ? false : $this->patron_status == 'former_patron'))
         && (config('lorekeeper.supporters.supporter_rank_reset') ? $this->checkIfDatePaid : true);
+    }
+
+    /**
+     * Returns the patron's membership tier formatted as 0.00 and corrected if yearly.
+     */
+    public function tier() {
+        $membership = $this->membership;
+        if (isset($this->data['data']['is_monthly']) && !$this->data['data']['is_monthly']) {
+            $membership = ceil((($membership / 12) / 100) * 1.1);
+        }
+
+        return number_format($membership / 100, 2);
     }
 }

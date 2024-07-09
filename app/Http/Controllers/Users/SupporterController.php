@@ -35,6 +35,7 @@ class SupporterController extends Controller {
         // update user kofis
         $user = Auth::user();
         $user->updateKofis();
+        $user->checkPatreonRewards();
 
         return view('supporter.index', [
             'user' => $user,
@@ -58,6 +59,9 @@ class SupporterController extends Controller {
 
             return redirect()->to('supporter');
         }
+
+        $user = Auth::user();
+        $user->checkPatreonRewards();
 
         // any vars we want to send to patreon
         $state = [];

@@ -41,5 +41,8 @@ class RefreshPatrons extends Command {
         foreach ($patrons as $patron) {
             $service->refresh($patron->user);
         }
+
+        // call the claim rewards command
+        $this->call('claim-patreon-rewards');
     }
 }
