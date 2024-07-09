@@ -52,7 +52,7 @@ class PatreonManager extends Service {
                 'last_charge_date'   => $data['last_paid'] ? Carbon::parse($data['last_paid']) : null,
                 'patron_status'      => $data['status'],
                 'last_charge_status' => $data['last_status'],
-                'membership'         => $data['is_monthly'] ? $data['membership_type'] : $data['membership_type'] / 12,
+                'membership'         => $data['is_monthly'] ? $data['membership_type'] : ceil(($data['membership_type'] / 12) * 1.1),
                 'avatar_url'         => $data['avatar'],
                 'allow_login'        => 0,
             ]);
@@ -105,7 +105,7 @@ class PatreonManager extends Service {
                         'last_charge_date'   => $data['last_paid'] ? Carbon::parse($data['last_paid']) : null,
                         'patron_status'      => $data['status'],
                         'last_charge_status' => $data['last_status'],
-                        'membership'         => $data['is_monthly'] ? $data['membership_type'] : $data['membership_type'] / 12,
+                        'membership'         => $data['is_monthly'] ? $data['membership_type'] : ceil(($data['membership_type'] / 12) * 1.1),
                         'avatar_url'         => $data['avatar'],
                         'last_refresh'       => Carbon::now(),
                     ]);
