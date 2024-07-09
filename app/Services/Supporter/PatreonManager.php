@@ -52,7 +52,7 @@ class PatreonManager extends Service {
                 'last_charge_date'   => $data['last_paid'] ? Carbon::parse($data['last_paid']) : null,
                 'patron_status'      => $data['status'],
                 'last_charge_status' => $data['last_status'],
-                'membership'         => $data['membership_type'],
+                'membership'         => $data['is_monthly'] ? $data['membership_type'] : $data['membership_type'] / 12,
                 'avatar_url'         => $data['avatar'],
                 'allow_login'        => 0,
             ]);
@@ -105,7 +105,7 @@ class PatreonManager extends Service {
                         'last_charge_date'   => $data['last_paid'] ? Carbon::parse($data['last_paid']) : null,
                         'patron_status'      => $data['status'],
                         'last_charge_status' => $data['last_status'],
-                        'membership'         => $data['membership_type'],
+                        'membership'         => $data['is_monthly'] ? $data['membership_type'] : $data['membership_type'] / 12,
                         'avatar_url'         => $data['avatar'],
                         'last_refresh'       => Carbon::now(),
                     ]);
@@ -251,6 +251,7 @@ class PatreonManager extends Service {
         $data['last_status'] = $patron_info['included'][0]['attributes']['last_charge_status'];
         $data['avatar'] = $patron_info['data']['attributes']['image_url'];
         $data['membership_type'] = $patron_info['included'][0]['attributes']['currently_entitled_amount_cents'];
+        $data['is_monthly'] = $patron_info['included'][0]['attributes']['is_monthly'] ? 1 : 0;
 
         return $data;
     }
