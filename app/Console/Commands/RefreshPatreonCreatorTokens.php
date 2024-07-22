@@ -3,12 +3,10 @@
 namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
-use Patreon\API;
-use Patreon\OAuth;
 use Log;
+use Patreon\OAuth;
 
-class RefreshPatreonCreatorTokens extends Command
-{
+class RefreshPatreonCreatorTokens extends Command {
     /**
      * The name and signature of the console command.
      *
@@ -26,8 +24,7 @@ class RefreshPatreonCreatorTokens extends Command
     /**
      * Execute the console command.
      */
-    public function handle()
-    {
+    public function handle() {
         //
         $client_id = config('lorekeeper.supporters.patreon.client_id');
         $client_secret = config('lorekeeper.supporters.patreon.client_secret');
@@ -40,6 +37,7 @@ class RefreshPatreonCreatorTokens extends Command
             $this->error('Creator refresh token not set in .env');
 
             Log::error('Creator refresh token not set in .env');
+
             return;
         }
         $data = $oauth->refresh_token($creatorRefreshToken, $redirectUrl);
@@ -47,39 +45,39 @@ class RefreshPatreonCreatorTokens extends Command
             $this->error('Failed to refresh creator tokens');
 
             Log::error('Failed to refresh creator tokens');
+
             return;
         }
 
         $tokens = [
-            'PATREON_CREATOR_ACCESS_TOKEN' => $data['access_token'],
+            'PATREON_CREATOR_ACCESS_TOKEN'  => $data['access_token'],
             'PATREON_CREATOR_REFRESH_TOKEN' => $data['refresh_token'],
         ];
 
-        Log::info('[PATREON_CREATOR_TOKENS] Creator tokens refreshed: ' . json_encode($tokens));
+        Log::info('[PATREON_CREATOR_TOKENS] Creator tokens refreshed: '.json_encode($tokens));
 
         $this->setEnvVariables($tokens);
     }
 
     /**
-     * Set the environment variables by replacing the existing values in the file
+     * Set the environment variables by replacing the existing values in the file.
      */
-    private function setEnvVariables(array $variables)
-    {
+    private function setEnvVariables(array $variables) {
         $envFile = base_path('.env');
         $envContent = file($envFile, FILE_IGNORE_NEW_LINES);
 
         foreach ($variables as $key => $value) {
             $found = false;
             foreach ($envContent as $index => $line) {
-                if (strpos($line, $key . '=') === 0) {
-                    $envContent[$index] = $key . '=' . $value;
+                if (strpos($line, $key.'=') === 0) {
+                    $envContent[$index] = $key.'='.$value;
                     $found = true;
                     break;
                 }
             }
 
             if (!$found) {
-                $envContent[] = $key . '=' . $value;
+                $envContent[] = $key.'='.$value;
             }
         }
 

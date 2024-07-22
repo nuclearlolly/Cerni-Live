@@ -261,6 +261,7 @@ class PatreonManager extends Service {
      * Gets info - extra code reduction.
      *
      * @param mixed $patron_info
+     * @param mixed $user_access_token
      */
     private function getInfo($user_access_token, $patron_info) {
         $patronData = [];
@@ -285,7 +286,7 @@ class PatreonManager extends Service {
         dd($pledge_cadence, $entitled_tiers);
 
         $patreonData['data'] = [
-            'is_monthly' => $pledge_cadence['pledge_cadence'] == 1 ? true : false,
+            'is_monthly'     => $pledge_cadence['pledge_cadence'] == 1 ? true : false,
             'entitled_tiers' => $entitled_tiers['currently_entitled_tiers'],
         ];
 
