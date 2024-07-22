@@ -88,7 +88,7 @@
                         @foreach ($rewards as $key => $group)
                             <div class="card m-1 col-md-4">
                                 <div class="card-body text-center">
-                                    <h5>{{ $key != 'all'? Carbon\Carbon::create()->month($key)->format('F'): 'Repeated' }} Rewards</h5>
+                                    <h5>{{ $key != 'all' ? Carbon\Carbon::create()->month($key)->format('F') : 'Repeated' }} Rewards</h5>
                                     <table class="table table-sm category-table">
                                         <thead>
                                             <tr>
