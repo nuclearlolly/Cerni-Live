@@ -263,35 +263,22 @@ class PatreonManager extends Service {
      * @param mixed $patron_info
      */
     private function getInfo($patron_info) {
-        $data = [];
+        $patronData = [];
         // getting info
-        $data['pledge_start'] = $patron_info['included'][0]['attributes']['pledge_relationship_start'];
-        $data['status'] = $patron_info['included'][0]['attributes']['patron_status'];
-        $data['last_paid'] = $patron_info['included'][0]['attributes']['last_charge_date'];
-        $data['last_status'] = $patron_info['included'][0]['attributes']['last_charge_status'];
-        $data['avatar'] = $patron_info['data']['attributes']['image_url'];
-        $data['membership_type'] = $patron_info['included'][0]['attributes']['currently_entitled_amount_cents'];
+        $patronData['pledge_start'] = $patron_info['included'][0]['attributes']['pledge_relationship_start'];
+        $patronData['status'] = $patron_info['included'][0]['attributes']['patron_status'];
+        $patronData['last_paid'] = $patron_info['included'][0]['attributes']['last_charge_date'];
+        $patronData['last_status'] = $patron_info['included'][0]['attributes']['last_charge_status'];
+        $patronData['avatar'] = $patron_info['data']['attributes']['image_url'];
+        $patronData['membership_type'] = $patron_info['included'][0]['attributes']['currently_entitled_amount_cents'];
 
-        $data['is_monthly'] = true;
-        // is_monthly is a weird one since its not directly supplied by the api.
-        // Instead, we'll gather the existing monthly tiers from the rewards table and calculate if the user is on a yearly tier.
-        $tiers = SupporterReward::where('type', 'Subscription')->pluck('tier')->toArray();
-        if ($data['membership_type'] && in_array(number_format($data['membership_type'] / 100, 2), $tiers)) {
-            return $data;
-        }
+        // now we need to get:
+        // 1. the pledge_cadence, this determines if we're monthly or yearly
+        // 2. the currently_entitled_tiers, this determines what tiers we're entitled to
+        $data = [];
 
-        // we'll still convert the yearly to monthly equivalent and check if it matches.
-        // this is to be sure that we're not instead on a tier without any rewards.
-        $membership = $data['membership_type'];
-        $membership = ceil((($membership / 12) / 100) * 1.1);
-        $membership = number_format($membership, 2);
-        foreach ($tiers as $tier) {
-            if ($membership == $tier) {
-                $data['is_monthly'] = false;
-                break;
-            }
-        }
 
-        return $data;
+
+        return $patronData;
     }
 }

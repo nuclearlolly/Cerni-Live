@@ -146,6 +146,14 @@ class SupporterController extends Controller {
         return redirect()->to('supporter/patreon');
     }
 
+
+    /**
+     * Gets the response for the refresh of the creator tokens.
+     */
+    public function refreshCreatorTokens(Request $request) {
+        dd($request->all());
+    }
+
     /**************************************************************************************************
      *
      * Ko-Fi

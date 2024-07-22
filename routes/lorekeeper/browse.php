@@ -178,6 +178,7 @@ Route::group(['prefix' => 'reports', 'namespace' => 'Users'], function () {
 });
 
 /**************************************************************************************************
-    Ko-Fi
+    Supporters
 **************************************************************************************************/
 Route::post('ko-fi/webhook', 'Users\SupporterController@postKofiWebhook');
+Route::get('patreon/refresh-creator-tokens', 'Users\SupporterController@refreshCreatorTokens');

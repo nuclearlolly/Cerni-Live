@@ -35,6 +35,8 @@ class Kernel extends ConsoleKernel {
             ->monthly();
         $schedule->command('refresh-patrons')
             ->daily();
+        $schedule->command('refresh-patreon-creator-tokens')
+            ->weekly();
         // End Patreon
     }
 

@@ -17,6 +17,8 @@ return [
         'client_id'     => env('PATREON_CLIENT_ID'),
         'client_secret' => env('PATREON_CLIENT_SECRET'),
 
+        // we don't access the creator tokens here since they can be updated directly in the Patreon API
+
         'widget'        => '', // https://www.patreon.com/dashboard/widgets
 
         /*
