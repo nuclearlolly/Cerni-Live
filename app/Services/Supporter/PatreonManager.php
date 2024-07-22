@@ -56,10 +56,10 @@ class PatreonManager extends Service {
                 'avatar_url'         => $data['avatar'],
                 'allow_login'        => 0,
                 'data'               => [
-                    'is_monthly' => $data['data']['is_monthly'],
+                    'is_monthly'     => $data['data']['is_monthly'],
                     'entitled_tiers' => $data['data']['entitled_tiers'],
-                    'raw_info'   => $patron_info,
-                    'data'       => $data,
+                    'raw_info'       => $patron_info,
+                    'data'           => $data,
                 ],
             ]);
 
@@ -121,10 +121,10 @@ class PatreonManager extends Service {
                         'avatar_url'         => $data['avatar'],
                         'last_refresh'       => Carbon::now(),
                         'data'               => [
-                            'is_monthly' => $data['data']['is_monthly'],
+                            'is_monthly'     => $data['data']['is_monthly'],
                             'entitled_tiers' => $data['data']['entitled_tiers'],
-                            'raw_info' => $patron_info,
-                            'data'     => $data,
+                            'raw_info'       => $patron_info,
+                            'data'           => $data,
                         ],
                     ]);
 
@@ -183,10 +183,10 @@ class PatreonManager extends Service {
                                     'refresh_token'      => $new_refresh_token,
                                     'last_refresh'       => Carbon::now(),
                                     'data'               => [
-                                        'is_monthly' => $data['data']['is_monthly'],
+                                        'is_monthly'     => $data['data']['is_monthly'],
                                         'entitled_tiers' => $data['data']['entitled_tiers'],
-                                        'raw_info' => $new_patron_info,
-                                        'data'     => $data,
+                                        'raw_info'       => $new_patron_info,
+                                        'data'           => $data,
                                     ],
                                 ]);
 

@@ -63,11 +63,13 @@ class UserPatreon extends Model {
 
     /**
      * returns all patrons who have paid within this year.
+     *
+     * @param mixed $query
      */
     public function scopeWithRecentPayments($query) {
         return $query->where('last_charge_status', 'Paid')
-                    ->where('patron_status', 'active_patron')
-                    ->whereYear('last_charge_date', Carbon::now()->year);
+            ->where('patron_status', 'active_patron')
+            ->whereYear('last_charge_date', Carbon::now()->year);
     }
 
     /**********************************************************************************************
