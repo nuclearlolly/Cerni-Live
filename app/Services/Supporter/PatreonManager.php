@@ -282,7 +282,6 @@ class PatreonManager extends Service {
         // now we need to get:
         // 1. the pledge_cadence, this determines if we're monthly or yearly
         // 2. the currently_entitled_tiers, this determines what tiers we're entitled to
-        $data = [];
         $userClient = new API($user_access_token);
         $creatorClient = new API(env('PATREON_CREATOR_ACCESS_TOKEN'));
 
@@ -294,12 +293,11 @@ class PatreonManager extends Service {
         $tiers = $entitled_tiers['data']['relationships']['currently_entitled_tiers']['data'];
 
         $entitled_tiers = [];
-        $campaign_tiers = json_decode($campaign_tiers, true);
         foreach ($tiers as $tier) {
             $entitled_tiers[] = $campaign_tiers['included'][array_search($tier['id'], array_column($campaign_tiers['included'], 'id'))]['attributes']['amount_cents'];
         }
 
-        $patreonData['data'] = [
+        $patronData['data'] = [
             'is_monthly'     => $pledge_cadence == 1 ? true : false,
             'entitled_tiers' => $entitled_tiers,
         ];
