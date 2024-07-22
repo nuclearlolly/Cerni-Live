@@ -299,6 +299,7 @@ class PatreonManager extends Service {
 
         $patronData['data'] = [
             'is_monthly'     => $pledge_cadence == 1 ? true : false,
+            'pledge_cadence' => $pledge_cadence,
             'entitled_tiers' => $entitled_tiers,
         ];
 

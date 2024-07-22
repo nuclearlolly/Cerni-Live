@@ -93,7 +93,7 @@ class UserPatreon extends Model {
      * Checks if the last payment was made within this month.
      */
     public function getCheckIfDatePaidAttribute() {
-        if (isset($this->data['data']['is_monthly']) && !$this->data['data']['is_monthly']) {
+        if (isset($this->data['is_monthly']) && $this->data['is_monthly'] == false) {
             // make sure last charge date was this year and has passed
             return ($this->last_charge_date->year == Carbon::now()->year) && ($this->last_charge_date->lt(Carbon::now())) && $this->last_charge_status == 'Paid';
         }
@@ -124,20 +124,20 @@ class UserPatreon extends Model {
         // functionally patreon does not support multiple tiers (a whole other can of worms)
 
         // if we don't have the entitled_tiers set, return the membership instead
-        if (!isset($this->data['data']['entitled_tiers'])) {
+        if (!isset($this->data['entitled_tiers'])) {
             return number_format($this->membership / 100, 2);
         }
 
         // find the highest tier in $this->data['entitled_tiers']
-        if (count($this->data['data']['entitled_tiers']) > 0) {
+        if (count($this->data['entitled_tiers']) > 0) {
             $tier = 0;
-            foreach ($this->data['data']['entitled_tiers'] as $entitled_tier) {
+            foreach ($this->data['entitled_tiers'] as $entitled_tier) {
                 if ($entitled_tier > $tier) {
                     $tier = $entitled_tier;
                 }
             }
         } else {
-            $tier = $data['data']['entitled_tiers'][0];
+            $tier = $data['entitled_tiers'][0];
         }
 
         return number_format($tier / 100, 2);

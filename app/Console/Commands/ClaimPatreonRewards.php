@@ -43,6 +43,9 @@ class ClaimPatreonRewards extends Command {
             Notifications::create('PATREON_REWARD', $patron->user, []);
         }
 
-        $this->info('Claimed rewards for '.count($patrons).' patrons.');
+        // if this is called from scheduler run the following
+        if (app()->runningInConsole()) {
+            $this->info('Claimed rewards for '.count($patrons).' patrons.');
+        }
     }
 }
