@@ -102,13 +102,22 @@ class UserPatreon extends Model {
      * Returns the patron's membership tier formatted as 0.00 and corrected if yearly.
      */
     public function tier() {
-        $membership = $this->membership;
-        if (isset($this->data['data']['is_monthly']) && !$this->data['data']['is_monthly']) {
-            $membership = ceil((($membership / 12) / 100) * 1.1);
+        // technically a user can have mutliple entitled tiers,
+        // but here we're going to consider the highest one since
+        // functionally patreon does not support multiple tiers (a whole other can of worms)
 
-            return number_format($membership, 2);
+        // find the highest tier in $this->data['entitled_tiers']
+        if (count($this->data['data']['entitled_tiers']) > 0) {
+            $tier = 0;
+            foreach ($this->data['data']['entitled_tiers'] as $entitled_tier) {
+                if ($entitled_tier > $tier) {
+                    $tier = $entitled_tier;
+                }
+            }
+        } else {
+            $tier = $data['data']['entitled_tiers'][0];
         }
 
-        return number_format($membership / 100, 2);
+        return number_format($tier / 100, 2);
     }
 }

@@ -280,14 +280,21 @@ class PatreonManager extends Service {
         $userClient = new API($user_access_token);
         $creatorClient = new API(env('PATREON_CREATOR_ACCESS_TOKEN'));
 
-        $pledge_cadence = $client->get_data('identity?include=memberships&fields'.urlencode('[member]').'=pledge_cadence');
-        $entitled_tiers = $client->fetch_member_details($patron_info['included'][0]['id']);
+        $pledge_cadence = $userClient->get_data('identity?include=memberships&fields'.urlencode('[member]').'=pledge_cadence');
+        $pledge_cadence = $pledge_cadence['included'][0]['attributes']['pledge_cadence'];
 
-        dd($pledge_cadence, $entitled_tiers);
+        $entitled_tiers = $creatorClient->fetch_member_details($patron_info['included'][0]['id']);
+        $campaign_tiers = $creatorClient->get_data('campaigns/' . $entitled_tiers['data']['relationships']['campaign']['data']['id'] . '?include=tiers&fields'.urlencode('[tiers]').'=amount_cents');
+        $tiers = $entitled_tiers['data']['relationships']['currently_entitled_tiers']['data'];
+
+        $entitled_tiers = [];
+        foreach ($tiers as $tier) {
+            $entitled_tiers[] = $campaign_tiers['included'][array_search($tier['id'], array_column($campaign_tiers['included'], 'id'))]['attributes']['amount_cents'];
+        }
 
         $patreonData['data'] = [
-            'is_monthly'     => $pledge_cadence['pledge_cadence'] == 1 ? true : false,
-            'entitled_tiers' => $entitled_tiers['currently_entitled_tiers'],
+            'is_monthly'     => $pledge_cadence == 1 ? true : false,
+            'entitled_tiers' => $entitled_tiers,
         ];
 
         return $patronData;

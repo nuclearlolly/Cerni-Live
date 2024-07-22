@@ -60,12 +60,12 @@
                             <h5>Membership:</h5>
                         </div>
                         <div class="col-6">
-                            {{ config('lorekeeper.settings.currency_symbol') }}{{ number_format($patreon->membership / 100, 2) }} Tier
+                            ${{ number_format($patreon->membership / 100, 2) }} {!! add_help('This is how much your last payment was, but does not neccessarily reflect your current tier.') !!}
                             @if (isset($patreon->data['data']['is_monthly']) && $patreon->data['data']['is_monthly'])
                                 <span class="badge badge-primary p-1 ml-1">Monthly</span>
                             @else
                                 <span class="badge badge-primary p-1 ml-1">
-                                    Yearly ({{ config('lorekeeper.settings.currency_symbol') }}{{ $patreon->tier() }} Tier)
+                                    Yearly (${{ $patreon->tier() }} Tier)
                                 </span>
                             @endif
                         </div>

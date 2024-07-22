@@ -21,7 +21,7 @@
 
     <div class="row">
         @if (config('lorekeeper.supporters.patreon.enabled'))
-            <div class="col-md-6">
+            <div class="col-md-{{ config('lorekeeper.supporters.kofi.enabled') ? '6' : '12' }}">
                 <div class="card">
                     <div class="card-header h2"><i class="fab fa-patreon"></i> Patreon</div>
                     <div class="card-body">
@@ -35,7 +35,7 @@
             </div>
         @endif
         @if (config('lorekeeper.supporters.kofi.enabled'))
-            <div class="col-md-6">
+            <div class="col-md-{{ config('lorekeeper.supporters.patreon.enabled') ? '6' : '12' }}">
                 <div class="card">
                     <div class="card-header h2"><i class="fas fa-coffee"></i> Ko-Fi</div>
                     <div class="card-body">
