@@ -28,13 +28,11 @@ class ClaimPatreonRewards extends Command {
      * Execute the console command.
      */
     public function handle() {
-        // make sure last charge date is within this month and also has passed
-        $patrons = UserPatreon::where('last_charge_date', '>=', Carbon::now()->startOfMonth())
-            ->where('last_charge_date', '<=', Carbon::now()->endOfMonth())
-            ->where('last_charge_date', '<=', Carbon::now())
-            ->where('last_charge_status', 'Paid')
-            ->where('has_claimed', false)
-            ->get();
+        $patrons = UserPatreon::withRecentPayments()->get();
+
+        $patrons = $patrons->filter(function ($patron) {
+            return $patron->checkIfDatePaid && !$patreon->allow_login;
+        });
 
         $service = new PatreonManager;
         foreach ($patrons as $patron) {

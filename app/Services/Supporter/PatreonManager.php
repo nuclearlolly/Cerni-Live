@@ -56,8 +56,10 @@ class PatreonManager extends Service {
                 'avatar_url'         => $data['avatar'],
                 'allow_login'        => 0,
                 'data'               => [
-                    'raw_info' => $patron_info,
-                    'data'     => $data,
+                    'is_monthly' => $data['data']['is_monthly'],
+                    'entitled_tiers' => $data['data']['entitled_tiers'],
+                    'raw_info'   => $patron_info,
+                    'data'       => $data,
                 ],
             ]);
 
@@ -119,6 +121,8 @@ class PatreonManager extends Service {
                         'avatar_url'         => $data['avatar'],
                         'last_refresh'       => Carbon::now(),
                         'data'               => [
+                            'is_monthly' => $data['data']['is_monthly'],
+                            'entitled_tiers' => $data['data']['entitled_tiers'],
                             'raw_info' => $patron_info,
                             'data'     => $data,
                         ],
@@ -179,6 +183,8 @@ class PatreonManager extends Service {
                                     'refresh_token'      => $new_refresh_token,
                                     'last_refresh'       => Carbon::now(),
                                     'data'               => [
+                                        'is_monthly' => $data['data']['is_monthly'],
+                                        'entitled_tiers' => $data['data']['entitled_tiers'],
                                         'raw_info' => $new_patron_info,
                                         'data'     => $data,
                                     ],
@@ -288,6 +294,7 @@ class PatreonManager extends Service {
         $tiers = $entitled_tiers['data']['relationships']['currently_entitled_tiers']['data'];
 
         $entitled_tiers = [];
+        $campaign_tiers = json_decode($campaign_tiers, true);
         foreach ($tiers as $tier) {
             $entitled_tiers[] = $campaign_tiers['included'][array_search($tier['id'], array_column($campaign_tiers['included'], 'id'))]['attributes']['amount_cents'];
         }

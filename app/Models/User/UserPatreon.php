@@ -57,6 +57,21 @@ class UserPatreon extends Model {
 
     /**********************************************************************************************
 
+        SCOPES
+
+    **********************************************************************************************/
+
+    /**
+     * returns all patrons who have paid within this year.
+     */
+    public function scopeWithRecentPayments($query) {
+        return $query->where('last_charge_status', 'Paid')
+                    ->where('status', 'active_patron')
+                    ->whereYear('last_charge_date', Carbon::now()->year);
+    }
+
+    /**********************************************************************************************
+
         ATTRIBUTES
 
     **********************************************************************************************/
@@ -105,6 +120,11 @@ class UserPatreon extends Model {
         // technically a user can have mutliple entitled tiers,
         // but here we're going to consider the highest one since
         // functionally patreon does not support multiple tiers (a whole other can of worms)
+
+        // if we don't have the entitled_tiers set, return the membership instead
+        if (!isset($this->data['data']['entitled_tiers'])) {
+            return number_format($this->membership / 100, 2);
+        }
 
         // find the highest tier in $this->data['entitled_tiers']
         if (count($this->data['data']['entitled_tiers']) > 0) {
