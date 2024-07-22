@@ -96,6 +96,12 @@ class PatreonManager extends Service {
                 // if $patron is a string and includes 'errors'
                 if (is_string($patron) && strpos($patron, 'errors')) {
                     flash('Your access token has expired, please login again.')->warning();
+
+                    $user->patreon()->update([
+                        'allow_login' => 1,
+                    ]);
+
+                    return $this->commitReturn(true);
                 }
                 if (is_string($patron) || !array_key_exists('included', $patron)) {
                     throw new \Exception('You are not a patron.');
@@ -144,6 +150,12 @@ class PatreonManager extends Service {
                         //  getting new tokens
                         if (!is_array($refresh) || !isset($refresh['access_token']) || !isset($refresh['refresh_token'])) {
                             flash('Could not use refresh token. Please login again.')->warning();
+
+                            $user->patreon()->update([
+                                'allow_login' => 1,
+                            ]);
+
+                            return $this->commitReturn(true);
                         } else {
                             // connecting again
                             $refresh_client = new API($new_access_token);
@@ -188,10 +200,6 @@ class PatreonManager extends Service {
                     }
                 }
             }
-
-            $user->patreon()->update([
-                'allow_login' => 1,
-            ]);
 
             return $this->commitReturn(true);
         } catch (\Exception $e) {
