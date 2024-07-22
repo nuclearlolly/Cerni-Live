@@ -290,7 +290,7 @@ class PatreonManager extends Service {
         $pledge_cadence = $pledge_cadence['included'][0]['attributes']['pledge_cadence'];
 
         $entitled_tiers = $creatorClient->fetch_member_details($patron_info['included'][0]['id']);
-        $campaign_tiers = $creatorClient->get_data('campaigns/' . $entitled_tiers['data']['relationships']['campaign']['data']['id'] . '?include=tiers&fields'.urlencode('[tiers]').'=amount_cents');
+        $campaign_tiers = $creatorClient->get_data('campaigns/'.$entitled_tiers['data']['relationships']['campaign']['data']['id'].'?include=tiers&fields'.urlencode('[tiers]').'=amount_cents');
         $tiers = $entitled_tiers['data']['relationships']['currently_entitled_tiers']['data'];
 
         $entitled_tiers = [];
