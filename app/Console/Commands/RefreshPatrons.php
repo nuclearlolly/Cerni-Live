@@ -36,7 +36,7 @@ class RefreshPatrons extends Command {
     public function handle() {
         //
         $service = new PatreonManager;
-        $patrons = UserPatreon::where('access_token', '!=', null)->get();
+        $patrons = UserPatreon::where('refresh_token', '!=', null)->get();
 
         foreach ($patrons as $patron) {
             $service->refresh($patron->user);

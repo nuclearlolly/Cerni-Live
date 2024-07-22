@@ -45,7 +45,7 @@ class PatreonManager extends Service {
                 ]);
             }
             // getting info
-            $data = $this->getInfo($patron_info);
+            $data = $this->getInfo($access_token, $patron_info);
 
             $user->patreon()->update([
                 'pledge_start'       => Carbon::parse($data['pledge_start']),
@@ -108,7 +108,7 @@ class PatreonManager extends Service {
                 }
 
                 if (is_array($patron)) {
-                    $data = $this->getInfo($patron);
+                    $data = $this->getInfo($patron_info->access_token, $patron);
 
                     $patron_info->update([
                         'pledge_start'       => Carbon::parse($data['pledge_start']),
@@ -166,7 +166,7 @@ class PatreonManager extends Service {
                             }
 
                             if (is_array($patron)) {
-                                $data = $this->getInfo($new_patron_info);
+                                $data = $this->getInfo($new_access_token, $new_patron_info);
 
                                 $user->patreon()->update([
                                     'pledge_start'       => Carbon::parse($data['pledge_start']),
@@ -262,7 +262,7 @@ class PatreonManager extends Service {
      *
      * @param mixed $patron_info
      */
-    private function getInfo($patron_info) {
+    private function getInfo($user_access_token, $patron_info) {
         $patronData = [];
         // getting info
         $patronData['pledge_start'] = $patron_info['included'][0]['attributes']['pledge_relationship_start'];
@@ -276,8 +276,18 @@ class PatreonManager extends Service {
         // 1. the pledge_cadence, this determines if we're monthly or yearly
         // 2. the currently_entitled_tiers, this determines what tiers we're entitled to
         $data = [];
+        $userClient = new API($user_access_token);
+        $creatorClient = new API(env('PATREON_CREATOR_ACCESS_TOKEN'));
 
+        $pledge_cadence = $client->get_data('identity?include=memberships&fields'.urlencode('[member]').'=pledge_cadence');
+        $entitled_tiers = $client->fetch_member_details($patron_info['included'][0]['id']);
 
+        dd($pledge_cadence, $entitled_tiers);
+
+        $patreonData['data'] = [
+            'is_monthly' => $pledge_cadence['pledge_cadence'] == 1 ? true : false,
+            'entitled_tiers' => $entitled_tiers['currently_entitled_tiers'],
+        ];
 
         return $patronData;
     }
