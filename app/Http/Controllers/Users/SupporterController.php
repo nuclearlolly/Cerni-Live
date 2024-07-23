@@ -74,7 +74,7 @@ class SupporterController extends Controller {
         $href = 'https://www.patreon.com/oauth2/authorize?response_type=code&client_id='.$this->client_id.'&redirect_uri='.urlencode($this->redirect).$state_param;
 
         $rewards = SupporterReward::where('type', 'Subscription')->where(function ($query) {
-            $query->where('month', Carbon::now()->month())
+            $query->where('month', Carbon::now()->month)
                 ->orwhereNull('month');
         })->get();
 
