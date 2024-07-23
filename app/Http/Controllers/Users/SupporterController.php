@@ -176,7 +176,7 @@ class SupporterController extends Controller {
         $query->orderBy('created_at', 'desc');
 
         $rewards = SupporterReward::where('type', 'Subscription')->where(function ($query) {
-            $query->where('month', Carbon::now()->month())
+            $query->where('month', Carbon::now()->month)
                 ->orwhereNull('month');
         })->get();
 
