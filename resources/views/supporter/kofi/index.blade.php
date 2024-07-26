@@ -150,6 +150,19 @@
                             <td>
                                 @if ($log->has_claimed)
                                     <div class="text-success"><i class="fas fa-check"></i></div>
+                                @else
+                                    <div class="text-danger row col-6 text-center mx-auto">
+                                        <div class="col-md-6">
+                                            <i class="fas fa-times"></i>
+                                        </div>
+                                        <div class="col-md-6">
+                                            {!! Form::open(['url' => 'supporter/ko-fi/'.$log->id]) !!}
+
+                                            {!! Form::submit('Claim', ['class' => 'btn btn-primary btn-sm']) !!}
+            
+                                            {!! Form::close() !!}
+                                        </div>
+                                    </div>
                                 @endif
                             </td>
                         </tr>

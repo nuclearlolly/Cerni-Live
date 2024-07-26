@@ -247,4 +247,19 @@ class SupporterController extends Controller {
 
         return redirect()->to('supporter/ko-fi');
     }
+
+    /**
+     * Claims an old reward for ko-fi.
+     */
+    public function claimOldKofiRewards(Request $request, KofiManager $service, $id) {
+        if ($service->claimOldKofiRewards(Auth::user(), $id)) {
+            flash('Successfully claimed!')->success();
+        } else {
+            foreach ($service->errors()->getMessages()['error'] as $error) {
+                flash($error)->error();
+            }
+        }
+
+        return redirect()->to('supporter/ko-fi');
+    }
 }

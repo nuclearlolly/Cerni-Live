@@ -247,5 +247,6 @@ Route::group(['prefix' => 'supporter', 'namespace' => 'Users'], function () {
     Route::get('ko-fi', 'SupporterController@getKofiIndex');
     Route::post('ko-fi/claim', 'SupporterController@claimKofiRewards');
     Route::post('ko-fi/subscription-claim', 'SupporterController@claimKofiSubRewards');
+    Route::post('ko-fi/{id}', 'SupporterController@claimOldKofiRewards');
     // webhook route in browse
 });

@@ -173,4 +173,56 @@ class KofiManager extends Service {
 
         return $this->rollbackReturn(false);
     }
+
+    /**
+     * Claims an old subscription that has passed.
+     */
+    public function claimOldKofiRewards($user, $id) {
+        DB::beginTransaction();
+
+        try {
+            $kofi = KofiLog::where('id',$id)->where('user_id', $user->id)->where('type', 'Subscription')->first();
+            if (!$kofi) {
+                throw new \Exception('There is no subscription payment logged for that id.');
+            }
+
+            $raw_rewards = SupporterReward::where('type', 'Subscription')->where(function ($query) use ($kofi) {
+                $query->where('month', $kofi->created_at->month)
+                    ->orwhereNull('month');
+            })->where(function ($query) use ($kofi) {
+                $query->where('lock_tier', 0)->where('tier', '<=', $kofi->data['amount'])
+                    ->orWhere('lock_tier', 1)->where('tier', $kofi->data['amount'])
+                    ->orWhereNull('tier');
+            })->get();
+
+            if (!count($raw_rewards)) {
+                throw new \Exception('There are no rewards you are eligible for.');
+            }
+
+            $rewards = createAssetsArray(false);
+            foreach ($raw_rewards as $reward) {
+                addAsset($rewards, $reward->reward, $reward->quantity);
+            }
+
+            $logType = 'Ko-Fi Subscription Rewards';
+            $data = [
+                'data' => 'Received rewards for subscribing to Ko-Fi',
+            ];
+
+            if (!fillUserAssets($rewards, null, $kofi->user, $logType, $data)) {
+                throw new \Exception('Failed to distribute rewards to user.');
+            }
+
+            $kofi->has_claimed = 1;
+            $kofi->save();
+
+            flash(createRewardsString($rewards))->success();
+
+            return $this->commitReturn(true);
+        } catch (\Exception $e) {
+            $this->setError('error', $e->getMessage());
+        }
+
+        return $this->rollbackReturn(false);
+    }
 }
