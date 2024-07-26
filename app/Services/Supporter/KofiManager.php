@@ -176,12 +176,15 @@ class KofiManager extends Service {
 
     /**
      * Claims an old subscription that has passed.
+     *
+     * @param mixed $user
+     * @param mixed $id
      */
     public function claimOldKofiRewards($user, $id) {
         DB::beginTransaction();
 
         try {
-            $kofi = KofiLog::where('id',$id)->where('user_id', $user->id)->where('type', 'Subscription')->first();
+            $kofi = KofiLog::where('id', $id)->where('user_id', $user->id)->where('type', 'Subscription')->first();
             if (!$kofi) {
                 throw new \Exception('There is no subscription payment logged for that id.');
             }

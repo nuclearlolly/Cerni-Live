@@ -250,6 +250,8 @@ class SupporterController extends Controller {
 
     /**
      * Claims an old reward for ko-fi.
+     *
+     * @param mixed $id
      */
     public function claimOldKofiRewards(Request $request, KofiManager $service, $id) {
         if ($service->claimOldKofiRewards(Auth::user(), $id)) {
