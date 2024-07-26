@@ -156,10 +156,10 @@
                                             <i class="fas fa-times"></i>
                                         </div>
                                         <div class="col-md-6">
-                                            {!! Form::open(['url' => 'supporter/ko-fi/'.$log->id]) !!}
+                                            {!! Form::open(['url' => 'supporter/ko-fi/' . $log->id]) !!}
 
                                             {!! Form::submit('Claim', ['class' => 'btn btn-primary btn-sm']) !!}
-            
+
                                             {!! Form::close() !!}
                                         </div>
                                     </div>
