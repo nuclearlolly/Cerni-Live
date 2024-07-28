@@ -26,6 +26,10 @@ class RefreshPatreonCreatorTokens extends Command {
      */
     public function handle() {
         //
+        if (!config('lorekeeper.supporters.patreon.enabled')) {
+            return;
+        }
+
         $client_id = config('lorekeeper.supporters.patreon.client_id');
         $client_secret = config('lorekeeper.supporters.patreon.client_secret');
         $redirectUrl = url('patreon/refresh-creator-tokens');

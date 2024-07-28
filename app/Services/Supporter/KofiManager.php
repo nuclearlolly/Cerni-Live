@@ -26,7 +26,7 @@ class KofiManager extends Service {
                 throw new \Exception('Verification token does not match.');
             }
 
-            $user = User::where('email', $data['email'])->first() ? User::where('email', $data['email'])->first() : null;
+            $user = User::where('email', $data['email'])->first() ?? null;
 
             $log = KofiLog::create([
                 'type'       => $data['type'],
