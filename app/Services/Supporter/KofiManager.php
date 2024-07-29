@@ -99,7 +99,7 @@ class KofiManager extends Service {
             $log->has_claimed = true;
             $log->save();
 
-            Notifications::create('KOFI_REWARD', $kofi->user, []);
+            Notifications::create('KOFI_REWARD', $log->user, []);
 
             // granting rank
             if (config('lorekeeper.supporters.supporter_rank_id') && Rank::find(config('lorekeeper.supporters.supporter_rank_id'))) {
