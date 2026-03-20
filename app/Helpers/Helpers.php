@@ -529,3 +529,14 @@ function getRewards($object) {
 function hasRewards($object) {
     return App\Models\Reward\Reward::where('object_model', get_class($object))->where('object_id', $object->id)->exists();
 }
+ /**
+ * Returns the euclidean distance between two colours.
+ * 
+ * @param array $rgb1
+ * @param array $rgb2
+ * 
+ * @return float
+ */
+function colourDistance($rgb1, $rgb2) {
+    return sqrt(pow($rgb1[0] - $rgb2[0], 2) + pow($rgb1[1] - $rgb2[1], 2) + pow($rgb1[2] - $rgb2[2], 2));
+}
