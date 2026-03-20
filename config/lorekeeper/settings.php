@@ -36,7 +36,7 @@ return [
     | site wherever the name needs to be displayed.
     |
     */
-    'site_name'                                         => 'Lorekeeper',
+    'site_name'                                         => 'Cerni',
 
     /*
     |--------------------------------------------------------------------------
@@ -128,7 +128,7 @@ return [
     |
     */
     'character_codes'                                   => '{category}-{number}',
-    'character_number_digits'                           => 3,
+    'character_number_digits'                           => 4,
     'character_pull_number'                             => 'all',
 
     'reset_character_status_on_transfer'                => 0,
@@ -352,7 +352,7 @@ return [
     |
     */
 
-    'allow_username_changes'                            => 0,
+    'allow_username_changes'                            => 1,
     'username_change_cooldown'                          => 30,
 
     /*
