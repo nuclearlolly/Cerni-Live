@@ -348,8 +348,8 @@ class CharacterImage extends Model {
         // we will always display the blocks, but if blending is enabled, we will also display the gradient
         $block_colours = [];
         foreach ($colours as $key=>$colour) {
-            $block_colours[] = '<div style="background-color: '.$colour.'; width: 20px; height: 20px; display: inline-block; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd;'
-            .($key == 0 ? 'border-left: 1px solid #ddd;' : '').($key == count($colours)-1 ? 'border-right: 1px solid #ddd;' : '').'"></div>';
+            $block_colours[] = '<div style="background-color: '.$colour.'; width: 20px; height: 20px; display: inline-block; border-top: 0px solid #ddd; border-bottom: 0px solid #ddd;'
+            .($key == 0 ? 'border-bottom-left-radius: 0.5em; border-top-left-radius: 0.5em; border-left: 0px solid #ddd;' : '').($key == count($colours)-1 ? 'border-bottom-right-radius: 0.5em; border-top-right-radius: 0.5em; border-right: 0px solid #ddd;' : '').'"></div>';
         }
         $display_colours[] = ($is_myo ? '<div class="row">' : '').implode(' ', $block_colours).($is_myo ? '</div>' : '');
 

@@ -92,7 +92,7 @@
             <div class="site-mobile-header bg-secondary"><a href="#" class="btn btn-sm btn-outline-light" id="mobileMenuButton">Menu <i class="fas fa-caret-right ml-1"></i></a></div>
         @endif
 
-        <main class="container-fluid">
+        <main class="container-fluid" style="padding-bottom: 35px; padding-top: 35px;">
             <div class="row">
 
                 <div class="sidebar col-lg-2" id="sidebar">

@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Character\Character;
+use App\Models\Feature\FeatureSubtype;
 use App\Models\Feature\Feature;
 use App\Models\Item\Item;
 use App\Models\Notification;
@@ -598,11 +599,11 @@ class PairingManager extends Service {
                 $sex = $this->getSex($boosts);
                 $inherit_traits_from_both = $this->getInheritTraitsFromBoth($boosts);
                 $species_id = $this->getSpeciesId($tag, $species, $inherit_traits_from_both);
-                $subtype_id = $this->getSubtypeId($tag, $species, $characters, $species_id);
+                $subtype_ids = $this->getSubtypeId($tag, $species, $characters, $species_id);
                 //
-                $feature_pool = $this->getFeaturePool($tag, $characters, $boosts, $species_id, $subtype_id, $inherit_traits_from_both);
+                $feature_pool = $this->getFeaturePool($tag, $characters, $boosts, $species_id, $subtype_ids, $inherit_traits_from_both);
                 $chosen_features_ids = $this->getChosenFeatures($tag, $characters, $feature_pool, $boosts);
-                $feature_data = $this->getFeatureData($tag, $characters, $species, $chosen_features_ids, $species_id, $subtype_id);
+                $feature_data = $this->getFeatureData($tag, $characters, $species, $chosen_features_ids, $species_id, $subtype_ids);
                 $rarity_id = $this->getRarityId($boosts, $chosen_features_ids);
                 $palette =  $this->createColourPalettes([$pairing->character_1->slug, $pairing->character_2->slug], $user, true);
 
@@ -611,7 +612,7 @@ class PairingManager extends Service {
                     $user,
                     $sex,
                     $species_id,
-                    $subtype_id,
+                    $subtype_ids,
                     $rarity_id,
                     array_unique(array_keys($chosen_features_ids)),
                     $feature_data,
@@ -712,11 +713,11 @@ class PairingManager extends Service {
                     $sex = $this->getSex($boosts);
                     $inherit_traits_from_both = $this->getInheritTraitsFromBoth($boosts);
                     $species_id = $this->getSpeciesId($tag, $species, $inherit_traits_from_both);
-                    $subtype_id = $this->getSubtypeId($tag, $species, $characters, $species_id);
+                    $subtype_ids = $this->getSubtypeId($tag, $species, $characters, $species_id);
                     //
-                    $feature_pool = $this->getFeaturePool($tag, $characters, $boosts, $species_id, $subtype_id, $inherit_traits_from_both);
+                    $feature_pool = $this->getFeaturePool($tag, $characters, $boosts, $species_id, $subtype_ids, $inherit_traits_from_both);
                     $chosen_features_ids = $this->getChosenFeatures($tag, $characters, $feature_pool, $boosts);
-                    $feature_data = $this->getFeatureData($tag, $characters, $species, $chosen_features_ids, $species_id, $subtype_id);
+                    $feature_data = $this->getFeatureData($tag, $characters, $species, $chosen_features_ids, $species_id, $subtype_ids);
                     $rarity_id = $this->getRarityId($boosts, $chosen_features_ids);
                     if (config('lorekeeper.character_pairing.inherit_colours')) {
                         $palette =  $this->createColourPalettes($data['character_codes'], $user, false);
@@ -725,7 +726,7 @@ class PairingManager extends Service {
                         'user'         => $user,
                         'sex'          => $sex,
                         'species'      => Species::find($species_id)->displayName,
-                        'subtype'      => Subtype::find($subtype_id)?->displayName,
+                        'subtype'      => Subtype::find($subtype_ids)?->displayName,
                         'rarity'       => Rarity::find($rarity_id)->displayName,
                         'features'     => $chosen_features_ids,
                         'feature_data' => $feature_data,
@@ -818,12 +819,13 @@ class PairingManager extends Service {
      * @param mixed $characters
      * @param mixed $boosts
      * @param mixed $species_id
-     * @param mixed $subtype_id
+     * @param mixed $subtype_ids
      * @param mixed $inherit_traits_from_both
      *
      * @return \Illuminate\Support\Collection
      */
-    private function getFeaturePool($tag, $characters, $boosts, $species_id, $subtype_id, $inherit_traits_from_both) {
+    private function getFeaturePool($tag, $characters, $boosts, $species_id, $subtype_ids, $inherit_traits_from_both) {
+
         if ($inherit_traits_from_both) {
             // inherit traits from both parents
             $feature_ids = array_merge($characters[0]->image->features()->pluck('feature_id')->toArray(), $characters[1]->image->features()->pluck('feature_id')->toArray());
@@ -832,23 +834,22 @@ class PairingManager extends Service {
             $feature_ids = $characters[random_int(0, 1)]->image->features()->pluck('feature_id')->toArray();
         }
 
-        // filter features that are valid for the chosen species and subtype
+          //  filter features that are valid for the chosen species
         $features = Feature::where(function ($query) use ($species_id) {
-            $query->where('species_id', $species_id)
+                $query->where('species_id', $species_id)
                 ->orWhere('species_id', null);
-        })->orWhere(function ($query) use ($subtype_id) {
-            $query->where('subtype_id', $subtype_id)
-                ->orWhere('subtype_id', null);
         })->get();
 
-        // if illegal features were set, do not include those.
-        $illegal_feature_ids = $tag->getData()['illegal_feature_ids'] ?? null;
-        if ($illegal_feature_ids) {
-            $features = $features->whereIn('id', $feature_ids)->whereNotIn('id', $illegal_feature_ids);
-        } else {
-            $features = $features->whereIn('id', $feature_ids);
-        }
+          //  find valid feature ids for current subtype 
+          if ($subtype_ids !== null) {
+        $valid_features = FeatureSubtype::where(function ($query) use ($subtype_ids) {
+                $query->where('subtype_ids', $subtype_ids)
+                ->orWhere('subtype_ids', '0');
+        })->pluck('feature_id')->toArray();
+          }
 
+        $features = $features->whereIn('id', $feature_ids)->whereIn('id', $valid_features);
+        
         return $features;
     }
 
@@ -950,18 +951,18 @@ class PairingManager extends Service {
      * @param mixed $species
      * @param mixed $chosen_features
      * @param mixed $species_id
-     * @param mixed $subtype_id
+     * @param mixed $subtype_ids
      *
      * @return array
      */
-    private function getFeatureData($tag, $characters, $species, $chosen_features, $species_id, $subtype_id) {
+    private function getFeatureData($tag, $characters, $species, $chosen_features, $species_id, $subtype_ids) {
         $pairing_feature_data = null;
         if ($species[0]->id == $species[1]->id) {
             //parents with the same species - subtype is 50:50 between parents
-            if ($characters[0]->image->subtype_id && $characters[0]->image->subtype_id != $subtype_id) {
+            if ($characters[0]->image->subtype_id && $characters[0]->image->subtype_id != $subtype_ids) {
                 $pairing_feature_data = $characters[0]->image->subtype?->name;
             }
-            if ($characters[1]->image->subtype_id && $characters[1]->image->subtype_id != $subtype_id) {
+            if ($characters[1]->image->subtype_id && $characters[1]->image->subtype_id != $subtype_ids) {
                 $pairing_feature_data = $characters[1]->image->subtype?->name;
             }
         } else {
@@ -1039,10 +1040,10 @@ class PairingManager extends Service {
      *
      * @return int
      */
-    private function getSubtypeId($tag, $species, $characters, $species_id) {
+        private function getSubtypeIds($tag, $species, $characters, $species_id) {
         //if subtype was set it should be returned - unless the chosen species does not match it.
 
-        $guaranteed_subtype = (isset($tag->getData()['subtype_id'])) ? Subtype::find($tag->getData()['subtype_id']) : null;
+        $guaranteed_subtype = (isset($tag->getData()['subtype_ids'])) ? Subtype::find($tag->getData()['subtype_ids']) : null;
         if ($guaranteed_subtype && $guaranteed_subtype->species_id == $species_id) {
             return $guaranteed_subtype->id;
         }
@@ -1052,7 +1053,7 @@ class PairingManager extends Service {
             return null;
         }
 
-        $illegal_subtype_id = $tag->getData()['illegal_subtype_id'] ?? null;
+        $illegal_subtype_id = $tag->getData()['illegal_subtype_ids'] ?? null;
         $default_subtype_id = $tag->getData()['default_subtype_id'] ?? null;
         $valid_subtypes = array_filter([$characters[0]->image->subtype, $characters[1]->image->subtype]);
         $valid_subtype_ids = array_filter(array_diff([$characters[0]->image->subtype?->id, $characters[1]->image->subtype?->id], $illegal_subtype_id ?? []));
@@ -1063,7 +1064,7 @@ class PairingManager extends Service {
                 $inherit_chance = $characters[0]->image->subtype?->inherit_chance + $characters[1]->image->subtype?->inherit_chance;
 
                 return (random_int(0, $inherit_chance) <= $characters[0]->image->subtype->inherit_chance) ? $valid_subtypes[0]->id : $valid_subtypes[1]->id;
-            } elseif (count($valid_subtypes) == 1) {
+            } elseif (count($valid_subtypes) == 1) { 
                 // check if no subtype or if subtype is valid
                 // *2 to make it 50-50 chance
                 return (random_int(0, array_values($valid_subtypes)[0]->inherit_chance * 2) <= array_values($valid_subtypes)[0]->inherit_chance)
@@ -1135,13 +1136,13 @@ class PairingManager extends Service {
      * @param mixed $user
      * @param mixed $sex
      * @param mixed $species_id
-     * @param mixed $subtype_id
+     * @param mixed $subtype_ids
      * @param mixed $rarity_id
      * @param mixed $feature_ids
      * @param mixed $feature_data
      * @param mixed $characters
      */
-    private function saveMyo($user, $sex, $species_id, $subtype_id, $rarity_id, $feature_ids, $feature_data, $characters, $palette = null) {
+    private function saveMyo($user, $sex, $species_id, $subtype_ids, $rarity_id, $feature_ids, $feature_data, $characters, $palette = null) {
         DB::beginTransaction();
 
         try {
@@ -1177,7 +1178,7 @@ class PairingManager extends Service {
             // species info
             $characterData['sex'] = $sex;
             $characterData['species_id'] = $species_id;
-            $characterData['subtype_id'] = isset($subtype_id) && $subtype_id ? $subtype_id : null;
+            $characterData['subtype_id'] = isset($subtype_ids) && $subtype_ids ? $subtype_ids : null;
 
             $characterData['feature_id'] = $feature_ids;
             $characterData['feature_data'] = $feature_data;
