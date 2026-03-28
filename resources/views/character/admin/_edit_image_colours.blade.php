@@ -2,7 +2,7 @@
 
 {!! Form::hidden('edit', true) !!}
 
-<div class="mt-2">
+<div class="mt-1">
     @foreach (json_decode($image->colours, false) as $key => $colour)
         <div class="form-group">
             {!! Form::color('colours[' . $key . ']', $colour, ['class' => 'form-control', 'required' => 'required']) !!}

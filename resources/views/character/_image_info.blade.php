@@ -1,4 +1,3 @@
-<hr>
     {{-- Image Data --}}
     <div class="w-100">
         @if ((isset($image->content_warnings) && !Auth::check()) || (Auth::check() && Auth::user()->settings->content_warning_visibility < 2 && isset($image->content_warnings)))
@@ -16,33 +15,35 @@
             </div>
         @endif
     </div>
-    {{-- Bio --}}
-        @if ($character->profile->parsed_text)
-            <div class="card"  style="border-top-right-radius: 1.8em; border-top-left-radius: 1.7em; box-shadow: 0px 0px 6px 3px rgba(70, 0, 136, 0.08); padding-bottom: 0px;">
-            <button class="collapsible text-center"><h5><i class="fas fa-star fa-shake-icon"></i> Profile ▾</h5></button>
-                <div class="content" style="border-bottom-right-radius: 0em; border-bottom-left-radius: 0em; padding-left: 30px;
-  padding-right: 30px; background-color: #5114a200;">
-                    {!! $character->profile->parsed_text !!}
-                    <a class="float-left" href="{{ url('reports/new?url=') . $character->url . '/profile' }}"><i class="fas fa-exclamation-triangle" data-toggle="tooltip" title="Click here to report this character's profile." style="opacity: 50%;"></i></a>
-                        @if (Auth::check() && ($character->user_id == Auth::user()->id || Auth::user()->hasPower('manage_characters')))
-                            <div class="text-right mb-2">
-                                <a href="{{ $character->url . '/profile/edit' }}" class="btn btn-outline-info btn-sm"><i class="fas fa-cog"></i> Edit Profile</a>
-                            </div>
-                        @endif
-                </div>
-            </div>
-        <hr>
-        @endif
-
     {{-- Info --}}
+    @if (Auth::check() && Auth::user()->hasPower('manage_characters') && !$image->character->is_myo_slot)
+        <div class="collapse" id="colour-collapse-{{ $image->id }}" style="padding-top:10px; padding-left: 55px; padding-right: 55px;">
+        <div class="card">
+        <div class="character-bio text-center" style="padding-left: 25px; padding-right: 25px; padding-bottom: 15px; padding-top: 5px;">
+        @include('character.admin._edit_image_colours', ['image' => $image])
+        </div>
+        </div>
+        </div>
+        <hr>
+    @endif
+    <div class="card text-center" style="margin-bottom:25px;">
+        <div class="card-header">
+        <h5><i class="fas fa-award"></i> Awards </h5>
+        <div class="card-body text-center">
+        </div>
+        </div>
+    </div>
     <div class="row">
     <div class="col-md-6">
-        <div class="card mb-4">
+        <div class="card mb-4" style="min-height:410px;">
     <div class="character-bio">
         <div class="card-header">
             <ul class="nav nav-tabs card-header-tabs">
                 <li class="nav-item">
                     <a class="nav-link active" id="statsTab" data-toggle="tab" href="#stats" role="tab">Stats</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="creditTab" data-toggle="tab" href="#credit" role="tab">Credits</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" id="notesTab" data-toggle="tab" href="#notes" role="tab">Notes</a>
@@ -66,12 +67,63 @@
                         </div>
                     @endif
             </div>
+            <div class="tab-pane fade" id="credit" >
+                    <div class="row no-gutters">
+                        <div class="col-lg-5 col-5">
+                            <h5>Design</h5>
+                        </div>
+                        <div class="col-lg-5 col-5">
+                            @foreach ($image->designers as $designer)
+                                {!! $designer->displayLink() !!}
+                            @endforeach
+                        </div>
+                    </div>
+                    <div class="row no-gutters">
+                        <div class="col-lg-5 col-5">
+                            <h5>Art</h5>
+                        </div>
+                        <div class="col-lg-5 col-5">
+                            @foreach ($image->artists as $artist)
+                                {!! $artist->displayLink() !!}
+                            @endforeach
+                        </div>
+                    </div>
+                    <div class="row no-gutters">
+                        <div class="col-lg-5 col-5">
+                        <h5>Original Design:</h5>
+                        </div>
+                    </div>
+                        <div class="text-center">
+                            @php $character->images()->whereHas('artists')->get()->sortBy('id')->first() @endphp
+                            <a href="{{ $character->image->canViewFull(Auth::check() ? Auth::user() : null) && file_exists(public_path($character->image->imageDirectory . '/' . $character->image->fullsizeFileName)) ? $character->image->fullsizeUrl : $character->image->imageUrl }}"
+                                class="image" alt="{{ $character->fullName }}" data-lightbox="entry" data-title="{{ $character->fullName }}">
+                                <img src="{{ $character->image->canViewFull(Auth::check() ? Auth::user() : null) && file_exists(public_path($character->image->imageDirectory . '/' . $character->image->fullsizeFileName)) ? $character->image->fullsizeUrl : $character->image->imageUrl }}"
+                                    class="image {{ $character->image->showContentWarnings(Auth::user() ?? null) ? 'content-warning' : '' }}" alt="{{ $character->fullName }}" style="max-height:158px;" />
+                            </a>
+                        </div>
+                    <div class="row no-gutters">
+                            <div class="col-lg-5 col-5">
+                                <h5>Art by:</h5>
+                            </div>
+                            <div class="col-lg-5 col-5">
+                            @foreach ($image->artists as $artist)
+                                <div>{!! $artist->displayLink() !!}</div>
+                             @endforeach
+                            </div>
+                    </div>
+
+                @if (Auth::check() && Auth::user()->hasPower('manage_characters'))
+                    <div class="mt-3">
+                        <a href="#" class="btn btn-outline-info btn-sm edit-credits" data-id="{{ $image->id }}"><i class="fas fa-cog"></i> Edit</a>
+                    </div>
+                @endif
+            </div>
         </div> 
     </div>
     </div>
 </div>
         <div class="col-md-6">
-            <div class="card mb-4">
+            <div class="card mb-4" style="min-height:410px;">
                 <div class="character-bio">
                     <div class="card-header">
                         <ul class="nav nav-tabs card-header-tabs">
@@ -79,13 +131,10 @@
                                 <a class="nav-link active" id="infoTab" data-toggle="tab" href="#info" role="tab">Info</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" id="creditTab" data-toggle="tab" href="#credit" role="tab">Credits</a>
+                                <a class="nav-link" id="creditTab" data-toggle="tab" href="#genetics" role="tab"><i class="fas fa-dna"></i> Genetics</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link" id="petsTab" data-toggle="tab" href="#pets" role="tab"><i class="fas fa-paw"></i> Pets</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" id="awardsTab" data-toggle="tab" href="#awards" role="tab"><i class="fas fa-award"></i> Awards</a>
                             </li>
                             @if (Auth::check() && Auth::user()->hasPower('manage_characters'))
                                 <li class="nav-item">
@@ -118,50 +167,7 @@
                                 </div>
                                 <div class="col-lg-5 col-5">{!! $image->rarity_id ? $image->rarity->displayName : 'None' !!}</div>
                             </div>
-                            @if ($image->sex)
-                    <div class="row no-gutters">
-                        <div class="col-lg-5 col-5">
-                            <h5>Biological Sex</h5>
-                        </div>
-                        <div class="col-lg-5 col-5">{!! $image->sex !!}</div>
-                    </div>
-                @endif
-                @if (config('lorekeeper.character_pairing.colours'))
-                    <div class="row no-gutters">
-                        <div class="col-lg-5 col-5">
-                            <h5>Coat Colors<h5>
-                                @if ($image->character->is_myo_slot)
-                                    {!! add_help('These colours are created from the parents of the MYO slot. They are not editable until the MYO is created.') !!}
-                                @endif
-                            </h5>
-                        </div>
-                        <div class="col-lg-4 col-5">
-                            @if ($image->colours)
-                                <div class="{{ $image->character->is_myo_slot ? '' : 'row' }}">
-                                    {!! $image->displayColours() !!}
-                                    @if (Auth::check() && Auth::user()->hasPower('manage_characters') && !$image->character->is_myo_slot)
-                                        <div class="btn btn-outline-info btn-sm edit-image-colours ml-3 py-0" data-id="{{ $image->id }}">Edit</div>
-                                    @endif
-                                </div>
-                                @if (Auth::check() && Auth::user()->hasPower('manage_characters') && !$image->character->is_myo_slot)
-                                    <div class="collapse" id="colour-collapse-{{ $image->id }}">
-                                        @include('character.admin._edit_image_colours', ['image' => $image])
-                                    </div>
-                                @endif
-                            @else
-                                <div class="row">
-                                    <div>No colours listed.</div>
-                                    @if (Auth::check() && Auth::user()->hasPower('manage_characters') && !$image->character->is_myo_slot)
-                                        {!! Form::open(['url' => 'admin/character/image/' . $image->id . '/colours']) !!}
-                                        {!! Form::submit('Generate', ['class' => 'btn btn-outline-info btn-sm ml-3 py-0']) !!}
-                                        {!! Form::close() !!}
-                                    @endif
-                                </div>
-                            @endif
-                        </div>
-                    </div>
-                @endif
-                            <div class="mb-3 image-info-box" style="max-height: 145px;">
+                            <div class="mb-3 image-info-box" style="max-height: 185px;">
                                 <div>
                                     <h5>Traits</h5>
                                 </div>
@@ -222,58 +228,53 @@
                         </div>
                     @endif
                 </div>
-            <div class="tab-pane fade" id="credit" >
-                    <div class="row no-gutters mb-2">
-                        <div class="col-lg-5 col-4">
-                            <h5>Design</h5>
+            <div class="tab-pane fade" id="genetics" >
+                    @if ($image->sex)
+                    <div class="row no-gutters">
+                        <div class="col-lg-5 col-5">
+                            <h5>Biological Sex</h5>
                         </div>
-                        <div class="col-lg-5 col-8">
-                            @foreach ($image->designers as $designer)
-                                <div>{!! $designer->displayLink() !!}</div>
-                            @endforeach
-                        </div>
-                        <div class="col-lg-5 col-4">
-                            <h5>Art</h5>
-                        </div>
-                        <div class="col-lg-5 col-4">
-                            @foreach ($image->artists as $artist)
-                                <div>{!! $artist->displayLink() !!}</div>
-                            @endforeach
-                        </div>
+                        <div class="col-lg-5 col-5">{!! $image->sex !!}</div>
                     </div>
-                    <div class="mb-3 image-info-box" style="max-height: 225px;">
-                        <strong>Original Design:</strong>
-                        <div class="row no-gutters justify-content-center">
-                            @php $character->images()->whereHas('artists')->get()->sortBy('id')->first() @endphp
-                            <a href="{{ $character->image->canViewFull(Auth::check() ? Auth::user() : null) && file_exists(public_path($character->image->imageDirectory . '/' . $character->image->fullsizeFileName)) ? $character->image->fullsizeUrl : $character->image->imageUrl }}"
-                                class="image" alt="{{ $character->fullName }}" data-lightbox="entry" data-title="{{ $character->fullName }}">
-                                <img src="{{ $character->image->canViewFull(Auth::check() ? Auth::user() : null) && file_exists(public_path($character->image->imageDirectory . '/' . $character->image->fullsizeFileName)) ? $character->image->fullsizeUrl : $character->image->imageUrl }}"
-                                    class="image {{ $character->image->showContentWarnings(Auth::user() ?? null) ? 'content-warning' : '' }}" alt="{{ $character->fullName }}" style="max-height:200px" />
-                            </a>
+                @endif
+                @if (config('lorekeeper.character_pairing.colours'))
+                    <div class="row no-gutters">
+                        <div class="col-lg-5 col-5">
+                            <h5>Coat Colors<h5>
+                                @if ($image->character->is_myo_slot)
+                                    {!! add_help('These colours are created from the parents of the MYO slot. They are not editable until the MYO is created.') !!}
+                                @endif
+                            </h5>
                         </div>
-                        <div class="row no-gutters">
-                            <div class="col-lg-5 col-4">
-                                <strong>Art by:</strong>
-                            </div>
-                            <div class="col-lg-5 col-4">
-                            @foreach ($image->artists as $artist)
-                                <div>{!! $artist->displayLink() !!}</div>
-                             @endforeach
+                        <div class="col-lg-4 col-10">
+                            @if ($image->colours)
+                                <div class="{{ $image->character->is_myo_slot ? '' : 'row' }}">
+                                    {!! $image->displayColours() !!}
+                                    @if (Auth::check() && Auth::user()->hasPower('manage_characters') && !$image->character->is_myo_slot)
+                                        <div class="btn btn-outline-info btn-sm edit-image-colours ml-3 py-0" data-id="{{ $image->id }}">Edit</div>
+                                    @endif
+                                </div>
+                            @else
+                                <div class="row">
+                                    <div>No colours listed.</div>
+                                    @if (Auth::check() && Auth::user()->hasPower('manage_characters') && !$image->character->is_myo_slot)
+                                        {!! Form::open(['url' => 'admin/character/image/' . $image->id . '/colours']) !!}
+                                        {!! Form::submit('Generate', ['class' => 'btn btn-outline-info btn-sm ml-3 py-0']) !!}
+                                        {!! Form::close() !!}
+                                    @endif
+                                </div>
+                            @endif
                         </div>
-                    </div>
-                    </div>
-
-                @if (Auth::check() && Auth::user()->hasPower('manage_characters'))
-                    <div class="mt-3">
-                        <a href="#" class="btn btn-outline-info btn-sm edit-credits" data-id="{{ $image->id }}"><i class="fas fa-cog"></i> Edit</a>
+                        <button class="collapsible text-center"><h5>Check Lineage ▾</h5></button>
+                        <div class="content" style="border-bottom-right-radius: 0em; border-bottom-left-radius: 0em; padding-left: 30px;
+                          padding-right: 30px; background-color: #5114a200;">
+                        @include('character._tab_lineage', ['character' => $character])
+                        </div>
                     </div>
                 @endif
             </div>
             <div class="tab-pane fade" id="pets">
                 PETS INFO WILL GO HERE
-            </div>
-            <div class="tab-pane fade" id="awards">
-                AWARDS INFO WILL GO HERE
             </div>
             @if (Auth::check() && Auth::user()->hasPower('manage_characters'))
                 <div class="tab-pane fade" id="settings-{{ $character->slug }}">
@@ -281,9 +282,6 @@
                     <div class="form-group">
                         {!! Form::checkbox('is_visible', 1, $character->is_visible, ['class' => 'form-check-input', 'data-toggle' => 'toggle']) !!}
                         {!! Form::label('is_visible', 'Is Visible', ['class' => 'form-check-label ml-3']) !!} {!! add_help('Turn this off to hide the character. Only mods with the Manage Masterlist power (that\'s you!) can view it - the owner will also not be able to see the character\'s page.') !!}
-                    </div>
-                    <div class="text-right">
-                        {!! Form::submit('Edit', ['class' => 'btn btn-primary']) !!}
                     </div>
                     {!! Form::close() !!}
                         {!! Form::open(['url' => 'admin/character/image/' . $image->id . '/settings']) !!}
@@ -317,7 +315,23 @@
         </div>
     </div>
 </div>
-
+</div>
+    {{-- Bio --}}
+        @if ($character->profile->parsed_text)
+            <div class="card"  style="border-top-right-radius: 1.8em; border-top-left-radius: 1.7em; box-shadow: 0px 0px 6px 3px rgba(70, 0, 136, 0.08); padding-bottom: 0px;">
+            <button class="collapsible text-center"><h5><i class="fas fa-star fa-shake-icon"></i> Check Profile ▾</h5></button>
+                <div class="content" style="border-bottom-right-radius: 0em; border-bottom-left-radius: 0em; padding-left: 30px;
+  padding-right: 30px; background-color: #5114a200;">
+                    {!! $character->profile->parsed_text !!}
+                    <a class="float-left" href="{{ url('reports/new?url=') . $character->url . '/profile' }}"><i class="fas fa-exclamation-triangle" data-toggle="tooltip" title="Click here to report this character's profile." style="opacity: 50%;"></i></a>
+                        @if (Auth::check() && ($character->user_id == Auth::user()->id || Auth::user()->hasPower('manage_characters')))
+                            <div class="text-right mb-2">
+                                <a href="{{ $character->url . '/profile/edit' }}" class="btn btn-outline-info btn-sm"><i class="fas fa-cog"></i> Edit Profile</a>
+                            </div>
+                        @endif
+                </div>
+            </div>
+        @endif
 
 @include('widgets._character_warning_js')
 

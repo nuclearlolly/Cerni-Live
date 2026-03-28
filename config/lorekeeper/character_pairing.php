@@ -31,7 +31,7 @@ return [
     'inherit_colours' => 1, // 0: Disabled, 1: Enabled
 
     // 5 recommended for base colours, accents are *very* hard to get into the actual palette due to the way the palette is generated
-    'colour_count' => 5,
+    'colour_count' => 6,
 
     // minimum amount of difference between colours, higher = more difference, but potentially less colour variety
     'colour_distance' => 75,

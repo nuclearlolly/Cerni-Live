@@ -9,7 +9,7 @@
             </h5>
             <div class="card-body inventory-body">
                 @foreach ($categoryFeatures->chunk(4) as $chunk)
-                    <div class="row mb-3">
+                    <div class="row mb-3 justify-content-center">
                         @foreach ($chunk as $featureId => $feature)
                             <div class="col-md-3 col-6 text-center align-self-center inventory-item">
                                 @if ($feature->first()->has_image)

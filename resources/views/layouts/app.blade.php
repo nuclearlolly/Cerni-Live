@@ -86,7 +86,18 @@
 
 <body>
     <div id="app">
-        <div class="site-header-image" id="header" style="background-image: url('{{ asset('images/header.png') }}');"></div>
+        <div class="site-header-image" id="header" style="background-image: url('{{ asset('images/header.png') }}');position: relative;">
+<div style="position: absolute; bottom: 0; right: 0; margin-right: 2em; display: flex; align-items: center; gap: 1em; text-align: right;">
+    @if(Auth::check())
+        <div class="currency-styling bg-dark">
+            @foreach(Auth::user()->getCurrencies(false) as $currency)
+                <span class="ml-1" style="color: #decaffff;">{!! $currency->display($currency->quantity) !!}</span>
+            @endforeach
+        </div>
+    @endif
+</div>
+</div>
+
         @include('layouts._nav')
         @if (View::hasSection('sidebar'))
             <div class="site-mobile-header bg-secondary"><a href="#" class="btn btn-sm btn-outline-light" id="mobileMenuButton">Menu <i class="fas fa-caret-right ml-1"></i></a></div>
@@ -125,8 +136,11 @@
                     </div>
                 </div>
             </div>
-
+@if (config('lorekeeper.extensions.scroll_to_top'))
+    @include('widgets/_scroll_to_top')
+@endif
         </main>
+        
 
 
         <div class="modal fade" id="modal" tabindex="-1" role="dialog">
@@ -175,6 +189,8 @@
                     $(this).next().toggle();
                 });
             });
+            
+            $(' .modal' ).appendTo("body")
         </script>
     </div>
 </body>

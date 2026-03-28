@@ -15,7 +15,7 @@
         </h1>
     </div>
 </div>
-<div class="card">
+<div class="card" style="margin-bottom:15px;">
 <div class="card-header no-gutters justify-content-center" style="display: flex;justify-content: space-between;padding: 10px;margin-bottom: 10px;">
     <div class="col col-md-1 text-center">
         <i class="fas fa-users"></i> {!! $user->rank->displayName !!}
@@ -40,12 +40,13 @@
     @endif
 </div>
 @if (isset($user->profile->parsed_text))
-<div class="about-box" style="background-color: rgba(81, 20, 162, 0);">
-    {!! $user->profile->parsed_text !!}
-</div>
+    <button class="collapsible text-center" style="padding-top:0px;"><h5><i class="fas fa-star fa-shake-icon"></i> Check Profile ▾</h5></button>
+        <div class="content" style="border-bottom-right-radius: 0em; border-bottom-left-radius: 0em; padding-left: 30px; padding-right: 30px; background-color: #5114a200;">
+                {!! $user->profile->parsed_text !!}
+        </div>
 @endif
 </div>
-<hr>
+
 <div class="card-deck mb-3 profile-assets" style="clear:both;">
     <div class="card profile-currencies profile-assets-card">
         <div class="card-header text-center">
@@ -87,7 +88,7 @@
     </div>
 </div>
 
-<div class="card">
+<div class="card" style="margin-bottom:15px;">
 <div class="card-header text-center">
     <h2><a href="{{ $user->url . '/characters' }}">Characters</a>
         @if (isset($sublists) && $sublists->count() > 0)
@@ -128,13 +129,10 @@
     <div class="text-right"><a href="{{ $user->url . '/characters' }}">View all...</a></div>
 </div>
 </div>
-<hr class="mb-6"/>
-
-
     @if ($user->settings->allow_profile_comments)
 
             <div class="card"  style="border-top-right-radius: 1.8em; border-top-left-radius: 1.7em; box-shadow: 0px 0px 6px 3px rgba(70, 0, 136, 0.08); padding-bottom: 0px;">
-            <button class="collapsible text-center"><h5>Show Comments ▾</h5></button>
+            <button class="collapsible text-center"><h5>Check Comments ▾</h5></button>
                 <div class="content" style="border-bottom-right-radius: 0em; border-bottom-left-radius: 0em; padding-left: 30px;
   padding-right: 30px; background-color: #5114a200;">
                 <hr>
