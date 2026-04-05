@@ -44,6 +44,9 @@
                             <a class="dropdown-item" href="{{ url('info/Rules') }}">
                                 <i class="fas fa-list"></i> Rules
                             </a>
+                            <a class="dropdown-item" href="{{ url('record-book') }}">
+                                Record Book
+                            </a>
                             <div class="dropdown-divider"></div>
                             <a class="dropdown-item" href="{{ url('faq') }}">
                             <i class="fas fa-star"></i> Newbie Guide

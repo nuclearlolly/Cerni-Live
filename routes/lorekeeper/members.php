@@ -321,3 +321,7 @@ Route::group(['prefix' => 'limits'], function () {
 Route::group(['prefix' => 'rewards'], function () {
     Route::post('/types', 'RewardController@postRewardTypes');
 });
+
+Route::group(['prefix' => 'record-book', 'namespace' => 'Users'], function () {
+    Route::get('/', 'InventoryController@getRecordBook');
+});
