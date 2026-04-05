@@ -38,8 +38,6 @@ class Shop extends Model {
 
     /**
      * Validation rules for creation.
-     *
-     * @var array
      */
     public static $createRules = [
         'name'        => 'required|unique:shops|between:3,100',
@@ -163,6 +161,25 @@ class Shop extends Model {
         return url('shops/'.$this->id);
     }
 
+    /**********************************************************************************************
+
+        OTHER FUNCTIONS
+
+    **********************************************************************************************/
+
+    /**
+     * Gets all the coupons useable in the shop.
+     */
+    public function getAllAllowedCouponsAttribute() {
+        if (!$this->use_coupons || !$this->allowed_coupons) {
+            return;
+        }
+        // Get the coupons from the id in allowed_coupons
+        $coupons = \App\Models\Item\Item::whereIn('id', json_decode($this->allowed_coupons, 1))->get();
+
+        return $coupons;
+    }
+
     /**
      * Gets the admin edit URL.
      *
@@ -223,25 +240,6 @@ class Shop extends Model {
         }
 
         return true;
-    }
-
-    /**********************************************************************************************
-
-        OTHER FUNCTIONS
-
-    **********************************************************************************************/
-
-    /**
-     * Gets all the coupons useable in the shop.
-     */
-    public function getAllAllowedCouponsAttribute() {
-        if (!$this->use_coupons || !$this->allowed_coupons) {
-            return;
-        }
-        // Get the coupons from the id in allowed_coupons
-        $coupons = Item::whereIn('id', $this->allowed_coupons)->get();
-
-        return $coupons;
     }
 
     /**

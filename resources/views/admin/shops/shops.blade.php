@@ -36,7 +36,6 @@
                     </tr>
                 @endforeach
             </tbody>
-
         </table>
         <div class="mb-4">
             {!! Form::open(['url' => 'admin/data/shops/sort']) !!}

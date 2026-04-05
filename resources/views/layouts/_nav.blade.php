@@ -158,7 +158,7 @@
                       <ul class="list-unstyled">
                         <a class="dropdown-item" a href="{{ url('characters') }}"><i class="fas fa-star"></i> Characters</a>
                         <a class="dropdown-item" a href="{{ url('characters/myos') }}"><i class="fas fa-heart"></i> MYO Slots</a>
-                        <a class="dropdown-item" a href="{{ url('') }}"> <i class="fas fa-cat"></i> Pets</a>
+                        <a class="dropdown-item" a href="{{ url('pets') }}"> <i class="fas fa-cat"></i> Pets</a>
                         <a class="dropdown-item" a href="{{ url('characters/transfers/incoming') }}"><i class="fas fa-arrow-right"></i> Transfers</a>
                       </ul>
                     </div>

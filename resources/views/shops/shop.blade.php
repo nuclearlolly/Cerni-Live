@@ -36,11 +36,7 @@
     </div>
 
     @foreach ($stocks as $type => $stock)
-        @if (count($stock))
-            <h3>
-                {{ $type . (substr($type, -1) == 's' ? '' : 's') }}
-            </h3>
-        @endif
+
         @if (Settings::get('shop_type'))
             @include('shops._tab', ['items' => $stock, 'shop' => $shop])
         @else
@@ -52,12 +48,12 @@
                     }
                 @endphp
                 <div class="card mb-3 inventory-category">
-                    <h5 class="card-header inventory-header">
+                    <h5 class="card-header inventory-header text-center">
                         {!! isset($categoryItems->first()->category) ? '<a href="' . $categoryItems->first()->category->searchUrl . '">' . $visible . $categoryItems->first()->category->name . '</a>' : 'Miscellaneous' !!}
                     </h5>
                     <div class="card-body inventory-body">
                         @foreach ($categoryItems->chunk(4) as $chunk)
-                            <div class="row mb-3">
+                            <div class="row mb-3 justify-content-center text-center">
                                 @foreach ($chunk as $item)
                                     <div class="col-sm-3 col-6 text-center inventory-item" data-id="{{ $item->pivot->id }}">
                                         @if ($item->has_image)

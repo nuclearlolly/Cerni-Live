@@ -145,6 +145,10 @@ class Notification extends Model {
     public const REPORT_CLOSED = 221;
     public const COMMENT_MADE = 239;
     public const COMMENT_REPLY = 240;
+    public const PET_REMOVAL = 241;
+    public const PET_TRANSFER = 242;
+    public const FORCED_PET_TRANSFER = 243;
+    public const PET_GRANT = 244;
     public const TRADE_PROPOSAL_RECEIVED = 280;
     public const TRADE_PROPOSAL_UPDATED = 281;
     public const TRADE_PROPOSAL_ACCEPTED = 282;

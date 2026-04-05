@@ -120,6 +120,10 @@ return [
                 'name' => 'Loot Table Grants',
                 'url'  => 'admin/grants/loot-tables',
             ],
+            [
+                'name' => 'Pet Grants',
+                'url'  => 'admin/grants/pets',
+            ],
         ],
     ],
     'Masterlist' => [
@@ -197,6 +201,10 @@ return [
             [
                 'name' => 'Items',
                 'url'  => 'admin/data/items',
+            ],
+            [
+                'name' => 'Pets',
+                'url'  => 'admin/data/pets',
             ],
             [
                 'name' => 'Dynamic Limits',

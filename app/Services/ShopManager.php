@@ -346,6 +346,10 @@ class ShopManager extends Service {
         switch (strtolower($stock->stock_type)) {
             case 'item':
                 return $user->items()->where('item_id', $stock->item_id)->sum('count');
+                break;
+            case 'pet':
+                return $user->pets()->where('pet_id', $stock->item_id)->sum('count');
+                break;
         }
     }
 }
