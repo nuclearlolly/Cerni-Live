@@ -9,7 +9,7 @@
                 </div>
                 <div class="card-body user-items">
                     <table class="table table-sm">
-                        <thead class="thead-light">
+                        <thead class="thead">
                             <tr class="d-flex">
                                 <th class="col">Type</th>
                                 <th class="col">Quantity</th>

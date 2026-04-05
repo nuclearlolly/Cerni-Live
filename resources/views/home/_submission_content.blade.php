@@ -82,7 +82,7 @@
         <div class="card-header h2">Rewards</div>
         <div class="card-body">
             <table class="table table-sm">
-                <thead class="thead-light">
+                <thead class="thead">
                     <tr>
                         <th width="70%">Reward</th>
                         <th width="30%">Amount</th>
@@ -123,7 +123,7 @@
                             <div class="submission-character-info-body">
                                 @if (array_filter(parseAssetData($character->data)))
                                     <table class="table table-sm mb-0">
-                                        <thead class="thead-light">
+                                        <thead class="thead">
                                             <tr>
                                                 <th width="70%">Reward</th>
                                                 <th width="30%">Amount</th>
@@ -138,6 +138,61 @@
                                                     </tr>
                                                 @endforeach
                                             @endforeach
+@if(isset($submission->data['loot_tables']))
+<h2>Loot Tables Rolled</h2>
+<table class="table table-sm">
+    <thead>
+        <tr>
+            <th width="30%">Loot Table</th>
+            <th width="40%">Reward</th>
+            <th width="30%">Amount</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach($submission->data['loot_tables'] as $id => $type)
+        @php $loot = \App\Models\Loot\LootTable::find($id); @endphp
+        @if($submission->data['loot_tables'][$id] == [])
+            <tr>
+                <td>{!! $loot->displayName !!}</td>
+                <td>None</td>
+                <td>N/A</td>
+            </tr>
+        @else
+            @foreach($type as $key => $assets)
+                @foreach($assets as $asset)
+                <tr>
+                    @php $model = getAssetModelString($key); if($asset) $reward = $model::find($asset['asset']); @endphp
+                    <td>{!! $loot->displayName !!}</td>
+                    <td>{!! $reward ? $reward->displayName : 'Deleted Asset' !!}</td>
+                    <td>{{ $asset['quantity'] }}</td>
+                </tr>
+                @endforeach
+            @endforeach
+        @endif
+        @endforeach
+    </tbody>
+</table>
+@endif
+
+<h2>Rewards</h2>
+<table class="table table-sm">
+    <thead>
+        <tr>
+            <th width="70%">Reward</th>
+            <th width="30%">Amount</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(parseAssetData( isset($submission->data['rewards']) ? $submission->data['rewards'] : $submission->data ) as $type)
+            @foreach($type as $asset)
+                <tr>
+                    <td>{!! $asset['asset'] ? $asset['asset']->displayName : 'Deleted Asset' !!}</td>
+                    <td>{{ $asset['quantity'] }}</td>
+                </tr>
+            @endforeach
+        @endforeach
+    </tbody>
+</table>
 
                                             {{--
 
@@ -178,7 +233,7 @@
         <div class="card-body">
             <p>These items have been removed from the {{ $submission->prompt_id ? 'submitter' : 'claimant' }}'s inventory and will be refunded if the request is rejected or consumed if it is approved.</p>
             <table class="table table-sm">
-                <thead class="thead-light">
+                <thead class="thead">
                     <tr class="d-flex">
                         <th class="col-2">Item</th>
                         <th class="col-4">Source</th>
@@ -209,7 +264,7 @@
         <div class="card-header h2">{!! $submission->user->displayName !!}'s Bank</div>
         <div class="card-body">
             <table class="table table-sm mb-3">
-                <thead class="thead-light">
+                <thead class="thead">
                     <tr>
                         <th width="70%">Currency</th>
                         <th width="30%">Quantity</th>
