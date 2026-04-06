@@ -221,7 +221,11 @@ return [
             [
                 'name' => 'FAQ',
                 'url'  => 'admin/data/faq',
-            ]
+            ],
+            [
+                'name' => 'Carousel',
+                'url'  => 'admin/data/carousel',
+            ],
         ],
     ],
     'Raffles'    => [

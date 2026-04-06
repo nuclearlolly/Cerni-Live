@@ -111,6 +111,8 @@ class AddSiteSettings extends Command {
 
         $this->addSiteSetting('allow_users_to_delete_profile_comments', 0, '0: Users cannot delete profile comments, 1: Users can delete profile comments.');
 
+        $this->addSiteSetting('carousel_speed', 10000, 'Speed of the carousel in milliseconds.');
+
         $this->line("\nSite settings up to date!");
     }
 

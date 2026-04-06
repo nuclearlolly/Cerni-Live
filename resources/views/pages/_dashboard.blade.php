@@ -1,76 +1,67 @@
-<h1>Welcome, {!! Auth::user()->displayName !!}!</h1>
-<div class="card mb-4 timestamp">
-    <div class="card-body">
-        <i class="far fa-clock"></i> {!! format_date(Carbon\Carbon::now()) !!}
+
+<div class="row justify-content-center align-items-center">
+    <div class="col-md-2 text-center">
+        <img src="/images/avatars/{{ Auth::user()->avatar }}" class="img-fluid rounded" style="max-height:170px" alt="{{ Auth::user()->name }}'s Avatar" />
+    </div>
+    <div class="col-md-4">
+        <h4>Welcome back</h4>
+        <h2>{!! Auth::user()->displayName !!}!</h2>
+    </div>
+    <div class="col-6 col-md-2 text-center align-items-center" style="margin-bottom:10px;">
+        <a href="{{ url(__('dailies.dailies')) }}"><img class="img-fluid" src="{{ asset('images/inventory.png') }}" style="height:120px; width:120px" /></a>
+        <h5 class="card-title"><a href="{{ url(__('dailies.dailies')) }}">My characters</a></h5>
+    </div>
+    <div class="col-6 col-md-2 text-center align-items-center" style="margin-bottom:10px;">
+        <a href="{{ url('prompts/prompts') }}"><img class="img-fluid" src="{{ asset('images/inventory.png') }}" style="height:120px; width:120px" /></a>
+        <h5 class="card-title"><a href="{{ url('prompts/prompts') }}">My Inventory</a></h5>
+    </div>
+        <div class="col-6 col-md-2 text-center align-items-center" style="margin-bottom:10px;">
+        <a href="{{ url(__('dailies.dailies')) }}"><img class="img-fluid" src="{{ asset('images/inventory.png') }}" style="height:120px; width:120px" /></a>
+        <h5 class="card-title"><a href="{{ url(__('dailies.dailies')) }}">My Bank</a></h5>
     </div>
 </div>
-
-@include('widgets._news', ['textPreview' => true])
-@include('widgets._sales')
 
 <div class="row">
-    <div class="col-md-6">
-        <div class="card mb-4">
-            <div class="card-body text-center">
-                <img src="{{ asset('images/account.png') }}" alt="Account" />
-                <h5 class="card-title">Account</h5>
-            </div>
-            <ul class="list-group list-group-flush">
-                <li class="list-group-item"><a href="{{ Auth::user()->url }}">Profile</a></li>
-                <li class="list-group-item"><a href="{{ url('account/settings') }}">User Settings</a></li>
-                <li class="list-group-item"><a href="{{ url('trades/open') }}">Trades</a></li>
-            </ul>
+    <div class="col-md-8">
+        @include('widgets._carousel')
+        <hr class="mb-1 align-items-center" style="margin-top: 15px;">
+                @include('widgets._news', ['textPreview' => true])
+        </div>
+        <br>
+    </div>
+    <div class="col-md-4 mb-4 align-items-center">
+        @include('widgets._sales')
         </div>
     </div>
-    <div class="col-md-6">
-        <div class="card mb-4">
-            <div class="card-body text-center">
-                <img src="{{ asset('images/characters.png') }}" alt="Characters" />
-                <h5 class="card-title">Characters</h5>
-            </div>
-            <ul class="list-group list-group-flush">
-                <li class="list-group-item"><a href="{{ url('characters') }}">My Characters</a></li>
-                <li class="list-group-item"><a href="{{ url('characters/myos') }}">My MYO Slots</a></li>
-                <li class="list-group-item"><a href="{{ url('characters/transfers/incoming') }}">Character Transfers</a></li>
-            </ul>
-        </div>
-    </div>
-    <div class="col-md-6">
-        <div class="card mb-4">
-            <div class="card-body text-center">
-                <img src="{{ asset('images/inventory.png') }}" alt="Inventory" />
-                <h5 class="card-title">Inventory</h5>
-            </div>
-            <ul class="list-group list-group-flush">
-                <li class="list-group-item"><a href="{{ url('inventory') }}">My Inventory</a></li>
-                <li class="list-group-item"><a href="{{ Auth::user()->url . '/item-logs' }}">Item Logs</a></li>
-            </ul>
-        </div>
-    </div>
-    <div class="col-md-6">
-        <div class="card">
-            <div class="card-body text-center">
-                <img src="{{ asset('images/currency.png') }}" alt="Bank" />
-                <h5 class="card-title">Bank</h5>
-            </div>
-            <ul class="list-group list-group-flush">
-                <li class="list-group-item"><a href="{{ url('bank') }}">Bank</a></li>
-                <li class="list-group-item"><a href="{{ Auth::user()->url . '/currency-logs' }}">Currency Logs</a></li>
-            </ul>
-        </div>
-    </div>
-    <div class="col-md-6">
-        <div class="card mb-12">
-            <div class="card-body text-center">
-                <img src="{{ asset('images/awards.png') }}" />
-                <h5 class="card-title">Awards</h5>
-            </div>
-            <ul class="list-group list-group-flush">
-                <li class="list-group-item"><a href="{{ url('awardcase') }}">My Awards</a></li>
-                <li class="list-group-item"><a href="{{ Auth::user()->url . '/award-logs' }}">Award Logs</a></li>
-            </ul>
-        </div>
-    </div>
-</div>
-
 @include('widgets._recent_gallery_submissions', ['gallerySubmissions' => $gallerySubmissions])
+
+    <div class="card my-2 text-center">
+        <div class="card-header">
+            <h5>Recent Characters Submitted</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+@foreach($character = App\Models\Character\Character::select('characters.*')
+                    ->join('character_images', 'character_images.id', '=', 'characters.character_image_id')
+                    ->orderBy('character_images.created_at', 'DESC')
+                    ->myo()->where('characters.is_visible', 1)->take(4)->get() as $character)
+                    <div class="row mb-2 ml-2 mr-2" style="padding-left:5px; padding-right:5px;">
+                        <div class="text-center">
+                            <div>
+                                 <a href="{{ $character->url }}"><img src="{{ $character->image->thumbnailUrl }}" class="img-thumbnail" alt="{{ $character->slug }}"/></a>
+                            </div>
+                            <div class="mt-1">
+                                <a href="{{ $character->url }}" class="h5 mb-0"> @if(!$character->is_visible) <i class="fas fa-eye-slash"></i> @endif {{ $character->slug }}</a>
+                            </div>
+                            <div class="small">
+                                {!! $character->image->species_id ? $character->image->species->displayName : 'No Species' !!}・{!! $character->displayOwner !!}
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+                <div class="col-12"><a class="float-right" href="gallery/all">View all Recent Character Submissions...</a></div>
+            </div>
+        </div>
+    </div>
+
+
