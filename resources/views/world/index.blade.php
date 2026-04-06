@@ -45,7 +45,8 @@
             <ul class="list-group list-group-flush">
                 <li class="list-group-item"><a href="{{ url('prompts/prompts') }}">Prompts</a></li>
                 <li class="list-group-item"><a href="{{ url('dailies') }}">Dailies</a></li>
-                <li class="list-group-item"><a href="{{ url('inventory') }}">Achievements</a></li>
+                <li class="list-group-item"><a href="{{ url('world/awards') }}">Awards</a></li>
+                <li class="list-group-item"><a href="{{ url('world/awards') }}">Collections</a></li>
             </ul>
         </div>
     </div>

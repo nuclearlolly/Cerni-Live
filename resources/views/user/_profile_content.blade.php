@@ -15,6 +15,7 @@
         </h1>
     </div>
 </div>
+
 <div class="card" style="margin-bottom:15px;">
 <div class="card-header no-gutters justify-content-center" style="display: flex;justify-content: space-between;padding: 10px;margin-bottom: 10px;">
     <div class="col col-md-1 text-center">
@@ -46,9 +47,9 @@
         </div>
 @endif
 </div>
-
-<div class="card-deck mb-3 profile-assets" style="clear:both;">
-    <div class="card profile-currencies profile-assets-card">
+<div class="row" style="margin-bottom:-7px;">
+    <div class="col-md-2">
+        <div class="card profile-currencies profile-assets-card flex-fill" style="margin-bottom:15px;">
         <div class="card-header text-center">
                 <h5>Bank</h5>
             </div>
@@ -60,9 +61,38 @@
             </div>
             <div class="text-right"><a href="{{ $user->url . '/bank' }}">View all...</a></div>
         </div>
+        </div>
+    </div>
+    <div class="col mb-4 align-items-center">
+        <div class="card profile-inventory profile-assets-card" style="margin-bottom:15px;">
+                <div class="card-header text-center" style="padding-bottom:0px;">
+                <h5>Awards</h5>
+                </div>
+            <div class="card-body text-center">
+                <div class="profile-assets-content">
+                @if (count($awards))
+                    <div class="row">
+                        @foreach ($awards as $award)
+                            <div class="col-md-3 col-6 profile-inventory-item">
+                            @if ($award->imageUrl)
+                                <img class="img-fluid" src="{{ $award->imageUrl }}" class="img-fluid" data-toggle="tooltip" title="{{ $award->name }}" />
+                            @else
+                                <p>{{ $award->name }}</p>
+                            @endif
+                            </div>
+                        @endforeach
+                    </div>
+                @else
+                <div>No awards earned.</div>
+                @endif
+            </div>
+            <div class="row mt-2">
+                <div class="col text-right float-right"><a href="{{ $user->url . '/inventory' }}">View all...</a></div>
+            </div>
+        </div>
     </div>
     <div class="card profile-inventory profile-assets-card">
-                <div class="card-header text-center">
+                <div class="card-header text-center" style="padding-bottom:0px;">
                 <h5>Inventory</h5>
             </div>
         <div class="card-body text-center">
@@ -72,7 +102,7 @@
                         @foreach ($items as $item)
                             <div class="col-md-3 col-6 profile-inventory-item">
                                 @if ($item->imageUrl)
-                                    <img src="{{ $item->imageUrl }}" data-toggle="tooltip" title="{{ $item->name }}" alt="{{ $item->name }}" />
+                                    <img class="img-fluid" src="{{ $item->imageUrl }}" data-toggle="tooltip" title="{{ $item->name }}" alt="{{ $item->name }}" />
                                 @else
                                     <p>{{ $item->name }}</p>
                                 @endif
@@ -89,15 +119,19 @@
             </div>
         </div>
     </div>
+    </div>
 </div>
-<div class="card mb-3">
-    <div class="card-body text-center">
-        <h5 class="card-title">Pets</h5>
-        <div class="card-body">
+<div class="card-deck mb-3 profile-assets" style="clear:both;">
+    <div class="card profile-assets-card">
+        <div class="card-header text-center">
+                <h5>Collections</h5>
+            </div>
+        <div class="card-body text-center">
+            <div class="profile-assets-content">
             @if (count($pets))
                 <div class="row justify-content-center">
                     @foreach ($pets as $pet)
-                        <div class="col-md-2 profile-inventory-item">
+                        <div class="col-md-3 col-6 profile-inventory-item">
                             <a href="{{ url($user->url . '/pets') }}" class="inventory-stack">
                                 @if ($pet->has_image)
                                     <img class="img-fluid" src="{{ $pet->image($pet->pivot->id) }}" data-toggle="tooltip" title="{{ $pet->pivot->pet_name ? $pet->pivot->pet_name . ' (' . $pet->name . ')' : $pet->name }}"
@@ -117,8 +151,42 @@
             @else
                 <div>No pets owned.</div>
             @endif
+            </div>
+            <div class="text-right"><a href="{{ $user->url . '/bank' }}">View all...</a></div>
         </div>
-        <div class="text-right"><a href="{{ $user->url . '/pets' }}">View all...</a></div>
+    </div>
+    <div class="card profile-inventory profile-assets-card">
+                <div class="card-header text-center">
+                <h5>Pets</h5>
+            </div>
+        <div class="card-body text-center">
+            <div class="profile-assets-content">
+            @if (count($pets))
+                <div class="row justify-content-center">
+                    @foreach ($pets as $pet)
+                        <div class="col-md-3 col-6 profile-inventory-item">
+                            <a href="{{ url($user->url . '/pets') }}" class="inventory-stack">
+                                @if ($pet->has_image)
+                                    <img class="img-fluid" src="{{ $pet->image($pet->pivot->id) }}" data-toggle="tooltip" title="{{ $pet->pivot->pet_name ? $pet->pivot->pet_name . ' (' . $pet->name . ')' : $pet->name }}"
+                                        alt="{{ $pet->pivot->pet_name ? $pet->pivot->pet_name . ' (' . $pet->name . ')' : $pet->name }}" />
+                                @else
+                                    <p>
+                                        @if (!$pet->is_visible)
+                                            <i class="fas fa-eye-slash mr-1"></i>
+                                        @endif
+                                        {{ $pet->name }}
+                                    </p>
+                                @endif
+                            </a>
+                        </div>
+                    @endforeach
+                </div>
+            @else
+                <div>No pets owned.</div>
+            @endif
+            </div>
+                <div class="text-right"><a href="{{ $user->url . '/pets' }}">View all...</a></div>
+        </div>
     </div>
 </div>
 
@@ -180,6 +248,12 @@
 @endif
 
 <style>
+@media screen and (min-width: 1024px) {
+  .profile-currencies {
+    min-height: 466px; /* Adjust this value as needed */
+  }
+}
+
 .header-img {
     width: 100%;
     height: 100%;

@@ -172,4 +172,10 @@ class Notification extends Model {
     public const PAIRING_REJECTED = 1301;
     public const PAIRING_NEW_APPROVAL = 1302;
     public const PAIRING_CANCELLED = 1303;
+    public const AWARD_GRANT = 341;
+    public const AWARD_REMOVAL = 342;
+    public const AWARD_TRANSFER = 343;
+    public const FORCED_AWARD_TRANSFER = 344;
+    public const CHARACTER_AWARD_GRANT = 345;
+    public const CHARACTER_AWARD_REMOVAL = 346;
 }

@@ -2,10 +2,11 @@
 
 namespace App\Models\Prompt;
 
+use App\Models\Pet\Pet;
+use App\Models\Award\Award;
 use App\Models\Currency\Currency;
 use App\Models\Item\Item;
 use App\Models\Loot\LootTable;
-use App\Models\Pet\Pet;
 use App\Models\Model;
 use App\Models\Raffle\Raffle;
 
@@ -72,6 +73,9 @@ class PromptReward extends Model {
                 break;
             case 'Raffle':
                 return $this->belongsTo(Raffle::class, 'rewardable_id');
+                break;
+            case 'Award':
+                return $this->belongsTo(Award::class, 'rewardable_id');
                 break;
         }
 
