@@ -34,7 +34,6 @@
    '"Make sure to visit your Cerni page and bond with their pets everyday! Also do not forget to collect pet drops!"',
    '"Fawns are born with their hooves covered by a soft, rubbery protective layer called eponychium, or more commonly known as "fairy fingers"!"',
    '"If you complete a certain amount of prompts a month, you get special rewards!"',
-   '"If you added your birthday, expect to get a gift during the month of your birthday!"',
    '"It is believes that Cerni and Dramodos have been fierce rivals since the beginning of time."',
    '"Make sure to check your dailies every day to win special rewards!"',
 ];

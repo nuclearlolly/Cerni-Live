@@ -210,6 +210,10 @@ return [
                 'name' => 'Dynamic Limits',
                 'url'  => 'admin/data/limits',
             ],
+            [
+                'name' => 'FAQ',
+                'url'  => 'admin/data/faq',
+            ]
         ],
     ],
     'Raffles'    => [
