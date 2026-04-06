@@ -5,7 +5,9 @@
     </div>
 </div>
 
-<div class="row justify-content-center">
+@include('widgets._news', ['textPreview' => true])
+
+<div class="row">
     <div class="col-md-6">
         <div class="card mb-4">
             <div class="card-body text-center">
