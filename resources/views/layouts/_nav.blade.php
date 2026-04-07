@@ -26,9 +26,7 @@
                 </li>
                 <li class="nav-item">
                         @if (Auth::check() && Auth::user()->is_raffles_unread && config('lorekeeper.extensions.navbar_news_notif'))
-                            <a class="nav-link d-flex text-warning" href="{{ url('raffles') }}">
-                                Raffles <i class="fas fa-bell fa-shakealert-icon"></i>
-                            </a>
+                            <a class="nav-link d-flex text-warning" href="{{ url('raffles') }}"><strong>Raffles </strong><i class="fas fa-bell fa-shakealert-icon"></i></a>
                         @else
                             <a class="nav-link" href="{{ url('raffles') }}">
                                 Raffles
