@@ -51,6 +51,13 @@
                             <a class="dropdown-item" href="{{ url('world') }}">
                                 <i class="fas fa-moon"></i> Encyclopedia
                             </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="{{ url('faq') }}">
+                            <i class="fab fa-discord"></i> Discord Server
+                            </a>
+                            <a class="dropdown-item" href="{{ url('faq') }}">
+                            <i class="fas fa-coffee"></i> Ko-fi
+                            </a>
                         </div>
                     </li>
 
@@ -66,9 +73,9 @@
                       <div class="dropdown-divider"></div>
                       <ul class="list-unstyled">
                         <a class="dropdown-item" a href="{{ url('shops') }}"><i class="fas fa-coins"></i> Shops</a>
-                        <a class="dropdown-item" a href="{{ url('Archives') }}"><i class="fas fa-book"></i> Archives</a>
+                        <a class="dropdown-item" a href="{{ url('world/library') }}"><i class="fas fa-book"></i> Archives</a>
                         <a class="dropdown-item" a href="{{ url('gallery') }}"> <i class="fas fa-palette"></i> Gallery</a>
-                        <a class="dropdown-item" a href="{{ url('gallery') }}"> <i class="fas fa-palette"></i> Bank</a>
+                        <a class="dropdown-item" a href="{{ url('gallery') }}"> <i class="fas fa-piggy-bank"></i> Bank</a>
                       </ul>
                     </div>
                     <div class="col-sm-3">
@@ -98,6 +105,7 @@
                         <a class="dropdown-item" a href="{{ url('users') }}"><i class="fas fa-users"></i> Users</a>
                         <a class="dropdown-item" a href="{{ url('masterlist') }}"><i class="fas fa-star"></i> Cerni</a>
                         <a class="dropdown-item" a href="{{ url('sublist/NPC') }}"><i class="fas fa-star"></i> NPCs</a>
+                        <a class="dropdown-item" a href="{{ url('world/pets') }}"><i class="fas fa-cat"></i> Pets</a>
                       </ul>
                     </div>
                   </div>
@@ -161,7 +169,7 @@
                       <ul class="list-unstyled">
                         <a class="dropdown-item" a href="{{ url('characters') }}"><i class="fas fa-star"></i> Characters</a>
                         <a class="dropdown-item" a href="{{ url('characters/myos') }}"><i class="fas fa-heart"></i> MYO Slots</a>
-                        <a class="dropdown-item" a href="{{ url('pets') }}"> <i class="fas fa-cat"></i> Pets</a>
+                        <a class="dropdown-item" a href="{{ url('pets') }}"> <i class="fas fa-cat"></i> My Pets</a>
                         <a class="dropdown-item" a href="{{ url('characters/transfers/incoming') }}"><i class="fas fa-arrow-right"></i> Transfers</a>
                       </ul>
                     </div>

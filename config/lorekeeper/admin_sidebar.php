@@ -226,7 +226,11 @@ return [
                 'name' => 'Carousel',
                 'url'  => 'admin/data/carousel',
             ],
-        ],
+            [
+                'name' => 'Library',
+                'url' => 'admin/data/volumes'
+            ],
+        ]
     ],
     'Raffles'    => [
         'power' => 'manage_raffles',

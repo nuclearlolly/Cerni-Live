@@ -51,7 +51,7 @@ class HomeController extends Controller
             'about' => SitePage::where('key', 'about')->first(),
             'gallerySubmissions'  => $gallerySubmissions,
             'featured' => $character,
-            'newses'              => News::visible()->orderBy('updated_at', 'DESC')->take(2)->get(),
+            'newses'              => News::visible()->orderBy('updated_at', 'DESC')->take(3)->get(),
             'saleses'             => Sales::visible()->orderBy('id', 'DESC')->take(2)->get(),
         ]);
     }

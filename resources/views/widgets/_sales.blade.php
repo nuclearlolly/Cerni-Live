@@ -7,49 +7,42 @@
     <div class="card-body" style="padding-top:0px;">
         @if ($saleses->count())
             @foreach ($saleses as $sales)
-                <div class="row justify-content-center">
+                        <span class="text-center">
+                            <h5 class="">{!! $sales->displayName !!}</h5>
+                        </span>
+                <div class="row {{ !$loop->last ? '' : '' }} align-items-center">
                     @if ($sales->characters->count())
-                        <div class="card-body text-center">
+                        <div class="col-md-6 text-center" style="padding:0px; padding-left:8px;">
                             <a href="{{ $sales->url }}">
                                 <img src="{{ $sales->characters->random()->character->image->thumbnailUrl }}" alt="{!! $sales->characters->random()->character->fullName !!}" class="img-thumbnail" height="200" width="200"/>
                             </a>
+                            <span class="col-md-1 small text-center">
+                                Posted {!! $sales->post_at ? pretty_date($sales->post_at) : pretty_date($sales->created_at) !!}{!! $sales->created_at != $sales->updated_at ? ' :: Last edited ' . pretty_date($sales->updated_at) : '' !!}
+                            </span>
                         </div>
                     @endif
 
-                    <div class="row {{ $sales->characters->count() ? 'col-md-9' : 'col-12' }} d-flex flex-column justify-content-center">
-                        <span class="d-flex flex-column">
-                            <h5>{!! $sales->displayName !!}</h5>
-                        </span>
+                    <div class="{{ $sales->characters->count() ? 'col-md-6' : 'col-12' }}">
                         @if ($sales->characters->count())
-                            <div class="pl-3" style="padding-left: 0rem !important;">
-                                <span>Posted {!! $sales->post_at ? pretty_date($sales->post_at) : pretty_date($sales->created_at) !!}{!! $sales->created_at != $sales->updated_at ? ' :: Last edited ' . pretty_date($sales->updated_at) : '' !!}
-                                </span>
-                                <br>
+                            <div class="">
                                 <b>{!! $sales->characters->first()->price !!} ({{ $sales->characters->first()->displayType }})</b>
-                                @if ($sales->characters->first()->description)
-                                    <br>{!! $sales->characters->first()->description !!}
-                                @endif
                                 <br>
-                                <b>Artist:</b>
-                                @foreach ($sales->characters->first()->character->image->artists as $artist)
-                                    <br><span class="pl-2">{!! $artist->displayLink() !!}</span>
-                                @endforeach
-                                <br>
-                                <b>Designer:</b>
-                                @foreach ($sales->characters->first()->character->image->designers as $designer)
-                                    <br><span class="pl-2">{!! $designer->displayLink() !!}</span>
-                                @endforeach
-                                <br>
-                                <br>
-                                @if ($sales->characters->count() == 1)
-                                    <a href="{{ $sales->url }}" class="btn btn-secondary" style="border-radius: 2em;">View Character For {{ $sales->characters->first()->displayType }}  <i class="fas fa-arrow-right"></i></a>
-                                @else
-                                    <a href="{{ $sales->url }}" class="btn btn-secondary" style="border-radius: 2em;">View {!! $sales->characters->count() !!} Characters For {{ $sales->characters->first()->displayType }}  <i class="fas fa-arrow-right"></i></a>
-                                @endif
+                        <b>Artist:</b>
+                        @foreach ($sales->characters->first()->character->image->artists as $artist)
+                            <span class="">{!! $artist->displayLink() !!}</span>
+                        @endforeach
+                        <br>
                             </div>
                         @else
                             <p class="pl-3 mb-0">{!! substr(strip_tags(str_replace('<br />', '&nbsp;', $sales->parsed_text)), 0, 300) !!}... <a href="{!! $sales->url !!}">View sale <i class="fas fa-arrow-right"></i></a></p>
                         @endif
+                    </div>
+                     <div class="card-body text-center">
+                    @if ($sales->characters->count() == 1)
+                        <a href="{{ $sales->url }}" class="btn btn-secondary text-center">View Character For {{ $sales->characters->first()->displayType }} <i class="fas fa-arrow-right"></i></a>
+                    @else
+                        <a href="{{ $sales->url }}" class="btn btn-secondary text-center">View {!! $sales->characters->count() !!} Characters For {{ $sales->characters->first()->displayType }} <i class="fas fa-arrow-right"></i></a>
+                    @endif
                     </div>
                 </div>
             @endforeach

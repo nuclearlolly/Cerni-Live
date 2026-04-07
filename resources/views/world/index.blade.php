@@ -17,6 +17,8 @@
             </div>
             <ul class="list-group list-group-flush">
                 <li class="list-group-item"><a href="{{ url('info/Anatomy') }}">Kofi</a></li>
+                <li class="list-group-item"><a href="{{ url('info/Anatomy') }}">Official Customs</a></li>
+                <li class="list-group-item"><a href="{{ url('info/Anatomy') }}">Discord Server</a></li>
             </ul>
         </div>
     </div>
@@ -30,7 +32,7 @@
                 <li class="list-group-item"><a href="{{ url('info/Anatomy') }}">Anatomy</a></li>
                 <li class="list-group-item"><a href="{{ url('world/species/1/traits') }}">Traits</a></li>
                 <li class="list-group-item"><a href="{{ url('characters/transfers/incoming') }}">Explore</a></li>
-                <li class="list-group-item"><a href="{{ url('world/pets') }}">Pets</a></li>
+                <li class="list-group-item"><a href="{{ url('world/'.__('volumes.library')) }}">{{ ucfirst(__('volumes.library')) }}</a></li>
             </ul>
         </div>
     </div>
@@ -60,6 +62,7 @@
                 <li class="list-group-item"><a href="{{ url('users') }}">Users</a></li>
                 <li class="list-group-item"><a href="{{ url('masterlist') }}">Cernis</a></li>
                 <li class="list-group-item"><a href="{{ url('sublist/NPC') }}">NPCs</a></li>
+                <li class="list-group-item"><a href="{{ url('world/pets') }}">Pets</a></li>
             </ul>
         </div>
     </div>
