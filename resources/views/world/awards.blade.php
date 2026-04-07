@@ -57,13 +57,13 @@
             <div class="col-md-4 mb-4">
                 <div class="card h-100">
                     @if ($award->has_image)
-                        <div class="card-header text-center">
+                        <div class="card-header text-center" style="padding-bottom:0px;">
                             <a href="{{ $award->idUrl }}">
                                 <img src="{{ $award->imageUrl }}" class="img-fluid">
                             </a>
                         </div>
                     @endif
-                    <div class="card-body text-center">
+                    <div class="card-body text-center" style="padding-top:0px;">
                         <h5 class="mt-3">{!! $award->displayName !!}</h5>
                         <div>
                             @if ($award->is_character_owned)

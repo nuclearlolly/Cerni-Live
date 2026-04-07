@@ -67,4 +67,9 @@ return [
         'description' => 'Thumbnail used for characters and gallery submissions with a set content warning. PNG format, size of masterlist thumbnails.',
         'filename'    => 'content-warning.png',
     ],
+    'logo'          => [
+        'name'        => 'Logo',
+        'description' => 'Logo image that will display on top of the banner. Scales to fit the screen resolution.',
+        'filename'    => 'logo.png',
+    ],
 ];

@@ -116,6 +116,7 @@ main > .row {
     /*background-color: #eee;*/
     background-repeat: repeat;
     min-height: 200px;
+    text-align: center;
 }
 
 .navbar .navbar-brand, .navbar .nav-item {
@@ -195,6 +196,7 @@ main > .row {
 .site-mobile-header {
     display: none;
     padding: 10px 20px;
+    box-shadow: none !important;
 }
 
 @media (max-width: 767px) {
@@ -212,6 +214,11 @@ main > .row {
     .site-header-image {
         display: none;
     }
+
+    .site-header-image #logo {
+        display: none;
+    }
+
     .site-mobile-header {
         display: block;
         position: fixed;
@@ -224,6 +231,7 @@ main > .row {
         position: fixed;
         z-index: 5;
         width: 100%;
+        box-shadow: none;
     }
 
     main.container-fluid {
@@ -237,7 +245,9 @@ main > .row {
         position: absolute;
         padding-left: 0px;
         text-align: left;
-        background-color: #ddd;
+        background-color: rgba(255, 255, 255, 0.69);
+        backdrop-filter: saturate(200%) blur(5px);
+        border-radius: 1.5em;
         z-index: 3;
         right: 0px;
         bottom: 0px;
@@ -784,4 +794,11 @@ tr.accountbound {
 
 #ace-code-editor-wrapper .editor-btn:hover {
     background: buttonface;
+}
+/* Logo *************************************************************************************/
+
+#logo {
+    max-height: 200px;
+    margin: 0%;
+    max-width: 90%;
 }

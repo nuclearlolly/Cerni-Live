@@ -87,16 +87,17 @@
 <body>
     <div id="app">
         <div class="site-header-image" id="header" style="background-image: url('{{ asset('images/header.png') }}');position: relative;">
-<div style="position: absolute; bottom: 0; right: 0; margin-right: 2em; display: flex; align-items: center; gap: 1em; text-align: right;">
-    @if(Auth::check())
-        <div class="currency-styling bg-dark">
-        @foreach(Auth::user()->getCurrencies(true) as $currency) @break($currency->id > 3)
+            <div style="position: absolute; bottom: 0; right: 0; margin-right: 2em; display: flex; align-items: center; gap: 1em; text-align: right;">
+            @if(Auth::check())
+                <div class="currency-styling bg-dark">
+                @foreach(Auth::user()->getCurrencies(true) as $currency) @break($currency->id > 3)
                 {!! $currency->display($currency->quantity) !!}
-        @endforeach
+                @endforeach
+               </div>
+            @endif
+            </div>
+        <img id="logo" src="{{ asset('images/logo.png') }}">
         </div>
-    @endif
-</div>
-</div>
 
         @include('layouts._nav')
         @if (View::hasSection('sidebar'))
