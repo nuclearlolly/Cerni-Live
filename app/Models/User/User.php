@@ -501,7 +501,13 @@ class User extends Authenticatable implements MustVerifyEmail {
                 break;
             case 3:
                 return $bday->format('d M Y').$icon;
-                break;
+            break;
+            case 4:
+                if(Auth::check()) return $bday->format('M');
+            break;
+            case 5:
+                return $bday->format('M');
+            break;
         }
     }
 
