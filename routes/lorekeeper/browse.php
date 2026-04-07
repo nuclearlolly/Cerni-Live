@@ -75,6 +75,7 @@ Route::group(['prefix' => 'user', 'namespace' => 'Users'], function () {
     Route::get('{name}/ownership', 'UserController@getUserOwnershipLogs');
     Route::get('{name}/submissions', 'UserController@getUserSubmissions');
     Route::get('{name}/record-book', 'UserController@getUserRecordBook');
+    Route::get('{name}/collection-logs', 'UserController@getUserCollectionLogs');
 });
 
 /**************************************************************************************************
@@ -140,12 +141,13 @@ Route::group(['prefix' => 'world'], function () {
     Route::get('pets', 'WorldController@getPets');
     Route::get('pets/{id}', 'WorldController@getPet');
     Route::get('character-categories', 'WorldController@getCharacterCategories');
-
     Route::get(__('volumes.library'), 'WorldController@getLibrary');
     Route::get(__('volumes.library').'/'.__('volumes.volume').'/{id}', 'WorldController@getVolume');
     Route::get(__('volumes.library').'/'.__('volumes.book').'/{id}', 'WorldController@getBook');
     Route::get(__('volumes.library').'/'.__('volumes.volumes'), 'WorldController@getVolumes');
-
+    Route::get('collections', 'WorldController@getCollections');
+    Route::get('collections/{id}', 'WorldController@getCollection');
+    Route::get('collection-categories', 'WorldController@getCollectionCategories');
 });
 
 Route::group(['prefix' => 'prompts'], function () {

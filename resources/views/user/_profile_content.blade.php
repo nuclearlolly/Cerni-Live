@@ -51,7 +51,7 @@
     <div class="col-md-2">
         <div class="card profile-currencies profile-assets-card flex-fill" style="margin-bottom:15px;">
         <div class="card-header text-center">
-                <h5>Bank</h5>
+                <h5><i class="fas fa-piggy-bank"></i> Bank</h5>
             </div>
         <div class="card-body text-center">
             <div class="profile-assets-content">
@@ -66,7 +66,7 @@
     <div class="col mb-4 align-items-center">
         <div class="card profile-inventory profile-assets-card" style="margin-bottom:15px;">
                 <div class="card-header text-center" style="padding-bottom:0px;">
-                <h5>Awards</h5>
+                <h5><i class="fas fa-award"></i> Awards</h5>
                 </div>
             <div class="card-body text-center">
                 <div class="profile-assets-content">
@@ -93,7 +93,7 @@
     </div>
     <div class="card profile-inventory profile-assets-card">
                 <div class="card-header text-center" style="padding-bottom:0px;">
-                <h5>Inventory</h5>
+                <h5><i class="fas fa-box"></i> Inventory</h5>
             </div>
         <div class="card-body text-center">
             <div class="profile-assets-content">
@@ -122,42 +122,34 @@
     </div>
 </div>
 <div class="card-deck mb-3 profile-assets" style="clear:both;">
-    <div class="card profile-assets-card">
+    <div class="card profile-assets-card" style="margin-right: 4px;">
         <div class="card-header text-center">
-                <h5>Collections</h5>
+                <h5><i class="fas fa-book-open"></i> Collections</h5>
             </div>
         <div class="card-body text-center">
             <div class="profile-assets-content">
-            @if (count($pets))
-                <div class="row justify-content-center">
-                    @foreach ($pets as $pet)
-                        <div class="col-md-3 col-6 profile-inventory-item">
-                            <a href="{{ url($user->url . '/pets') }}" class="inventory-stack">
-                                @if ($pet->has_image)
-                                    <img class="img-fluid" src="{{ $pet->image($pet->pivot->id) }}" data-toggle="tooltip" title="{{ $pet->pivot->pet_name ? $pet->pivot->pet_name . ' (' . $pet->name . ')' : $pet->name }}"
-                                        alt="{{ $pet->pivot->pet_name ? $pet->pivot->pet_name . ' (' . $pet->name . ')' : $pet->name }}" />
+                @if(count($collections))
+                    <div class="row">
+                        @foreach($collections as $collection)
+                            <div class="col-md-3 col-6 profile-inventory-item">
+                                @if($collection->imageUrl)
+                                    <img class="img-fluid" src="{{ $collection->imageUrl }}" data-toggle="tooltip" title="{{ $collection->name }}" alt="{{ $collection->name }}"/>
                                 @else
-                                    <p>
-                                        @if (!$pet->is_visible)
-                                            <i class="fas fa-eye-slash mr-1"></i>
-                                        @endif
-                                        {{ $pet->name }}
-                                    </p>
+                                    <p>{{ $collection->name }}</p>
                                 @endif
-                            </a>
-                        </div>
-                    @endforeach
-                </div>
-            @else
-                <div>No pets owned.</div>
-            @endif
+                            </div>
+                        @endforeach
+                    </div>
+                @else
+                    <div>No collections completed.</div>
+                @endif
             </div>
-            <div class="text-right"><a href="{{ $user->url . '/bank' }}">View all...</a></div>
+            <div class="text-right"><a href="{{ $user->url . '/collection-logs' }}">View all...</a></div>
         </div>
     </div>
-    <div class="card profile-inventory profile-assets-card">
+    <div class="card profile-inventory profile-assets-card" style="margin-leftt: 4px;">
                 <div class="card-header text-center">
-                <h5>Pets</h5>
+                <h5><i class="fas fa-cat"></i> Pets</h5>
             </div>
         <div class="card-body text-center">
             <div class="profile-assets-content">
@@ -192,7 +184,7 @@
 
 <div class="card" style="margin-bottom:15px;">
 <div class="card-header text-center">
-    <h2><a href="{{ $user->url . '/characters' }}">Characters</a>
+    <h2><a href="{{ $user->url . '/characters' }}"><i class="fas fa-star"></i> Characters</a>
         @if (isset($sublists) && $sublists->count() > 0)
         @foreach ($sublists as $sublist)
         / <a href="{{ $user->url . '/sublist/' . $sublist->key }}">{{ $sublist->name }}</a>

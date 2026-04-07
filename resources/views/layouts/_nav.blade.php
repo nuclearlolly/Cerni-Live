@@ -74,8 +74,8 @@
                       <ul class="list-unstyled">
                         <a class="dropdown-item" a href="{{ url('shops') }}"><i class="fas fa-coins"></i> Shops</a>
                         <a class="dropdown-item" a href="{{ url('world/library') }}"><i class="fas fa-book"></i> Archives</a>
-                        <a class="dropdown-item" a href="{{ url('gallery') }}"> <i class="fas fa-palette"></i> Gallery</a>
-                        <a class="dropdown-item" a href="{{ url('gallery') }}"> <i class="fas fa-tree"></i> Explore</a>
+                        <a class="dropdown-item" a href="{{ url('gallery') }}"><i class="fas fa-palette"></i> Gallery</a>
+                        <a class="dropdown-item" a href="{{ url('gallery') }}"><i class="fas fa-tree"></i> Explore</a>
                       </ul>
                     </div>
                     <div class="col-sm-3">
@@ -85,7 +85,7 @@
                         <a class="dropdown-item" a href="{{ url('info/Anatomy') }}"><i class="fas fa-paw"></i> Anatomy</a>
                         <a class="dropdown-item" a href="{{ url('world/species/1/traits') }}"><i class="fas fa-scroll"></i> Traits</a>
                         <a class="dropdown-item" a href="{{ url('info/Map') }}"><i class="fas fa-map"></i> World</a>
-                        <a class="dropdown-item" a href="{{ url('gallery') }}"> <i class="fas fa-palette"></i> Breeding</a>
+                        <a class="dropdown-item" a href="{{ url('characters/pairings') }}"> <i class="fas fa-palette"></i> Breeding</a>
                       </ul>
                     </div>
                     <div class="col-sm-3">
@@ -95,7 +95,7 @@
                         <a class="dropdown-item" a href="{{ url('prompts') }}"><i class="fas fa-pen"></i> Prompts</a>
                         <a class="dropdown-item" a href="{{ url(__('dailies.dailies')) }}"><i class="fas fa-clipboard-list"></i> Dailies</a>
                         <a class="dropdown-item" a href="{{ url('world/awards') }}"><i class="fas fa-award"></i> Awards</a>
-                        <a class="dropdown-item" a href="{{ url('gallery') }}"> <i class="fas fa-palette"></i> Collections</a>
+                        <a class="dropdown-item" a href="{{ url('collection') }}"><i class="fas fa-book-open"></i> Collections</a>
                       </ul>
                     </div>
                     <div class="col-sm-3">
@@ -180,7 +180,7 @@
                         <a class="dropdown-item" a href="{{ url('account/bookmarks') }}"><i class="fas fa-bookmark"></i> Bookmarks</a>
                         <a class="dropdown-item" a href="{{ Auth::user()->url . '/character-designs' }}"><i class="fas fa-palette"></i> Designs</a>
                         <a class="dropdown-item" a href="{{ url('inventory') }}"><i class="fas fa-box"></i> Inventory</a>
-                        <a class="dropdown-item" a href="{{ url('bank') }}"><i class="fas fa-wallet"></i> Bank</a>
+                        <a class="dropdown-item" a href="{{ url('bank') }}"><i class="fas fa-piggy-bank"></i> Bank</a>
                       </ul>
                     </div>
                     <div class="col-sm-3">

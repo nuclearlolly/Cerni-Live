@@ -34,7 +34,7 @@
 @include('widgets._recent_gallery_submissions', ['gallerySubmissions' => $gallerySubmissions])
 <div class="card text-center">
     <div class="card-header" style="padding-bottom:0px;">
-        <h5>Recent Characters Submitted</h5>
+        <h4><i class="fas fa-star"></i> Recent Characters Submitted</h4>
     </div>
     <div class="card-body">
         <div class="row">

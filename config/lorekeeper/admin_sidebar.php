@@ -230,6 +230,10 @@ return [
                 'name' => 'Library',
                 'url' => 'admin/data/volumes'
             ],
+            [
+                'name' => 'Collections',
+                'url' => 'admin/data/collections'
+            ],
         ]
     ],
     'Raffles'    => [
