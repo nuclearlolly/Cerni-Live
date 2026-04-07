@@ -234,6 +234,10 @@ return [
                 'name' => 'Collections',
                 'url' => 'admin/data/collections'
             ],
+            [
+                'name' => 'Codes',
+                'url' => 'admin/prizecodes'
+            ],
         ]
     ],
     'Raffles'    => [

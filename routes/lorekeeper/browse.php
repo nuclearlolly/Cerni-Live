@@ -76,6 +76,7 @@ Route::group(['prefix' => 'user', 'namespace' => 'Users'], function () {
     Route::get('{name}/submissions', 'UserController@getUserSubmissions');
     Route::get('{name}/record-book', 'UserController@getUserRecordBook');
     Route::get('{name}/collection-logs', 'UserController@getUserCollectionLogs');
+    Route::get('{name}/redeem-logs', 'UserController@getUserRedeemLogs');
 });
 
 /**************************************************************************************************

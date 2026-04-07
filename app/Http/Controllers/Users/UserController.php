@@ -30,6 +30,7 @@ use Route;
 use App\Models\Character\CharacterCategory;
 use App\Models\Character\CharacterFolder;
 use App\Models\Collection\CollectionCategory;
+use App\Models\User\UserPrizeLog;
 
 class UserController extends Controller
 {
@@ -692,4 +693,19 @@ class UserController extends Controller
         ]);
     }
 
+    /**
+     * Shows a user's redeem logs.
+     *
+     * @param  string  $name
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function getUserRedeemLogs($name)
+    {
+        $user = $this->user;
+        return view('home._redeem_logs', [
+            'user' => $this->user,
+            'logs' => $this->user->getRedeemLogs(0),
+            'sublists' => Sublist::orderBy('sort', 'DESC')->get()
+        ]);
+    }
 }
