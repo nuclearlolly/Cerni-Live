@@ -63,9 +63,13 @@ return [
         'links' => [
             [
                 'name' => 'Pages',
-                'url'  => 'admin/pages',
+                'url' => 'admin/pages'
             ],
-        ],
+            [
+                'name' => 'Templates',
+                'url' => 'admin/templates'
+            ]
+        ]
     ],
     'User_Ads' => [
         'power' => 'manage_user_ads',

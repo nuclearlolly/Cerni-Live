@@ -55,6 +55,10 @@
     <!-- Scripts for wheel of fortune dailies -->
     <script src="{{ asset('js/winwheel.min.js') }}"></script>
     <script src="{{ asset('js/tweenmax.min.js') }}"></script>
+    {{-- Code Editor Plugin --}}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.13.1/ace.js"></script>
+    {{-- Typed JS for dialogue --}}
+    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
 
     <!-- Fonts -->
     <link rel="dns-prefetch" href="//fonts.gstatic.com">
