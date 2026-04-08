@@ -12,6 +12,7 @@
             <a href="{{ url('reports/new?url=') . $user->url }}">
                 <i class="fas fa-exclamation-triangle fa-xs" data-toggle="tooltip" title="Click here to report this user." style="opacity: 50%; font-size:0.5em;"></i>
             </a>
+            {!! $user->isOnline() !!}
             @if (Auth::check() && Auth::user()->id != $user->id)
                 {!! Form::open(['route' => ['user.watch', $user->id], 'class' => 'd-inline']) !!}
                 <button type="submit" class="btn {{ Auth::user()->isWatching($user->id) ? 'btn-outline-danger' : 'btn-primary' }} float-md-right" style="margin-left:50px; margin-right:50px; margin-top:3px;">
