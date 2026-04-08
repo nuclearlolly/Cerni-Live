@@ -277,6 +277,10 @@ return [
                 'name' => 'Log Viewer',
                 'url'  => 'admin/logs',
             ],
+            [
+                'name' => 'Ajax Search Settings',
+                'url'  => 'admin/ajax-search',
+            ],
         ],
     ],
 ];

@@ -114,6 +114,10 @@ class AddSiteSettings extends Command {
         $this->addSiteSetting('allow_users_to_delete_profile_comments', 0, '0: Users cannot delete profile comments, 1: Users can delete profile comments.');
 
         $this->addSiteSetting('carousel_speed', 10000, 'Speed of the carousel in milliseconds.');
+        
+        $this->addSiteSetting('ajax_search_core_tables', '', 'Auto-generated', false);
+
+        $this->addSiteSetting('ajax_search_custom_tables', '', 'Auto-generated', false);
 
         $this->line("\nSite settings up to date!");
     }
@@ -127,14 +131,16 @@ class AddSiteSettings extends Command {
      * @param string $key
      * @param int    $value
      * @param string $description
+     * @param mixed  $show_in_settings
      */
-    private function addSiteSetting($key, $value, $description) {
+    private function addSiteSetting($key, $value, $description, $show_in_settings = true) {
         if (!DB::table('site_settings')->where('key', $key)->exists()) {
             DB::table('site_settings')->insert([
                 [
-                    'key'         => $key,
-                    'value'       => $value,
-                    'description' => $description,
+                    'key'               => $key,
+                    'value'             => $value,
+                    'description'       => $description,
+                    'show_in_settings'  => $show_in_settings,
                 ],
             ]);
             $this->info('Added:   '.$key.' / Default: '.$value);

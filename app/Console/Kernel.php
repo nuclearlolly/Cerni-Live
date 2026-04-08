@@ -40,9 +40,11 @@ class Kernel extends ConsoleKernel {
         $schedule->command('update-timed-stock')
             ->everyMinute();
         $schedule->command('change-feature')
-                ->monthly();
+            ->monthly();
         $schedule->command('distribute-birthday-rewards')
-                ->monthly();
+            ->monthly();
+        $schedule->command('index-search-pages')
+            ->daily();
     }
 
     /**
