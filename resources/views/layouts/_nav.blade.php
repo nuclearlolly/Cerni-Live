@@ -44,21 +44,24 @@
                             </a>
                             <div class="dropdown-divider"></div>
                             <a class="dropdown-item" href="{{ url('faq') }}">
-                            <i class="fas fa-star"></i> Newbie Guides
+                                <i class="fas fa-star"></i> Newbie Guides
+                            </a>
+                            <a class="dropdown-item" href="{{ url('faq') }}">
+                                <i class="fas fa-question"></i> FAQ
                             </a>
                             <a class="dropdown-item" href="{{ url('world') }}">
                                 <i class="fas fa-moon"></i> Encyclopedia
                             </a>
                             <div class="dropdown-divider"></div>
                             <a class="dropdown-item" href="{{ url('faq') }}">
-                            <i class="fab fa-discord"></i> Discord Server
+                               <i class="fab fa-discord"></i> Discord Server
                             </a>
                             <a class="dropdown-item" href="{{ url('faq') }}">
-                            <i class="fas fa-coffee"></i> Ko-fi
+                               <i class="fas fa-coffee"></i> Ko-fi
                             </a>
-                        <a class="dropdown-item" href="{{ url('user_ads') }}">
-                            User Ads
-                        </a>
+                            <a class="dropdown-item" href="{{ url('user_ads') }}">
+                               <i class="fas fa-home"></i> Toyhouse
+                            </a>
                         </div>
                     </li>
 

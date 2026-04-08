@@ -26,6 +26,7 @@
     </div>
     <div class="card-body" style="padding-top:0px;">
 @include('layouts._user_ads')
+<div class="col-12"><a class="float-right" href="{{ url('user_ads') }}">View all Recent User Ads...</a></div>
     </div>
 </div>
 <div class="row">
