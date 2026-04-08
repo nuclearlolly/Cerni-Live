@@ -41,7 +41,7 @@
                             <div class="p-2">
                                 <div class="d-flex flex-row">
                                     <div class="col-sm-6">
-                                        <h6 class="font-weight-bold text-uppercase text-center">Guides</h6>
+                                        <h6 class="font-weight-bold text-uppercase text-center">ARPG Guides</h6>
                                         <div class="dropdown-divider"></div>
                                         <ul class="list-unstyled">
                                         <a class="dropdown-item" href="{{ url('info/Rules') }}"><i class="fas fa-list"></i> Rules</a>
