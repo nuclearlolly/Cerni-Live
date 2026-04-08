@@ -20,6 +20,14 @@
         <h5 class="card-title"><a href="{{ url(__('dailies.dailies')) }}">My Bank</a></h5>
     </div>
 </div>
+<div class="card text-center" style="margin-bottom: 15px;">
+    <div class="card-header" style="padding-bottom:0px;">
+        <h5><i class="fas fa-users"></i> User Ads</h5>
+    </div>
+    <div class="card-body" style="padding-top:0px;">
+@include('layouts._user_ads')
+    </div>
+</div>
 <div class="row">
     <div class="col-md-8 mb-2">
         @include('widgets._carousel')

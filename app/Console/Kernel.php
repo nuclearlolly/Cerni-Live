@@ -45,6 +45,8 @@ class Kernel extends ConsoleKernel {
             ->monthly();
         $schedule->command('index-search-pages')
             ->daily();
+        $schedule->command('clear-week-old-user-ads')
+            ->daily();
     }
 
     /**

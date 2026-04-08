@@ -463,6 +463,15 @@ Route::group(['prefix' => 'news', 'middleware' => 'power:manage_news'], function
     Route::post('regen/{id}', 'NewsController@postRegenNews');
 });
 
+// USER ADS
+Route::group(['prefix' => 'user_ads', 'middleware' => 'power:manage_user_ads'], function () {
+    Route::get('/', 'UserAdsController@getIndex');
+    Route::get('edit/{id}', 'UserAdsController@getEditUserAds');
+    Route::get('delete/{id}', 'UserAdsController@getDeleteUserAds');
+    Route::post('edit/{id?}', 'UserAdsController@postCreateEditUserAds');
+    Route::post('delete/{id}', 'UserAdsController@postDeleteUserAds');
+});
+
 // SALES
 Route::group(['prefix' => 'sales', 'middleware' => 'power:manage_sales'], function () {
     Route::get('/', 'SalesController@getIndex');

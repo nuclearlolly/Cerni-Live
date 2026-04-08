@@ -56,6 +56,9 @@
                             <a class="dropdown-item" href="{{ url('faq') }}">
                             <i class="fas fa-coffee"></i> Ko-fi
                             </a>
+                        <a class="dropdown-item" href="{{ url('user_ads') }}">
+                            User Ads
+                        </a>
                         </div>
                     </li>
 
