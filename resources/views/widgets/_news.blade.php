@@ -4,7 +4,7 @@
     </div>
 
     <div class="card-body" style="padding-top:0px;">
-            <div class="row">
+            <div class="row justify-content-center">
                 @if ($newses->count())
             @foreach ($newses as $news)
                 <div class="col-md-4 col-6 text-center">
