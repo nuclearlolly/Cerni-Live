@@ -9,7 +9,6 @@
 
     <h1>Settings</h1>
 
-
     <div class="card p-3 mb-2">
         <h3>Avatar</h3>
         @if (Auth::user()->isStaff)
@@ -32,6 +31,21 @@
         <div class="custom-file mb-1">
             {!! Form::label('avatar', 'Update Profile Image', ['class' => 'custom-file-label']) !!}
             {!! Form::file('avatar', ['class' => 'custom-file-input', 'id' => 'avatar']) !!}
+        </div>
+        <div class="text-right">
+            {!! Form::submit('Edit', ['class' => 'btn btn-primary']) !!}
+        </div>
+        {!! Form::close() !!}
+    </div>
+
+    <div class="card p-3 mb-2">
+        <h3>Profile Header Image</h3>
+        {!! Form::open(['url' => 'account/profile_img', 'files' => true]) !!}
+        <div class="form-group row">
+            {!! Form::label('profile_img', 'Update', ['class' => 'col-md-2 col-form-label']) !!}
+            <div class="col-md-10">
+                {!! Form::file('profile_img', ['class' => 'form-control']) !!}
+            </div>
         </div>
         <div class="text-right">
             {!! Form::submit('Edit', ['class' => 'btn btn-primary']) !!}
@@ -272,3 +286,4 @@
         }
     </script>
 @endsection
+
