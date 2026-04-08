@@ -20,7 +20,6 @@
         <h5 class="card-title"><a href="{{ url(__('dailies.dailies')) }}">My Bank</a></h5>
     </div>
 </div>
-
 <div class="row">
     <div class="col-md-8 mb-2">
         @include('widgets._carousel')
@@ -55,3 +54,4 @@
     </div>
 </div>
 </div>
+@include('widgets._recent_watching_submissions', ['gallerySubmissions' => $watchedSubmissions])

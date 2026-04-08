@@ -19,6 +19,7 @@
         <div class="sidebar-item"><a href="{{ url('trades/open') }}" class="{{ set_active('trades/open*') }}">Trades</a></div>
         <div class="sidebar-item"><a href="{{ url('liked-comments') }}" class="{{ set_active('liked-comments*') }}">Liked Comments</a></div>
         <div class="sidebar-item"><a href="{{ url('collection') }}" class="{{ set_active('collection*') }}">Collections</a></div>
+        <div class="sidebar-item"><a href="{{ url('account/watching') }}"><i class="fas fa-follow"></i> Watching</a></div>
     </li>
     <li class="sidebar-section">
         <div class="sidebar-section-header">Reports</div>

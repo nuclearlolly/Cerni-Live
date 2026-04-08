@@ -47,12 +47,22 @@ class HomeController extends Controller
         }
         else $character = null;
         
+        $user = Auth::check() ? Auth::user() : null;
+        $watchedSubmissions = [];
+
+        if ($user) {
+            $followingIds = $user->follows()->pluck('following_user_id');
+
+            $watchedSubmissions = GallerySubmission::whereIn('user_id', $followingIds)->with(['gallery', 'user'])->visible($user)->latest()->take(4)->get();
+        }
+
         return view('welcome', [
             'about' => SitePage::where('key', 'about')->first(),
             'gallerySubmissions'  => $gallerySubmissions,
             'featured' => $character,
             'newses'              => News::visible()->orderBy('updated_at', 'DESC')->take(3)->get(),
             'saleses'             => Sales::visible()->orderBy('id', 'DESC')->take(2)->get(),
+            'watchedSubmissions'  => $watchedSubmissions,
         ]);
     }
 
