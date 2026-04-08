@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Facades\Settings;
+use DB;
+use App\Models\Rank\RankPower;
 use App\Models\Character\Character;
 use App\Models\Character\CharacterCategory;
 use App\Models\Character\CharacterImage;
@@ -109,6 +111,23 @@ class BrowseController extends Controller {
             'privacy' => $privacy,
             'key'     => $key,
             'users'   => $canView ? User::where('is_deactivated', 1)->with('primaryAlias', 'settings')->orderBy('users.name')->paginate(30)->appends($request->query()) : null,
+        ]);
+    }
+
+    /**
+     * Shows the team index page.
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function getTeamIndex()
+    {
+        $staffRanks = RankPower::distinct()->get(['rank_id']);
+        $staffRanks->push(User::where("id",Settings::get('admin_user'))->first()->rank_id);
+        $staff = User::join('ranks','users.rank_id',"=",'ranks.id')->select('users.*')->whereIn('rank_id', $staffRanks)->orderBy('sort', 'DESC')->get()->groupBy('rank_id');
+        $ranks = Rank::orderBy('id')->get()->keyBy('id');
+        return view('browse.team_index', [
+            'staff' => $staff,
+            'ranks' => $ranks
         ]);
     }
 
