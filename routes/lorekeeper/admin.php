@@ -416,6 +416,7 @@ Route::group(['prefix' => 'data', 'namespace' => 'Data', 'middleware' => 'power:
     Route::post('volumes/bookshelves/delete/{id}', 'VolumeController@postDeleteBookshelf');
     Route::post('volumes/bookshelves/books/{id}', 'VolumeController@postSortBooks');
     Route::post('volumes/bookshelves/sort', 'VolumeController@postSortBookshelves');
+    
     // COLLECTIONS
     Route::get('collections', 'CollectionController@getCollectionIndex');
     Route::get('collections/create', 'CollectionController@getCreateCollection');
@@ -425,7 +426,7 @@ Route::group(['prefix' => 'data', 'namespace' => 'Data', 'middleware' => 'power:
     Route::post('collections/edit/{id?}', 'CollectionController@postCreateEditCollection');
     Route::post('collections/delete/{id}', 'CollectionController@postDeleteCollection');
 
-    // categories
+    // COLLECTION CATEGORIES
     Route::get('collections/collection-categories', 'CollectionController@getCollectionCategoryIndex');
     Route::get('collections/collection-categories/create', 'CollectionController@getCreateCollectionCategory');
     Route::get('collections/collection-categories/edit/{id}', 'CollectionController@getEditCollectionCategory');
@@ -434,6 +435,16 @@ Route::group(['prefix' => 'data', 'namespace' => 'Data', 'middleware' => 'power:
     Route::post('collections/collection-categories/edit/{id?}', 'CollectionController@postCreateEditCollectionCategory');
     Route::post('collections/collection-categories/delete/{id}', 'CollectionController@postDeleteCollectionCategory');
     Route::post('collections/collection-categories/sort', 'CollectionController@postSortCollectionCategory');
+    
+    // DAILIES
+    Route::get('dailies', 'DailyController@getIndex');
+    Route::get('dailies/create', 'DailyController@getCreateDaily');
+    Route::get('dailies/edit/{id}', 'DailyController@getEditDaily');
+    Route::get('dailies/delete/{id}', 'DailyController@getDeleteDaily');
+    Route::post('dailies/create', 'DailyController@postCreateEditDaily');
+    Route::post('dailies/edit/{id?}', 'DailyController@postCreateEditDaily');
+    Route::post('dailies/delete/{id}', 'DailyController@postDeleteDaily');
+    Route::post('dailies/sort', 'DailyController@postSortDaily'); 
 });
 
 // PAGES
