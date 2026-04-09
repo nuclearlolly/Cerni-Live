@@ -63,11 +63,6 @@
         <div class="col-md-4 form-group">
             {!! Form::checkbox('can_comment', 1, $page->id ? $page->can_comment : 0, ['class' => 'form-check-input', 'data-toggle' => 'toggle']) !!}
             {!! Form::label('can_comment', 'Commentable', ['class' => 'form-check-label ml-3']) !!} {!! add_help('If this is turned on, users will be able to comment on the page.') !!}
-            @if (!Settings::get('comment_dislikes_enabled'))
-                <div class="form-group">
-                    {!! Form::checkbox('can_comment', 1, $page->id ? $page->can_comment : 0, ['class' => 'form-check-input', 'data-toggle' => 'toggle']) !!}
-                    {!! Form::label('can_comment', 'Commentable', ['class' => 'form-check-label ml-3']) !!} {!! add_help('If this is turned on, users will be able to comment on the page.') !!}
-                </div>
                 @if (!Settings::get('comment_dislikes_enabled'))
                     <div class="form-group">
                         {!! Form::checkbox('allow_dislikes', 1, $page->id ? $page->allow_dislikes : 0, ['class' => 'form-check-input', 'data-toggle' => 'toggle']) !!}
@@ -75,7 +70,6 @@
                     </div>
                 @endif
             </div>
-        @endif
     </div>
 
     <div class="text-right">
