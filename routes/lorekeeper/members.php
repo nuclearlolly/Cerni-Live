@@ -44,6 +44,7 @@ Route::group(['prefix' => 'account', 'namespace' => 'Users'], function () {
     Route::post('comments', 'AccountController@postProfileComments');
     Route::post('guide', 'AccountController@postGuide');
     Route::post('guideHome', 'AccountController@guideVisibilityHome');
+    Route::post('character-comments', 'AccountController@postCharacterComments');
 
     Route::get('two-factor/confirm', 'AccountController@getConfirmTwoFactor');
     Route::post('two-factor/enable', 'AccountController@postEnableTwoFactor');

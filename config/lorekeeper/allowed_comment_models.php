@@ -10,4 +10,6 @@ return [
     'App\Models\SitePage',
     'App\Models\Gallery\GallerySubmission',
     'App\Models\Trade\TradeListing',
+    'App\Models\Character\Character',
+
 ];

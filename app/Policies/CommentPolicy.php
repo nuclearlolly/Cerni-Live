@@ -3,6 +3,7 @@
 namespace App\Policies;
 
 use App\Facades\Settings;
+use App\Models\Character\Character;
 use App\Models\Comment\Comment;
 use Illuminate\Support\Facades\Auth;
 
@@ -26,6 +27,11 @@ class CommentPolicy {
             return true;
         } elseif ($comment->commentable_type == 'App\Models\User\UserProfile' && $comment->commentable_id == $user->id && Settings::get('allow_users_to_delete_profile_comments')) {
             return true;
+        } elseif ($comment->commentable_type == 'App\Models\Character\Character') {
+            // This section allows character owners to delete comments.
+            $character = Character::find($comment->commentable_id);
+
+            return $character->user_id == $user->id;
         } else {
             return false;
         }
