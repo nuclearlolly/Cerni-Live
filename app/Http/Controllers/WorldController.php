@@ -28,6 +28,7 @@ use Illuminate\Http\Request;
 use Auth;
 use App\Models\Collection\Collection;
 use App\Models\Collection\CollectionCategory;
+use App\Models\Map\Map;
 
 class WorldController extends Controller
 {
@@ -1065,4 +1066,25 @@ class WorldController extends Controller
         ]);
     }
 
+    /**
+     * shows all maps
+     */
+    public function getMaps()
+    {
+        return view('world.maps', [
+            'maps' => Map::active()->orderBy('name', 'DESC')->get(),
+        ]);
+    }
+
+    /**
+     * Gets a map by its name
+     */
+    public function getMap($name)
+    {
+        $map = Map::active()->where('name', $name)->first();
+        if(!$map) abort(404);
+        return view('world.map', [
+            'map' => $map,
+        ]);
+    }
 }

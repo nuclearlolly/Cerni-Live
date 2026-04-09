@@ -68,6 +68,10 @@ return [
             [
                 'name' => 'Templates',
                 'url' => 'admin/templates'
+            ],
+            [
+                'name' => 'Maps',
+                'url' => 'admin/maps'
             ]
         ]
     ],
