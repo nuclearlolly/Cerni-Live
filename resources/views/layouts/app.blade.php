@@ -51,6 +51,8 @@
     <script defer src="{{ asset('js/jquery-ui-timepicker-addon.js') }}"></script>
     <script defer src="{{ asset('js/croppie.min.js') }}"></script>
     <script src="{{ asset('js/jquery.ui.touch-punch.min.js') }}"></script>
+    <script src="{{ asset('js/lightbox.min.js') }}"></script>
+    <script src="{{ asset('js/selectize.min.js') }}"></script>
 
     <!-- Scripts for wheel of fortune dailies -->
     <script src="{{ asset('js/winwheel.min.js') }}"></script>

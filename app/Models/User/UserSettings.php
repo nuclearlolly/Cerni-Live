@@ -2,6 +2,7 @@
 
 namespace App\Models\User;
 
+use App\Models\EventTeam;
 use App\Models\Model;
 
 class UserSettings extends Model {
@@ -12,7 +13,7 @@ class UserSettings extends Model {
      */
     protected $fillable = [
         'is_fto', 'submission_count', 'banned_at', 'ban_reason', 'birthday_setting',
-        'deactivate_reason', 'deactivated_at', 'content_warning_visibility', 'allow_profile_comments',
+        'deactivate_reason', 'deactivated_at', 'content_warning_visibility', 'allow_profile_comments', 'team_id',
     ];
 
     /**
@@ -50,5 +51,13 @@ class UserSettings extends Model {
      */
     public function user() {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * Get the team this set of settings belongs to.
+     */
+    public function team()
+    {
+        return $this->belongsTo(EventTeam::class, 'team_id');
     }
 }

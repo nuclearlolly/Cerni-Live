@@ -55,6 +55,16 @@
                 {!! $user->profile->parsed_text !!}
         </div>
 @endif
+    @if(Settings::get('event_teams') && $user->settings->team)
+        <div class="text-center">
+            <a href="{{ url('event-tracking') }}">
+                @if($user->settings->team->has_image)
+                    <img src="{{ $user->settings->team->imageUrl }}" class="mw-100"/>
+                @endif
+                <h5>{{ $user->settings->team->name }}</h5>
+            </a>
+        </div>
+    @endif
 </div>
 <div class="row" style="margin-bottom:-7px;">
     <div class="col-md-2">
