@@ -58,6 +58,7 @@ class HomeController extends Controller
 
         return view('welcome', [
             'about' => SitePage::where('key', 'about')->first(),
+            'guide'               => SitePage::where('key', 'guide')->first(),
             'gallerySubmissions'  => $gallerySubmissions,
             'featured' => $character,
             'newses'              => News::visible()->orderBy('updated_at', 'DESC')->take(3)->get(),

@@ -123,6 +123,26 @@
     </div>
 
     <div class="card p-3 mb-2">
+        <h3>Dashboard Guide Visibility</h3>
+        {!! Form::open(['url' => 'account/guide']) !!}
+        <div class="form-group row">
+            <label class="col-md-2 col-form-label">Setting</label>
+            <div class="col-md-10">
+                    {!! Form::select(
+                    'is_guide_active',
+                    ['0' => '0: The guide is disabled and not visible on the dashboard page.', '1' => '1: The guide is visible on the dashboard page.'],
+                    Auth::user()->settings->is_guide_active,
+                    ['class' => 'form-control'],
+                ) !!}
+            </div>
+        </div>
+        <div class="text-right">
+            {!! Form::submit('Edit', ['class' => 'btn btn-primary']) !!}
+        </div>
+        {!! Form::close() !!}
+    </div>
+
+    <div class="card p-3 mb-2">
         <h3>Allow Profile Comments</h3>
         {!! Form::open(['url' => 'account/comments']) !!}
         <p>If turned off, all comments on your profile will be hidden.</p>
