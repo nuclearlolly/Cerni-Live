@@ -78,6 +78,11 @@ class SpeciesService extends Service {
 
             $data = $this->populateData($data, $species);
 
+            $oldImageFileName = null;
+            if ($species->has_image) {
+                $oldImageFileName = $species->speciesImageFileName;
+            }
+
             $image = null;
             if (isset($data['image']) && $data['image']) {
                 $data['has_image'] = 1;
@@ -89,8 +94,8 @@ class SpeciesService extends Service {
             $species->update($data);
             $blacklist = CharacterLineageBlacklist::searchAndSet($data['lineage-blacklist'], 'species', $species->id);
 
-            if ($species) {
-                $this->handleImage($image, $species->speciesImagePath, $species->speciesImageFileName);
+            if ($image) {
+                $this->handleImage($image, $species->speciesImagePath, $species->speciesImageFileName, $oldImageFileName);
             }
 
             return $this->commitReturn($species);
@@ -117,9 +122,7 @@ class SpeciesService extends Service {
                 throw new \Exception('A character image with this species exists. Please change its species first.');
             }
 
-            if ($species->has_image) {
-                $this->deleteImage($species->speciesImagePath, $species->speciesImageFileName);
-            }
+            $this->deleteImage($species->speciesImagePath, $species->speciesImageFileName);
             $species->delete();
 
             CharacterLineageBlacklist::searchAndSet(0, 'species', $species->id);
@@ -213,6 +216,11 @@ class SpeciesService extends Service {
         try {
             $data = $this->populateSubtypeData($data, $subtype);
 
+            $oldImageFileName = null;
+            if ($subtype->has_image) {
+                $oldImageFileName = $subtype->subtypeImageFileName;
+            }
+
             $image = null;
             if (isset($data['image']) && $data['image']) {
                 $data['has_image'] = 1;
@@ -223,8 +231,8 @@ class SpeciesService extends Service {
 
             $subtype->update($data);
 
-            if ($subtype) {
-                $this->handleImage($image, $subtype->subtypeImagePath, $subtype->subtypeImageFileName);
+            if ($image) {
+                $this->handleImage($image, $subtype->subtypeImagePath, $subtype->subtypeImageFileName, $oldImageFileName);
             }
 
             $blacklist = CharacterLineageBlacklist::searchAndSet($data['lineage-blacklist'], 'subtype', $subtype->id);
@@ -253,9 +261,7 @@ class SpeciesService extends Service {
                 throw new \Exception('A character image with this subtype exists. Please change or remove its subtype first.');
             }
 
-            if ($subtype->has_image) {
-                $this->deleteImage($subtype->subtypeImagePath, $subtype->subtypeImageFileName);
-            }
+            $this->deleteImage($subtype->subtypeImagePath, $subtype->subtypeImageFileName);
             $subtype->delete();
 
             CharacterLineageBlacklist::searchAndSet(0, 'subtype', $subtype->id);
