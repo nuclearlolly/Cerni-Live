@@ -26,14 +26,14 @@
                     {!! $volume->volumeDesc(Auth::user() ?? null, $isAdmin ?? false) !!}
                 </div>
             </div>
-            <div class="col text-center">
+            <div class="col text-center img-fluid btn">
                 @if ($volume->prevNextVolume('previous'))
-                    <a href="{{ $volume->prevNextVolume('previous')->idUrl }}"><img src="{{ $volume->book->nextImageUrl }}" alt="previous page" /></a>
+                    <a href="{{ $volume->prevNextVolume('previous')->idUrl }}"><img src="{{ $volume->book->nextImageUrl }}" alt="previous page" style="width: 100px;"/></a>
                 @endif
             </div>
-            <div class="col text-center">
+            <div class="col text-center img-fluid btn">
                 @if ($volume->prevNextVolume('next'))
-                    <a href="{{ $volume->prevNextVolume('next')->idUrl }}"><img src="{{ $volume->book->nextImageUrl }}" alt="next page" style="transform: scaleX(-1);" /></a>
+                    <a href="{{ $volume->prevNextVolume('next')->idUrl }}"><img src="{{ $volume->book->nextImageUrl }}" alt="next page" style="width: 100px;" /></a>
                 @endif
             </div>
         </div>

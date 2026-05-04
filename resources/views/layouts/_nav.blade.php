@@ -33,36 +33,37 @@
                             </a>
                         @endif
                 </li>
-                    <li class="nav-item dropdown">
-                        <a id="inventoryDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
-                            Resources
-                        </a>
-                        <div class="dropdown-menu" aria-labelledby="inventoryDropdown">
-                            <div class="p-2">
-                                <div class="d-flex flex-row">
-                                    <div class="col-sm-6">
-                                        <h6 class="font-weight-bold text-uppercase text-center">ARPG Guides</h6>
-                                        <div class="dropdown-divider"></div>
-                                        <ul class="list-unstyled">
-                                        <a class="dropdown-item" href="{{ url('info/Rules') }}"><i class="fas fa-list"></i> Rules</a>
-                                        <a class="dropdown-item" href="{{ url('faq') }}"><i class="fas fa-star"></i> Newbie Guides</a>
-                                        <a class="dropdown-item" href="{{ url('faq') }}"><i class="fas fa-question"></i> FAQ</a>
-                                        <a class="dropdown-item" href="{{ url('world') }}"><i class="fas fa-moon"></i> Encyclopedia</a>
-                                    </div>
-                                    <div class="col-sm-6">
-                                        <h6 class="font-weight-bold text-uppercase text-center">Socials</h6>
-                                        <div class="dropdown-divider"></div>
-                                        <ul class="list-unstyled">
-                                        <a class="dropdown-item" href="{{ url('faq') }}"><i class="fab fa-discord"></i> Discord Server</a>
-                                        <a class="dropdown-item" href="{{ url('faq') }}"><i class="fas fa-coffee"></i> Ko-fi</a>
-                                        <a class="dropdown-item" href="{{ url('user_ads') }}"><i class="fas fa-home"></i> Toyhouse</a>
-                                        <a class="dropdown-item" href="{{ url('user_ads') }}"><i class="fab fa-deviantart"></i> Deviantart</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
 
+<li class="nav-item dropdown megaminimenu">
+    <a id="loreDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
+        Resources
+    </a>
+        <div class="dropdown-menu" aria-labelledby="inventoryDropdown">
+                <div class="p-2">
+                  <div class="row">
+                    <div class="col-sm-6">
+                    <h6 class="font-weight-bold text-uppercase text-center">ARPG Guides</h6>
+                    <div class="dropdown-divider"></div>
+                    <ul class="list-unstyled">
+                        <a class="dropdown-item" href="{{ url('info/Rules') }}"><i class="fas fa-list"></i> Rules</a>
+                        <a class="dropdown-item" href="{{ url('info/Guides') }}"><i class="fas fa-star"></i> Newbie Guides</a>
+                        <a class="dropdown-item" href="{{ url('faq') }}"><i class="fas fa-question"></i> FAQ</a>
+                        <a class="dropdown-item" href="{{ url('world') }}"><i class="fas fa-moon"></i> Encyclopedia</a>
+                      </ul>
+                    </div>
+                    <div class="col-sm-6">
+                    <h6 class="font-weight-bold text-uppercase text-center">Socials</h6>
+                    <div class="dropdown-divider"></div>
+                    <ul class="list-unstyled">
+                        <a class="dropdown-item" href="{{ url('faq') }}"><i class="fab fa-discord"></i> Discord Server</a>
+                        <a class="dropdown-item" href="{{ url('faq') }}"><i class="fas fa-coffee"></i> Ko-fi</a>
+                        <a class="dropdown-item" href="{{ url('user_ads') }}"><i class="fas fa-home"></i> Toyhouse</a>
+                        <a class="dropdown-item" href="{{ url('user_ads') }}"><i class="fab fa-deviantart"></i> Deviantart</a>
+                    </ul>
+                    </div>
+                  </div>
+                </div>
+        </div>
 <li class="nav-item dropdown megamenu">
     <a id="loreDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
         World
@@ -86,7 +87,7 @@
                       <ul class="list-unstyled">
                         <a class="dropdown-item" a href="{{ url('info/Anatomy') }}"><i class="fas fa-paw"></i> Anatomy</a>
                         <a class="dropdown-item" a href="{{ url('world/species/1/traits') }}"><i class="fas fa-scroll"></i> Traits</a>
-                        <a class="dropdown-item" a href="{{ url('info/Map') }}"><i class="fas fa-map"></i> World</a>
+                        <a class="dropdown-item" a href="{{ url('info/World') }}"><i class="fas fa-map"></i> World</a>
                         <a class="dropdown-item" a href="{{ url('characters/pairings') }}"> <i class="fas fa-palette"></i> Breeding</a>
                       </ul>
                     </div>

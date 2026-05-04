@@ -4,7 +4,7 @@
         <li class="nav-item" style="opacity:50%"><a class="nav-link">✦</a></li>
         <li class="nav-item"><a href="{{ url('info/privacy') }}" class="nav-link">Privacy</a></li>
         <li class="nav-item" style="opacity:50%"><a class="nav-link">✦</a></li>
-        <li class="nav-item"><a href="{{ url('team') }}" class="nav-link">Team</a></li>
+        <li class="nav-item"><a href="{{ url('team') }}" class="nav-link">Staff Team</a></li>
         <li class="nav-item" style="opacity:50%"><a class="nav-link">✦</a></li>
         <li class="nav-item"><a href="https://github.com/lk-arpg/lorekeeper" class="nav-link">Lorekeeper</a></li>
         <li class="nav-item" style="opacity:50%"><a class="nav-link">✦</a></li>
@@ -18,3 +18,4 @@
     </ul>
 </nav>
 <div class="copyright">&copy; {{ config('lorekeeper.settings.site_name', 'Lorekeeper') }} v{{ config('lorekeeper.settings.version') }} {{ Carbon\Carbon::now()->year }}</div>
+

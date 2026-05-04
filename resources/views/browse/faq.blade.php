@@ -19,7 +19,7 @@
         {!! Form::select('tags[]', $tags, null, ['class' => 'form-control col-md-6 mx-auto', 'multiple', 'id' => 'tags', 'placeholder' => 'Select Categories']) !!}
     </div>
 
-    <div id="results" class="mb-3 image-info-box" style="max-height:350px">
+    <div id="results" class="mb-3">
         @include('browse._faq_content', ['faqs' => $faqs])
     </div>
 @endsection

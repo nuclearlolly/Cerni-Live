@@ -247,10 +247,10 @@ class HomeController extends Controller
         // I think there's no harm in linking multiple of the same site as people may want their activity separated into an ARPG account.
         // Uncomment the following to restrict to one account per site, however.
         // Check if the user already has a username associated with their account
-        // if(DB::table('user_aliases')->where('site', $provider)->where('user_id', $user->id)->exists()) {
-        //    $this->error = 'You already have a username associated with this website linked to your account.';
-        //    return false;
-        // }
+         if(DB::table('user_aliases')->where('site', $provider)->where('user_id', $user->id)->exists()) {
+            $this->error = 'You already have a username associated with this website linked to your account.';
+            return false;
+         }
 
         return true;
     }

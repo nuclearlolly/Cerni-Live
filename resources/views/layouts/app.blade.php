@@ -107,12 +107,12 @@
                </div>
             @endif
             </div>
-        <img id="logo" src="{{ asset('images/logo.png') }}">
+        <a class="" href="{{ url('/') }}"><img id="logo" src="{{ asset('images/logo.png') }}"></a>
         </div>
 
         @include('layouts._nav')
         @if (View::hasSection('sidebar'))
-            <div class="site-mobile-header bg-secondary"><a href="#" class="btn btn-sm btn-outline-light" id="mobileMenuButton">Menu <i class="fas fa-caret-right ml-1"></i></a></div>
+            <div class="site-mobile-header bg-secondary"><a href="#" class="btn btn-sm btn-outline-light" id="mobileMenuButton">More <i class="fas fa-caret-right ml-1"></i></a></div>
         @endif
 
         <main class="container-fluid" style="padding-bottom: 35px; padding-top: 35px;">

@@ -19,6 +19,8 @@
                 <li class="list-group-item"><a href="{{ url('info/Anatomy') }}">Kofi</a></li>
                 <li class="list-group-item"><a href="{{ url('info/Anatomy') }}">Official Customs</a></li>
                 <li class="list-group-item"><a href="{{ url('info/Anatomy') }}">Discord Server</a></li>
+                <li class="list-group-item"><a href="{{ url('info/Anatomy') }}">Toyhouse World</a></li>
+                <li class="list-group-item"><a href="{{ url('info/Anatomy') }}">Deviantart</a></li>
             </ul>
         </div>
     </div>
@@ -32,7 +34,8 @@
                 <li class="list-group-item"><a href="{{ url('info/Anatomy') }}">Anatomy</a></li>
                 <li class="list-group-item"><a href="{{ url('world/species/1/traits') }}">Traits</a></li>
                 <li class="list-group-item"><a href="{{ url('characters/transfers/incoming') }}">Explore</a></li>
-                <li class="list-group-item"><a href="{{ url('world/'.__('volumes.library')) }}">{{ ucfirst(__('volumes.library')) }}</a></li>
+                <li class="list-group-item"><a href="{{ url('world/'.__('volumes.library')) }}">Archives</a></li>
+                <li class="list-group-item"><a href="{{ url('info/World') }}">World</a></li>
             </ul>
         </div>
     </div>
@@ -49,6 +52,8 @@
                 <li class="list-group-item"><a href="{{ url('dailies') }}">Dailies</a></li>
                 <li class="list-group-item"><a href="{{ url('world/awards') }}">Awards</a></li>
                 <li class="list-group-item"><a href="{{ url('world/collections') }}">Collections</a></li>
+                <li class="list-group-item"><a href="{{ url('characters/pairings') }}">Breeding</a></li>
+                <li class="list-group-item"><a href="{{ url('characters/pairings') }}">Explore</a></li>
             </ul>
         </div>
     </div>

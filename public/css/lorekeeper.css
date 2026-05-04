@@ -200,9 +200,6 @@ main > .row {
 }
 
 @media (max-width: 767px) {
-	.site-mobile-header {
-		top: 54px !important;
-    }
 
     .timestamp {
 		margin-left: 1rem!important;
@@ -230,7 +227,6 @@ main > .row {
     .site-mobile-header {
         display: block;
         position: fixed;
-		top: 3.45rem;
         z-index: 4;
         width: 100%;
     }
@@ -253,7 +249,7 @@ main > .row {
         position: absolute;
         padding-left: 0px;
         text-align: left;
-        background-color: rgba(255, 255, 255, 0.69);
+        background-color: rgba(255, 255, 255, 0);
         backdrop-filter: saturate(200%) blur(5px);
         border-radius: 1.5em;
         z-index: 3;

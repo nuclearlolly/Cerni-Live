@@ -40,13 +40,13 @@
         <div class="card-header">
             <ul class="nav nav-tabs card-header-tabs">
                 <li class="nav-item">
-                    <a class="nav-link active" id="statsTab" data-toggle="tab" href="#stats" role="tab">Stats</a>
+                    <a class="nav-link active" id="statsTab" data-toggle="tab" href="#stats" role="tab"><i class="fas fa-bars"></i> Stats</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" id="creditTab" data-toggle="tab" href="#credit" role="tab">Credits</a>
+                    <a class="nav-link" id="creditTab" data-toggle="tab" href="#credit" role="tab"><i class="fas fa-list"></i> Credits</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" id="notesTab" data-toggle="tab" href="#notes" role="tab">Notes</a>
+                    <a class="nav-link" id="notesTab" data-toggle="tab" href="#notes" role="tab"><i class="fas fa-clipboard"></i> Notes</a>
                 </li>
             </ul>
         </div>
@@ -128,7 +128,7 @@
                     <div class="card-header">
                         <ul class="nav nav-tabs card-header-tabs">
                             <li class="nav-item">
-                                <a class="nav-link active" id="infoTab" data-toggle="tab" href="#info" role="tab">Info</a>
+                                <a class="nav-link active" id="infoTab" data-toggle="tab" href="#info" role="tab"><i class="fas fa-info-circle"></i> Info</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link" id="creditTab" data-toggle="tab" href="#genetics" role="tab"><i class="fas fa-dna"></i> Genetics</a>
@@ -167,7 +167,7 @@
                                 </div>
                                 <div class="col-lg-5 col-5">{!! $image->rarity_id ? $image->rarity->displayName : 'None' !!}</div>
                             </div>
-                            <div class="mb-3 image-info-box" style="max-height: 185px;">
+                            <div class="mb-3 image-info-box" style="max-height: 180px;">
                                 <div>
                                     <h5>Traits</h5>
                                 </div>

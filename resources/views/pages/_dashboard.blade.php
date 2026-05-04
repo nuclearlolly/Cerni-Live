@@ -8,16 +8,16 @@
         <h4>Welcome back</h4>
         <h2>{!! Auth::user()->displayName !!}!</h2>
     </div>
-    <div class="col-6 col-md-2 text-center align-items-center" style="margin-bottom:10px;">
-        <a href="{{ url(__('dailies.dailies')) }}"><img class="img-fluid" src="{{ asset('images/inventory.png') }}" style="height:120px; width:120px" /></a>
+    <div class="col-6 col-md-2 text-center align-items-center" style="margin-bottom:10px; padding:0px !important;">
+        <a href="{{ url(__('dailies.dailies')) }}"><img class="img-fluid" src="http://localhost:8000/images/currency.png" style="height:120px; width:120px," /></a>
         <h5 class="card-title"><a href="{{ url(__('dailies.dailies')) }}">My characters</a></h5>
     </div>
-    <div class="col-6 col-md-2 text-center align-items-center" style="margin-bottom:10px;">
-        <a href="{{ url('prompts/prompts') }}"><img class="img-fluid" src="{{ asset('images/inventory.png') }}" style="height:120px; width:120px" /></a>
+    <div class="col-6 col-md-2 text-center align-items-center" style="margin-bottom:10px; padding:0px !important;">
+        <a href="{{ url('prompts/prompts') }}"><img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/118407844_IIPwdBuszpzfiyS.png" style="height:120px; width:120px" /></a>
         <h5 class="card-title"><a href="{{ url('prompts/prompts') }}">My Inventory</a></h5>
     </div>
-    <div class="col-6 col-md-2 text-center align-items-center" style="margin-bottom:10px;">
-        <a href="{{ url(__('dailies.dailies')) }}"><img class="img-fluid" src="{{ asset('images/inventory.png') }}" style="height:120px; width:120px" /></a>
+    <div class="col-6 col-md-2 text-center align-items-center" style="margin-bottom:10px; padding:0px !important;">
+        <a href="{{ url(__('dailies.dailies')) }}"><img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/118391506_Pr1gpCfxG8A04cJ.png?1776214952" style="height:120px; width:120px" /></a>
         <h5 class="card-title"><a href="{{ url(__('dailies.dailies')) }}">My Bank</a></h5>
     </div>
 </div>
