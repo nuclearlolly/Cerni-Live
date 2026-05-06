@@ -99,15 +99,16 @@
     <div id="app">
         <div class="site-header-image" id="header" style="background-image: url('{{ asset('images/header.png') }}');position: relative;">
             <div style="position: absolute; bottom: 0; right: 0; margin-right: 2em; display: flex; align-items: center; gap: 1em; text-align: right;">
-            @if(Auth::check())
-                <div class="currency-styling bg-dark">
-                @foreach(Auth::user()->getCurrencies(true) as $currency) @break($currency->id > 3)
-                {!! $currency->display($currency->quantity) !!}
-                @endforeach
-               </div>
-            @endif
+                @if (Auth::check())
+                    <div class="currency-styling bg-dark">
+                        @foreach (Auth::user()->getCurrencies(true) as $currency)
+                            @break($currency->id > 3)
+                            {!! $currency->display($currency->quantity) !!}
+                        @endforeach
+                    </div>
+                @endif
             </div>
-        <a class="" href="{{ url('/') }}"><img id="logo" src="{{ asset('images/logo.png') }}"></a>
+            <a class="" href="{{ url('/') }}"><img id="logo" src="{{ asset('images/logo.png') }}"></a>
         </div>
 
         @include('layouts._nav')
@@ -138,7 +139,7 @@
                             @if (Auth::user()->is_sales_unread)
                                 <div class="alert alert-info"><a href="{{ url('sales') }}">There is a new sales post!</a></div>
                             @endif
-                            @if(Auth::user()->is_raffles_unread)
+                            @if (Auth::user()->is_raffles_unread)
                                 <div class="alert alert-info"><a href="{{ url('raffles') }}">There is a new raffle!</a></div>
                             @endif
                         @endif
@@ -151,13 +152,13 @@
                     </div>
                 </div>
             </div>
-@if (config('lorekeeper.extensions.scroll_to_top'))
-    @include('widgets/_scroll_to_top')
-@endif
+            @if (config('lorekeeper.extensions.scroll_to_top'))
+                @include('widgets/_scroll_to_top')
+            @endif
         </main>
-        
 
-        
+
+
         @include('layouts._terms_modal')
 
         <div class="modal fade" id="modal" tabindex="-1" role="dialog">
@@ -218,23 +219,26 @@
                         $map.imageMapResize();
                     });
                 });
-                
+
                 $('.tooltip-bot, .tooltip-bot a, .nav-social-links a').tooltip({
                     placement: "top"
                 });
-                
-                $(document).mousemove( function(e) {
+
+                $(document).mousemove(function(e) {
                     // check if $('#Image-Maps-Com-process-map') exists
-                    if($('#Image-Maps-Com-process-map').length == 0) {
+                    if ($('#Image-Maps-Com-process-map').length == 0) {
                         return;
                     }
-                    var mouseX = e.pageX - $('#Image-Maps-Com-process-map').offset().left ;
+                    var mouseX = e.pageX - $('#Image-Maps-Com-process-map').offset().left;
                     var mouseY = e.pageY - $('#Image-Maps-Com-process-map').offset().top - 5;
-                    $('.tooltip').css({'top':mouseY,'left':mouseX}).fadeIn('slow');
-                }); 
+                    $('.tooltip').css({
+                        'top': mouseY,
+                        'left': mouseX
+                    }).fadeIn('slow');
+                });
             });
-            
-            $(' .modal' ).appendTo("body")
+
+            $(' .modal').appendTo("body")
         </script>
     </div>
 </body>

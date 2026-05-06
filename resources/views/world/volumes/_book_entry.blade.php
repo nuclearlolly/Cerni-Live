@@ -34,38 +34,40 @@
                         @endforeach
                     </li>
                 @endif
-            @if ($book->volumes->count())
-            <button class="collapsible text-center" style="padding-bottom: 0px;"><h5>Check {{ __('volumes.volumes') }} ▾</h5></button>
-            <div class="content" style="border-bottom-right-radius: 0em; border-bottom-left-radius: 0em; padding-left: 30px;
+                @if ($book->volumes->count())
+                    <button class="collapsible text-center" style="padding-bottom: 0px;">
+                        <h5>Check {{ __('volumes.volumes') }} ▾</h5>
+                    </button>
+                    <div class="content" style="border-bottom-right-radius: 0em; border-bottom-left-radius: 0em; padding-left: 30px;
               padding-right: 30px; background-color: #5114a200;">
-                <ul style="padding: 0px;">
-                    @foreach ($book->volumes as $volume)
-                        <li>{!! $volume->volumeName(Auth::user() ?? null, $isAdmin ?? false) !!}</li>
-                    @endforeach
-                </ul>
+                        <ul style="padding: 0px;">
+                            @foreach ($book->volumes as $volume)
+                                <li>{!! $volume->volumeName(Auth::user() ?? null, $isAdmin ?? false) !!}</li>
+                            @endforeach
+                        </ul>
                 @endif
             </div>
-                <div class="text-right">
-                    <a href="{{ url('world/' . __('volumes.library') . '/' . __('volumes.book') . '/' . $book->id) }}">View full
+            <div class="text-right">
+                <a href="{{ url('world/' . __('volumes.library') . '/' . __('volumes.book') . '/' . $book->id) }}">View full
                     {{ __('volumes.book') }}...</a>
-                </div>
+            </div>
         </div>
     </div>
 </div>
 
 <script>
-var coll = document.getElementsByClassName("collapsible");
-var i;
+    var coll = document.getElementsByClassName("collapsible");
+    var i;
 
-for (i = 0; i < coll.length; i++) {
-  coll[i].addEventListener("click", function() {
-    this.classList.toggle("active");
-    var content = this.nextElementSibling;
-    if (content.style.maxHeight){
-      content.style.maxHeight = null;
-    } else {
-      content.style.maxHeight = content.scrollHeight + "px";
-    } 
-  });
-}
+    for (i = 0; i < coll.length; i++) {
+        coll[i].addEventListener("click", function() {
+            this.classList.toggle("active");
+            var content = this.nextElementSibling;
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+            }
+        });
+    }
 </script>

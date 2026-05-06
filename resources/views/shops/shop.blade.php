@@ -36,7 +36,6 @@
     </div>
 
     @foreach ($stocks as $type => $stock)
-
         @if (Settings::get('shop_type'))
             @include('shops._tab', ['items' => $stock, 'shop' => $shop])
         @else

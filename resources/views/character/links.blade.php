@@ -33,7 +33,7 @@
 
                 <div class="card mb-2">
                     <div class="card-header">
-                            <h6 class="text-center text-uppercase"><b>Relationship Status: {!! $link->type !!}</b></h6>
+                        <h6 class="text-center text-uppercase"><b>Relationship Status: {!! $link->type !!}</b></h6>
                     </div>
 
                     <div class="card-body tab-content">

@@ -17,7 +17,7 @@
 @endsection
 
 <style>
-        .fab {
+    .fab {
         display: inline-block;
         font-style: normal;
         font-variant: normal;
@@ -25,15 +25,14 @@
         line-height: 1;
         font-family: "Font Awesome 5 Free";
         padding-right: 2px;
-        }
+    }
 
-        .fa-discord {
+    .fa-discord {
         background: #7289da00;
         color: color: #491577;
-        }
+    }
 
-        .fab :hover{
+    .fab :hover {
         color: #641da1;
-        }
-
-        </style>
+    }
+</style>

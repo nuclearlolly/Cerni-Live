@@ -2,10 +2,10 @@
     <p class="mb-0 font-weight-bold h5" style="padding-bottom:10px;">Before you submit, make sure you have completed the following:</p>
     <ul>
         {{-- exclude form_id --}}
-        @foreach(config('lorekeeper.submission_checklists.'.$type) as $key=>$item)
+        @foreach (config('lorekeeper.submission_checklists.' . $type) as $key => $item)
             <li>
                 {{ Form::checkbox('checklist[]', $item, false, ['class' => 'form-check-input submission-checklist-box']) }}
-                {{ Form::label('checklist_'.$item, $item, ['class' => 'form-check-label']) }}
+                {{ Form::label('checklist_' . $item, $item, ['class' => 'form-check-label']) }}
             </li>
         @endforeach
     </ul>
