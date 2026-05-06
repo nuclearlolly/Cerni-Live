@@ -98,13 +98,13 @@
         {!! Form::close() !!}
     </div>
 
-@if(Auth::user()->isStaff)
-    @include('widgets._staff_profile_form', ['user' => Auth::user(), 'adminView' => 0])
-@endif
+    @if (Auth::user()->isStaff)
+        @include('widgets._staff_profile_form', ['user' => Auth::user(), 'adminView' => 0])
+    @endif
 
-<div class="card p-3 mb-2">
-    <h3>Birthday Publicity</h3>
-    {!! Form::open(['url' => 'account/dob']) !!}
+    <div class="card p-3 mb-2">
+        <h3>Birthday Publicity</h3>
+        {!! Form::open(['url' => 'account/dob']) !!}
         <div class="form-group row">
             <label class="col-md-2 col-form-label">Setting</label>
             <div class="col-md-10">
@@ -128,12 +128,7 @@
         <div class="form-group row">
             <label class="col-md-2 col-form-label">Setting</label>
             <div class="col-md-10">
-                    {!! Form::select(
-                    'is_guide_active',
-                    ['0' => '0: The guide is disabled and not visible on the dashboard page.', '1' => '1: The guide is visible on the dashboard page.'],
-                    Auth::user()->settings->is_guide_active,
-                    ['class' => 'form-control'],
-                ) !!}
+                {!! Form::select('is_guide_active', ['0' => '0: The guide is disabled and not visible on the dashboard page.', '1' => '1: The guide is visible on the dashboard page.'], Auth::user()->settings->is_guide_active, ['class' => 'form-control']) !!}
             </div>
         </div>
         <div class="text-right">
@@ -327,8 +322,8 @@
             $y1.val(values.points[3]);
         }
     </script>
-@parent
-    @if(Auth::user()->isStaff)
+    @parent
+    @if (Auth::user()->isStaff)
         @include('js._website_links_js')
     @endif
 @endsection

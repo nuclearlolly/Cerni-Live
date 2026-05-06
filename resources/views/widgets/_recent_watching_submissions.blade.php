@@ -4,8 +4,8 @@
     </div>
     <div class="card-body">
         <div class="row">
-            @if(count($watchedSubmissions))
-                @foreach($watchedSubmissions as $submission)
+            @if (count($watchedSubmissions))
+                @foreach ($watchedSubmissions as $submission)
                     <div class="col-md-3 col-6 mb-2">
                         @include('galleries._thumb', ['submission' => $submission])
                     </div>
@@ -13,7 +13,7 @@
             @else
                 <div class="col-12">You don't watch anyone yet.</div>
             @endif
-                <div class="col-12"><a class="float-right" href="account/watching">View all People You Watch...</a></div>
+            <div class="col-12"><a class="float-right" href="account/watching">View all People You Watch...</a></div>
         </div>
     </div>
 </div>

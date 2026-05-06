@@ -14,7 +14,7 @@
                             <div class="col-md-3 col-6 text-center align-self-center inventory-item">
                                 @if ($feature->first()->has_image)
                                     <a class="badge" style="border-radius:2em; {{ $feature->first()->rarity->color ? 'background-color: hsla(from #' . $feature->first()->rarity->color . ' h s l / 0.4);' : '' }}" href="{{ $feature->first()->url }}">
-                                            <img class="my-1 modal-image" style="max-height:150px; border-radius:.5em;" src="{{ $feature->first()->imageUrl }}" alt="{{ $feature->first()->name }}" data-id="{{ $feature->first()->id }}" />
+                                        <img class="my-1 modal-image" style="max-height:150px; border-radius:.5em;" src="{{ $feature->first()->imageUrl }}" alt="{{ $feature->first()->name }}" data-id="{{ $feature->first()->id }}" />
                                     </a>
                                 @endif
                                 <p>

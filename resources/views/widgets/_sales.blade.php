@@ -2,19 +2,19 @@
     <div class="card-header justify-content-between align-items-center" style="padding-bottom:0px;">
         <h4><i class="fas fa-money-bill-wave"></i> Recent Sales</h4>
     </div>
-    
+
 
     <div class="card-body" style="padding-top:0px;">
         @if ($saleses->count())
             @foreach ($saleses as $sales)
-                        <span class="text-center">
-                            <h5 class="">{!! $sales->displayName !!}</h5>
-                        </span>
+                <span class="text-center">
+                    <h5 class="">{!! $sales->displayName !!}</h5>
+                </span>
                 <div class="row {{ !$loop->last ? '' : '' }} align-items-center">
                     @if ($sales->characters->count())
                         <div class="col-md-6 text-center" style="padding:0px; padding-left:8px;">
                             <a href="{{ $sales->url }}">
-                                <img src="{{ $sales->characters->random()->character->image->thumbnailUrl }}" alt="{!! $sales->characters->random()->character->fullName !!}" class="img-thumbnail" height="200" width="200"/>
+                                <img src="{{ $sales->characters->random()->character->image->thumbnailUrl }}" alt="{!! $sales->characters->random()->character->fullName !!}" class="img-thumbnail" height="200" width="200" />
                             </a>
                             <span class="col-md-1 small text-center">
                                 Posted {!! $sales->post_at ? pretty_date($sales->post_at) : pretty_date($sales->created_at) !!}{!! $sales->created_at != $sales->updated_at ? ' :: Last edited ' . pretty_date($sales->updated_at) : '' !!}
@@ -27,22 +27,22 @@
                             <div class="">
                                 <b>{!! $sales->characters->first()->price !!} ({{ $sales->characters->first()->displayType }})</b>
                                 <br>
-                        <b>Artist:</b>
-                        @foreach ($sales->characters->first()->character->image->artists as $artist)
-                            <span class="">{!! $artist->displayLink() !!}</span>
-                        @endforeach
-                        <br>
+                                <b>Artist:</b>
+                                @foreach ($sales->characters->first()->character->image->artists as $artist)
+                                    <span class="">{!! $artist->displayLink() !!}</span>
+                                @endforeach
+                                <br>
                             </div>
                         @else
                             <p class="pl-3 mb-0">{!! substr(strip_tags(str_replace('<br />', '&nbsp;', $sales->parsed_text)), 0, 300) !!}... <a href="{!! $sales->url !!}">View sale <i class="fas fa-arrow-right"></i></a></p>
                         @endif
                     </div>
-                     <div class="card-body text-center">
-                    @if ($sales->characters->count() == 1)
-                        <a href="{{ $sales->url }}" class="btn btn-secondary text-center">View Character For {{ $sales->characters->first()->displayType }} <i class="fas fa-arrow-right"></i></a>
-                    @else
-                        <a href="{{ $sales->url }}" class="btn btn-secondary text-center">View {!! $sales->characters->count() !!} Characters For {{ $sales->characters->first()->displayType }} <i class="fas fa-arrow-right"></i></a>
-                    @endif
+                    <div class="card-body text-center">
+                        @if ($sales->characters->count() == 1)
+                            <a href="{{ $sales->url }}" class="btn btn-secondary text-center">View Character For {{ $sales->characters->first()->displayType }} <i class="fas fa-arrow-right"></i></a>
+                        @else
+                            <a href="{{ $sales->url }}" class="btn btn-secondary text-center">View {!! $sales->characters->count() !!} Characters For {{ $sales->characters->first()->displayType }} <i class="fas fa-arrow-right"></i></a>
+                        @endif
                     </div>
                 </div>
             @endforeach

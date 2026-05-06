@@ -6,29 +6,30 @@
         @if ($volume->isUnlocked(Auth::user() ?? null))
             <div class="card-body">
                 @if ($volume->imageUrl)
-                    <div class="justify-content-center text-center"><a href="{{ $volume->imageUrl }}" data-lightbox="entry" data-title="{{ $volume->name }}"><img src="{{ $volume->imageUrl }}" class="world-entry-image img-fluid" alt="{{ $volume->name }}"/></a></div>
+                    <div class="justify-content-center text-center"><a href="{{ $volume->imageUrl }}" data-lightbox="entry" data-title="{{ $volume->name }}"><img src="{{ $volume->imageUrl }}" class="world-entry-image img-fluid"
+                                alt="{{ $volume->name }}" /></a></div>
                 @endif
-            <div>
+                <div>
         @endif
         <div class="world-entry">
             <div class="{{ $volume->imageUrl ? '' : '' }}">
                 <div class="card-body text-center">
-                <h3>{!! $volume->volumeName(Auth::user() ?? null, $isAdmin ?? false) !!}
-                    @include('world.volumes._volume_icons', ['volume' => $volume])
-                </h3>
-                @if ($volume->book)
-                    <div>
-                        <strong>In {{ __('volumes.book') }}: {!! $volume->book->displayName !!}</strong>
-                    </div>
-                @endif
-            </div>
+                    <h3>{!! $volume->volumeName(Auth::user() ?? null, $isAdmin ?? false) !!}
+                        @include('world.volumes._volume_icons', ['volume' => $volume])
+                    </h3>
+                    @if ($volume->book)
+                        <div>
+                            <strong>In {{ __('volumes.book') }}: {!! $volume->book->displayName !!}</strong>
+                        </div>
+                    @endif
+                </div>
                 <div class="world-entry-text">
                     {!! $volume->volumeDesc(Auth::user() ?? null, $isAdmin ?? false) !!}
                 </div>
             </div>
             <div class="col text-center img-fluid btn">
                 @if ($volume->prevNextVolume('previous'))
-                    <a href="{{ $volume->prevNextVolume('previous')->idUrl }}"><img src="{{ $volume->book->nextImageUrl }}" alt="previous page" style="width: 100px;"/></a>
+                    <a href="{{ $volume->prevNextVolume('previous')->idUrl }}"><img src="{{ $volume->book->nextImageUrl }}" alt="previous page" style="width: 100px;" /></a>
                 @endif
             </div>
             <div class="col text-center img-fluid btn">
