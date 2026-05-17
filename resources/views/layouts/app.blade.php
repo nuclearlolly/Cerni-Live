@@ -146,7 +146,6 @@
                         @include('flash::message')
                         @yield('content')
                     </div>
-
                     <div class="site-footer mt-4" id="footer">
                         @include('layouts._footer')
                     </div>

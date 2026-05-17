@@ -26,13 +26,6 @@
         </div>
         <hr>
     @endif
-    <div class="card text-center" style="margin-bottom:25px;">
-        <div class="card-header">
-            <h5><i class="fas fa-award"></i> Awards </h5>
-            <div class="card-body text-center">
-            </div>
-        </div>
-    </div>
     <div class="row">
         <div class="col-md-6">
             <div class="card mb-4" style="min-height:410px;">
@@ -135,6 +128,9 @@
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link" id="petsTab" data-toggle="tab" href="#pets" role="tab"><i class="fas fa-paw"></i> Pets</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" id="awardsTab" data-toggle="tab" href="#awards" role="tab"><i class="fas fa-award"></i> Awards</a>
                             </li>
                             @if (Auth::check() && Auth::user()->hasPower('manage_characters'))
                                 <li class="nav-item">
@@ -240,7 +236,7 @@
                             @if (config('lorekeeper.character_pairing.colours'))
                                 <div class="row no-gutters">
                                     <div class="col-lg-5 col-5">
-                                        <h5>Coat Colors<h5>
+                                        <h5>Coat Colors</h5>
                                                 @if ($image->character->is_myo_slot)
                                                     {!! add_help('These colours are created from the parents of the MYO slot. They are not editable until the MYO is created.') !!}
                                                 @endif
@@ -265,15 +261,15 @@
                                             </div>
                                         @endif
                                     </div>
+                            @endif
                                     <button class="collapsible text-center">
                                         <h5>Check Lineage ▾</h5>
                                     </button>
                                     <div class="content" style="border-bottom-right-radius: 0em; border-bottom-left-radius: 0em; padding-left: 30px;
-                          padding-right: 30px; background-color: #5114a200;">
+                                    padding-right: 30px; background-color: #5114a200;">
                                         @include('character._tab_lineage', ['character' => $character])
                                     </div>
                                 </div>
-                            @endif
                         </div>
                         <div class="tab-pane fade" id="pets">
                             <div class="mb-1">
@@ -300,6 +296,14 @@
                                         <a href="{{ $character->url . '/pets' }}" class="btn btn-outline-info btn-sm">View All</a>
                                     </div>
                                 </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="awards">
+                            <div class="mb-1">
+                                <div>
+                                    <h5>Awards</h5>
+                                </div>
+                            Later add Awards here
                             </div>
                         </div>
                         @if (Auth::check() && Auth::user()->hasPower('manage_characters'))
