@@ -942,3 +942,37 @@ tr.accountbound {
 .ace_editor {
     height: 100%;
 }
+/* USER STATUS MESSAGE *************************************************************************************/
+.status-message {
+    background-color: rgba(255, 255, 255, 0.893);
+    backdrop-filter: saturate(200%) blur(5px);
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    position: absolute;
+    left: 80px;
+    top: 140px; 
+    min-width: 100px;
+    max-width: fit-content;
+    text-align: center;
+    z-index: 10;
+}
+
+.status-message:after {
+    content: '';
+    border-color: rgba(255, 255, 255, 0.893) transparent;
+    border-style: solid;
+    border-width: 0.75rem 0.75rem 0;
+
+    position: absolute;
+    bottom: -0.75rem;
+    left: 42%;
+    width: 0;
+    z-index: 1;
+}
+
+
+.status-message .status-set {
+    right: 0.75rem;
+    bottom: -1rem;
+    color: rgb(243 99 142 / 70%);
+}

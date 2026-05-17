@@ -4,8 +4,15 @@
 
 <div class="header"><img class="header-img" style="border: 7px double #FFE9EF; border-radius: 20px;  background-image: url('{{ $user->profileImgUrl }}'); background-position: top middle; text-align: center; background-size: cover;"></div>
 
-
 <div class="profile-section">
+        @if (isset($user->profile->status_message) && $user->profile->status_message)
+    <div class="status-message">
+        {{ $user->profile->status_message }}
+        <div class="status-set small">
+            Updated {!! pretty_date($user->profile->status_set_on) !!}
+        </div>
+    </div>
+    @endif
     <div class="pfp" style="margin-top: -100px;"><img class="avatar rounded" img src="/images/avatars/{{ $user->avatar }}"></div>
     <div class="username">
         <h1> {!! $user->displayName !!}
@@ -263,8 +270,7 @@
 <style>
     @media screen and (min-width: 1024px) {
         .profile-currencies {
-            min-height: 466px;
-            /* Adjust this value as needed */
+            height: 466px;
         }
     }
 
@@ -330,6 +336,19 @@
             padding-top: 20px;
             margin-top: -60px;
             text-align: center;
+            position: relative;
+            overflow: visible;
+        }
+
+        .status-message {
+            position: absolute;
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+            width: fit-content;
+            max-width: 90%;
+            transform: none;
+            top: -90px;
         }
 
         .pfp {
