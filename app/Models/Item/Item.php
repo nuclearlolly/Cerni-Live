@@ -8,6 +8,7 @@ use App\Models\Rarity;
 use App\Models\Shop\Shop;
 use App\Models\Shop\ShopStock;
 use App\Models\User\User;
+use Config;
 
 class Item extends Model {
     /**
@@ -388,6 +389,36 @@ class Item extends Model {
      */
     public function getAdminPowerAttribute() {
         return 'edit_data';
+    }
+
+    /**
+     * Check if an item can be donated.
+     *
+     * @return bool
+     */
+    public function getCanDonateAttribute()
+    {
+        if(!$this->allow_transfer) return 0;
+        $setting = Config::get('lorekeeper.settings.donation_shop.item_donations');
+        switch($setting) {
+            case 0:
+                return 1;
+                break;
+            case 1:
+                if($this->category->can_donate) return 1;
+                else return 0;
+                break;
+            case 2:
+                if($this->hasTag('donateable')) return 1;
+                else return 0;
+                break;
+            case 3:
+                if($this->category->can_donate) return 1;
+                elseif($this->hasTag('donateable')) return 1;
+                else return 0;
+                break;
+        };
+        return 0;
     }
 
     /**********************************************************************************************

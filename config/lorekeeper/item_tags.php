@@ -68,4 +68,16 @@ return [
         'text_color' => '#ffffff',
         'background_color' => '#1fd1a7'
     ],
+
+    'slot' => [
+        'name' => 'Slot',
+        'text_color' => '#ffffff',
+        'background_color' => '#1fd1a7'
+    ],
+
+    'donateable' => [
+        'name' => 'Donateable',
+        'text_color' => '#ffffff',
+        'background_color' => '#9e5663'
+    ],
 ];
