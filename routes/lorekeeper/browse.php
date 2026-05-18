@@ -142,6 +142,7 @@ Route::group(['prefix' => 'world'], function () {
     Route::get('awards', 'WorldController@getAwards');
     Route::get('awards/{id}', 'WorldController@getAward');
     Route::get('items/{id}', 'WorldController@getItem');
+    Route::get('loot-tables', 'WorldController@getLootTables');
     Route::get('trait-categories', 'WorldController@getFeatureCategories');
     Route::get('traits', 'WorldController@getFeatures');
     Route::get('traits/modal/{id}', 'WorldController@getFeatureDetail')->where(['id' => '[0-9]+']);

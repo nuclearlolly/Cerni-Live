@@ -17,6 +17,10 @@ use App\Models\Rarity;
 use App\Models\Shop\Shop;
 use App\Models\Species\Species;
 use App\Models\Species\Subtype;
+use App\Models\Loot\Loot;
+use App\Models\Loot\LootTable;
+use App\Models\Prompt\PromptCategory;
+use App\Models\Prompt\Prompt;
 use App\Models\User\User;
 use App\Models\Shop\ShopStock;
 use App\Models\Volume\Book;
@@ -967,6 +971,42 @@ class WorldController extends Controller
             'bookshelves' => $bookshelves->keyBy('id'),
             'bookshelfOptions' => ['none' => 'Any Bookshelf'] + Bookshelf::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
             'tags'            => $taglist ?? [],
+        ]);
+    }
+
+    /**
+     * Shows the loot tables page.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function getLootTables(Request $request)
+    {
+        $query = LootTable::query();
+        $data = $request->only(['name', 'sort']);
+        if(isset($data['name']))
+            $query->where('name', 'LIKE', '%'.$data['name'].'%');
+
+        if(isset($data['sort']))
+        {
+            switch($data['sort']) {
+                case 'alpha':
+                    $query->sortAlphabetical();
+                    break;
+                case 'alpha-reverse':
+                    $query->sortAlphabetical(true);
+                    break;
+                case 'newest':
+                    $query->sortNewest();
+                    break;
+                case 'oldest':
+                    $query->sortOldest();
+                    break;
+            }
+        }
+
+        return view('world.loot_tables', [
+            'tables' => $query->paginate(20)->appends($request->query()),
         ]);
     }
 
