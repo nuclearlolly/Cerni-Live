@@ -14,7 +14,7 @@ class Shop extends Model {
      */
     protected $fillable = [
         'name', 'sort', 'has_image', 'description', 'parsed_description', 'is_active', 'hash', 'is_staff', 'use_coupons', 'is_fto', 'allowed_coupons', 'is_timed_shop', 'start_at', 'end_at',
-        'is_hidden', 'data',
+        'is_hidden', 'data', 'quotes',
     ];
 
     /**
@@ -34,6 +34,7 @@ class Shop extends Model {
         'allowed_coupons' => 'array',
         'end_at'          => 'datetime',
         'start_at'        => 'datetime',
+        'quotes'          => 'array',
     ];
 
     /**
@@ -249,5 +250,19 @@ class Shop extends Model {
      */
     public function displayStockCosts($id) {
         return $this->stock()->where('id', $id)->first()->displayCosts();
+    }
+/**
+     * Gets a random quote from the shop's quotes data.
+     *
+     * @return string
+     */
+    public function getRandomQuoteAttribute() {
+        if (!isset($this->quotes) || !$this->quotes) {
+            return null;
+        }
+
+        $quote = str_replace('"', '\"', (array_rand(array_flip($this->quotes))));
+
+        return $quote;
     }
 }

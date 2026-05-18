@@ -414,6 +414,9 @@ class ShopService extends Service {
             'shop_months' => $data['shop_months'] ?? null,
         ];
         unset($data['shop_days'], $data['shop_months']);
+        if (!isset($data['quotes'])) {
+            $data['quotes'] = null;
+        }
 
         if (isset($data['remove_image'])) {
             if ($shop && $shop->has_image && $data['remove_image']) {
