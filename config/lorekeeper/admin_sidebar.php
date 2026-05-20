@@ -251,6 +251,10 @@ return [
                 'name' => 'Codes',
                 'url' => 'admin/prizecodes'
             ],
+            [
+                'name' => 'Weather',
+                'url' => 'admin/weather/weathers'
+            ],
         ]
     ],
     'Raffles'    => [

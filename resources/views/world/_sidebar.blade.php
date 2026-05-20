@@ -28,10 +28,10 @@
         <div class="sidebar-item"><a href="{{ url('world/' . __('volumes.library') . '/' . __('volumes.volumes')) }}" class="{{ set_active('world/' . __('volumes.library') . '/' . __('volumes.volumes')) }}">All {{ ucfirst(__('volumes.volumes')) }}</a></div>
         <div class="sidebar-item"><a href="{{ url('world/collections') }}" class="{{ set_active('world/collections*') }}">Collections</a></div>
         <div class="sidebar-item"><a href="{{ url('world/collection-categories') }}" class="{{ set_active('world/collection-categories*') }}">Collection Categories</a></div>
-    </li>
-    <li class="sidebar-section">
-        <div class="sidebar-section-header">Awards</div>
         <div class="sidebar-item"><a href="{{ url('world/award-categories') }}" class="{{ set_active('world/award-categories*') }}">Award Categories</a></div>
         <div class="sidebar-item"><a href="{{ url('world/awards') }}" class="{{ set_active('world/awards*') }}">All Awards</a></div>
+        <div class="sidebar-item"><a href="{{ url('world/seasons') }}" class="{{ set_active('world/seasons*') }}">Seasons</a></div>
+        <div class="sidebar-item"><a href="{{ url('world/weathers') }}" class="{{ set_active('world/weathers*') }}">Weather</a></div>
+        <div class="sidebar-item"><a href="{{ url('world/forecast') }}" class="{{ set_active('world/forecast*') }}">Weather Forecast</a></div>
     </li>
 </ul>

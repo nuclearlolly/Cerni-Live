@@ -755,3 +755,28 @@ Route::group(['prefix' => 'maps', 'middleware' => 'power:manage_maps'], function
     Route::get('locations/delete/{id}', 'MapController@getDeleteLocation');
     Route::post('locations/delete/{id}', 'MapController@postDeleteLocation');
 });
+
+//WEATHER
+
+Route::group(['prefix' => 'weather', 'namespace' => 'Data', 'middleware' => 'power:edit_data'], function() {
+
+ # SEASONS
+ Route::get('seasons', 'WeatherController@getIndex');
+ Route::get('seasons/create', 'WeatherController@getCreateSeason');
+ Route::get('seasons/edit/{id}', 'WeatherController@getEditSeason');
+ Route::get('seasons/delete/{id}', 'WeatherController@getDeleteSeason');
+ Route::get('seasons/roll/{id}', 'WeatherController@getRollSeason');
+ Route::post('seasons/create', 'WeatherController@postCreateEditSeason');
+ Route::post('seasons/edit/{id?}', 'WeatherController@postCreateEditSeason');
+ Route::post('seasons/delete/{id}', 'WeatherController@postDeleteSeason');
+
+ # weather
+Route::get('weathers', 'WeatherController@getWeatherIndex');
+Route::get('weathers/create', 'WeatherController@getCreateWeather');
+Route::get('weathers/edit/{id}', 'WeatherController@getEditWeather');
+Route::get('weathers/delete/{id}', 'WeatherController@getDeleteWeather');
+Route::post('weathers/create', 'WeatherController@postCreateEditWeather');
+Route::post('weathers/edit/{id?}', 'WeatherController@postCreateEditWeather');
+Route::post('weathers/delete/{id}', 'WeatherController@postDeleteWeather');
+
+});

@@ -159,6 +159,9 @@ Route::group(['prefix' => 'world'], function () {
     Route::get('collection-categories', 'WorldController@getCollectionCategories');
     Route::get('maps', 'WorldController@getMaps');
     Route::get('maps/{name}', 'WorldController@getMap');
+    Route::get('seasons', 'WorldController@getSeasons');
+    Route::get('weathers', 'WorldController@getWeather');
+    Route::get('forecast', 'WorldController@getForecast');
 });
 
 Route::group(['prefix' => 'prompts'], function () {
