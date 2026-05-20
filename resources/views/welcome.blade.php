@@ -15,6 +15,9 @@
 @section('sidebar')
     @include('pages._sidebar')
 @endsection
+@section('second-sidebar')
+    @include('pages._secondsidebar')
+@endsection
 
 <style>
     .fab {
