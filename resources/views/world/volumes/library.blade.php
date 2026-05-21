@@ -1,13 +1,13 @@
 @extends('world.layout')
 
 @section('title')
-    {{ ucfirst(__('volumes.library')) }}
+    Archives
 @endsection
 
 @section('content')
     {!! breadcrumbs(['World' => 'world', ucfirst(__('volumes.library')) => 'world/' . __('volumes.library')]) !!}
-    <h1>{{ ucfirst(__('volumes.library')) }}</h1>
-    <p>Here at the {{ __('volumes.library') }}, you can see all available {{ __('volumes.books') }} as well as the
+    <h1>Archives</h1>
+    <p>Here at the Archives, you can see all available {{ __('volumes.books') }} as well as the
         {{ __('volumes.volumes') }} contained within them.</p>
 
     <div>
@@ -84,6 +84,7 @@
     {!! $books->render() !!}
 
     <div class="text-center mt-4 small text-muted">{{ $books->total() }} result{{ $books->total() == 1 ? '' : 's' }} found.
+    </div>
     </div>
 @endsection
 @section('scripts')

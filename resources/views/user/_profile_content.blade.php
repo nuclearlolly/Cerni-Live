@@ -250,8 +250,8 @@
         @endforeach
         <div class="text-right"><a href="{{ $user->url . '/characters' }}">View all...</a></div>
     </div>
-</div>
 @if ($user->settings->allow_profile_comments)
+</div>
     <div class="card" style="border-top-right-radius: 1.8em; border-top-left-radius: 1.7em; box-shadow: 0px 0px 6px 3px rgba(70, 0, 136, 0.08); padding-bottom: 0px;">
         <button class="collapsible text-center">
             <h5>Check Comments ▾</h5>
@@ -261,6 +261,7 @@
             <hr>
             @comments(['model' => $user->profile, 'perPage' => 5])
         </div>
+    </div>
 @endif
 
 @if ($deactivated)
