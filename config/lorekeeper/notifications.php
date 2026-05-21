@@ -589,4 +589,11 @@ return [
         'message' => 'It\'s your birthday this month, {user_name}! A gift has been left in your inventory. (<a href="{url}">View Inventory</a>)',
         'url' => 'inventory'
     ],
+
+    // REFERRAL
+    905 => [
+        'name' => 'Referral Rewards',
+        'message' => 'You\'ve received the following rewards for referring {count} user(s): {rewards}',
+        'url' => ''
+    ]
 ];

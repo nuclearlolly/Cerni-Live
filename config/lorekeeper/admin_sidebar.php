@@ -255,6 +255,10 @@ return [
                 'name' => 'Weather',
                 'url' => 'admin/weather/weathers'
             ],
+            [
+                'name' => 'Referrals',
+                'url' => 'admin/data/referrals'
+            ]
         ]
     ],
     'Raffles'    => [
