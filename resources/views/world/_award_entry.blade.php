@@ -21,19 +21,29 @@
                         @endif
                     </div>
                 </h1>
+            </div>
+            <div class="card-body" style="padding-top: 0px;">
+                <div class="row">
                 @if (isset($award->category) && $award->category)
-                    <div class="col">
+                    <div class="col-md-2">
                         <strong>Category:</strong> {{ $award->category->name }}
                     </div>
                 @endif
+                @if (isset($award->credits) && $award->credits)
+                    <div class="col-md-3">
+                        <strong>Credits:</strong> 
+                    @foreach ($award->prettyCredits as $credit)
+                        {!! $credit !!}
+                    @endforeach
+                    </div>
+                @endif
                 @if (isset($award->rarity) && $award->rarity)
-                    <div class="col">
+                    <div class="col-md-3">
                         <strong>Rarity:</strong> {!! $award->rarity->displayName !!}
                     </div>
                 @endif
-            </div>
-            <div class="card-body">
-                {!! $award->parsed_description !!}
+                </div>
+            {!! $award->parsed_description !!}
             </div>
             @if ((isset($award->source) && $award->source) || (isset($award->data['prompts']) && $award->data['prompts']))
                 <div class="card-header h5">Availability</div>
@@ -48,14 +58,6 @@
                             @endforeach
                         </div>
                     @endif
-                </div>
-            @endif
-            @if (isset($award->credits) && $award->credits)
-                <div class="card-header h5">Credits</div>
-                <div class="card-body d-flex flex-wrap justify-content-center">
-                    @foreach ($award->prettyCredits as $credit)
-                        <span class="btn btn-outline-primary btn-sm mx-1">{!! $credit !!}</span>
-                    @endforeach
                 </div>
             @endif
             {{-- progression --}}

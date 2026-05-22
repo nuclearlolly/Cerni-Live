@@ -47,6 +47,8 @@
 <div class="alert hide mb-3" id="compatibility-check"></div>
 <div class="hide mb-3" id="colour-palettes"></div>
 
+<div class="card">
+    <div class="card-body">
 <h2>Addon Items</h2>
 <p>
     Decide which pairing item and boosts to use. These items will be removed from your inventory but refunded if your pairing is rejected.
@@ -99,6 +101,8 @@
 
 <div class="text-right">
     {!! Form::submit('Create Pairing', ['class' => 'btn btn-primary']) !!}
+</div>
+</div>
 </div>
 
 {!! Form::close() !!}

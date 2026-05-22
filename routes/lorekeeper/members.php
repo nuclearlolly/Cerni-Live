@@ -104,6 +104,7 @@ Route::group(['prefix' => 'pets', 'namespace' => 'Users'], function () {
 Route::group(['prefix' => 'characters', 'namespace' => 'Users'], function () {
     Route::get('/', 'CharacterController@getIndex');
     Route::post('sort', 'CharacterController@postSortCharacters');
+    Route::post('select-character', 'CharacterController@postSelectCharacter');
 
     Route::post('{slug}/pets/sort', 'CharacterController@postSortCharacterPets');
 

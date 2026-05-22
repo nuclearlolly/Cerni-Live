@@ -91,7 +91,7 @@
             </div>
         </div>
     </div>
-    <div class="col mb-4 align-items-center">
+    <div class="col mb-4 align-items-center" style="padding-left: 0px !important;">
         <div class="card profile-inventory profile-assets-card" style="margin-bottom:15px;">
             <div class="card-header text-center" style="padding-bottom:0px;">
                 <h5><i class="fas fa-award"></i> Awards</h5>
@@ -271,7 +271,7 @@
 <style>
     @media screen and (min-width: 1024px) {
         .profile-currencies {
-            height: 466px;
+            height: 470px;
         }
     }
 
@@ -328,6 +328,11 @@
     @media (max-width: 768px) {
         .header {
             height: 180px;
+        }
+
+        .col {
+            padding-right: 4px;
+            padding-left: 0px;
         }
 
         .profile-section {

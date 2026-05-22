@@ -18,6 +18,10 @@
         @include('user._sidebar')
     @endif
 @endsection
+@section('second-sidebar')
+    @include('user._secondsidebar')
+@endsection
+
 
 @section('content')
     @yield('profile-content')

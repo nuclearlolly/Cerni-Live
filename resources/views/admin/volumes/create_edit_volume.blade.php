@@ -81,6 +81,7 @@
     {!! Form::close() !!}
 
 
+
     @if ($volume->id)
         <h3>Preview</h3>
         @include('world.volumes._volume_entry', ['volume' => $volume, 'isAdmin' => true])
@@ -90,9 +91,11 @@
             'isAdmin' => true,
         ])
     @endif
+    </div>
 @endsection
 
 @section('scripts')
+    @include('js._tinymce_wysiwyg')
     @parent
     <script>
         $(document).ready(function() {

@@ -13,7 +13,7 @@ class UserSettings extends Model {
      */
     protected $fillable = [
         'is_fto', 'submission_count', 'banned_at', 'ban_reason', 'birthday_setting',
-        'deactivate_reason', 'deactivated_at', 'content_warning_visibility', 'allow_profile_comments', 'team_id', 'is_guide_active', 'character_comments', 'myo_comments',
+        'deactivate_reason', 'deactivated_at', 'content_warning_visibility', 'allow_profile_comments', 'team_id', 'is_guide_active', 'character_comments', 'myo_comments', 'selected_character_id',
     ];
 
     /**
@@ -59,5 +59,13 @@ class UserSettings extends Model {
     public function team()
     {
         return $this->belongsTo(EventTeam::class, 'team_id');
+    }
+
+    /**
+     * Get the character the user has selected if appropriate.
+     */
+    public function selectedCharacter()
+    {
+        return $this->belongsTo('App\Models\Character\Character', 'selected_character_id')->visible();
     }
 }
