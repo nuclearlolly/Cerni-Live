@@ -99,7 +99,7 @@
             <div class="card-body text-center">
                 <div class="profile-assets-content">
                     @if (count($awards))
-                        <div class="row">
+                        <div class="row justify-content-center">
                             @foreach ($awards as $award)
                                 <div class="col-md-3 col-6 profile-inventory-item">
                                     @if ($award->imageUrl)
@@ -126,7 +126,7 @@
             <div class="card-body text-center">
                 <div class="profile-assets-content">
                     @if (count($items))
-                        <div class="row">
+                        <div class="row justify-content-center">
                             @foreach ($items as $item)
                                 <div class="col-md-3 col-6 profile-inventory-item">
                                     @if ($item->imageUrl)
@@ -157,9 +157,9 @@
         <div class="card-body text-center">
             <div class="profile-assets-content">
                 @if (count($collections))
-                    <div class="row">
+                    <div class="row justify-content-center">
                         @foreach ($collections as $collection)
-                            <div class="col-md-3 col-6 profile-inventory-item">
+                            <div class="col-md-4 col-6 profile-inventory-item">
                                 @if ($collection->imageUrl)
                                     <img class="img-fluid" src="{{ $collection->imageUrl }}" data-toggle="tooltip" title="{{ $collection->name }}" alt="{{ $collection->name }}" />
                                 @else
@@ -184,7 +184,7 @@
                 @if (count($pets))
                     <div class="row justify-content-center">
                         @foreach ($pets as $pet)
-                            <div class="col-md-3 col-6 profile-inventory-item">
+                            <div class="col-md-4 col-6 profile-inventory-item">
                                 <a href="{{ url($user->url . '/pets') }}" class="inventory-stack">
                                     @if ($pet->has_image)
                                         <img class="img-fluid" src="{{ $pet->image($pet->pivot->id) }}" data-toggle="tooltip" title="{{ $pet->pivot->pet_name ? $pet->pivot->pet_name . ' (' . $pet->name . ')' : $pet->name }}"
