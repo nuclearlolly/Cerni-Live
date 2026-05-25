@@ -112,7 +112,9 @@ class UserController extends Controller
             'characters' => $characters,
             'aliases'    => $aliases->orderBy('is_primary_alias', 'DESC')->orderBy('site')->get(),
             'pets'       => $this->user->pets()->orderBy('user_pets.updated_at', 'DESC')->take(3)->get(),
-            'awards'     => $this->user->awards()->orderBy('user_awards.updated_at', 'DESC')->whereNull('deleted_at')->where('count', '>', 0)->take(5)->get(),
+            'awards'     => $this->user->awards()->where('count', '>', 0)->orderBy('user_awards.updated_at', 'DESC')->get()->groupBy('id')->map(function ($group) {
+                return $group->first();
+            })->take(5),
         ]);
     }
 

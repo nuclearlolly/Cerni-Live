@@ -115,7 +115,7 @@
                     @endif
                 </div>
                 <div class="row mt-2">
-                    <div class="col text-right float-right"><a href="{{ $user->url . '/inventory' }}">View all...</a></div>
+                    <div class="col text-right float-right"><a href="{{ $user->url . '/awardcase' }}">View all...</a></div>
                 </div>
             </div>
         </div>
