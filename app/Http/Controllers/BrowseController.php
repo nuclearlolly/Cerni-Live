@@ -12,6 +12,7 @@ use App\Models\Character\Sublist;
 use App\Models\Feature\Feature;
 use App\Models\Rank\Rank;
 use App\Models\Rarity;
+use App\Models\Character\CharacterTitle;
 use App\Models\Species\Species;
 use App\Models\Species\Subtype;
 use App\Models\User\User;
@@ -185,6 +186,14 @@ class BrowseController extends Controller {
 
         $query = $this->handleMasterlistSearch($request, $query, $imageQuery);
 
+        if($request->get('title_id')) {
+            if($request->get('title_id') == 'custom') $imageQuery->whereNull('title_id')->whereNotNull('title_data');
+            else $imageQuery->where('title_id', $request->get('title_id'));
+        }
+        if($request->get('title_id') == 'custom' && $request->get('title_data')) {
+            $imageQuery->where('title_data','LIKE', '%'.$request->get('title_data').'%');
+        }
+
         $contentWarnings = CharacterImage::whereNotNull('content_warnings')->pluck('content_warnings')->flatten()->map(function ($warnings) {
             return collect($warnings)->mapWithKeys(function ($warning) {
                 $lower = strtolower(trim($warning));
@@ -204,6 +213,7 @@ class BrowseController extends Controller {
             'sublists'        => Sublist::orderBy('sort', 'DESC')->get(),
             'userOptions'     => User::query()->orderBy('name')->pluck('name', 'id')->toArray(),
             'contentWarnings' => $contentWarnings,
+            'titles' => [0 => 'Any Title', 'custom' => 'Custom Title'] + CharacterTitle::orderBy('character_titles.sort', 'DESC')->pluck('title', 'id')->toArray(),
         ]);
     }
 
@@ -392,7 +402,16 @@ class BrowseController extends Controller {
                 });
             }
         }
-        if ($request->get('artist')) {
+
+        if($request->get('title_id')) {
+            if($request->get('title_id') == 'custom') $imageQuery->whereNull('title_id')->whereNotNull('title_data');
+            else $imageQuery->where('title_id', $request->get('title_id'));
+        }
+        if($request->get('title_id') == 'custom' && $request->get('title_data')) {
+            $imageQuery->where('title_data','LIKE', '%'.$request->get('title_data').'%');
+        }
+
+        if($request->get('artist')) {
             $artist = User::find($request->get('artist'));
             $imageQuery->whereHas('artists', function ($query) use ($artist) {
                 $query->where('user_id', $artist->id);

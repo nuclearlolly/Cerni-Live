@@ -163,12 +163,14 @@
                                 </div>
                                 <div class="col-lg-5 col-5">yet</div>
                             </div>
+                            @if($image->hasTitle)
                             <div class="row no-gutters">
                                 <div class="col-lg-5 col-5">
                                     <h5>Occupation</h5>
                                 </div>
-                                <div class="col-lg-5 col-5">yet</div>
+                                <div class="col-lg-5 col-5">{!! $image->title_id ? $image->title->displayNamePartial.(isset($image->title_data) ? ' ('.nl2br(htmlentities($image->title_data['full'])).')' : null) : (nl2br(htmlentities($image->title_data['full']))) !!}</div>
                             </div>
+                            @endif
                             <div class="row no-gutters">
                                 <div class="col-lg-5 col-5">
                                     <h5>Home</h5>

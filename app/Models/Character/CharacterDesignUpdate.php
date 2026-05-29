@@ -25,7 +25,7 @@ class CharacterDesignUpdate extends Model {
         'hash', 'species_id', 'subtype_ids', 'rarity_id',
         'has_comments', 'has_image', 'has_addons', 'has_features',
         'submitted_at', 'update_type', 'fullsize_hash',
-        'vote_data',
+        'vote_data', 'title_id', 'title_data',
     ];
 
     /**
@@ -105,6 +105,14 @@ class CharacterDesignUpdate extends Model {
      */
     public function rarity() {
         return $this->belongsTo(Rarity::class, 'rarity_id');
+    }
+
+    /**
+     * Get the title of the design update.
+     */
+    public function title()
+    {
+        return $this->belongsTo('App\Models\Character\CharacterTitle', 'title_id');
     }
 
     /**
@@ -313,6 +321,16 @@ class CharacterDesignUpdate extends Model {
      */
     public function getUrlAttribute() {
         return url('designs/'.$this->id);
+    }
+
+    /**
+     * Get the title data attribute as an associative array.
+     *
+     * @return array
+     */
+    public function getTitleDataAttribute()
+    {
+        return json_decode($this->attributes['title_data'], true);
     }
 
     /**********************************************************************************************

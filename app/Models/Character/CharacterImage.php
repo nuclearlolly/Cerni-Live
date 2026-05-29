@@ -19,7 +19,7 @@ class CharacterImage extends Model {
      */
     protected $fillable = [
         'character_id', 'user_id', 'species_id', 'rarity_id', 'url',
-        'extension', 'use_cropper', 'hash', 'fullsize_hash', 'fullsize_extension', 'sort',
+        'extension', 'use_cropper', 'hash', 'fullsize_hash', 'fullsize_extension', 'sort', 'title_id', 'title_data',
         'x0', 'x1', 'y0', 'y1',
         'description', 'parsed_description',
         'is_valid', 'content_warnings',
@@ -115,6 +115,14 @@ class CharacterImage extends Model {
      */
     public function rarity() {
         return $this->belongsTo(Rarity::class, 'rarity_id');
+    }
+
+    /**
+     * Get the title of the character image.
+     */
+    public function title()
+    {
+        return $this->belongsTo('App\Models\Character\CharacterTitle', 'title_id');
     }
 
     /**
@@ -383,5 +391,26 @@ class CharacterImage extends Model {
         }
 
         return implode(' ', $display_colours);
+    }
+
+    /**
+     * Checks if the image has title info associated with it.
+     *
+     * @return string
+     */
+    public function getHasTitleAttribute()
+    {
+       if(isset($this->title_id) || isset($this->title_data)) return true;
+        else return false;
+    }
+
+    /**
+     * Get the title data attribute as an associative array.
+     *
+     * @return array
+     */
+    public function getTitleDataAttribute()
+    {
+        return json_decode($this->attributes['title_data'], true);
     }
 }
