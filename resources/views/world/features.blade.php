@@ -7,29 +7,44 @@
 @section('content')
     {!! breadcrumbs(['World' => 'world', 'Traits' => 'world/traits']) !!}
     <h1>Traits</h1>
-
-    <div>
-        {!! Form::open(['method' => 'GET', 'class' => '']) !!}
-        <div class="form-inline justify-content-end">
-            <div class="form-group ml-3 mb-3">
-                {!! Form::text('name', Request::get('name'), ['class' => 'form-control', 'placeholder' => 'Name']) !!}
-            </div>
-            <div class="form-group ml-3 mb-3">
-                {!! Form::select('species_id', $specieses, Request::get('species_id'), ['class' => 'form-control']) !!}
-            </div>
-            <div class="form-group ml-3 mb-3">
-                {!! Form::select('subtype_id', $subtypes, Request::get('subtype_id'), ['class' => 'form-control']) !!}
-            </div>
-            <div class="form-group ml-3 mb-3">
-                {!! Form::select('rarity_id', $rarities, Request::get('rarity_id'), ['class' => 'form-control']) !!}
-            </div>
-            <div class="form-group ml-3 mb-3">
-                {!! Form::select('feature_category_id', $categories, Request::get('feature_category_id'), ['class' => 'form-control']) !!}
-            </div>
-        </div>
-        <div class="form-inline justify-content-end">
-            <div class="form-group ml-3 mb-3">
-                {!! Form::select(
+<div>
+    {!! Form::open(['method' => 'GET', 'class' => '']) !!}
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="mb-3"><i class="fas fa-search text-green mr-2"></i>Quick Search</h5>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    Prompt Name:
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fas fa-tasks"></i></span>
+                        </div>
+                        {!! Form::text('name', Request::get('name'), ['class' => 'form-control', 'placeholder' => 'Name']) !!}
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    Category:
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fas fa-list"></i></span>
+                        </div>
+                        {!! Form::select('feature_category_id', $categories, Request::get('feature_category_id'), ['class' => 'form-control']) !!}
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    Rarity
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fas fa-gem"></i></span>
+                        </div>
+                    {!! Form::select('rarity_id', $rarities, Request::get('rarity_id'), ['class' => 'form-control']) !!}
+                    </div>
+                </div>
+            </div> 
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+            <div class="form-inline mb-2 mb-md-0">
+                <span style="padding-right:8px;"> Sort: </span>
+            {!! Form::select(
                     'sort',
                     [
                         'alpha' => 'Sort Alphabetically (A-Z)',
@@ -46,12 +61,13 @@
                     ['class' => 'form-control'],
                 ) !!}
             </div>
-            <div class="form-group ml-3 mb-3">
-                {!! Form::submit('Search', ['class' => 'btn btn-primary']) !!}
-            </div>
+            {!! Form::submit('Search', ['class' => 'btn btn-primary']) !!}
         </div>
         {!! Form::close() !!}
+        </div>
     </div>
+</div>  
+    
 
     {!! $features->render() !!}
     @foreach ($features as $feature)

@@ -111,4 +111,5 @@
     {!! $awards->render() !!}
 
     <div class="text-center mt-4 small text-muted">{{ $awards->total() }} award{{ $awards->total() == 1 ? '' : 's' }} found.</div>
+</div>
 @endsection

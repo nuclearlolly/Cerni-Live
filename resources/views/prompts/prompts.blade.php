@@ -7,19 +7,43 @@
 @section('content')
     {!! breadcrumbs(['Prompts' => 'prompts', 'All Prompts' => 'prompts/prompts']) !!}
     <h1>All Prompts</h1>
-
-    <div>
-        {!! Form::open(['method' => 'GET', 'class' => 'form-inline justify-content-end mb-3']) !!}
-        <div class="form-group">
-            {!! Form::text('name', Request::get('name'), ['class' => 'form-control', 'placeholder' => 'Name']) !!}
-        </div>
-        <div class="form-group ml-3">
-            {!! Form::select('prompt_category_id', $categories, Request::get('prompt_category_id'), ['class' => 'form-control']) !!}
-        </div>
-        <div class="form-group ml-3">
-            {!! Form::select('open_prompts', ['any' => 'Any Status', 'open' => 'Open Prompts', 'closed' => 'Closed Prompts'], Request::get('open_prompts') ?? 'any', ['class' => 'form-control selectize']) !!}
-        </div>
-        <div class="form-group ml-3">
+<div>
+    {!! Form::open(['method' => 'GET', 'class' => '']) !!}
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="mb-3"><i class="fas fa-search text-green mr-2"></i>Quick Search</h5>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    Prompt Name:
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fas fa-tasks"></i></span>
+                        </div>
+                        {!! Form::text('name', Request::get('name'), ['class' => 'form-control', 'placeholder' => 'Name']) !!}
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    Category:
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fas fa-list"></i></span>
+                        </div>
+                        {!! Form::select('prompt_category_id', $categories, Request::get('prompt_category_id'), ['class' => 'form-control']) !!}
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    Status
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fas fa-check"></i></span>
+                        </div>
+                    {!! Form::select('open_prompts', ['any' => 'Any Status', 'open' => 'Open Prompts', 'closed' => 'Closed Prompts'], Request::get('open_prompts') ?? 'any', ['class' => 'form-control selectize']) !!}
+                    </div>
+                </div>
+            </div> 
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+            <div class="form-inline mb-2 mb-md-0">
+                <span style="padding-right:8px;"> Sort: </span>
             {!! Form::select(
                 'sort',
                 [
@@ -36,12 +60,13 @@
                 Request::get('sort') ?: 'category',
                 ['class' => 'form-control'],
             ) !!}
-        </div>
-        <div class="form-group ml-3">
+            </div>
             {!! Form::submit('Search', ['class' => 'btn btn-primary']) !!}
         </div>
         {!! Form::close() !!}
+        </div>
     </div>
+</div>  
 
     {!! $prompts->render() !!}
     @foreach ($prompts as $prompt)

@@ -7,19 +7,34 @@
 @section('content')
     {!! breadcrumbs(['World' => 'world', 'Collections' => 'world/collections']) !!}
     <h1>Collections</h1>
-
-    <div>
-        {!! Form::open(['method' => 'GET', 'class' => '']) !!}
-        <div class="form-inline justify-content-end">
-            <div class="form-group ml-3 mb-3">
-                {!! Form::text('name', Request::get('name'), ['class' => 'form-control', 'placeholder' => 'Name']) !!}
-            </div>
-            <div class="form-group ml-3 mb-3">
-                {!! Form::select('collection_category_id', $categories, Request::get('collection_category_id'), ['class' => 'form-control']) !!}
-            </div>
-        </div>
-        <div class="form-inline justify-content-end">
-            <div class="form-group ml-3 mb-3">
+<div>
+    {!! Form::open(['method' => 'GET', 'class' => '']) !!}
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="mb-2"><i class="fas fa-search text-green mr-2"></i>Quick Search</h5>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    Collection Name:
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fas fa-folder"></i></span>
+                        </div>
+                        {!! Form::text('name', Request::get('name'), ['class' => 'form-control', 'placeholder' => 'Name']) !!}
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    Category:
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fas fa-list"></i></span>
+                        </div>
+                        {!! Form::select('collection_category_id', $categories, Request::get('collection_category_id'), ['class' => 'form-control']) !!}
+                    </div>
+                </div>
+            </div> 
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+            <div class="form-inline mb-2 mb-md-0">
+                <span style="padding-right:8px;"> Sort: </span>
                 {!! Form::select(
                     'sort',
                     [
@@ -32,12 +47,12 @@
                     ['class' => 'form-control'],
                 ) !!}
             </div>
-            <div class="form-group ml-3 mb-3">
-                {!! Form::submit('Search', ['class' => 'btn btn-primary']) !!}
-            </div>
+            {!! Form::submit('Search', ['class' => 'btn btn-primary']) !!}
         </div>
         {!! Form::close() !!}
+        </div>
     </div>
+</div>
 
     {!! $collections->render() !!}
     @foreach ($collections as $collection)

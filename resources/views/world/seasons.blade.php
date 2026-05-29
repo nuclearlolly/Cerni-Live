@@ -5,28 +5,42 @@
 @section('content')
 {!! breadcrumbs(['World' => 'world', 'Weather' => 'world/weathers', 'Seasons' => 'world/seasons']) !!}
 <h1>Seasons</h1>
-
 <div>
     {!! Form::open(['method' => 'GET', 'class' => '']) !!}
-        <div class="form-inline justify-content-end">
-            <div class="form-group ml-3 mb-3">
-                {!! Form::text('name', Request::get('name'), ['class' => 'form-control', 'placeholder' => 'Name']) !!}
-            </div>
-        </div>
-        <div class="form-inline justify-content-end">
-            <div class="form-group ml-3 mb-3">
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="mb-2"><i class="fas fa-search text-green mr-2"></i>Quick Search</h5>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    Name:
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fas fa-cloud"></i></span>
+                        </div>
+                        {!! Form::text('name', Request::get('name'), ['class' => 'form-control']) !!}
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    Sort:
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fas fa-list"></i></span>
+                        </div>
                 {!! Form::select('sort', [
                     'alpha'          => 'Sort Alphabetically (A-Z)',
                     'alpha-reverse'  => 'Sort Alphabetically (Z-A)',
                     'newest'         => 'Newest First',
                     'oldest'         => 'Oldest First'
                 ], Request::get('sort') ? : 'category', ['class' => 'form-control']) !!}
-            </div>
-            <div class="form-group ml-3 mb-3">
-                {!! Form::submit('Search', ['class' => 'btn btn-primary']) !!}
-            </div>
+                    </div>
+                </div>
+            </div> 
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+            {!! Form::submit('Search', ['class' => 'btn btn-primary']) !!}
         </div>
-    {!! Form::close() !!}
+        {!! Form::close() !!}
+        </div>
+    </div>
 </div>
 
 {!! $seasons->render() !!}
