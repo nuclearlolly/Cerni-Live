@@ -24,8 +24,8 @@
                 </div>
             </div>
         </div>
-        <hr>
     @endif
+    <hr>
     <div class="row">
         <div class="col-md-6">
             <div class="card mb-4" style="min-height:410px;">
@@ -91,7 +91,7 @@
                                 <a href="{{ $character->image->canViewFull(Auth::check() ? Auth::user() : null) && file_exists(public_path($character->image->imageDirectory . '/' . $character->image->fullsizeFileName)) ? $character->image->fullsizeUrl : $character->image->imageUrl }}"
                                     class="image" alt="{{ $character->fullName }}" data-lightbox="entry" data-title="{{ $character->fullName }}">
                                     <img src="{{ $character->image->canViewFull(Auth::check() ? Auth::user() : null) && file_exists(public_path($character->image->imageDirectory . '/' . $character->image->fullsizeFileName)) ? $character->image->fullsizeUrl : $character->image->imageUrl }}"
-                                        class="image {{ $character->image->showContentWarnings(Auth::user() ?? null) ? 'content-warning' : '' }}" alt="{{ $character->fullName }}" style="max-height:158px;" />
+                                        class="image {{ $character->image->showContentWarnings(Auth::user() ?? null) ? 'content-warning' : '' }}" alt="{{ $character->fullName }}" style="max-height:190px;" />
                                 </a>
                             </div>
                             <div class="row no-gutters">
@@ -159,11 +159,23 @@
                             @endif
                             <div class="row no-gutters">
                                 <div class="col-lg-5 col-5">
-                                    <h5>Rarity</h5>
+                                    <h5>Pronouns</h5>
                                 </div>
-                                <div class="col-lg-5 col-5">{!! $image->rarity_id ? $image->rarity->displayName : 'None' !!}</div>
+                                <div class="col-lg-5 col-5">yet</div>
                             </div>
-                            <div class="mb-3 image-info-box" style="max-height: 180px;">
+                            <div class="row no-gutters">
+                                <div class="col-lg-5 col-5">
+                                    <h5>Occupation</h5>
+                                </div>
+                                <div class="col-lg-5 col-5">yet</div>
+                            </div>
+                            <div class="row no-gutters">
+                                <div class="col-lg-5 col-5">
+                                    <h5>Home</h5>
+                                </div>
+                                <div class="col-lg-5 col-5">yet</div>
+                            </div>
+                            <div class="mb-3 image-info-box" style="max-height: 150px;">
                                 <div>
                                     <h5>Traits</h5>
                                 </div>
@@ -217,7 +229,6 @@
                                         <strong> Uploaded: </strong> {!! pretty_date($image->created_at) !!} • <strong> Last Edited: </strong>{!! pretty_date($image->updated_at) !!}
                                 </div>
                             </div>
-
                             @if (Auth::check() && Auth::user()->hasPower('manage_characters'))
                                 <div class="mt-3">
                                     <a href="#" class="btn btn-outline-info btn-sm edit-features mb-3" data-id="{{ $image->id }}"><i class="fas fa-cog"></i> Edit</a>
@@ -340,8 +351,8 @@
                                         class="btn btn-outline-danger btn-sm delete-image" data-id="{{ $image->id }}">Delete</a>
                                 </div>
                             </div>
+                        @endif
                     </div>
-                    @endif
                 </div>
             </div>
         </div>
