@@ -109,7 +109,7 @@ class CharacterController extends Controller {
             'artist_id', 'artist_url',
             'species_id', 'subtype_ids', 'rarity_id', 'feature_id', 'feature_data',
             'image', 'thumbnail', 'image_description', 'content_warnings',
-            'sex', 'parent_1_id', 'parent_2_id', 'title_id', 'title_data',
+            'sex', 'parent_1_id', 'parent_2_id', 'title_id', 'title_data', 'theme',
         ]);
         if ($character = $service->createCharacter($data, Auth::user())) {
             flash('Character created successfully.')->success();
@@ -142,7 +142,7 @@ class CharacterController extends Controller {
             'artist_id', 'artist_url',
             'species_id', 'subtype_ids', 'rarity_id', 'feature_id', 'feature_data',
             'image', 'thumbnail',
-            'parent_1_id', 'parent_2_id',
+            'parent_1_id', 'parent_2_id', 'theme',
         ]);
         if ($character = $service->createCharacter($data, Auth::user(), true)) {
             flash('MYO slot created successfully.')->success();

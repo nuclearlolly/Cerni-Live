@@ -18,6 +18,10 @@
     {!! Form::label('Character Sex (Optional)') !!}
     {!! Form::select('sex', [null => 'Select Sex', 'Male' => 'Male', 'Female' => 'Female'], $image->sex, ['class' => 'form-control']) !!}
 </div>
+    <div class="form-group">
+        {!! Form::label(ucfirst(__('character_theme.theme')).' ' . (config('lorekeeper.extensions.character_theme.is_required') ? '(Required)' : '(Optional)')) !!}
+        {!! Form::text('theme', $image->theme, ['class' => 'form-control']) !!}
+    </div>
     <div class="row no-gutters">
         <div class="col-md-6 pr-2">
             <div class="form-group">

@@ -25,7 +25,7 @@ class CharacterDesignUpdate extends Model {
         'hash', 'species_id', 'subtype_ids', 'rarity_id',
         'has_comments', 'has_image', 'has_addons', 'has_features',
         'submitted_at', 'update_type', 'fullsize_hash',
-        'vote_data', 'title_id', 'title_data',
+        'vote_data', 'title_id', 'title_data', 'theme',
     ];
 
     /**

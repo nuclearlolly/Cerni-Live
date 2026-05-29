@@ -60,11 +60,11 @@
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <div class="form-group">
-                        {!! Form::label('subtype_ids[]', 'Species Subtype: ') !!}
-                        {!! add_help('Search for characters that have <strong>' . (config('lorekeeper.extensions.exclusionary_search') ? 'all' : 'any') . '</strong> of the selected subtypes.') !!}
-                        {!! Form::select('subtype_ids[]', $subtypes, Request::get('subtype_ids'), ['class' => 'form-control userselectize', 'multiple']) !!}
+                    <div class="masterlist-search-field">
+                        {!! Form::label('theme', ucfirst(__('character_theme.theme')).': ') !!} 
+                        {!! Form::text('theme', Request::get('theme'), ['class'=> 'form-control mr-2', 'style' => 'width: 250px', 'placeholder' => 'Type a '. ucfirst(__('character_theme.theme'))]) !!}
                     </div>
+                
                 </div>
                 <div class="col-md-6">
                    <div class="masterlist-search-field">
@@ -225,6 +225,9 @@
                 @if (count($character->image->content_warnings ?? []) && (!Auth::check() || (Auth::check() && Auth::user()->settings->content_warning_visibility < 2)))
                     <p class="mb-0"><span class="text-danger mr-1"><strong>Character Warning:</strong></span> {{ implode(', ', $character->image->content_warnings) }}</p>
                 @endif
+                    @if(config('lorekeeper.extensions.character_theme.show_on_masterlist'))
+                        {!! $character->image->theme ? ' ・ ' . $character->image->theme : '' !!}
+                    @endif
             </div>
         </div>
         @endforeach
@@ -241,6 +244,9 @@
                 <th>Species</th>
                 @if(Settings::get('character_title_display'))
                     <th>Title</th>
+                @endif
+                @if(config('lorekeeper.extensions.character_theme.show_on_masterlist'))
+                    <th>{{ucfirst(__('character_theme.theme'))}}</th>
                 @endif
                 <th>Created</th>
             </tr>
@@ -259,6 +265,9 @@
         <td>{!! format_date($character->created_at) !!}</td>
                     @if(Settings::get('character_title_display'))
                         <td>{!! $character->image->hasTitle ? ($character->image->title_id ? $character->image->title->displayNameShort : (isset($character->image->title_data['short']) ? nl2br(htmlentities($character->image->title_data['short'])) : nl2br(htmlentities($character->image->title_data['full'])))) : 'None' !!}</td>
+                    @endif
+                    @if(config('lorekeeper.extensions.character_theme.show_on_masterlist'))
+                        <td>{!! $character->image->theme ? $character->image->theme : '---' !!}</td>
                     @endif
         </tr>
 @endforeach

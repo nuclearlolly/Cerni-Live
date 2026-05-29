@@ -194,6 +194,10 @@ class BrowseController extends Controller {
             $imageQuery->where('title_data','LIKE', '%'.$request->get('title_data').'%');
         }
 
+        if($request->get('theme')) {
+            $imageQuery->where('theme', 'LIKE', '%' . $request->get('theme') . '%');    
+        }
+
         $contentWarnings = CharacterImage::whereNotNull('content_warnings')->pluck('content_warnings')->flatten()->map(function ($warnings) {
             return collect($warnings)->mapWithKeys(function ($warning) {
                 $lower = strtolower(trim($warning));
@@ -439,6 +443,11 @@ class BrowseController extends Controller {
             $filteredImageIds = collect();
             $excludedTags = $request->get('excluded_tags', []);
             $includedTags = $request->get('included_tags', []);
+
+        //search theme
+        if($request->get('theme')) {
+            $imageQuery->where('theme', 'LIKE', '%' . $request->get('theme') . '%');    
+        }
 
             $imageQuery->chunk(100, function ($images) use (&$filteredImageIds, $excludedTags, $includedTags) {
                 // excluded tags

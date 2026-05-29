@@ -157,12 +157,14 @@
                                     </div>
                                 </div>
                             @endif
+                            @if($image->theme)
                             <div class="row no-gutters">
                                 <div class="col-lg-5 col-5">
-                                    <h5>Pronouns</h5>
+                                    <h5>{{ucfirst(__('character_theme.theme'))}}</h5>
                                 </div>
-                                <div class="col-lg-5 col-5">yet</div>
+                                <div class="col-lg-5 col-5">{!! $image->theme !!}</div>
                             </div>
+                            @endif
                             @if($image->hasTitle)
                             <div class="row no-gutters">
                                 <div class="col-lg-5 col-5">

@@ -4,6 +4,10 @@ namespace App\Services;
 
 use App\Facades\Notifications;
 use App\Facades\Settings;
+use File;
+use App\Services\CurrencyManager;
+use App\Services\InventoryManager;
+use App\Models\User\UserItem;
 use App\Models\Character\Character;
 use App\Models\Character\CharacterBookmark;
 use App\Models\Character\CharacterCategory;
@@ -125,6 +129,21 @@ class CharacterManager extends Service {
             } else {
                 $data['subtype_ids'] = null;
             }
+
+            //check theme stuff if enabled
+            if(isset($data['theme']) && $data['theme'])
+            {
+                //if enabled unique
+                if(Config::get('lorekeeper.extensions.character_theme.is_unique')){
+                    $imageQuery = CharacterImage::images(Auth::check() ? Auth::user() : null)->with('features')->with('rarity')->with('species')->with('features');
+
+                    if($imageQuery->where('theme', $data['theme'])->exists()) throw new \Exception(ucfirst(__('character_theme.theme')).' must be unique.');
+                }
+            }
+            elseif(Config::get('lorekeeper.extensions.character_theme.is_required') && !$isMyo){
+                throw new \Exception(ucfirst(__('character_theme.theme')).' is required.');
+            }
+            else $data['theme'] = null;
 
             // Get owner info
             $url = null;
@@ -501,6 +520,22 @@ class CharacterManager extends Service {
                 $data['subtype_ids'] = null;
             }
 
+            //check theme stuff if enabled
+            if(isset($data['theme']) && $data['theme'])
+            {
+                //if enabled unique
+                if(Config::get('lorekeeper.extensions.character_theme.is_unique')){
+                    $imageQuery = CharacterImage::images(Auth::check() ? Auth::user() : null)->with('features')->with('rarity')->with('species')->with('features');
+
+                    
+                    if($imageQuery->where('character_id', '<>', $character->id)->where('theme', $data['theme'])->exists()) throw new \Exception(ucfirst(__('character_theme.theme')).' must be unique.');
+                }
+            }
+            elseif(Config::get('lorekeeper.extensions.character_theme.is_required')){
+                throw new \Exception(ucfirst(__('character_theme.theme')).' is required.');
+            }
+            else $data['theme'] = null;
+
             $data['is_visible'] = 1;
 
             // Create character image
@@ -589,6 +624,21 @@ class CharacterManager extends Service {
                 throw new \Exception('Failed to log admin action.');
             }
 
+            //check theme stuff if enabled
+            if(isset($data['theme']) && $data['theme'])
+            {
+                //if enabled unique
+                if(Config::get('lorekeeper.extensions.character_theme.is_unique')){
+                    $imageQuery = CharacterImage::images(Auth::check() ? Auth::user() : null)->with('features')->with('rarity')->with('species')->with('features');
+
+                    if($imageQuery->where('character_id', '<>', $image->character_id)->where('theme', $data['theme'])->exists()) throw new \Exception(ucfirst(__('character_theme.theme')).' must be unique.');
+                }
+            }
+            elseif(Config::get('lorekeeper.extensions.character_theme.is_required')){
+                throw new \Exception(ucfirst(__('character_theme.theme')).' is required.');
+            }
+            else $data['theme'] = null;
+
             // Log old features
             $old = [];
             $old['features'] = $this->generateFeatureList($image);
@@ -597,6 +647,7 @@ class CharacterManager extends Service {
             $old['rarity'] = $image->rarity_id ? $image->rarity->displayName : null;
             $old['sex'] = $image->sex ? $image->sex : null;
             $old['title'] = $image->title_id ? $image->title->displayName : ($image->title_data ? $image->title_data : null);
+            $old['theme'] = $image->theme ? $image->theme : null;
 
             // Clear old features
             $image->features()->delete();
@@ -627,6 +678,7 @@ class CharacterManager extends Service {
             $image->sex = $data['sex'];
             $image->title_id = isset($data['title_id']) && $data['title_id'] ? ($data['title_id'] != 'custom' ? $data['title_id'] : null) : null;
             $image->title_data = $data['title_id'] && isset($data['title_data']) && isset($data['title_data']['full']) ? json_encode($data['title_data']) : null;
+            $image->theme = $data['theme'];
             $image->save();
 
             $new = [];
@@ -636,6 +688,7 @@ class CharacterManager extends Service {
             $new['rarity'] = $image->rarity_id ? $image->rarity->displayName : null;
             $new['sex'] = $image->sex ? $image->sex : null;
             $new['title'] = $image->title_id ? $image->title->displayName : ($image->title_data ? $image->title_data : null);
+            $new['theme'] = $image->theme ? $image->theme : null;
 
             // Character also keeps track of these features
             $image->character->rarity_id = $image->rarity_id;
@@ -2128,12 +2181,30 @@ class CharacterManager extends Service {
                 }
             }
 
+            //check theme stuff if enabled
+            if(isset($data['theme']) && $data['theme'])
+            {
+                //if enabled unique
+                if(Config::get('lorekeeper.extensions.character_theme.is_unique')){
+                    $imageQuery = CharacterImage::images(Auth::check() ? Auth::user() : null)->with('features')->with('rarity')->with('species')->with('features');
+
+                    if($imageQuery->where('theme', $data['theme'])->exists()) throw new \Exception(ucfirst(__('character_theme.theme')).' must be unique.');
+                }
+            }
+            elseif(Config::get('lorekeeper.extensions.character_theme.is_required')){
+                throw new \Exception(ucfirst(__('character_theme.theme')).' is required.');
+            }
+            else $data['theme'] = null;
+
             // Attach features
             foreach ($data['feature_id'] as $key => $featureId) {
                 if ($featureId) {
                     $feature = CharacterFeature::create(['character_image_id' => $image->id, 'feature_id' => $featureId, 'data' => $data['feature_data'][$key]]);
                 }
             }
+
+            // Update other stats
+            $request->theme = isset($data['theme']) ? $data['theme'] : null;
 
             return $image;
         } catch (\Exception $e) {
