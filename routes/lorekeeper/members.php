@@ -389,3 +389,13 @@ Route::group(['prefix' => 'user_ads'], function () {
     Route::post('create', 'Users\UserAdsController@postCreateEditUserAds');
     Route::post('delete/{id}', 'Users\UserAdsController@postDeleteUserAds');
 });
+
+/**************************************************************************************************	
+    Foraging
+**************************************************************************************************/	
+Route::group(['prefix' => 'foraging', 'namespace' => 'Users'], function() {
+    Route::get('/', 'ForagingController@getIndex');
+    Route::post('/forage/{id}', 'ForagingController@postForage');
+    Route::post('/claim', 'ForagingController@postClaim');
+    Route::post('edit/character', 'ForagingController@postEditCharacter');
+});

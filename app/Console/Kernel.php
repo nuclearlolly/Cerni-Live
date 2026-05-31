@@ -52,10 +52,11 @@ class Kernel extends ConsoleKernel {
         $schedule->command('clean-donations')
             ->everyMinute();
         $schedule->command('cycle-site-weather')
-                ->daily();
+            ->daily();
         $schedule->command('change-site-season')
-                ->everyMinute();
-
+            ->everyMinute();
+        $schedule->command('reset-foraging')
+            ->daily();
     }
 
     /**

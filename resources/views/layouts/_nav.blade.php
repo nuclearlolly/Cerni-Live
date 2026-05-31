@@ -78,7 +78,7 @@
                                         <a class="dropdown-item" a href="{{ url('shops') }}"><i class="fas fa-coins"></i> Shops</a>
                                         <a class="dropdown-item" a href="{{ url('world/library') }}"><i class="fas fa-book"></i> Library</a>
                                         <a class="dropdown-item" a href="{{ url('gallery') }}"><i class="fas fa-palette"></i> Gallery</a>
-                                        <a class="dropdown-item" a href="{{ url('gallery') }}"><i class="fas fa-tree"></i> Explore</a>
+                                        <a class="dropdown-item" a href="{{ url('foraging') }}"><i class="fas fa-tree"></i> Explore</a>
                                     </ul>
                                 </div>
                                 <div class="col-sm-3">

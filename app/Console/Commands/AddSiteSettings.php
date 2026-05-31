@@ -121,6 +121,7 @@ class AddSiteSettings extends Command {
         $this->addSiteSetting('limited_stock_coupon_settings', 0, '0: Does not allow coupons to be used on limited stock items, 1: Allows coupons to be used on limited stock items');
 
         $this->addSiteSetting('shop_type', 0, '0: Default, 1: Collapsible.');
+        $this->addSiteSetting('foraging_stamina', 1, 'How many times a user can forage a day.');
 
         $this->addSiteSetting('is_maintenance_mode', 0, '0: Site is normal, 1: Users without the Has Maintenance Access power will be redirected to the home page.');
 
