@@ -1622,7 +1622,6 @@ select.form-control:focus::-ms-value {
 }
 
 .card {
-	background-color: var(--gray-900);
 	border: 1px solid var(--gray-800);
 }
 

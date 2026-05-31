@@ -75,7 +75,10 @@
             @foreach ($shop->quotes as $quote)
                 <div class="row mb-2">
                     <div class="col">
-                        {!! Form::text('quotes[]', $quote, ['class' => 'form-control']) !!}
+                        {!! Form::text('quotes['.$loop->index.'][quote]', $quote['quote'] ?? '',['class' => 'form-control', 'placeholder' => 'Quote']) !!}
+                    </div>
+                    <div class="col">
+                        {!! Form::text('quotes['.$loop->index.'][image]', $quote['image'] ?? '', ['class' => 'form-control', 'placeholder' => 'Image URL']) !!}
                     </div>
                     <div class="col-auto text-right">
                         <a href="#" class="btn btn-danger remove-quote"><i class="fas fa-times"></i></a>
@@ -160,7 +163,10 @@
 
     <div class="row mb-2 quote-row hide">
         <div class="col">
-            {!! Form::text('quotes[]', null, ['class' => 'form-control']) !!}
+            <input type="text" name="quotes[][quote]" class="form-control" placeholder="Quote">
+        </div>
+        <div class="col">
+            <input type="text" name="quotes[][image]" class="form-control" placeholder="Image URL">
         </div>
         <div class="col-auto text-right">
             <a href="#" class="btn btn-danger remove-quote"><i class="fas fa-times"></i></a>

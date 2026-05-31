@@ -248,10 +248,11 @@
         </div>
 
         <div class="form-group">
-            {!! Form::label('Character Sex (Optional)') !!} @if ($isMyo)
+            {!! Form::label('Character Sex (Optional)') !!} 
+            @if ($request->character->is_myo_slot && $request->character->image->sex)
                 {!! add_help('This assign the character a biological sex. Leave it blank if you do not intend to use this.') !!}
             @endif
-            {!! Form::select('sex', [null => 'Select Sex', 'Male' => 'Male', 'Female' => 'Female'], old('sex'), ['class' => 'form-control']) !!}
+            {!! Form::select('sex', [null => 'Select Sex', 'Male' => 'Male', 'Female' => 'Female'], old('sex'), ['class' => 'form-control', 'id' => 'sex']) !!}
         </div>
 
         <div class="form-group">
@@ -309,7 +310,7 @@
         {!! Form::label(ucfirst(__('character_theme.theme')).' ' . (config('lorekeeper.extensions.character_theme.is_required') ? '(Required)' : '(Optional)')) !!}
         {!! Form::text('theme', old('theme'), ['class' => 'form-control']) !!}
     </div>
-            @if(!$isMyo)
+    @if(!$isMyo)
     <div class="row no-gutters">
         <div class="col-md-6 pr-2">
             <div class="form-group">

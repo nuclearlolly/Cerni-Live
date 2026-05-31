@@ -318,7 +318,10 @@
                                 <div>
                                     <h5>Awards</h5>
                                 </div>
-                            Later add Awards here
+                            @include('widgets._awardcase_feature', ['target' => $image->character, 'count' => Config::get('lorekeeper.extensions.awards.character_featured'), 'float' => true])
+                            </div>
+                            <div class="ml-auto float-right mr-3">
+                                <a href="{{ $character->url . '/awardcase' }}" class="btn btn-outline-info btn-sm">View All</a>
                             </div>
                         </div>
                         @if (Auth::check() && Auth::user()->hasPower('manage_characters'))

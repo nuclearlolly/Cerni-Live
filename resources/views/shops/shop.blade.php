@@ -33,12 +33,21 @@
 
     <div class="text-center">
         <p>{!! $shop->parsed_description !!}</p>
-        @if (isset($shop->quotes) && $shop->quotes)
-            <div class="quote-display card card-body mb-2">
-                <h5 class="quote"></h5>
-            </div>
-        @endif
     </div>
+    @if (isset($shop->quotes) && $shop->quotes)
+    <div class="row align-items-center justify-content-center" style="padding-bottom:18px;">
+        <div class="col-md-3 text-center speech-icon">
+            <img id="shopQuoteImage" class="img-fluid img-thumbnail" style="max-width:180px; max-height:180px;">
+        </div>
+        <div class="col-md-8">
+            <div class="speech card" style="padding-top:0px;">
+                <div class="quote-display card-body">
+                    <p class="quote mb-0"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    @endif
 
     @foreach ($stocks as $type => $stock)
         @if (Settings::get('shop_type'))
@@ -131,7 +140,10 @@
                     }
                 }
 
-                displayQuote(0, ["{!! $shop->randomQuote !!}"]);
+                var quoteData = @json($shop->randomQuote);
+                displayQuote(0, [quoteData.quote]);
+                
+                $('#shopQuoteImage').attr('src', quoteData.image);
             @endif
         });
     </script>

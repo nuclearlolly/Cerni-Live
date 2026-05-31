@@ -71,8 +71,8 @@ return [
 
     // Awards - Uri
     'awards' => [
-        'user_featured'             => 1,   // Number of awards displayed prominently on the user profile
-        'character_featured'        => 1,   // Number of awards displayed prominently on the character page
+        'user_featured'             => 4,   // Number of awards displayed prominently on the user profile
+        'character_featured'        => 8,   // Number of awards displayed prominently on the character page
     ],
 
     // MYO Image Hide/Remove - Mercury

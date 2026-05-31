@@ -257,12 +257,10 @@ class Shop extends Model {
      * @return string
      */
     public function getRandomQuoteAttribute() {
-        if (!isset($this->quotes) || !$this->quotes) {
-            return null;
-        }
+        if (!$this->quotes || !count($this->quotes)) {
+        return null;
+    }
 
-        $quote = str_replace('"', '\"', (array_rand(array_flip($this->quotes))));
-
-        return $quote;
+    return $this->quotes[array_rand($this->quotes)];
     }
 }

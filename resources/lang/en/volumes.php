@@ -26,9 +26,9 @@ return [
     'volumes' => 'volumes',                       // use __
     'volumes_' => 'volume|volumes',                // Use trans_choice instead of __
 
-    'library' => 'library',                 // use __
-    'libraries' => 'libraries',               // use __
-    'libraries_' => 'library|libraries',    // Use trans_choice instead of __
+    'library' => 'Archive',                 // use __
+    'libraries' => 'Archives',               // use __
+    'libraries_' => 'Archive|Archives',    // Use trans_choice instead of __
 
     'bookshelf' => 'bookshelf',                         // use __
     'bookshelves' => 'bookshelves',                       // use __
