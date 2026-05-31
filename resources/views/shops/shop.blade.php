@@ -37,7 +37,7 @@
     @if (isset($shop->quotes) && $shop->quotes)
     <div class="row align-items-center justify-content-center" style="padding-bottom:18px;">
         <div class="col-md-3 text-center speech-icon">
-            <img id="shopQuoteImage" class="img-fluid img-thumbnail" style="max-width:180px; max-height:180px;">
+            <img id="shopQuoteImage" class="img-fluid img-thumbnail" style="width:190px; height:190px;">
         </div>
         <div class="col-md-8">
             <div class="speech card" style="padding-top:0px;">

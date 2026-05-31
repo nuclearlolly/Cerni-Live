@@ -34,7 +34,7 @@
                     <li class="list-group-item"><a href="{{ url('info/Anatomy') }}">Anatomy</a></li>
                     <li class="list-group-item"><a href="{{ url('world/species/1/traits') }}">Traits</a></li>
                     <li class="list-group-item"><a href="{{ url('characters/transfers/incoming') }}">Explore</a></li>
-                    <li class="list-group-item"><a href="{{ url('world/' . __('volumes.library')) }}">Archives</a></li>
+                    <li class="list-group-item"><a href="{{ url('world/' . __('volumes.library')) }}">Library</a></li>
                     <li class="list-group-item"><a href="{{ url('info/World') }}">World</a></li>
                 </ul>
             </div>

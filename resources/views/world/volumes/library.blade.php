@@ -1,13 +1,13 @@
 @extends('world.layout')
 
 @section('title')
-    Archives
+    Library
 @endsection
 
 @section('content')
     {!! breadcrumbs(['World' => 'world', ucfirst(__('volumes.library')) => 'world/' . __('volumes.library')]) !!}
-    <h1>Archives</h1>
-    <p>Here at the Archives, you can see all available {{ __('volumes.books') }} as well as the
+    <h1>Library</h1>
+    <p>Here at the Library, you can see all available {{ __('volumes.books') }} as well as the
         {{ __('volumes.volumes') }} contained within them.</p>
 
     <div>
