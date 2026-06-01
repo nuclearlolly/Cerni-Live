@@ -154,6 +154,10 @@ return [
                 'name' => 'Forages',
                 'url' => 'admin/data/forages'
             ],
+            [
+                'name' => 'Border Grants',
+                'url' => 'admin/grants/borders'
+            ],
         ]
     ],
     'Masterlist' => [
@@ -279,7 +283,11 @@ return [
             [
                 'name' => 'Referrals',
                 'url' => 'admin/data/referrals'
-            ]
+            ],
+            [
+                'name' => 'User Borders',
+                'url' => 'admin/data/borders'
+            ],
         ]
     ],
     'Raffles'    => [

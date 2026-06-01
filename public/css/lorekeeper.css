@@ -1037,3 +1037,46 @@ tr.accountbound {
     bottom: -1rem;
     color: rgb(243 99 142 / 70%);
 }
+
+  /* USER BORDERS *****************************************************************************************/
+
+.user-avatar {
+    position: relative;
+    margin: auto;
+    max-width: 150px;
+    z-index: 0;
+}
+
+@media (max-width: 991px) {
+    .user-avatar {
+        max-width: 125px;
+    }
+}
+
+.user-avatar .avatar {
+    aspect-ratio: 1 / 1;
+    border: 0px solid transparent;
+    border-radius: 50%;
+    width: 106%;
+    height: 106%;
+}
+
+.user-avatar .avatar-border {
+    width: 106%;
+    height: 106%;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+.avatar-border.top {
+    z-index: 1;
+}
+
+.avatar-border.under {
+    z-index: -1;
+}
+
+.avatar-border.bottom {
+    z-index: -2;
+}

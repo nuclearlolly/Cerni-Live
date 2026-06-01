@@ -595,5 +595,12 @@ return [
         'name' => 'Referral Rewards',
         'message' => 'You\'ve received the following rewards for referring {count} user(s): {rewards}',
         'url' => ''
+    ],
+    
+    // BORDER_GRANT
+    1106 => [
+        'name' => 'Border Grant',
+        'message' => 'You have received a staff grant of the user border {border_name} from <a href="{sender_url}">{sender_name}</a>. (<a href="{url}">View Borders</a>)',
+        'url' => 'user/{recipient_name}/borders'
     ]
 ];

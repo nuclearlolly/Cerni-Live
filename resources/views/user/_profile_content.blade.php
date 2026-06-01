@@ -13,7 +13,11 @@
         </div>
     </div>
     @endif
+    @if (isset($user->border))
+    <div class="pfp avatar rounded" style="margin-top: -100px; border:0px !important;">{!! $user->userBorder() !!}</div>
+    @else
     <div class="pfp" style="margin-top: -100px;"><img class="avatar rounded" img src="/images/avatars/{{ $user->avatar }}"></div>
+    @endif
     <div class="username">
         <h1> {!! $user->displayName !!}
             <a href="{{ url('reports/new?url=') . $user->url }}">
@@ -361,6 +365,7 @@
             width: 120px;
             height: 120px;
             margin-top: -40px !important;
+            margin-bottom: 15px;
         }
 
         .username h1 {
