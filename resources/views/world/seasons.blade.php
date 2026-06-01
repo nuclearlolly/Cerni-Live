@@ -12,12 +12,12 @@
             <h5 class="mb-2"><i class="fas fa-search text-green mr-2"></i>Quick Search</h5>
             <div class="row">
                 <div class="col-md-6 mb-3">
-                    Name:
+                    Season Name:
                     <div class="input-group">
                         <div class="input-group-prepend">
                             <span class="input-group-text"><i class="fas fa-cloud"></i></span>
                         </div>
-                        {!! Form::text('name', Request::get('name'), ['class' => 'form-control']) !!}
+                        {!! Form::text('name', Request::get('name'), ['class' => 'form-control', 'placeholder' => 'Name']) !!}
                     </div>
                 </div>
                 <div class="col-md-6 mb-3">

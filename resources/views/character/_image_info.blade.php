@@ -173,12 +173,14 @@
                                 <div class="col-lg-5 col-5">{!! $image->title_id ? $image->title->displayNamePartial.(isset($image->title_data) ? ' ('.nl2br(htmlentities($image->title_data['full'])).')' : null) : (nl2br(htmlentities($image->title_data['full']))) !!}</div>
                             </div>
                             @endif
+                            @if($image->character->homeSetting)
                             <div class="row no-gutters">
                                 <div class="col-lg-5 col-5">
                                     <h5>Home</h5>
                                 </div>
-                                <div class="col-lg-5 col-5">yet</div>
+                                <div class="col-lg-5 col-5">{!! $image->character->location ? $image->character->location : 'None' !!}</div>
                             </div>
+                            @endif
                             <div class="mb-3 image-info-box" style="max-height: 150px;">
                                 <div>
                                     <h5>Traits</h5>

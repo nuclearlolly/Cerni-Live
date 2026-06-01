@@ -29,6 +29,8 @@ Route::group(['prefix' => 'account', 'namespace' => 'Users'], function () {
     Route::post('staff-links', 'AccountController@postStaffLinks');
     Route::post('password', 'AccountController@postPassword');
     Route::post('email', 'AccountController@postEmail');
+    Route::post('location', 'AccountController@postLocation');
+    Route::post('faction', 'AccountController@postFaction');
     Route::post('avatar', 'AccountController@postAvatar');
     Route::post('profile_img', 'AccountController@postProfileImg');
     Route::post('username', 'AccountController@postUsername');

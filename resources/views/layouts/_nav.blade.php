@@ -87,7 +87,7 @@
                                     <ul class="list-unstyled">
                                         <a class="dropdown-item" a href="{{ url('info/Anatomy') }}"><i class="fas fa-paw"></i> Anatomy</a>
                                         <a class="dropdown-item" a href="{{ url('world/species/1/traits') }}"><i class="fas fa-scroll"></i> Traits</a>
-                                        <a class="dropdown-item" a href="{{ url('info/World') }}"><i class="fas fa-map"></i> World</a>
+                                        <a class="dropdown-item" a href="{{ url('world/info') }}"><i class="fas fa-map"></i> World</a>
                                         <a class="dropdown-item" a href="{{ url('characters/pairings') }}"> <i class="fas fa-palette"></i> Breeding</a>
                                     </ul>
                                 </div>

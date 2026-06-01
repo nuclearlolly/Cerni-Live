@@ -8,6 +8,8 @@ use App\Models\Award\AwardCategory;
 use App\Models\Character\Character;
 use App\Models\Character\CharacterImage;
 use App\Models\Character\Sublist;
+use DB;
+use Settings;
 use App\Models\Currency\Currency;
 use App\Models\Currency\CurrencyCategory;
 use App\Models\Gallery\Gallery;
@@ -113,6 +115,8 @@ class UserController extends Controller
             'characters' => $characters,
             'aliases'    => $aliases->orderBy('is_primary_alias', 'DESC')->orderBy('site')->get(),
             'pets'       => $this->user->pets()->orderBy('user_pets.updated_at', 'DESC')->take(3)->get(),
+            'user_enabled' => Settings::get('WE_user_locations'),
+            'user_factions_enabled' => Settings::get('WE_user_factions'),
             'awards'     => $this->user->awards()->where('count', '>', 0)->orderBy('user_awards.updated_at', 'DESC')->get()->groupBy('id')->map(function ($group) {
                 return $group->first();
             })->take(5),

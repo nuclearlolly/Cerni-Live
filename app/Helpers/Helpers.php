@@ -550,3 +550,28 @@ function hasRewards($object) {
 function colourDistance($rgb1, $rgb2) {
     return sqrt(pow($rgb1[0] - $rgb2[0], 2) + pow($rgb1[1] - $rgb2[1], 2) + pow($rgb1[2] - $rgb2[2], 2));
 }
+
+// World Expansion attachments
+function allAttachments($model)
+{
+    $attachments = $model->attachments;
+    $attachers = $model->attachers;
+    $totals = [];
+    if($attachments){
+        foreach($attachments as $attach){
+            $class = class_basename($attach->attachment);
+            if(!isset($totals[$class])) $totals[$class] = [];
+            $totals[$class][] = $attach->attachment;
+            $totals[$class] = array_unique($totals[$class]);
+        }
+    }
+    if($attachers){
+        foreach($attachers as $attach){
+            $class = class_basename($attach->attacher);
+            if(!isset($totals[$class])) $totals[$class] = [];
+            $totals[$class][] = $attach->attacher;
+            $totals[$class] = array_unique($totals[$class]);
+        }
+    }
+    return $totals;
+}

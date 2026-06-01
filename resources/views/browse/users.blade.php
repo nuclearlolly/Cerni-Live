@@ -28,7 +28,7 @@
                         <div class="input-group-prepend">
                             <span class="input-group-text"><i class="fas fa-user"></i></span>
                         </div>
-                        {!! Form::text('name', Request::get('name'), ['class' => 'form-control']) !!}
+                        {!! Form::text('name', Request::get('name'), ['class' => 'form-control', 'placeholder' => 'Name']) !!}
                     </div>
                 </div>
                 <div class="col-md-6 mb-3">
