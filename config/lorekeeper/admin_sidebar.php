@@ -288,6 +288,10 @@ return [
                 'name' => 'User Borders',
                 'url' => 'admin/data/borders'
             ],
+            [
+                'name' => 'Periodic Reward Defaults',
+                'url' => 'admin/data/periodic-defaults'
+            ],
         ]
     ],
     'Raffles'    => [

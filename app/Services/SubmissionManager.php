@@ -19,6 +19,7 @@ use App\Models\User\UserItem;
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
+use App\Services\PeriodicRewardsManager;
 
 class SubmissionManager extends Service {
     /*
@@ -518,11 +519,24 @@ class SubmissionManager extends Service {
                     throw new \Exception('Failed to distribute rewards to character.');
                 }
 
+                //add the preset character rewards with any character rewards in data
+                if (isset($submission->prompt_id) && $submission->prompt_id && $submission->prompt->periodicCharacterRewards->count() && isset($data['character_is_focus']) && $data['character_is_focus'][$c->id]) {
+                    $charperiodicrewards = (new PeriodicRewardsManager)->grantPeriodicReward($submission->prompt, $user, $c, $promptLogType, $promptData, $c->approvedSubmissions($submission->prompt_id, $c->id)->get(), 'periodicCharacterRewards', true);
+
+                    if (is_bool($charperiodicrewards)) {
+                        $charperiodicrewards = [];
+                    }
+                }
+
                 SubmissionCharacter::create([
                     'character_id'  => $c->id,
                     'submission_id' => $submission->id,
                     'data'          => getDataReadyAssets($assets, true),
+                    'is_focus'      => isset($data['character_is_focus']) && $data['character_is_focus'][$c->id] ? $data['character_is_focus'][$c->id] : 0,
+                    'periodic_data' => isset($charperiodicrewards) && $charperiodicrewards ? json_encode(getDataReadyAssets($charperiodicrewards)) : null
                 ]);
+
+                unset($charperiodicrewards);
             }
 
             // Increment user submission count if it's a prompt
@@ -553,6 +567,19 @@ class SubmissionManager extends Service {
                     'gallery_submission_id' => $submission->data['gallery_submission_id'] ?? null,
                     'loot_tables' => isset($rewards['loot']) ? $rewards['loot'] : []
                 ], // list of rewards
+            ]);
+
+            //grant periodic rewards if applicable
+            if($submission->prompt_id && $submission->prompt->periodicRewards->count()){
+                $periodicrewards = ( new PeriodicRewardsManager)->grantPeriodicReward($submission->prompt, $user, $submission->user, $promptLogType, $promptData, Submission::approved($submission->prompt_id, $submission->user->id)->get(), 'periodicRewards');
+
+                if(is_bool($periodicrewards)){
+                    $periodicrewards = [];
+                }
+            }
+
+            $submission->update([
+                    'periodicrewards' => isset($periodicrewards) && $periodicrewards ? getDataReadyAssets($periodicrewards) : null
             ]);
 
             Notifications::create($submission->prompt_id ? 'SUBMISSION_APPROVED' : 'CLAIM_APPROVED', $submission->user, [

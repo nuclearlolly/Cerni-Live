@@ -102,6 +102,32 @@
         </div>
     </div>
 @endif
+@if (array_filter(parseAssetData(isset($submission->data['periodicrewards']) ? $submission->data['periodicrewards'] : $submission->data)))
+    <div class="card mb-3">
+        <div class="card-header h2">Bonus Rewards</div>
+        <div class="card-body">
+            <p>You recieved these for submitting a certain amount of times.</p>
+            <table class="table table-sm">
+                <thead class="thead-light">
+                    <tr>
+                        <th width="70%">Reward</th>
+                        <th width="30%">Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (parseAssetData(isset($submission->data['periodicrewards']) ? $submission->data['periodicrewards'] : $submission->data) as $type)
+                        @foreach ($type as $asset)
+                            <tr>
+                                <td>{!! $asset['asset'] ? $asset['asset']->displayName : 'Deleted Asset' !!}</td>
+                                <td>{{ $asset['quantity'] }}</td>
+                            </tr>
+                        @endforeach
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
+@endif
 
 <div class="card mb-3">
     <div class="card-header h2">Characters</div>
@@ -223,6 +249,34 @@
                                         No rewards set.
                                     </p>
                                 @endif
+                        @if (isset($character->periodic_data))
+                        <br>
+                            <h5>Bonus Rewards</H5>
+                            <p>{{ $character->character->fullName }} recieved these for submitting a certain amount of times.</p>
+                            <table class="table table-sm">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th width="70%">Reward</th>
+                                        <th width="30%">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (parseAssetData($character->periodic_data) as $key => $type)
+                                        @if (count($type))
+                                            <tr>
+                                                <td colspan="2"><strong>{!! strtoupper($key) !!}</strong></td>
+                                            </tr>
+                                            @foreach ($type as $asset)
+                                                <tr>
+                                                    <td>{!! $asset['asset']->displayName !!}</td>
+                                                    <td>{{ $asset['quantity'] }}</td>
+                                                </tr>
+                                            @endforeach
+                                        @endif
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        @endif
                             </div>
                         </div>
                     </div>

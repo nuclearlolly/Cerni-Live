@@ -134,6 +134,24 @@
 
     {!! Form::close() !!}
 
+        @include('widgets._periodic_loot_select', [
+        'object' => $prompt,
+        'action' => 'submission',
+        'objectname' => 'prompt',
+        'recipient' => 'User',
+        'reward_key' => 'periodicRewards',
+    ])
+
+    @include('widgets._periodic_loot_select', [
+        'object' => $prompt,
+        'action' => 'submission',
+        'objectname' => 'prompt',
+        'recipient' => 'Character',
+        'showHr' => true,
+        'reward_key' => 'periodicCharacterRewards',
+        'info' => '<p>Character rewards are only credited to the focus characters of a submission, both users and moderators can add and edit this status. There can be multiple focus characters.</p>',
+    ])
+
     @if ($prompt->id)
         @include('widgets._add_limits', [
             'object' => $prompt,
@@ -158,6 +176,11 @@
             $('.delete-prompt-button').on('click', function(e) {
                 e.preventDefault();
                 loadModal("{{ url('admin/data/prompts/delete') }}/{{ $prompt->id }}", 'Delete Prompt');
+            });
+
+            $(".datepicker").datetimepicker({
+                dateFormat: "yy-mm-dd",
+                timeFormat: 'HH:mm:ss',
             });
         });
     </script>

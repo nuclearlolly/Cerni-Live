@@ -15,7 +15,7 @@ class ParsePostRequestFields {
      */
     public function handle(Request $request, Closure $next) {
         if ($request->isMethod('post')) {
-            $excludedFields = ['_token', 'password', 'email', 'description', 'text', 'evaluation', 'criteria', 'pure_html'];
+            $excludedFields = ['_token', 'password', 'email', 'description', 'text', 'evaluation', 'criteria', 'pure_html', 'group_operator'];
             $strippedFields = ['name', 'title'];
 
             $parsedFields = [];

@@ -78,4 +78,14 @@ class SubmissionCharacter extends Model {
 
         return $rewards;
     }
+
+    /**
+     * Get the data attribute as an associative array.
+     *
+     * @return array
+     */
+    public function getPeriodicDataAttribute()
+    {
+        return json_decode($this->attributes['periodic_data'], true);
+    }
 }

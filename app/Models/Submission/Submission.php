@@ -181,6 +181,17 @@ class Submission extends Model {
         return $query->where('prompt_id', $prompt)->where('status', '!=', 'Rejected')->where('user_id', $user);
     }
 
+    /**
+     * Scope a query to only include user's submissions.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeApproved($query, $prompt, $user)
+    {
+        return $query->where('prompt_id', $prompt)->where('status', '=', 'Approved')->where('user_id', $user);
+    }
+
     /**********************************************************************************************
 
         ACCESSORS
