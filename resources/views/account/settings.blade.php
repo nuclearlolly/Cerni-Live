@@ -53,38 +53,6 @@
         {!! Form::close() !!}
     </div>
 
-    @if (config('lorekeeper.settings.allow_username_changes'))
-        <div class="card p-3 mb-2">
-            <h3>Change Username</h3>
-            @if (config('lorekeeper.settings.username_change_cooldown'))
-                <div class="alert alert-info">
-                    You can change your username once every {{ config('lorekeeper.settings.username_change_cooldown') }} days.
-                </div>
-                @if (Auth::user()->logs()->where('type', 'Username Change')->orderBy('created_at', 'desc')->first())
-                    <div class="alert alert-warning">
-                        You last changed your username on {{ Auth::user()->logs()->where('type', 'Username Change')->orderBy('created_at', 'desc')->first()->created_at->format('F jS, Y') }}.
-                        <br />
-                        <b>
-                            You will be able to change your username again on
-                            {{ Auth::user()->logs()->where('type', 'Username Change')->orderBy('created_at', 'desc')->first()->created_at->addDays(config('lorekeeper.settings.username_change_cooldown'))->format('F jS, Y') }}.
-                        </b>
-                    </div>
-                @endif
-            @endif
-            {!! Form::open(['url' => 'account/username']) !!}
-            <div class="form-group row">
-                <label class="col-md-2 col-form-label">Username</label>
-                <div class="col-md-10">
-                    {!! Form::text('username', Auth::user()->name, ['class' => 'form-control']) !!}
-                </div>
-            </div>
-            <div class="text-right">
-                {!! Form::submit('Edit', ['class' => 'btn btn-primary']) !!}
-            </div>
-            {!! Form::close() !!}
-        </div>
-    @endif
-
     <div class="card p-3 mb-2">
         <h3>Status Message</h3>
         <p>
@@ -136,6 +104,97 @@
     @if (Auth::user()->isStaff)
         @include('widgets._staff_profile_form', ['user' => Auth::user(), 'adminView' => 0])
     @endif
+
+    <div class="card p-3 mb-2">
+        <h3>Border</h3>
+        <p>Change your onsite border.</p>
+        <p>Standard borders behave as normal. Variants may be different colors or even border styles than the main border. If your chosen main border has a "layer" associated with it, you can layer that image with one of its variant's borders.</p>
+        <p>Variants supersede standard borders, and layers supersede variants.</p>
+        {!! Form::open(['url' => 'account/border']) !!}
+        <div class="row">
+            <div class="col-md-6 form-group">
+                {!! Form::label('Border') !!}
+                {!! Form::select('border', $borders, Auth::user()->border_id, ['class' => 'form-control', 'id' => 'border']) !!}
+            </div>
+            <div class="col-md-6 form-group">
+                {!! Form::label('Border Variant') !!}
+                {!! Form::select('border_variant_id', $border_variants, Auth::user()->border_variant_id, ['class' => 'form-control', 'id' => 'bordervariant']) !!}
+            </div>
+        </div>
+        <div id="layers">
+        </div>
+        <h4>Border Style</h4>
+        <h5>Flip</h5>
+        <p>Flip this border (horizontally.)</p>
+        <div class="row">
+            <div class="col-md-6 form-group">
+                {!! Form::checkbox('border_flip', 1, Auth::user()->settings->border_settings['border_flip'] ?? 0, ['class' => 'form-check-input', 'data-toggle' => 'toggle']) !!}
+                {!! Form::label('border_flip', 'Flip Border', ['class' => 'form-check-label ml-3']) !!}
+            </div>
+        </div>
+        <div class="text-right">
+            {!! Form::submit('Edit', ['class' => 'btn btn-primary']) !!}
+        </div>
+        {!! Form::close() !!}
+
+        <h3 class="text-center">Your Borders</h3>
+        <div class="card p-3 mb-2 image-info-box">
+            @if ($default->count())
+                <h4 class="mb-0">Default</h4>
+                <hr class="mt-0">
+                <div class="row">
+                    @foreach ($default as $border)
+                        <div class="col-md-3 col-6 text-center">
+                            <div class="shop-image">
+                                {!! $border->preview() !!}
+                            </div>
+                            <div class="shop-name mt-1 text-center">
+                                <h5>{!! $border->displayName !!}</h5>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            @endif
+            @if (Auth::user()->borders->count())
+                <h4 class="mb-0">Unlocked</h4>
+                <hr class="mt-0">
+                <div class="row">
+                    @foreach (Auth::user()->borders as $border)
+                        <div class="col-md-3 col-6 text-center">
+                            <div class="shop-image">
+                                {!! $border->preview() !!}
+                            </div>
+                            <div class="shop-name mt-1 text-center">
+                                <h5>{!! $border->displayName !!}</h5>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            @endif
+            @if (Auth::user()->isStaff)
+                @if ($admin->count())
+                    <h4 class="mb-0">Staff-Only</h4>
+                    <hr class="mt-0">
+                    <small>You can see these as a member of staff</small>
+                    <div class="row">
+                        @foreach ($admin as $border)
+                            <div class="col-md-3 col-6 text-center">
+                                <div class="shop-image">
+                                    {!! $border->preview() !!}
+                                </div>
+                                <div class="shop-name mt-1 text-center">
+                                    <h5>{!! $border->displayName !!}</h5>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+            @endif
+        </div>
+        <div class="text-right mb-4">
+            <a href="{{ url(Auth::user()->url . '/border-logs') }}">View logs...</a>
+        </div>
+    </div>
 
     <div class="card p-3 mb-2">
         <h3>Birthday Publicity</h3>
@@ -243,6 +302,38 @@
         {!! Form::close() !!}
     </div>
 
+    @if (config('lorekeeper.settings.allow_username_changes'))
+        <div class="card p-3 mb-2">
+            <h3>Change Username</h3>
+            @if (config('lorekeeper.settings.username_change_cooldown'))
+                <div class="alert alert-info">
+                    You can change your username once every {{ config('lorekeeper.settings.username_change_cooldown') }} days.
+                </div>
+                @if (Auth::user()->logs()->where('type', 'Username Change')->orderBy('created_at', 'desc')->first())
+                    <div class="alert alert-warning">
+                        You last changed your username on {{ Auth::user()->logs()->where('type', 'Username Change')->orderBy('created_at', 'desc')->first()->created_at->format('F jS, Y') }}.
+                        <br />
+                        <b>
+                            You will be able to change your username again on
+                            {{ Auth::user()->logs()->where('type', 'Username Change')->orderBy('created_at', 'desc')->first()->created_at->addDays(config('lorekeeper.settings.username_change_cooldown'))->format('F jS, Y') }}.
+                        </b>
+                    </div>
+                @endif
+            @endif
+            {!! Form::open(['url' => 'account/username']) !!}
+            <div class="form-group row">
+                <label class="col-md-2 col-form-label">Username</label>
+                <div class="col-md-10">
+                    {!! Form::text('username', Auth::user()->name, ['class' => 'form-control']) !!}
+                </div>
+            </div>
+            <div class="text-right">
+                {!! Form::submit('Edit', ['class' => 'btn btn-primary']) !!}
+            </div>
+            {!! Form::close() !!}
+        </div>
+    @endif
+
     <div class="card p-3 mb-2">
         <h3>Change Password</h3>
         {!! Form::open(['url' => 'account/password']) !!}
@@ -269,98 +360,6 @@
         </div>
         {!! Form::close() !!}
     </div>
-
-    <div class="card p-3 mb-2">
-        <h3>Border</h3>
-        <p>Change your onsite border.</p>
-        <p>Standard borders behave as normal. Variants may be different colors or even border styles than the main border. If your chosen main border has a "layer" associated with it, you can layer that image with one of its variant's borders.</p>
-        <p>Variants supersede standard borders, and layers supersede variants.</p>
-        {!! Form::open(['url' => 'account/border']) !!}
-        <div class="row">
-            <div class="col-md-6 form-group">
-                {!! Form::label('Border') !!}
-                {!! Form::select('border', $borders, Auth::user()->border_id, ['class' => 'form-control', 'id' => 'border']) !!}
-            </div>
-            <div class="col-md-6 form-group">
-                {!! Form::label('Border Variant') !!}
-                {!! Form::select('border_variant_id', $border_variants, Auth::user()->border_variant_id, ['class' => 'form-control', 'id' => 'bordervariant']) !!}
-            </div>
-        </div>
-        <div id="layers">
-        </div>
-        <h4>Border Style</h4>
-        <h5>Flip</h5>
-        <p>Flip this border (horizontally.)</p>
-        <div class="row">
-            <div class="col-md-6 form-group">
-                {!! Form::checkbox('border_flip', 1, Auth::user()->settings->border_settings['border_flip'] ?? 0, ['class' => 'form-check-input', 'data-toggle' => 'toggle']) !!}
-                {!! Form::label('border_flip', 'Flip Border', ['class' => 'form-check-label ml-3']) !!}
-            </div>
-        </div>
-        <div class="text-right">
-            {!! Form::submit('Edit', ['class' => 'btn btn-primary']) !!}
-        </div>
-        {!! Form::close() !!}
-
-        <h3 class="text-center">Your Borders</h3>
-        <div class="card p-3 mb-2 image-info-box">
-            @if ($default->count())
-                <h4 class="mb-0">Default</h4>
-                <hr class="mt-0">
-                <div class="row">
-                    @foreach ($default as $border)
-                        <div class="col-md-3 col-6 text-center">
-                            <div class="shop-image">
-                                {!! $border->preview() !!}
-                            </div>
-                            <div class="shop-name mt-1 text-center">
-                                <h5>{!! $border->displayName !!}</h5>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-            @endif
-            @if (Auth::user()->borders->count())
-                <h4 class="mb-0">Unlocked</h4>
-                <hr class="mt-0">
-                <div class="row">
-                    @foreach (Auth::user()->borders as $border)
-                        <div class="col-md-3 col-6 text-center">
-                            <div class="shop-image">
-                                {!! $border->preview() !!}
-                            </div>
-                            <div class="shop-name mt-1 text-center">
-                                <h5>{!! $border->displayName !!}</h5>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-            @endif
-            @if (Auth::user()->isStaff)
-                @if ($admin->count())
-                    <h4 class="mb-0">Staff-Only</h4>
-                    <hr class="mt-0">
-                    <small>You can see these as a member of staff</small>
-                    <div class="row">
-                        @foreach ($admin as $border)
-                            <div class="col-md-3 col-6 text-center">
-                                <div class="shop-image">
-                                    {!! $border->preview() !!}
-                                </div>
-                                <div class="shop-name mt-1 text-center">
-                                    <h5>{!! $border->displayName !!}</h5>
-                                </div>
-                            </div>
-                        @endforeach
-                    </div>
-                @endif
-            @endif
-        </div>
-        <div class="text-right mb-4">
-            <a href="{{ url(Auth::user()->url . '/border-logs') }}">View logs...</a>
-        </div>
-    </div>
-
 
     <div class="card p-3 mb-2">
         <h3>Two-Factor Authentication</h3>

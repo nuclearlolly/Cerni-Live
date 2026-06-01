@@ -79,9 +79,9 @@
         </div>
     @endif
 </div>
-<div class="row" style="margin-bottom:-7px;">
-    <div class="col-md-2">
-        <div class="card profile-currencies profile-assets-card flex-fill" style="margin-bottom:15px;">
+<div class="row d-flex align-items-stretch">
+    <div class="col-md-2 d-flex" style="margin-bottom:15px;">
+        <div class="card profile-assets-card flex-fill" >
             <div class="card-header text-center">
                 <h5><i class="fas fa-piggy-bank"></i> Bank</h5>
             </div>
@@ -95,7 +95,7 @@
             </div>
         </div>
     </div>
-    <div class="col mb-4 align-items-center" style="padding-left: 0px !important;">
+    <div class="col mb-4 align-items-center" style="padding-left: 0px !important; margin-bottom: 15px !important;">
         <div class="card profile-inventory profile-assets-card" style="margin-bottom:15px;">
             <div class="card-header text-center" style="padding-bottom:0px;">
                 <h5><i class="fas fa-award"></i> Awards</h5>
@@ -273,12 +273,6 @@
 @endif
 
 <style>
-    @media screen and (min-width: 1024px) {
-        .profile-currencies {
-            height: 470px;
-        }
-    }
-
     .header-img {
         width: 100%;
         height: 100%;
