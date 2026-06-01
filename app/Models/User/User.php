@@ -24,7 +24,6 @@ use App\Models\Notification;
 use App\Models\Pet\Pet;
 use App\Models\Pet\PetLog;
 use App\Models\Rank\Rank;
-use App\Models\Rank\RankPower;
 use App\Models\Shop\ShopLog;
 use App\Models\Submission\Submission;
 use App\Models\WorldExpansion\FactionRank;
@@ -35,6 +34,7 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use App\Models\User\UserVolume;
 use App\Models\Volume\Volume;
@@ -45,6 +45,7 @@ use App\Models\User\UserCollectionLog;
 use App\Models\Border\Border;
 use App\Models\User\UserBorder;
 use App\Models\User\UserBorderLog;
+use Throwable;
 
 class User extends Authenticatable implements MustVerifyEmail {
     use Commenter, Notifiable, TwoFactorAuthenticatable;
@@ -111,6 +112,27 @@ class User extends Authenticatable implements MustVerifyEmail {
      */
     public $timestamps = true;
 
+    /**
+     * Validation rules for updating.
+     *
+     * @var array
+     */
+    public static $avatarUpdateRules = [
+        'avatar'      => 'required|mimes:jpeg,jpg,gif,png,webp|max:1024',
+    ];
+
+    /**
+     * Send the email verification notification.
+     *
+     * @throws \Exception
+     */
+    public function sendEmailVerificationNotification() {
+        try {
+            parent::sendEmailVerificationNotification();
+        } catch (Throwable $e) {
+            throw new \Exception('Failed to send verification email. Please try again or contact an administrator.');
+        }
+    }
 
     /**********************************************************************************************
 
@@ -448,7 +470,7 @@ class User extends Authenticatable implements MustVerifyEmail {
      * @return bool
      */
     public function getIsStaffAttribute() {
-        return RankPower::where('rank_id', $this->rank_id)->exists() || $this->isAdmin;
+        return $this->isAdmin || $this->rank->powers->count();
     }
 
     /**

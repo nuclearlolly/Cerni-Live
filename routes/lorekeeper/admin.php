@@ -622,6 +622,10 @@ Route::group(['prefix' => 'grants', 'namespace' => 'Users', 'middleware' => 'pow
     
     Route::get('borders', 'GrantController@getBorders');
     Route::post('borders', 'GrantController@postBorders');
+
+    Route::get('user-rewards', 'GrantController@getUserRewardGrant');
+    Route::get('character-rewards', 'GrantController@getCharacterRewardGrant');
+    Route::post('rewards/{type}', 'GrantController@postRewardGrant')->where('type', 'user|character');
 });
 
 // PETS

@@ -64,37 +64,39 @@ class LootTable extends Model {
     **********************************************************************************************/
 
     /**
-     * Scope a query to sort items in alphabetical order.
+     * Scope a query to sort sales in alphabetical order, by name.
      *
-     * @param  \Illuminate\Database\Eloquent\Builder  $query
-     * @param  bool                                   $reverse
+     * @param \Illuminate\Database\Eloquent\Builder $query
+     * @param bool                                  $reverse
+     *
      * @return \Illuminate\Database\Eloquent\Builder
      */
-    public function scopeSortAlphabetical($query, $reverse = false)
-    {
+    public function scopeSortAlphabetical($query, $reverse = false) {
         return $query->orderBy('name', $reverse ? 'DESC' : 'ASC');
     }
 
     /**
-     * Scope a query to sort items by newest first.
+     * Scope a query to sort sales in alphabetical order, by display name.
      *
-     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @param \Illuminate\Database\Eloquent\Builder $query
+     * @param bool                                  $reverse
+     *
      * @return \Illuminate\Database\Eloquent\Builder
      */
-    public function scopeSortNewest($query)
-    {
-        return $query->orderBy('id', 'DESC');
+    public function sortAlphabeticalDisplayName($query, $reverse = false) {
+        return $query->orderBy('display_name', $reverse ? 'DESC' : 'ASC');
     }
 
     /**
-     * Scope a query to sort features oldest first.
+     * Scope a query to sort sales by newest first.
      *
-     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @param \Illuminate\Database\Eloquent\Builder $query
+     * @param mixed                                 $reverse
+     *
      * @return \Illuminate\Database\Eloquent\Builder
      */
-    public function scopeSortOldest($query)
-    {
-        return $query->orderBy('id');
+    public function scopeSortNewest($query, $reverse = false) {
+        return $query->orderBy('id', $reverse ? 'ASC' : 'DESC');
     }
 
     /**********************************************************************************************
