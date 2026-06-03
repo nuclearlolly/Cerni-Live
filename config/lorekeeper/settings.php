@@ -48,7 +48,7 @@ return [
     | It is not, however, displayed on the site itself. This should be kept short and snappy!
     |
     */
-    'site_desc'                                         => 'A Lorekeeper ARPG',
+    'site_desc'                                         => 'A Lorekeeper Semi-Closed Species ARPG',
 
     /*
     |--------------------------------------------------------------------------
@@ -285,7 +285,7 @@ return [
     | 1: Disallows custom thumbnail uploads.
     |
     */
-    'hide_manual_thumbnail_image_upload' => 0,
+    'hide_manual_thumbnail_image_upload' => 1,
 
     /*
     |--------------------------------------------------------------------------

@@ -30,7 +30,7 @@
         <div class="col-12"><a class="float-right" href="{{ url('user_ads') }}">View all Recent User Ads...</a></div>
     </div>
 </div>
-<div class="row">
+<div class="row d-flex align-items-stretch">
     <div class="col-md-8 mb-2">
         @include('widgets._carousel')
         <hr class="mb-1 align-items-center" style="margin-top: 15px;">
