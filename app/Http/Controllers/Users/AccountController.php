@@ -177,13 +177,14 @@ class AccountController extends Controller {
      */
     public function postAvatar(Request $request, UserService $service) {
         $request->validate(User::$avatarUpdateRules);
-        if ($service->updateAvatar($request->file('avatar'), Auth::user())) {
+        if ($service->updateAvatar($request->all(), Auth::user())) {
             flash('Avatar updated successfully.')->success();
         } else {
             foreach ($service->errors()->getMessages()['error'] as $error) {
                 flash($error)->error();
             }
         }
+
         return redirect()->back();
     }
 

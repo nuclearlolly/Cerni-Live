@@ -849,7 +849,7 @@ function rollCategory($id, $quantity = 1, $criteria = null, $rarity = null)
  * @param  string $rarity
  * @return \Illuminate\Support\Collection
  */
-function rollRarityItem($quantity = 1, $criteria, $rarity)
+function rollRarityItem($criteria, $rarity, $quantity = 1)
 {
     $rewards = createAssetsArray();
 

@@ -14,9 +14,9 @@
     </div>
     @endif
     @if (isset($user->border))
-    <div class="pfp avatar rounded" style="margin-top: -100px; border:0px !important;">{!! $user->userBorder() !!}</div>
+    <div class="pfp avatar rounded btn" style="margin-top: -100px; border:0px !important;">{!! $user->userBorder() !!}</div>
     @else
-    <div class="pfp" style="margin-top: -100px;"><img class="avatar rounded" img src="/images/avatars/{{ $user->avatar }}"></div>
+    <div class="pfp" style="margin-top: -100px;"><img class="avatar rounded btn" img src="/images/avatars/{{ $user->avatar }}"></div>
     @endif
     <div class="username">
         <h1> {!! $user->displayName !!}
