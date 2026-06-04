@@ -84,6 +84,12 @@ class SubmissionManager extends Service {
                         }
                     } elseif ($count['all'] >= $limit) {
                         throw new \Exception('You have already submitted to this prompt the maximum number of times.');
+                        }
+                }
+                if ($prompt->parent_id) {
+                    $submission = Submission::where('user_id', $user->id)->where('prompt_id', $prompt->parent_id)->where('status', 'Approved')->count();
+                    if ($submission < $prompt->parent_quantity) {
+                        throw new \Exception('Please complete the prerequisite.');
                     }
                 }
             } else {

@@ -68,11 +68,30 @@
     </div>
 </div>  
 
-    {!! $prompts->render() !!}
-    @foreach ($prompts as $prompt)
-        <div class="card mb-3">
-            <div class="card-body">
-                @include('prompts._prompt_entry', ['prompt' => $prompt])
+        {!! $prompts->render() !!}
+        @foreach ($prompts as $prompt)
+            <div class="card mb-3">
+                @if ($prompt->parent_id)
+                    @if ($prompt->parent->getSubmissionCount(Auth::user() ?? null) < $prompt->parent_quantity)
+                        <div class="card-body" style="background-color: #e3b5ff7d; border-radius: 1.2rem;">
+                            <div class="card-body">
+                                @if ($prompt->is_details_visible)
+                                    @include('prompts._prompt_entry', ['prompt' => $prompt])
+                                @else
+                                    @include('prompts._prompt_denied_entry', ['prompt' => $prompt])
+                                @endif
+                            </div>
+                        </div>
+                    @else
+                        <div class="card-body">
+                            @include('prompts._prompt_entry', ['prompt' => $prompt])
+                        </div>
+                    @endif
+                @else
+                    <div class="card-body">
+                        @include('prompts._prompt_entry', ['prompt' => $prompt])
+                    </div>
+                @endif
             </div>
         </div>
     @endforeach

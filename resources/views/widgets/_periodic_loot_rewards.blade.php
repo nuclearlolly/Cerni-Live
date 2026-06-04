@@ -7,16 +7,7 @@
             @if (isset($info))
                 <div class="alert alert-info">{!! $info !!}</div>
             @endif
-            <ul class="nav nav-tabs">
-                @foreach ($object->$reward_key as $group)
-                    <li class="nav-item">
-                        <a class="nav-link {{ $loop->first ? 'active' : '' }}" data-toggle="tab" href="#tab{{ $object->id }}{{ $loop->index + 1 }}{{ $group->reward_key }}{{ $recipient }}" role="tab">
-                            Set {{ $loop->index + 1 }}
-                        </a>
-                    </li>
-                @endforeach
-            </ul>
-            <div class="card-body tab-content image-info-box">
+            <div class="card-body tab-content image-info-box" style="padding-top:0px !important; max-height:150px;">
                 @foreach ($object->$reward_key as $group)
                     <div class="tab-pane fade {{ $loop->first ? 'show active' : '' }}" id="tab{{ $object->id }}{{ $loop->index + 1 }}{{ $group->reward_key }}{{ $recipient }}">
                         @if (array_filter(parseAssetData($group->data)))

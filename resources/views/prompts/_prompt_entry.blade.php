@@ -82,14 +82,41 @@
                 ])
             @endif
         </div>
-        <div class="text-right {{ $prompt->limit ? 'text-danger' : '' }}">
-            <p class="mb-1 mt-2">
+        <div class="{{ $prompt->limit ? 'text-danger' : '' }}">
+            @if ($prompt->children->count())
+                <div class="row align-items-center mb-3">
+                    <div class="col-md-5">
+                        <h4 class="mt-0 mb-0">
+                            Unlocks The Following Prompts:
+                        </h4>
+                    </div>
+                    <div class="col-md-7">
+                        @foreach ($prompt->children as $children)
+                            <div class="card mb-2">
+                                <div class="card-body">
+                                    <h5 class="card-title mb-0">
+                                        {!! $children->displayname !!}
+                                    </h5>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+            <p class="mb-1 mt-2 text-right">
                 {{ $prompt->limit ? 'You can submit this prompt ' . $prompt->limit . ' time(s)' : 'You can submit this prompt an unlimited number of times' }}
                 {{ $prompt->limit_period ? ' per ' . strtolower($prompt->limit_period) : '' }}
                 {{ $prompt->limit_character ? ' per character' : '' }}.
             </p>
         </div>
         <div class="text-right">
+            @if ($prompt->parent_id)
+                @if ($prompt->parent->getSubmissionCount(Auth::user() ?? null) < $prompt->parent_quantity)
+                    <p class="text-danger">You have not unlocked this prompt yet. You must complete {!! $prompt->parent->displayName !!} {{ $prompt->parent_quantity }} {{ $prompt->parent_quantity > 1 ? 'times' : 'time' }}.</p>
+                @else
+                    <p class="text-success">You have unlocked this prompt by completing {!! $prompt->parent->displayName !!} {{ $prompt->parent_quantity }} {{ $prompt->parent_quantity > 1 ? 'times' : 'time' }}.</p>
+                @endif
+            @endif
             @if ($prompt->end_at && $prompt->end_at->isPast())
                 <span class="text-secondary">This prompt has ended.</span>
             @elseif($prompt->start_at && $prompt->start_at->isFuture())
@@ -98,5 +125,4 @@
                 <a href="{{ url('submissions/new?prompt_id=' . $prompt->id) }}" class="btn btn-primary">Submit Prompt</a>
             @endunless
     </div>
-</div>
 </div>
