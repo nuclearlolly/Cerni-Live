@@ -30,42 +30,78 @@
         <div class="col-12"><a class="float-right" href="{{ url('user_ads') }}">View all Recent User Ads...</a></div>
     </div>
 </div>
-<div class="row d-flex align-items-stretch">
-    <div class="col-md-8 mb-2">
-        @include('widgets._carousel')
-        <hr class="mb-1 align-items-center" style="margin-top: 15px;">
-        @include('widgets._news', ['textPreview' => true])
-    </div>
-    <div class="col-md-4 align-items-center">
-        @include('widgets._sales')
-    </div>
-</div>
-@include('widgets._recent_gallery_submissions', ['gallerySubmissions' => $gallerySubmissions])
-<div class="card text-center">
-    <div class="card-header" style="padding-bottom:0px;">
-        <h4><i class="fas fa-star"></i> Recent Characters Submitted</h4>
-    </div>
-    <div class="card-body">
-        <div class="row">
-            @foreach ($character = App\Models\Character\Character::select('characters.*')->join('character_images', 'character_images.id', '=', 'characters.character_image_id')->orderBy('character_images.created_at', 'DESC')->myo()->where('characters.is_visible', 1)->take(4)->get() as $character)
-                <div class="col-md-3 col-6" style="padding-left:5px; padding-right:5px;">
-                    <div class="text-center">
-                        <a href="{{ $character->url }}"><img src="{{ $character->image->thumbnailUrl }}" class="img-thumbnail" alt="{{ $character->slug }}" /></a>
-                    </div>
-                    <div class="mt-1">
-                        <a href="{{ $character->url }}" class="h5 mb-0">
-                            @if (!$character->is_visible)
-                                <i class="fas fa-eye-slash"></i>
-                            @endif {{ $character->slug }}
-                        </a>
-                    </div>
-                    <div class="small">
-                        {!! $character->image->species_id ? $character->image->species->displayName : 'No Species' !!}・{!! $character->displayOwner !!}
-                    </div>
-                </div>
-            @endforeach
-            <div class="col-12"><a class="float-right" href="gallery/all">View all Recent Character Submissions...</a></div>
+<div class="row align-items-stretch">
+    <div class="col-md-8 pr-lg-2 d-flex">
+        <div class="w-100 d-flex flex-column">
+            @include('widgets._carousel')
+            <hr class="mb-1" style="margin-top:10px;">
+            <div class="flex-grow-1 d-flex">
+                @include('widgets._news', ['textPreview' => true])
+            </div>
         </div>
     </div>
+    <div class="col-md-4 pl-lg-2 d-flex">
+        <div class="w-100">
+            @include('widgets._sales')
+        </div>
+    </div>
+</div>
+<div class="row" style="padding-top:15px;">
+    <div class="col-lg-6 mb-2 d-flex pr-lg-2">
+        <div class="w-100">
+            @include('widgets._recent_gallery_submissions', [
+                'gallerySubmissions' => $gallerySubmissions
+            ])
+        </div>
+    </div>
+    <div class="col-lg-6 mb-2 d-flex pl-lg-2">
+        <div class="card text-center">
+            <div class="card-header">
+                <h4><i class="fas fa-star"></i> Recent Characters Submitted</h4>
+            </div>
+            <div class="card-body d-flex flex-column">
+                <div class="row flex-grow-1">
+                    @foreach ($character = App\Models\Character\Character::select('characters.*')
+                        ->join('character_images', 'character_images.id', '=', 'characters.character_image_id')
+                        ->orderBy('character_images.created_at', 'DESC')
+                        ->myo()
+                        ->where('characters.is_visible', 1)
+                        ->take(2)
+                        ->get() as $character)
+
+                        <div class="col-md-6 col-6 mb-3">
+                            <div class="text-center">
+                                <a href="{{ $character->url }}">
+                                    <img src="{{ $character->image->thumbnailUrl }}"
+                                         class="img-thumbnail"
+                                         alt="{{ $character->slug }}">
+                                </a>
+                            </div>
+
+                            <div class="mt-1">
+                                <a href="{{ $character->url }}" class="h5 mb-0">
+                                    {{ $character->slug }}
+                                </a>
+                            </div>
+
+                            <div class="small">
+                                {!! $character->image->species_id ? $character->image->species->displayName : 'No Species' !!}
+                                ・{!! $character->displayOwner !!}
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+
+                {{-- Bottom Link --}}
+                <div class="mt-auto text-right">
+                    <a href="gallery/all">
+                        View all Recent Character Submissions...
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
 </div>
 @include('widgets._recent_watching_submissions', ['gallerySubmissions' => $watchedSubmissions])

@@ -10,6 +10,7 @@ use App\Models\Currency\CurrencyCategory;
 use App\Models\Border\Border;
 use App\Models\Border\BorderCategory;
 use App\Models\Feature\FeatureCategory;
+use App\Models\Feature\Feature;
 use App\Models\Item\Item;
 use App\Models\Item\ItemCategory;
 use App\Models\Pet\Pet;
@@ -39,6 +40,7 @@ use App\Models\Weather\Weather;
 use App\Models\Weather\WeatherSeason;
 use App\Models\Weather\WeatherTable;
 use Settings;
+
 
 class WorldController extends Controller
 {

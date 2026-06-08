@@ -1,4 +1,4 @@
-<div class="card text-center">
+<div class="card text-center h-100">
     <div class="card-header" style="padding-bottom:16px;">
         <h4><i class="fas fa-newspaper"></i> Recent News</h4>
     </div>
