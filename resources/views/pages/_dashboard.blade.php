@@ -40,7 +40,7 @@
             </div>
         </div>
     </div>
-    <div class="col-md-4 pl-lg-2 d-flex">
+    <div class="col-md-4 pl-lg-2 d-flex mt-3 mt-md-0">
         <div class="w-100">
             @include('widgets._sales')
         </div>
@@ -91,8 +91,6 @@
                         </div>
                     @endforeach
                 </div>
-
-                {{-- Bottom Link --}}
                 <div class="mt-auto text-right">
                     <a href="gallery/all">
                         View all Recent Character Submissions...

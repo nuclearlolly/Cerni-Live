@@ -65,7 +65,7 @@ return [
 
     // Character Reward Expansion - Uri
     'character_reward_expansion' => [
-        'expanded'          => 1,
+        'expanded'          => 0,
         'default_recipient' => 0, // 0 to default to the character's owner (if a user), 1 to default to the submission user.
     ],
 
@@ -85,7 +85,7 @@ return [
 
     // Staff Rewards - Mercury
     'staff_rewards' => [
-        'enabled'     => 0,
+        'enabled'     => 1,
         'currency_id' => 1,
     ],
 
