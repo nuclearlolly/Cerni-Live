@@ -20,7 +20,6 @@
         <div class="sidebar-item"><a href="{{ url('world/currencies') }}" class="{{ set_active('world/currencies*') }}">All Currencies</a></div>
         <div class="sidebar-item"><a href="{{ url('world/pets') }}" class="{{ set_active('world/pets*') }}">All Pets</a></div>
         <div class="sidebar-item"><a href="{{ url('world/loot-tables') }}" class="{{ set_active('world/loot-tables*') }}">Loot Tables</a></div>
-        <div class="sidebar-item"><a href="{{ url('world/currencies') }}" class="{{ set_active('world/currencies*') }}">Currencies</a></div>
         <div class="sidebar-item"><a href="{{ url('world/' . __('volumes.library')) }}" class="{{ set_active('world/' . __('volumes.library')) }}">{{ ucfirst(__('volumes.library')) }}</a></div>
         <div class="sidebar-item"><a href="{{ url('world/collections') }}" class="{{ set_active('world/collections*') }}">Collections</a></div>
         <div class="sidebar-item"><a href="{{ url('world/awards') }}" class="{{ set_active('world/awards*') }}">All Awards</a></div>
