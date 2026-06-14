@@ -403,6 +403,11 @@ class ShopService extends Service {
         if (isset($data['description']) && $data['description']) {
             $data['parsed_description'] = parse($data['description']);
         }
+        if (isset($data['blurb']) && $data['blurb']) {
+            $data['parsed_blurb'] = parse($data['blurb']);
+        } else {
+            $data['parsed_blurb'] = null;
+        }
         $data['is_active'] = isset($data['is_active']);
         $data['is_hidden'] = isset($data['is_hidden']);
         $data['is_staff'] = isset($data['is_staff']);

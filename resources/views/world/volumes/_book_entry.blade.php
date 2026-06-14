@@ -36,7 +36,7 @@
                 @endif
                 @if ($book->volumes->count())
                     <button class="collapsible text-center" style="padding-bottom: 0px;">
-                        <h5>Check {{ __('volumes.volumes') }} ▾</h5>
+                        <h5>Show {{ __('volumes.volumes') }} ▾</h5>
                     </button>
                     <div class="content" style="border-bottom-right-radius: 0em; border-bottom-left-radius: 0em; padding-left: 30px;
               padding-right: 30px; background-color: #5114a200;">

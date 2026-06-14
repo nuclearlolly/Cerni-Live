@@ -62,7 +62,7 @@
     </div>
     @if (isset($user->profile->parsed_text))
         <button class="collapsible text-center" style="padding-top:0px;">
-            <h5> Profile ▾</h5>
+            <h5> Show Profile ▾</h5>
         </button>
         <div class="content" style="border-bottom-right-radius: 0em; border-bottom-left-radius: 0em; padding-left: 30px; padding-right: 30px; background-color: #5114a200;">
             {!! $user->profile->parsed_text !!}
@@ -258,7 +258,7 @@
 </div>
     <div class="card" style="border-top-right-radius: 1.8em; border-top-left-radius: 1.7em; box-shadow: 0px 0px 6px 3px rgba(70, 0, 136, 0.08); padding-bottom: 0px;">
         <button class="collapsible text-center">
-            <h5>Check Comments ▾</h5>
+            <h5>Show Comments ▾</h5>
         </button>
         <div class="content" style="border-bottom-right-radius: 0em; border-bottom-left-radius: 0em; padding-left: 30px;
   padding-right: 30px; background-color: #5114a200;">

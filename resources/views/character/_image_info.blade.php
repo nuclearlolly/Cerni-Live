@@ -280,7 +280,7 @@
                                     </div>
                             @endif
                                     <button class="collapsible text-center">
-                                        <h5>Check Lineage ▾</h5>
+                                        <h5>Show Lineage ▾</h5>
                                     </button>
                                     <div class="content" style="border-bottom-right-radius: 0em; border-bottom-left-radius: 0em; padding-left: 30px;
                                     padding-right: 30px; background-color: #5114a200;">
@@ -370,7 +370,7 @@
     @if ($character->profile->parsed_text)
         <div class="card" style="border-top-right-radius: 1.8em; border-top-left-radius: 1.7em; box-shadow: 0px 0px 6px 3px rgba(70, 0, 136, 0.08); padding-bottom: 0px;">
             <button class="collapsible text-center">
-                <h5><i class="fas fa-star fa-shake-icon"></i> Check Profile ▾</h5>
+                <h5><i class="fas fa-star fa-shake-icon"></i> Show Profile ▾</h5>
             </button>
             <div class="content" style="border-bottom-right-radius: 0em; border-bottom-left-radius: 0em; padding-left: 30px;
   padding-right: 30px; background-color: #5114a200;">

@@ -27,7 +27,7 @@
                     <p class="typewriter"> "Ooo a visitor! Welcome to the <strong>Gallery</strong>, here you can find all of the wonderful work our community has done! I am <strong>Vivo</strong>, if you need anything, just yell my name! Oh, you don't know how to use the gallery? No biggie! Click on the <strong>Guide</strong> below to learn how to upload your prompt work!" </p>
                     <div class="card" style="border-top-right-radius: 1.8em; border-top-left-radius: 1.7em; box-shadow: 0px 0px 6px 3px rgba(70, 0, 136, 0.08);">
                         <button class="collapsible text-center" style="padding-top:10px; padding-bottom:5px;">
-                            <h5>Gallery Guide ▾</h5>
+                            <h5>Show Gallery Guide ▾</h5>
                         </button>
                         <div class="content" style="border-bottom-right-radius: 0em; border-bottom-left-radius: 0em; padding-left: 30px; padding-right: 30px; background-color: #5114a200;">
                             <p>Click on the <img
