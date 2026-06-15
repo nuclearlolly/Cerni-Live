@@ -27,7 +27,7 @@
     @endif
     <hr>
     <div class="row">
-        <div class="col-md-6">
+        <div class="col-md-6 pr-lg-2">
             <div class="card mb-4" style="min-height:410px;">
                 <div class="character-bio">
                     <div class="card-header">
@@ -115,7 +115,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-6">
+        <div class="col-md-6 pl-lg-2">
             <div class="card mb-4" style="min-height:410px;">
                 <div class="character-bio">
                     <div class="card-header">

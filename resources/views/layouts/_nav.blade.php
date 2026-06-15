@@ -55,10 +55,10 @@
                                     <h6 class="font-weight-bold text-uppercase text-center">Socials</h6>
                                     <div class="dropdown-divider"></div>
                                     <ul class="list-unstyled">
-                                        <a class="dropdown-item" href="{{ url('faq') }}"><i class="fab fa-discord"></i> Discord Server</a>
-                                        <a class="dropdown-item" href="{{ url('faq') }}"><i class="fas fa-coffee"></i> Ko-fi</a>
-                                        <a class="dropdown-item" href="{{ url('user_ads') }}"><i class="fas fa-home"></i> Toyhouse</a>
-                                        <a class="dropdown-item" href="{{ url('user_ads') }}"><i class="fab fa-deviantart"></i> Deviantart</a>
+                                        <a class="dropdown-item" href="https://discord.gg/cs9eZaVVS4"><i class="fab fa-discord"></i> Discord Server</a>
+                                        <a class="dropdown-item" href="https://ko-fi.com/cerni"><i class="fas fa-coffee"></i> Ko-fi</a>
+                                        <a class="dropdown-item" href="https://toyhou.se/~world/247045.cerni-arpg"><i class="fas fa-home"></i> Toyhouse</a>
+                                        <a class="dropdown-item" href="https://www.deviantart.com/cerni-arpg"><i class="fab fa-deviantart"></i> Deviantart</a>
                                     </ul>
                                 </div>
                             </div>
