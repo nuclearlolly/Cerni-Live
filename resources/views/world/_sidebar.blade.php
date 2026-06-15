@@ -1,7 +1,10 @@
 <ul>
     <li class="sidebar-header"><a href="{{ url('world') }}" class="card-link">Encyclopedia</a></li>
     <li class="sidebar-section">
-        <div class="sidebar-item"><a href="{{ url('world/info') }}">World Expanded</a></div>
+        <div class="sidebar-section-header">Explore</div>
+        <div class="sidebar-item"><a href="{{ url('world/info') }}">World</a></div>
+        <div class="sidebar-item"><a href="{{ url('world/' . __('volumes.library')) }}" class="{{ set_active('world/' . __('volumes.library')) }}">{{ ucfirst(__('volumes.library')) }}</a></div>
+        <div class="sidebar-item"><a href="{{ url('world/seasons') }}" class="{{ set_active('world/seasons*') }}">Seasons</a></div>
     </li>
     <li class="sidebar-section">
         <div class="sidebar-section-header">Characters</div>
@@ -20,10 +23,8 @@
         <div class="sidebar-item"><a href="{{ url('world/currencies') }}" class="{{ set_active('world/currencies*') }}">All Currencies</a></div>
         <div class="sidebar-item"><a href="{{ url('world/pets') }}" class="{{ set_active('world/pets*') }}">All Pets</a></div>
         <div class="sidebar-item"><a href="{{ url('world/loot-tables') }}" class="{{ set_active('world/loot-tables*') }}">Loot Tables</a></div>
-        <div class="sidebar-item"><a href="{{ url('world/' . __('volumes.library')) }}" class="{{ set_active('world/' . __('volumes.library')) }}">{{ ucfirst(__('volumes.library')) }}</a></div>
         <div class="sidebar-item"><a href="{{ url('world/collections') }}" class="{{ set_active('world/collections*') }}">Collections</a></div>
         <div class="sidebar-item"><a href="{{ url('world/awards') }}" class="{{ set_active('world/awards*') }}">All Awards</a></div>
         <div class="sidebar-item"><a href="{{ url('world/borders') }}" class="{{ set_active('world/borders*') }}">User Borders</a></div>
-        <div class="sidebar-item"><a href="{{ url('world/seasons') }}" class="{{ set_active('world/seasons*') }}">Seasons</a></div>
     </li>
 </ul>

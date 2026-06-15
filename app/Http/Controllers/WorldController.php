@@ -513,6 +513,25 @@ class WorldController extends Controller
     }
 
     /**
+     * Shows an individual trait's page.
+     *
+     * @param int $id
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function getFeature($id) {
+        $feature = Feature::visible(Auth::user() ?? null)->where('id', $id)->with('species', 'subtypes', 'rarity')->first();
+
+        if (!$feature) {
+            abort(404);
+        }
+
+        return view('world.feature_page', [
+            'feature' => $feature,
+        ]);
+    }
+
+    /**
      * Provides a single trait's description html for use in a modal.
      *
      * @param mixed $id
@@ -1175,14 +1194,16 @@ class WorldController extends Controller
         if(isset($data['name']))
             $query->where('name', 'LIKE', '%'.$data['name'].'%');
 
-        if(isset($data['sort']))
-        {
-            switch($data['sort']) {
+        if (isset($data['sort'])) {
+            switch ($data['sort']) {
                 case 'alpha':
                     $query->sortAlphabetical();
                     break;
                 case 'alpha-reverse':
                     $query->sortAlphabetical(true);
+                    break;
+                case 'category':
+                    $query->sortCategory();
                     break;
                 case 'newest':
                     $query->sortNewest();
@@ -1191,9 +1212,7 @@ class WorldController extends Controller
                     $query->sortOldest();
                     break;
             }
-        } else {
-            $query->sortCategory();
-        }
+        } 
 
         return view('world.seasons', [
             'seasons' => $query->paginate(20)->appends($request->query()),

@@ -102,10 +102,8 @@
         @endif
     </div>
     {!! $books->render() !!}
-
-    <div class="text-center mt-4 small text-muted">{{ $books->total() }} result{{ $books->total() == 1 ? '' : 's' }} found.
     </div>
-    </div>
+    <div class="text-center mt-4 small text-muted">{{ $books->total() }} result{{ $books->total() == 1 ? '' : 's' }} found.</div>
 @endsection
 <style>
 label {
