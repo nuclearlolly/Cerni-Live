@@ -60,43 +60,70 @@
                 <h4><i class="fas fa-star"></i> Recent Characters Submitted</h4>
             </div>
             <div class="card-body d-flex flex-column">
-                <div class="row flex-grow-1">
-                    @foreach ($character = App\Models\Character\Character::select('characters.*')
-                        ->join('character_images', 'character_images.id', '=', 'characters.character_image_id')
-                        ->orderBy('character_images.created_at', 'DESC')
-                        ->myo()
-                        ->where('characters.is_visible', 1)
-                        ->take(2)
-                        ->get() as $character)
-
-                        <div class="col-md-6 col-6 mb-3">
-                            <div class="text-center">
-                                <a href="{{ $character->url }}">
-                                    <img src="{{ $character->image->thumbnailUrl }}"
-                                         class="img-thumbnail"
-                                         alt="{{ $character->slug }}">
-                                </a>
-                            </div>
-
-                            <div class="mt-1">
-                                <a href="{{ $character->url }}" class="h5 mb-0">
-                                    {{ $character->slug }}
-                                </a>
-                            </div>
-
-                            <div class="small">
-                                {!! $character->image->species_id ? $character->image->species->displayName : 'No Species' !!}
-                                ・{!! $character->displayOwner !!}
+                @php
+                $characters = App\Models\Character\Character::select('characters.*')
+                    ->join('character_images', 'character_images.id', '=', 'characters.character_image_id')
+                    ->orderBy('character_images.created_at', 'DESC')
+                    ->myo()
+                    ->where('characters.is_visible', 1)
+                    ->take(6)
+                    ->get()
+                    ->chunk(2);
+                @endphp
+                <div id="newCharactersCarousel"
+                 class="carousel slide"
+                 data-ride="carousel"
+                 data-interval="5000">
+                <div class="carousel-inner">
+                    @foreach($characters as $slideIndex => $slide)
+                        <div class="carousel-item {{ $slideIndex == 0 ? 'active' : '' }}">
+                            <div class="row flex-grow-1">
+                                @foreach($slide as $character)
+                                    <div class="col-md-6 col-6 mb-3">
+                                        <div class="text-center">
+                                            <a href="{{ $character->url }}">
+                                                <div class="shine-thumb-container">
+                                                    <img src="{{ $character->image->thumbnailUrl }}"
+                                                         class="img-thumbnail"
+                                                         alt="{{ $character->slug }}">
+                                                </div>
+                                            </a>
+                                        </div>
+                                        <div class="mt-1">
+                                            <a href="{{ $character->url }}" class="h5 mb-0">
+                                                {{ $character->slug }}
+                                            </a>
+                                        </div>
+                                        <div class="small">
+                                            {!! $character->image->species_id ? $character->image->species->displayName : 'No Species' !!}
+                                            ・{!! $character->displayOwner !!}
+                                        </div>
+                                    </div>
+                                @endforeach
                             </div>
                         </div>
                     @endforeach
+                </div>
+                <a class="carousel-control-prev"
+                   href="#newCharactersCarousel"
+                   role="button"
+                   data-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                    <span class="sr-only">Previous</span>
+                </a>
+                <a class="carousel-control-next"
+                   href="#newCharactersCarousel"
+                   role="button"
+                   data-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                    <span class="sr-only">Next</span>
+                </a>
                 </div>
                 <div class="mt-auto text-right">
                     <a href="gallery/all">
                         View all Recent Character Submissions...
                     </a>
                 </div>
-
             </div>
         </div>
     </div>

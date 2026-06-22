@@ -8,7 +8,8 @@
     </li>
     <li class="sidebar-section">
         <div class="sidebar-section-header">Characters</div>
-        <div class="sidebar-item"><a href="{{ url('world/species') }}" class="{{ set_active('world/species*') }}">Species</a></div>
+        <div class="sidebar-item"><a href="{{ url('Anatomy') }}" class="{{ set_active('Anatomy') }}">Anatomy Guide</a></div>
+        <div class="sidebar-item"><a href="{{ url('world/species/1/traits') }}" class="{{ set_active('world/species/1/traits*') }}">Base Traits</a></div>
         <div class="sidebar-item"><a href="{{ url('world/traits') }}" class="{{ set_active('world/traits*') }}">All Traits</a></div>
         @if (config('lorekeeper.extensions.visual_trait_index.enable_universal_index'))
             <div class="sidebar-item"><a href="{{ url('world/universaltraits') }}" class="{{ set_active('world/universaltraits*') }}">Universal Trait Index</a></div>

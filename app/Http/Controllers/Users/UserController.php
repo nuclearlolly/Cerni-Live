@@ -243,9 +243,13 @@ class UserController extends Controller
 
         $query->whereIn('id', $imageQuery->pluck('character_id'));
 
-        if (!Auth::check() || !(Auth::check() && Auth::user()->hasPower('manage_characters'))) {
-            $query->visible();
-        }
+        if(!Auth::check() || !(Auth::check() && Auth::user()->hasPower('manage_characters'))) $query->visible();
+        $query = $query->orderBy('sort', 'DESC')->get()
+        // group query folder, getting the name from the id
+        ->groupBy(function($item) {
+            return $item->folder ? $item->folder->name : 'Unsorted';
+        });
+
 
         return view('user.sublist', [
             'user'       => $this->user,
@@ -263,9 +267,12 @@ class UserController extends Controller
      */
     public function getUserMyoSlots($name) {
         $myo = $this->user->myoSlots();
-        if (!Auth::check() || !(Auth::check() && Auth::user()->hasPower('manage_characters'))) {
-            $myo->visible();
-        }
+
+        if(!Auth::check() || !(Auth::check() && Auth::user()->hasPower('manage_characters'))) $myo->visible()
+        // group query folder, getting the name from the id
+        ->groupBy(function($item) {
+            return $item->folder ? $item->folder->name : 'Unsorted';
+        });
 
         return view('user.myo_slots', [
             'user' => $this->user,
@@ -601,7 +608,9 @@ class UserController extends Controller
 
         return view('user.character_designs', [
             'user'        => $this->user,
-            'characters'  => $characters->get(),
+            'characters'  => $characters->get()->groupBy(function($item) {
+            return $item->folder ? $item->folder->name : 'Unsorted';
+            }),
             'isDesign'    => false,
         ]);
     }
@@ -626,7 +635,9 @@ class UserController extends Controller
 
         return view('user.character_designs', [
             'user'        => $this->user,
-            'characters'  => $characters->get(),
+            'characters'  => $characters->get()->groupBy(function($item) {
+            return $item->folder ? $item->folder->name : 'Unsorted';
+            }),
             'isDesign'    => true,
         ]);
     }

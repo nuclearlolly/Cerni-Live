@@ -85,7 +85,7 @@
                                     <h6 class="font-weight-bold text-uppercase text-center">Species Guide</h6>
                                     <div class="dropdown-divider"></div>
                                     <ul class="list-unstyled">
-                                        <a class="dropdown-item" a href="{{ url('info/Anatomy') }}"><i class="fas fa-paw"></i> Anatomy</a>
+                                        <a class="dropdown-item" a href="{{ url('Anatomy') }}"><i class="fas fa-paw"></i> Anatomy</a>
                                         <a class="dropdown-item" a href="{{ url('world/species/1/traits') }}"><i class="fas fa-scroll"></i> Traits</a>
                                         <a class="dropdown-item" a href="{{ url('world/info') }}"><i class="fas fa-map"></i> World</a>
                                         <a class="dropdown-item" a href="{{ url('characters/pairings') }}"> <i class="fas fa-palette"></i> Breeding</a>

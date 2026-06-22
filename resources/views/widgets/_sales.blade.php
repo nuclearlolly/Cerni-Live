@@ -13,9 +13,11 @@
                 <div class="row {{ !$loop->last ? '' : '' }} align-items-center">
                     @if ($sales->characters->count())
                         <div class="col-md-6 text-center" style="padding:0px; padding-left:8px;">
+                            <div class="shine-thumb-container">
                             <a href="{{ $sales->url }}">
                                 <img src="{{ $sales->characters->random()->character->image->thumbnailUrl }}" alt="{!! $sales->characters->random()->character->fullName !!}" class="img-thumbnail" height="200" width="200" />
                             </a>
+                            </div>
                             <span class="col-md-1 small text-center">
                                 Posted {!! $sales->post_at ? pretty_date($sales->post_at) : pretty_date($sales->created_at) !!}{!! $sales->created_at != $sales->updated_at ? ' :: Last edited ' . pretty_date($sales->updated_at) : '' !!}
                             </span>

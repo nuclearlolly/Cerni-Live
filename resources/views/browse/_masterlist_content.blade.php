@@ -208,7 +208,7 @@
     <div class="row justify-content-center">
         @foreach ($chunk as $character)
         <div class="col-md-3 col-6 text-center mb-3">
-            <div>
+            <div class="shine-thumb-container">
                 <a href="{{ $character->url }}">
                 <img src="{{ $character->image->thumbnailUrl }}" class="img-thumbnail {{ $character->image->showContentWarnings(Auth::user() ?? null) ? 'content-warning' : '' }}" alt="Thumbnail for {{ $character->fullName }}" />
                 </a>

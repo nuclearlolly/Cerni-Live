@@ -10,6 +10,6 @@
         </a>
     </div>
     <div class="small">
-        {!! $character->image->species_id ? $character->image->species->displayName : 'No Species' !!} ・ {!! $character->image->rarity_id ? $character->image->rarity->displayName : 'No Rarity' !!} ・ {!! $character->displayOwner !!}
+        {!! $character->image->species_id ? $character->image->species->displayName : 'No Species' !!} ・ {!! $character->displayOwner !!}
     </div>
 </div>

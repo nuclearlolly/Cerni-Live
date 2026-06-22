@@ -4,7 +4,9 @@
     <li class="sidebar-section p-2">
         @if (isset($featured) && $featured)
             <div>
+                <div class="shine-thumb-container">
                 <a href="{{ $featured->url }}"><img src="{{ $featured->image->thumbnailUrl }}" class="img-thumbnail" /></a>
+                </div>
             </div>
             <div class="mt-1">
                 <a href="{{ $featured->url }}" class="h5 mb-0">

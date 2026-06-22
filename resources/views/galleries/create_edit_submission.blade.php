@@ -83,33 +83,6 @@
                     {!! Form::textarea('description', $submission->description ?? old('description'), ['class' => 'form-control wysiwyg']) !!}
                 </div>
 
-                <div class="form-group">
-                    {!! Form::label('content_warning', 'Content Warning (Optional)', ['class' => 'h5']) !!} {!! add_help(
-                        'Provide a succinct content warning for the piece if necessary. If a content warning is provided, the thumbnail will be replaced with a generic image and the warning displayed under it. The piece will be displayed in full on its page, however.',
-                    ) !!}
-                    {!! Form::text('content_warning', $submission->content_warning ?? old('content_warning'), ['class' => 'form-control']) !!}
-                </div>
-
-                @if ($gallery->prompt_selection == 1 && (!$submission->id || Auth::user()->hasPower('manage_submissions')))
-                    <div class="form-group">
-                        {!! Form::label('prompt_id', ($submission->id && Auth::user()->hasPower('manage_submissions') ? '[Admin] ' : '') . 'Prompt (Optional)') !!} {!! add_help(
-                            'This <strong>does not</strong> automatically submit to the selected prompt, and you will need to submit to it separately. The prompt selected here will be displayed on the submission page for future reference. You will not be able to edit this after creating the submission.',
-                        ) !!}
-                        {!! Form::select('prompt_id', $prompts, $submission->prompt_id ?? old('prompt_id'), ['class' => 'form-control selectize', 'id' => 'prompt', 'placeholder' => 'Select a Prompt']) !!}
-                    </div>
-                @else
-                    {!! $submission->prompt_id ? '<p><strong>Prompt:</strong> ' . $submission->prompt->displayName . '</p>' : '' !!}
-                @endif
-
-                @if($gallery->location_selection == 1 && (!$submission->id || Auth::user()->hasPower('manage_submissions')))
-                    <div class="form-group">
-                        {!! Form::label('location_id', ($submission->id && Auth::user()->hasPower('manage_submissions') ? '[Admin] ' : '').'Location (Optional)') !!} {!! add_help('This <strong>does not</strong> automatically submit to the selected location, and you will need to submit to it separately. The location selected here will be displayed on the submission page for future reference. You will not be able to edit this after creating the submission.') !!}
-                        {!! Form::select('location_id', $locations, $submission->location_id, ['class' => 'form-control selectize', 'id' => 'location', 'placeholder' => 'Select a Location']) !!}
-                    </div>
-                @else
-                    {!! $submission->location_id ? '<p><strong>Location:</strong> '.$submission->location->displayName.'</p>' : '' !!}
-                @endif
-
                 @if ($submission->id && Auth::user()->hasPower('manage_submissions'))
                     <div class="form-group">
                         {!! Form::label('gallery_id', '[Admin] Gallery / Move Submission') !!} {!! add_help(
@@ -148,7 +121,34 @@
             </div>
             @if (!$submission->id || $submission->status == 'Pending')
                 <div class="col-md-4">
-                    <div class="card mb-4">
+                    <div class="form-group">
+                        {!! Form::label('content_warning', 'Content Warning (Optional)', ['class' => 'h5']) !!} {!! add_help(
+                            'Provide a succinct content warning for the piece if necessary. If a content warning is provided, the thumbnail will be replaced with a generic image and the warning displayed under it. The piece will be displayed in full on its page, however.',
+                        ) !!}
+                        {!! Form::text('content_warning', $submission->content_warning ?? old('content_warning'), ['class' => 'form-control']) !!}
+                    </div>
+
+                    @if ($gallery->prompt_selection == 1 && (!$submission->id || Auth::user()->hasPower('manage_submissions')))
+                    <div class="form-group">
+                        {!! Form::label('prompt_id', ($submission->id && Auth::user()->hasPower('manage_submissions') ? '[Admin] ' : '') . 'Prompt (Optional)', ['class' => 'h5']) !!} {!! add_help(
+                            'This <strong>does not</strong> automatically submit to the selected prompt, and you will need to submit to it separately. The prompt selected here will be displayed on the submission page for future reference. You will not be able to edit this after creating the submission.',
+                        ) !!}
+                        {!! Form::select('prompt_id', $prompts, $submission->prompt_id ?? old('prompt_id'), ['class' => 'form-control selectize', 'id' => 'prompt', 'placeholder' => 'Select a Prompt']) !!}
+                    </div>
+                    @else
+                    {!! $submission->prompt_id ? '<p><strong>Prompt:</strong> ' . $submission->prompt->displayName . '</p>' : '' !!}
+                    @endif
+
+                    @if($gallery->location_selection == 1 && (!$submission->id || Auth::user()->hasPower('manage_submissions')))
+                    <div class="form-group">
+                        {!! Form::label('location_id', ($submission->id && Auth::user()->hasPower('manage_submissions') ? '[Admin] ' : '').'Location (Optional)') !!} {!! add_help('This <strong>does not</strong> automatically submit to the selected location, and you will need to submit to it separately. The location selected here will be displayed on the submission page for future reference. You will not be able to edit this after creating the submission.') !!}
+                        {!! Form::select('location_id', $locations, $submission->location_id, ['class' => 'form-control selectize', 'id' => 'location', 'placeholder' => 'Select a Location']) !!}
+                    </div>
+                    @else
+                        {!! $submission->location_id ? '<p><strong>Location:</strong> '.$submission->location->displayName.'</p>' : '' !!}
+                    @endif
+
+                    <div class="card mb-4" style="margin-top:25px;">
                         <div class="card-header">
                             <h5>Collaborators</h5>
                         </div>
@@ -194,94 +194,6 @@
                             @endif
                         </div>
                     </div>
-                    <div class="card mb-4">
-                        <div class="card-header">
-                            <h5>Other Participants</h5>
-                        </div>
-                        <div class="card-body">
-                            <p>If this piece is gift, part of a trade, or was commissioned, specify the related user(s) here and select their role. <strong>Otherwise, leave this blank</strong>. You <strong>will not</strong> be able to edit this once the
-                                submission has been accepted, but will while it is still pending.</p>
-                            @if (!$submission->id || $submission->status == 'Pending')
-                                <div class="text-right mb-3">
-                                    <a href="#" class="btn btn-outline-info" id="add-participant">Add Participant</a>
-                                </div>
-                                <div id="participantList">
-                                    @if ($submission->id)
-                                        @foreach ($submission->participants as $participant)
-                                            <div class="mb-2">
-                                                <div class="d-flex">{!! Form::select('participant_id[]', $users, $participant->user_id, ['class' => 'form-control mr-2 participant-select original', 'placeholder' => 'Select User']) !!}</div>
-                                                <div class="d-flex">
-                                                    {!! Form::select('participant_type[]', ['Gift' => 'Gift For', 'Trade' => 'Traded For', 'Comm' => 'Commissioned', 'Comm (Currency)' => 'Commissioned (' . $currency->name . ')'], $participant->type, [
-                                                        'class' => 'form-control mr-2',
-                                                        'placeholder' => 'Select Role',
-                                                    ]) !!}
-                                                    <a href="#" class="remove-participant btn btn-danger mb-2">×</a>
-                                                </div>
-                                            </div>
-                                        @endforeach
-                                    @endif
-                                    @if (old('participant_id'))
-                                        @foreach (old('participant_id') as $key => $participant)
-                                            <div class="mb-2">
-                                                <div class="d-flex">{!! Form::select('participant_id[]', $users, $participant, ['class' => 'form-control mr-2 participant-select original', 'placeholder' => 'Select User']) !!}</div>
-                                                <div class="d-flex">
-                                                    {!! Form::select('participant_type[]', ['Gift' => 'Gift For', 'Trade' => 'Traded For', 'Comm' => 'Commissioned', 'Comm (Currency)' => 'Commissioned (' . $currency->name . ')'], old('participant_type')[$key], [
-                                                        'class' => 'form-control mr-2',
-                                                        'placeholder' => 'Select Role',
-                                                    ]) !!}
-                                                    <a href="#" class="remove-participant btn btn-danger mb-2">×</a>
-                                                </div>
-                                            </div>
-                                        @endforeach
-                                    @endif
-                                </div>
-                            @else
-                                <p>
-                                    @if ($submission->participants->count())
-                                        @foreach ($submission->participants as $participant)
-                                            {!! $participant->user->displayName !!}: {{ $participant->displayType }}<br />
-                                        @endforeach
-                                    @endif
-                                </p>
-                            @endif
-                        </div>
-                    </div>
-                    @if (Settings::get('gallery_submissions_reward_currency') && $gallery->currency_enabled && !$submission->id)
-                        <div class="card mb-4">
-                            <div class="card-header">
-                                <h5>{!! $currency->name !!} Awards</h5>
-                            </div>
-                            <div class="card-body">
-                                <p>Please select options as appropriate for this piece. This will help the staff processing your submission award {!! $currency->displayName !!} for it. You <strong>will not</strong> be able to edit this after creating the
-                                    submission.</p>
-
-                                @foreach (config('lorekeeper.group_currency_form') as $key => $field)
-                                    <div class="form-group">
-                                        @if ($field['type'] == 'checkbox')
-                                            <input class="form-check-input ml-0 pr-4" name="{{ $key }}" type="checkbox" value="{{ isset($field['value']) ? $field['value'] : 1 }}">
-                                        @endif
-                                        @if (isset($field['label']))
-                                            {!! Form::label(isset($field['multiple']) && $field['multiple'] ? $key . '[]' : $key, $field['label'], [
-                                                'class' => 'label-class' . ($field['type'] == 'checkbox' ? ' ml-3' : '') . (isset($field['rules']) && $field['rules'] ? ' ' . $field['rules'] : ''),
-                                            ]) !!}
-                                        @endif
-                                        @if ($field['type'] == 'choice' && isset($field['choices']))
-                                            @foreach ($field['choices'] as $value => $choice)
-                                                <div class="choice-wrapper">
-                                                    <input class="form-check-input ml-0 pr-4" name="{{ isset($field['multiple']) && $field['multiple'] ? $key . '[]' : $key }}"
-                                                        id="{{ isset($field['multiple']) && $field['multiple'] ? $key . '[]' : $key . '_' . $value }}" type="{{ isset($field['multiple']) && $field['multiple'] ? 'checkbox' : 'radio' }}"
-                                                        value="{{ $value }}">
-                                                    <label for="{{ $key }}[]" class="label-class ml-3">{{ $choice }}</label>
-                                                </div>
-                                            @endforeach
-                                        @elseif($field['type'] != 'checkbox')
-                                            <input class="form-control" name="{{ $key }}" type="{{ $field['type'] }}" id="{{ $key }}">
-                                        @endif
-                                    </div>
-                                @endforeach
-                            </div>
-                        </div>
-                    @endif
                 </div>
             @endif
         </div>
@@ -304,16 +216,6 @@
             <div class="d-flex">
                 {!! Form::text('collaborator_data[]', null, ['class' => 'form-control mr-2', 'placeholder' => 'Role (Sketch, Lines, etc.)']) !!}
                 <a href="#" class="remove-collaborator btn btn-danger mb-2">×</a>
-            </div>
-        </div>
-        <div class="participant-row hide mb-2">
-            {!! Form::select('participant_id[]', $users, null, ['class' => 'form-control mr-2 participant-select', 'placeholder' => 'Select User']) !!}
-            <div class="d-flex">
-                {!! Form::select('participant_type[]', ['Gift' => 'Gift For', 'Trade' => 'Traded For', 'Comm' => 'Commissioned', 'Comm (Currency)' => 'Commissioned (' . $currency->name . ')'], null, [
-                    'class' => 'form-control mr-2',
-                    'placeholder' => 'Select Role',
-                ]) !!}
-                <a href="#" class="remove-participant btn btn-danger mb-2">×</a>
             </div>
         </div>
 

@@ -18,17 +18,6 @@
         </div>
     @endif
 @endif
-<div class="character-masterlist-categories">
-    @if (!$character->is_myo_slot)
-        {!! $character->category?->displayName ?? 'None' !!} ・ {!! $character->image->species?->displayName ?? 'None' !!} ・ {!! $character->image->rarity?->displayName ?? 'None' !!}
-    @else
-        MYO Slot @if ($character->image->species_id)
-            ・ {!! $character->image->species->displayName !!}
-            @endif @if ($character->image->rarity_id)
-                ・ {!! $character->image->rarity->displayName !!}
-            @endif
-        @endif
-</div>
 <h1 class="mb-0">
     @if (config('lorekeeper.extensions.character_status_badges'))
         <!-- character trade/gift status badges -->
@@ -61,10 +50,6 @@
         <i data-toggle="tooltip" title="Click to Copy the Character Code" id="copy" style="font-size: 14px; vertical-align: middle;" class="far fa-copy text-small"></i>
     @endif
 </h1>
-<div class="mb-3">
-    Owned by {!! $character->displayOwner !!}
-</div>
-
 
 <script>
     $('#copy').on('click', async (e) => {

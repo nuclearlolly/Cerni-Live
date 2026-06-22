@@ -313,3 +313,8 @@ Route::get('asearch', 'SearchController@siteSearch');
 Route::group(['prefix' => 'terms'], function() {
     Route::get('/accept', 'TermsController@acceptTerms');
 });
+
+/**************************************************************************************************
+    Custom Pages
+**************************************************************************************************/
+Route::get('Anatomy', 'AnatomyController@getAnatomy');

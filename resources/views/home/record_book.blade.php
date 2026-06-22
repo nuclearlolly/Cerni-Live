@@ -36,7 +36,7 @@
                                 $check = !$user->items()->where('item_id', $item->id)->exists();
                             @endphp
                             @if ($item->has_image)
-                                <img src="{{ $item->imageUrl }}" class="img-fluid" style="{{ $check ? 'filter: grayscale(100%)  blur(.15em); opacity: 0.75;' : '' }}" alt="{{ $item->name }}" />
+                                <img src="{{ $item->imageUrl }}" class="img-fluid" style="{{ $check ? 'filter: grayscale(50%)  blur(.15em); opacity: 0.75;' : '' }}" alt="{{ $item->name }}" />
                             @endif
                             <div>
                                 {!! $check ? '<p class="text-danger mb-0">Not Unlocked</p>' : '' !!}

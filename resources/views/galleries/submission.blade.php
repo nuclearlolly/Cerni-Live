@@ -66,15 +66,16 @@
         {!! $submission->parsed_text !!}
     @endif
     @if (isset($submission->parsed_text) && $submission->parsed_text)
+        @if($submission->parsed_text)
+        <strong title="Word Count">Word Count:</strong> {{ str_word_count(strip_tags($submission->parsed_text )) }} words
+        @endif
         </div>
         </div>
     @endif
-
     <!-- Submission Info -->
     <div class="row mx-md-2 mb-4">
         <div class="col-md mb-4">
             <div class="row mb-4 no-gutters">
-                <a href="/user/{{ $submission->user->name }}">{!! $submission->user->userBorder() !!}</a>
                 <div class="col-md-2 mb-4 mobile-hide text-center">
                     <a href="/user/{{ $submission->user->name }}"><img src="{{ $submission->user->avatarUrl }}" style="border-radius:50%; margin-right:25px; max-width:100%;" data-toggle="tooltip" title="{{ $submission->user->name }}"
                             alt="{{ $submission->user->name }}'s Avatar" /></a>

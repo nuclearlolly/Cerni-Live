@@ -2229,7 +2229,7 @@ class CharacterManager extends Service {
             }
 
             // Update other stats
-            $request->theme = isset($data['theme']) ? $data['theme'] : null;
+            $data['theme'] = $data['theme'] ?? null;
 
             return $image;
         } catch (\Exception $e) {

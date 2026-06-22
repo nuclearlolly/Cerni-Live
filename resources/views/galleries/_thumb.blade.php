@@ -37,6 +37,10 @@
             {{ $submission->comments->where('type', 'User-User')->count() }}
             <i class="fas fa-comment"></i>
             {!! Form::close() !!}
+            @if($submission->parsed_text)
+            ・
+               <strong title="Word Count">Word Count:</strong> {{ str_word_count(strip_tags($submission->parsed_text )) }}
+            @endif
         @else
             @if (isset($gallery) && !$gallery)
                 In {!! $submission->gallery->displayName !!} ・
@@ -49,6 +53,10 @@
             @endif
             {{ $submission->favorites_count }} <i class="fas fa-star" data-toggle="tooltip" title="Favorites"></i> ・
             {{ $submission->comments->where('type', 'User-User')->count() }} <i class="fas fa-comment" data-toggle="tooltip" title="Comments"></i>
+            @if($submission->parsed_text)
+            ・
+               <strong title="Word Count">Word Count:</strong> {{ str_word_count(strip_tags($submission->parsed_text )) }}
+            @endif
         @endif
     </div>
 </div>

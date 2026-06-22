@@ -1,6 +1,6 @@
 <div class="text-center">
     @if ($daily->has_image)
-        <img src="{{ $daily->dailyImageUrl }}" style="max-width:100%" alt="{{ $daily->name }}" />
+        <img src="{{ $daily->dailyImageUrl }}" style="max-width:100%" alt="{{ $daily->name }}" class="img-fluid"/>
     @endif
     <div class="card" style="margin-bottom:25px;">
         <div class="card-body text-center">
@@ -58,8 +58,8 @@
                 @if ($step > 0)
                     <div class="card col-lg-2 col-12 w-100 m-2 {{ $step > ($timer->step ?? 0) ? 'daily' : '' }} text-center justify-content-center border p-0">
 
-                        <div class="justify-content-center h-100">
-                            <div class="col p-1">
+                        <div class="justify-content-center h-100" style="padding-bottom:0px;">
+                            <div class="col p-1" style="padding-bottom:0px;">
                                 <h4 class="">
                                     @if ($step > ($timer->step ?? 0))
                                         <i class="fa fa-lock"></i>
@@ -76,7 +76,11 @@
                                 @foreach ($rewards as $reward)
                                     <div class="p-2">
                                         @if ($reward->rewardImage)
-                                            <div class="row text-center justify-content-center"><img src="{{ $reward->rewardImage }}" alt="{{ $reward->reward()->first()->name }}" style="max-width:100px;width:100%;" /></div>
+                                    @if ($step > ($timer->step ?? 0))
+                                        <div class="row text-center justify-content-center btn"><img src="{{ $reward->rewardImage }}" alt="{{ $reward->reward()->first()->name }}" style="max-width:100px;width:100%; padding-top:0px; filter: grayscale(50%)  blur(.15em); opacity: 0.75;"/></div>
+                                        @else
+                                        <div class="row text-center justify-content-center btn"><img src="{{ $reward->rewardImage }}" alt="{{ $reward->reward()->first()->name }}" style="max-width:100px;width:100%; padding-top:0px;" /></div>
+                                    @endif
                                         @endif
                                         <div class="row text-center justify-content-center">{{ $reward->quantity }} {{ $reward->reward()->first()->name }}</div>
 
