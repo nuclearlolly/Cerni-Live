@@ -15,10 +15,10 @@
     {!! breadcrumbs(['Shops' => 'shops', $shop->name => $shop->url]) !!}
 
     <h1>
-        {{ $shop->name }} 
         @if ($shop->has_image)
             <img src="{{ $shop->shopImageUrl }}" style="max-width:5%" alt="{{ $shop->name }}" />
         @endif
+        {{ $shop->name }} 
     </h1>
 
     @if ($shop->use_coupons)
