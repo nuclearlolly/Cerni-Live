@@ -2,22 +2,22 @@
 @include('widgets._dashboard_guide')
 <div class="row justify-content-center align-items-center">
     <div class="col-md-2 text-center">
-        <img src="/images/avatars/{{ Auth::user()->avatar }}" class="img-fluid rounded" style="max-height:170px" alt="{{ Auth::user()->name }}'s Avatar" />
+        <img src="/images/avatars/{{ Auth::user()->avatar }}" class="img-fluid img-move rounded" style="max-height:170px" alt="{{ Auth::user()->name }}'s Avatar" />
     </div>
     <div class="col-md-4">
-        <h4><img class="img-fluid" style="max-width:30px;" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmcfyt3-7e6acf13-c5e0-4137-bd8f-12aa50f66720.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG1jZnl0My03ZTZhY2YxMy1jNWUwLTQxMzctYmQ4Zi0xMmFhNTBmNjY3MjAucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.zwCl8iF9cmmIuAmgogAypPwWcFPq9oqjlwuezKNL7ZA"> Welcome back</h4>
+        <h4><img class="img-fluid img-move" style="max-width:30px;" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmcfyt3-7e6acf13-c5e0-4137-bd8f-12aa50f66720.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG1jZnl0My03ZTZhY2YxMy1jNWUwLTQxMzctYmQ4Zi0xMmFhNTBmNjY3MjAucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.zwCl8iF9cmmIuAmgogAypPwWcFPq9oqjlwuezKNL7ZA"> Welcome back</h4>
         <h2>{!! Auth::user()->displayName !!}!</h2>
     </div>
     <div class="col-6 col-md-2 text-center align-items-center" style="margin-bottom:10px; padding:0px !important;">
-        <a href="{{ url(__('dailies.dailies')) }}"><img class="img-fluid" src="http://localhost:8000/images/currency.png" style="height:120px; width:120px," /></a>
+        <a href="{{ url(__('dailies.dailies')) }}"><img class="img-fluid img-move" src="http://localhost:8000/images/currency.png" style="height:120px; width:120px," /></a>
         <h5 class="card-title"><a href="{{ url(__('dailies.dailies')) }}">My characters</a></h5>
     </div>
     <div class="col-6 col-md-2 text-center align-items-center" style="margin-bottom:10px; padding:0px !important;">
-        <a href="{{ url('prompts/prompts') }}"><img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/118407844_IIPwdBuszpzfiyS.png" style="height:120px; width:120px" /></a>
+        <a href="{{ url('prompts/prompts') }}"><img class="img-fluid img-move" src="https://f2.toyhou.se/file/f2-toyhou-se/images/118407844_IIPwdBuszpzfiyS.png" style="height:120px; width:120px" /></a>
         <h5 class="card-title"><a href="{{ url('prompts/prompts') }}">My Inventory</a></h5>
     </div>
     <div class="col-6 col-md-2 text-center align-items-center" style="margin-bottom:10px; padding:0px !important;">
-        <a href="{{ url(__('dailies.dailies')) }}"><img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/118391506_Pr1gpCfxG8A04cJ.png?1776214952" style="height:120px; width:120px" /></a>
+        <a href="{{ url(__('dailies.dailies')) }}"><img class="img-fluid img-move" src="https://f2.toyhou.se/file/f2-toyhou-se/images/118391506_Pr1gpCfxG8A04cJ.png?1776214952" style="height:120px; width:120px" /></a>
         <h5 class="card-title"><a href="{{ url(__('dailies.dailies')) }}">My Bank</a></h5>
     </div>
 </div>

@@ -1,7 +1,7 @@
 <div>  
     </form>
     {!! Form::open(['method' => 'GET']) !!}
-    <div class="card mb-4">
+    <div class="card mb-3">
         <div class="card-body">
             <h5 class="mb-3"><i class="fas fa-search text-green mr-2"></i>Quick Search</h5>
             <div class="row">

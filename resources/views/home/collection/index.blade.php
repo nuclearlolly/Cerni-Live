@@ -8,7 +8,8 @@
     {!! breadcrumbs(['Collection' => 'collection']) !!}
 
     <h1>
-        <img class="img-fluid" style="max-width:40px;" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmcfyt3-7e6acf13-c5e0-4137-bd8f-12aa50f66720.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG1jZnl0My03ZTZhY2YxMy1jNWUwLTQxMzctYmQ4Zi0xMmFhNTBmNjY3MjAucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.zwCl8iF9cmmIuAmgogAypPwWcFPq9oqjlwuezKNL7ZA"> Collection Gallery
+        <img class="img-fluid" style="max-width:40px;" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmcfyt3-7e6acf13-c5e0-4137-bd8f-12aa50f66720.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG1jZnl0My03ZTZhY2YxMy1jNWUwLTQxMzctYmQ4Zi0xMmFhNTBmNjY3MjAucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.zwCl8iF9cmmIuAmgogAypPwWcFPq9oqjlwuezKNL7ZA">
+        Collection Gallery
     </h1>
     <p> This is a list of all collections, as well as your completed collections. </p>
 
@@ -28,7 +29,7 @@
                     @endforeach
                 </ul>
             </div>
-            <div class="card-body tab-content" style="margin-top:10px; padding-bottom: 0rem;">
+            <div class="card-body tab-content" style="padding-bottom: 0rem;">
                 @foreach ($incomplete as $categoryId => $categorycollections)
                     <div class="tab-pane fade {{ $loop->first ? 'show active' : '' }}" id="collectiontestincomp-{{ isset($categories[$categoryId]) ? $categoryId : 'misc' }}">
                         @foreach ($categorycollections->chunk(4) as $incomplete)
@@ -84,21 +85,11 @@
     </div>
 @endsection
 <style>
-    .card-header-tabs {
-    background-color: rgba(162, 0, 255, 0.08) !important;
-    border-top-left-radius: 1rem;
-    border-top-right-radius: 1rem;
-    border-bottom-left-radius: .5rem;
-    border-bottom-right-radius: .5rem;
-}
-
     .a {
-    background-color: rgba(174, 106, 251, 0.36) !important;
-    color: #ffffff !important;
-    border-top-left-radius: 1rem !important;
-    border-top-right-radius: 1rem !important;
-    border-bottom-left-radius: 0rem !important;
-    border-bottom-right-radius: 0rem !important;
+    background-color: rgba(166, 94, 249, 0.48) !important;
+    color: #ffff !important;
+    border-radius: 1.5rem;
+    margin: 8px;
 }
 </style>
 

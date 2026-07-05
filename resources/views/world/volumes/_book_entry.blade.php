@@ -15,7 +15,7 @@
                     </li>
                 @endif
                 @if ($book->imageUrl)
-                    <img src="{{ $book->imageUrl }}" class="img-fluid mb-2" />
+                    <img src="{{ $book->imageUrl }}" class="img-fluid img-move mb-2" />
                 @endif
                 @if ($book->summary)
                     <div class="world-entry-text" style="padding-bottom: 20px;">
@@ -38,13 +38,13 @@
                     <button class="collapsible text-center" style="padding-bottom: 0px;">
                         <h5>Show {{ __('volumes.volumes') }} ▾</h5>
                     </button>
-                    <div class="content" style="border-bottom-right-radius: 0em; border-bottom-left-radius: 0em; padding-left: 30px;
-              padding-right: 30px; background-color: #5114a200;">
+                    <div class="content" style="border-bottom-right-radius: 0em; border-bottom-left-radius: 0em; padding-left: 30px; padding-right: 30px; background-color: #5114a200;">
                         <ul style="padding: 0px;">
                             @foreach ($book->volumes as $volume)
                                 <li>{!! $volume->volumeName(Auth::user() ?? null, $isAdmin ?? false) !!}</li>
                             @endforeach
                         </ul>
+                    </div>
                 @endif
             </div>
             <div class="text-right">

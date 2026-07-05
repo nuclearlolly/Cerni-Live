@@ -7,12 +7,21 @@
 @section('content')
     {!! breadcrumbs(['World' => 'world', ucfirst(__('volumes.library')) => 'world/' . __('volumes.library')]) !!}
     <h1><img class="img-fluid" style="max-width:40px;" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmcfyt3-7e6acf13-c5e0-4137-bd8f-12aa50f66720.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG1jZnl0My03ZTZhY2YxMy1jNWUwLTQxMzctYmQ4Zi0xMmFhNTBmNjY3MjAucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.zwCl8iF9cmmIuAmgogAypPwWcFPq9oqjlwuezKNL7ZA"> Library</h1>
-    <p>Here at the Library, you can see all available {{ __('volumes.books') }} as well as the
-        {{ __('volumes.volumes') }} contained within them.</p>
-
-    <div>
+    <div class="row align-items-center justify-content-center mb-3">
+        <div class="col-md-3 text-center speech-icon">
+            <a href="http://localhost/character/NPC-003"><img class="img-thumbnail" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dm5d0re-04666db1-d70f-4339-a1ef-d982527f7cb8.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG01ZDByZS0wNDY2NmRiMS1kNzBmLTQzMzktYTFlZi1kOTgyNTI3ZjdjYjgucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.ME2zVbx3qtkFZbzLYIkPiMiczDTJvfoqa7DS2QxwhbM" style="height: 190px; width: 190px;"></a>
+        </div>
+        <div class="col-md-8">
+            <div class="card speech">
+                <div class="card-body">
+                    <p class="typewriter"> "Ooo a visitor! Welcome to the <strong>Gallery</strong>, here you can find all of the wonderful work our community has done! I am <strong>Vivo</strong>, if you need anything, just yell my name! Oh, you don't know how to use the gallery? No biggie! Click on the <strong>Guide</strong> below to learn how to upload your prompt work!" </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 {!! Form::open(['method' => 'GET', 'class' => '']) !!}
-<div class="card mb-4">
+<div class="card mb-2">
         <div class="card-body">
             <h5 class="mb-3"><i class="fas fa-search text-green mr-2"></i>Quick Search</h5>
             <div class="row">
@@ -67,7 +76,6 @@
             {!! Form::submit('Search', ['class' => 'btn btn-primary']) !!}
         </div>
         {!! Form::close() !!}
-        </div>
     </div>
 </div>
     {!! $books->render() !!}
@@ -75,7 +83,7 @@
         @if ($books->count())
             @foreach ($books as $categoryId => $categorybooks)
                 <div class="col-md-12">
-                    <div class="card mb-2 text-center">
+                    <div class="card text-center">
                         <div class="card-header d-flex flex-wrap no-gutters">
                             <h1 class="col-12">
                                 {!! isset($bookshelves[$categoryId]) ? '' . '<img src="' . $bookshelves[$categoryId]->imageUrl . '" style="margin-right: 10px">' . '' : ' ' !!} {!! isset($bookshelves[$categoryId]) ? '' . $bookshelves[$categoryId]->displayName . '' : 'Miscellaneous' !!} {!! isset($bookshelves[$categoryId]) ? '' . '<img src="' . $bookshelves[$categoryId]->imageUrl . '" style="margin-left: 10px">' . '' : ' ' !!}
@@ -87,8 +95,8 @@
                     </div>
                 </div>
                 <div class="card-body" id="{!! isset($bookshelves[$categoryId]) ? str_replace(' ', '', $bookshelves[$categoryId]->name) : 'miscellaneous' !!}">
-                    @foreach ($categorybooks->chunk(4) as $chunk)
-                        <div class="row mb-3">
+                    @foreach ($categorybooks->chunk(3) as $chunk)
+                        <div class="row mb-1">
                             @foreach ($chunk as $bookId => $book)
                                 @include('world.volumes._book_entry', [
                                     'book' => $book,
@@ -102,8 +110,8 @@
         @endif
     </div>
     {!! $books->render() !!}
-    </div>
     <div class="text-center mt-4 small text-muted">{{ $books->total() }} result{{ $books->total() == 1 ? '' : 's' }} found.</div>
+    
 @endsection
 <style>
 label {
@@ -118,5 +126,27 @@ label {
                 maxItems: 10
             });
         });
+        
+    document.addEventListener("DOMContentLoaded", () => {
+    const elements = document.querySelectorAll(".typewriter");
+
+    elements.forEach((element, index) => {
+        const fullHTML = element.innerHTML;
+        element.innerHTML = "";
+
+        let i = 0;
+
+        setTimeout(() => {
+            const typing = setInterval(() => {
+                element.innerHTML = fullHTML.slice(0, i);
+                i++;
+
+                if (i > fullHTML.length) {
+                    clearInterval(typing);
+                }
+            }, 30);
+        }, index * 3500);
+    });
+});
     </script>
 @endsection

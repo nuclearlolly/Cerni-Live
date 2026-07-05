@@ -18,10 +18,44 @@
         <img class="img-fluid" style="max-width:40px;" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmcfyt3-7e6acf13-c5e0-4137-bd8f-12aa50f66720.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG1jZnl0My03ZTZhY2YxMy1jNWUwLTQxMzctYmQ4Zi0xMmFhNTBmNjY3MjAucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.zwCl8iF9cmmIuAmgogAypPwWcFPq9oqjlwuezKNL7ZA">
         Anatomy Guide
     </h1>
-
-<div class="text-center mb-3">
-    <img class="img-fluid" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dlslj1d-e9222979-385b-4e2b-a45b-3ff12014b721.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZGxzbGoxZC1lOTIyMjk3OS0zODViLTRlMmItYTQ1Yi0zZmYxMjAxNGI3MjEucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.p026Wxlgf0cEzHN5UgyyAzfg2WWVUIKwlg-Ziy4PH_o">
+<div class="card-header">
+    <ul class="nav nav-justified">
+        <li class="nav-item mb-2">
+            <a class="nav-link btn btn-primary active" style="margin-right:5px; margin-left:5px;" id="InteractTab" data-toggle="tab" href="#interact" role="tab">Interactive Image</a>
+        </li>
+        <li class="nav-item mb-2">
+            <a class="nav-link btn btn-primary" style="margin-right:5px; margin-left:5px;" id="WholeTab" data-toggle="tab" href="#whole" role="tab">Whole Image</a>
+        </li>
+        <li class="nav-item mb-2">
+            <a class="nav-link btn btn-primary" style="margin-right:5px; margin-left:5px;" id="SkeletonTab" data-toggle="tab" href="#skeleton" role="tab">Skeletal Image</a>
+        </li>
+    </ul>
 </div>
+<div class="card-body tab-content" style="padding-top:0px;">
+    <div class="tab-pane fade show active" id="interact">
+        <div class="text-center img-fluid">
+            <svg id="xraySvg" height="520">
+                <image xlink:href="https://f2.toyhou.se/file/f2-toyhou-se/images/122855984_hH9jbIVainu81bo.png?1783058344" width="100%"/>
+                    <clipPath id="XrayMask">
+                        <circle id="maskCircle" cx="50%" cy="50%" r="10%"/>
+                    </clipPath>
+                <image clip-path="url(#XrayMask)" xlink:href="https://f2.toyhou.se/file/f2-toyhou-se/images/122855984_hH9jbIVainu81bo.png?1783058344" width="100%"/>
+            </svg>
+        </div>
+    </div>
+    <div class="tab-pane fade" id="whole">
+        <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/122855984_hH9jbIVainu81bo.png?1783058344">
+    </div>
+    <div class="tab-pane fade" id="skeleton">
+        test
+    </div>
+</div>
+<div class="alert alert-info mb-3">
+    <div class="pr-2">
+        <em class="fas fa-info-circle"></em>
+        This fullbody can be downloaded as an official base on our <strong>Ko-fi shop</strong>! You can also find other official bases there.
+    </div>
+</div>  
 <div class="row align-items-stretch">
     <div class="col-lg-8 mb-3 pr-lg-2 d-flex flex-column">
         <div class="card mb-3 flex-grow-1">
@@ -30,14 +64,37 @@
             </div>
             <div class="card-body" style="padding-top:0px;">
                 <div class="card mb-2">
-                    <div class="card-body">
-                        <p>test.</p>
+                    <div class="card-body" style="padding-bottom:10px;">
+                        <p>Cerni are a fictional deer-like species, inspired mainly by unicorns; Normally lean and tall, they have a natural charm to them, elegance ingrained deep into their kind. Of course, you have a few outliers here and there, but being such proud creatures, most traditional Cerni might prefer dying over admitting the possibility of flaws in their kind, which made the lives of such outliers much more challenging before recent times.</p>
+                        <p>Built for speed and evasion, most Cerni aren't built for direct combat; it doesn't make them any less dangerous. Their species has evolved to be incredibly resourceful, and just one wrong move from whoever they are facing may as well mean being impaled by their horn or being torn apart by their sharp canines.</p>
                     </div>
                 </div>
-                <img class="img-fluid mb-2" src="https://cdn.prod.website-files.com/5b44edefca321a1e2d0c2aa6/5f442704ee9cc9404ea0548b_Dimensions-Animals-Horses-Shire-Horse-Size-Comparison.svg">
-                <div class="card">
+                <img class="img-fluid mb-2" src="https://f2.toyhou.se/file/f2-toyhou-se/images/122858211_xFQkrR3LzXTD4RK.png?1783060774">
+                <div class="card mb-3">
                     <div class="card-body">
-                        <p>test.</p>
+                        <p>Cerni exhibit considerable variation in terms of their height, size, and weight, with these traits being largely determined by genetic factors and lifestyle. Standing anywhere between <strong>4 feet and 7 inches (about 145cm) tall to 6 feet (about 185cm) tall</strong> at the shoulders.</p>
+                        <div class="alert alert-info mb-0">
+                            <div class="pr-2">
+                                <em class="fas fa-exclamation"></em>
+                                Certain mutations, such as <strong>Beast Sized</strong> and <strong>Miniature</strong>, make it possible for Cerni to have different heights and body proportions; make sure to read their descriptions!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h3>Do prosthetics exist in Cerni?</h3>
+                <div class="row align-items-stretch">
+                    <div class="col-md-5 pr-lg-2">
+                        <div class="text-center">
+                            <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                        </div>
+                    </div>
+                    <div class="col-md-7  pl-lg-2 d-flex flex-column">
+                        <div class="card flex-grow-1">
+                            <div class="card-body" style="padding-bottom:10px;">
+                                <p>Injury can happen to any creature, even Cerni, and some may be life-changing. Losing a leg, an eye, a chunk of your horn, or simply born like it- Luckily, many individuals have pushed for technological advances to help those with disabilities!</p>
+                                <p>While not every Cerni may have access to the most advanced prosthetics on the market, there are many other options; prosthetics made of wood and other natural resources that can be found easily enough are very common among poverty, while those with better social status get to have ones made of a mix of hard and fine metals.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -59,11 +116,13 @@
                 <div class="mb-3">
                     <h5 style="padding-bottom:0px;">Cosmetics</h5>
                     <div class= "text-center mb-1">
-                        <img class="img-fluid" style="max-width:150px;" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                        <img class="img-fluid img-move" style="max-width:150px;" src="https://f2.toyhou.se/file/f2-toyhou-se/images/122858661_8vrRCnKFh8hqUkC.png">
                     </div>
                     <div class="card" style="margin-bottom:10px;">
-                        <div class="card-body">
-                            <p>test.</p>
+                        <div class="card-body" style="padding-bottom:10px;">
+                            <p>Cosmetics are purely visual traits that Cerni have access to, allowing them to more easily change their looks to their liking.</p>
+                            <p>It is very common for Cerni of all ages to make use of it, be it for aesthetic reasons, look more unique, etc.</p>
+                            <p>Cosmetic Traits can be added and removed from a Cerni at any point without the addition of any item. They cannot be passed down to offspring.</p>
                         </div>
                     </div>
                     <div class= "text-center">
@@ -75,11 +134,13 @@
                 <div class="mb-3">
                     <h5 style="padding-bottom:0px;">Mutations</h5>
                     <div class= "text-center mb-1">
-                        <img class="img-fluid" style="max-width:150px;" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                        <img class="img-fluid img-move" style="max-width:150px;" src="https://f2.toyhou.se/file/f2-toyhou-se/images/122860702_TUdKzXlLLdv9Ehc.png">
                     </div>
                     <div class="card" style="margin-bottom:10px;">
-                        <div class="card-body">
-                            <p>test.</p>
+                        <div class="card-body" style="padding-bottom:10px;">
+                            <p>Mutations are traits Cerni are born with lore-wise (but can be added to existing Cerni at any point); they are extremely rare and looked down upon, mainly because of the implications they may have, as many Cerni believe such to be some sort of divine punishment. Even with no proof of such.</p>
+                            <p>To remove a mutation that has been inherited/added to a Cerni, users are required to attach a <strong>Design Change</strong> token to their submission.</p>
+                            <p>Mutations have a 5% chance of being inherited; this percentage can be increased by using <strong>Tender Kin</strong> as a boost item (increases it to 15%).</p>
                         </div>
                     </div>
                     <div class= "text-center">
@@ -101,16 +162,13 @@
             <div class="card-header">
                 <ul class="nav nav-justified">
                     <li class="nav-item mb-2">
-                        <a class="nav-link btn btn-primary" style="margin-right:5px; margin-left:5px;" id="AnatomyTab" data-toggle="tab" href="#anatomy" role="tab">Anatomy</a>
+                        <a class="nav-link btn btn-primary active" style="margin-right:5px; margin-left:5px;" id="AnatomyTab" data-toggle="tab" href="#anatomy" role="tab">Anatomy</a>
                     </li>
                     <li class="nav-item mb-2">
                         <a class="nav-link btn btn-primary" style="margin-right:5px; margin-left:5px;" id="LifeTab" data-toggle="tab" href="#life" role="tab">Life Cycle</a>
                     </li>
                     <li class="nav-item mb-2">
                         <a class="nav-link btn btn-primary" style="margin-right:5px; margin-left:5px;" id="SocietyTab" data-toggle="tab" href="#society" role="tab">Society</a>
-                    </li>
-                    <li class="nav-item mb-2">
-                        <a class="nav-link btn btn-primary" style="margin-right:5px; margin-left:5px;" id="MagicTab" data-toggle="tab" href="#magic" role="tab">Magic</a>
                     </li>
                 </ul>
             </div>
@@ -120,16 +178,27 @@
                         <div class="col-lg-9 pr-lg-2 d-flex">
                             <div class="card mb-3 flex-grow-1">
                                 <div class="card-body">
-                                    <p>test.</p>
+                                    <p>Cerni also count with <strong>Base Traits</strong>, those are divided into two rarities:</p>
+                                    <p>➺ <a class="display-rarity" style="color: #f56dafff;">Dominant Traits</a> (higher chances of being inherited by offspring, requires no item to be added to a Cerni).</p>
+                                    <p>➺ <a class="display-rarity" style="color: #62cdf4ff;">Recessive Traits</a> (15% chance of being inherited by offspring, requires a <strong>Recessive Trait</strong> token).</p>
+                                    <p>Every Cerni must have at least one base trait for each category (Horn, Ears, Eyes, and Tail). To make any changes such as removing or trading traits (Example: You have a cerni with Small Horn but would like to change it to Long Tail), you must use a <strong>Design Change</strong> token.</p>
+                                    <div class="alert alert-info mb-0">
+                                        <div class="pr-2">
+                                            <em class="fas fa-exclamation"></em>
+                                                <strong>Recessive Trait</strong> tokens can only be used ONCE; meaning that if you remove a recessive trait from your Cerni, you will not be returned the token.
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-lg-3 mb-3 pl-lg-2">
-                            <div class="card h-100">
-                                <div class="card-body" style="padding-top:0px;">
+                        <div class="col-lg-3 mb-3 pl-lg-2 d-flex">
+                            <div class="card h-100 w-100 d-flex flex-column">
+                                <div class="card-body d-flex flex-column">
                                     <div class="text-center">
-                                        <img class="img-fluid"src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
-                                        <a href="{{ url('world/species/1/traits') }}" class="btn btn-outline-info" style="margin-top:10px;">
+                                        <img class="img-fluid img-move" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                                    </div>
+                                    <div class="mt-auto text-center pt-3">
+                                        <a href="{{ url('world/species/1/traits') }}" class="btn btn-outline-info">
                                             View all Base Traits
                                         </a>
                                     </div>
@@ -139,8 +208,8 @@
                     </div>
                     <div class="row mb-3 align-items-stretch">
                         <div class="col-lg-4 pr-lg-2 d-flex">
-                            <div class="flex-fill">
-                                <h3 class="h4">Head</h3>
+                            <div class="d-flex flex-column flex-fill">
+                                <h3 class="h4" style="margin-bottom:0px;">Head</h3>
                                 <div id="headCarousel" class="carousel slide" data-ride="carousel">
                                     <div class="carousel-inner">
                                         <div class="carousel-item active text-center" >
@@ -159,35 +228,41 @@
                                         <span class="sr-only">Next</span>
                                     </a>
                                 </div>
-                                <div class="card mb-3">
-                                    <div class="card-body">
-                                        <p>test.</p>
+                                <div class="card mb-3 flex-fill d-flex flex-column">
+                                    <div class="card-body" style="padding-bottom:10px;">
+                                        <p>Deer-like head, being straight and horizontal in profile, creating a long, tapered snout; some cerni may have a more egg-shaped head, similar to Bull Terriers, with a slight downward curve from the top of the skull to the tip of the nose. Whiskers are present on the tip of the muzzle and above the eyes.</p>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <div class="col-lg-4 pl-lg-2 pr-lg-2 d-flex">
-                            <div class="flex-fill">
-                                <h3 class="h4">Horn</h3>
+                            <div class="d-flex flex-column flex-fill">
+                                <h3 class="h4" style="margin-bottom:0px;">Horn</h3>
                                 <div class="text-center">
                                     <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
                                 </div>
-                                <div class="card mb-3">
-                                    <div class="card-body">
-                                        <p>test.</p>
+                                <div class="card mb-3 flex-fill d-flex flex-column">
+                                    <div class="card-body" style="padding-bottom:10px;">
+                                        <p style="margin-bottom:0px;">Made from the same material as their hoof, the horn is normally smooth and straight. It can be any color and even have patterns on it, such as lines, dots, gradients, etc. It is the sole source of their magic and glows when being used.</p>
                                     </div>
+                                    <div class="alert alert-info mb-0" style="border-top-left-radius:0px; border-top-right-radius:0px; box-shadow: rgba(70, 0, 136, 0) 0px 0px 6px 3px;">
+                                        <div class="pr-2">
+                                            <em class="fas fa-info-circle"></em>
+                                            To learn more about their magic, check the <strong>Principles of Magic</strong> book in the Library!
+                                        </div>
+                                    </div>  
                                 </div>
                             </div>
                         </div>
                         <div class="col-lg-4 pl-lg-2 d-flex">
-                            <div class="flex-fill">
-                                <h3 class="h4">Mouth</h3>
+                            <div class="d-flex flex-column flex-fill">
+                                <h3 class="h4" style="margin-bottom:0px;">Mouth</h3>
                                     <div class="text-center">
                                         <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
                                     </div>
-                                    <div class="card mb-3">
-                                        <div class="card-body">
-                                            <p>test.</p>
+                                    <div class="card mb-3 flex-fill d-flex flex-column">
+                                        <div class="card-body" style="padding-bottom:10px;">
+                                            <p>With exactly 42 teeth, Cerni's teeth are adapted for an omnivore diet (despite being mainly a carnivore), with six large canines (four on the top and two on the bottom). Their tongue is covered in hundreds of tiny, backward-facing hooks called papillae, giving their tongue a sandpaper-like texture.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -195,40 +270,52 @@
                         </div>
                     <div class="row mb-3 align-items-stretch">
                         <div class="col-lg-4 pr-lg-2 d-flex">
-                            <div class="flex-fill">
-                                <h3 class="h4">Eyes</h3>
+                            <div class="d-flex flex-column flex-fill">
+                                <h3 class="h4" style="margin-bottom:0px;">Eyes</h3>
                                 <div class="text-center">
                                     <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
                                 </div>
-                                <div class="card mb-3">
-                                    <div class="card-body">
-                                        <p>test.</p>
+                                <div class="card mb-3 flex-fill d-flex flex-column">
+                                    <div class="card-body" style="padding-bottom:10px;">
+                                        <p style="margin-bottom:0px;">Front-facing eyes, with rounded pupils that can shrink into a thin line. Cerni have a third eyelid, known as the palpebra tertia, tucked into the corner of their eyes. The sclera must be a lighter color than the iris. Their eyes naturally glow when using their magic; how bright they glow depends on how much magic they are using at the moment.</p>
                                     </div>
+                                    <div class="alert alert-info mb-0" style="border-top-left-radius:0px; border-top-right-radius:0px; box-shadow: rgba(70, 0, 136, 0) 0px 0px 6px 3px;">
+                                        <div class="pr-2">
+                                            <em class="fas fa-info-circle"></em>
+                                            Cerni can have darker scleras with the Dim Eyes trait.
+                                        </div>
+                                    </div> 
                                 </div>
                             </div>
                         </div>
                         <div class="col-lg-4 pl-lg-2 pr-lg-2 d-flex">
-                            <div class="flex-fill">
-                                <h3 class="h4">Ears</h3>
+                            <div class="d-flex flex-column flex-fill">
+                                <h3 class="h4" style="margin-bottom:0px;">Ears</h3>
                                 <div class="text-center">
                                     <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
                                 </div>
-                                <div class="card mb-3">
-                                    <div class="card-body">
-                                        <p>test.</p>
+                                <div class="card mb-3 flex-fill d-flex flex-column">
+                                    <div class="card-body" style="padding-bottom:10px;">
+                                        <p style="margin-bottom:0px;">Deer-like ears, wide in the middle and tapering to a point. Measuring about half the length of the head. They are extremely sensitive and thin, easy to damage if one isn't careful. Because of that, earrings are not very common in the working class due to the risk of getting caught on something and damaged.</p>
                                     </div>
+                                    <div class="alert alert-info mb-0" style="border-top-left-radius:0px; border-top-right-radius:0px; box-shadow: rgba(70, 0, 136, 0) 0px 0px 6px 3px;">
+                                        <div class="pr-2">
+                                            <em class="fas fa-info-circle"></em>
+                                            Cerni can have different shape/lenghts of ears with the Rounded Ears, Long Ears, and Tiny Ears traits.
+                                        </div>
+                                    </div> 
                                 </div>
                             </div>
                         </div>
                         <div class="col-lg-4 pl-lg-2 d-flex">
-                            <div class="flex-fill">
-                                <h3 class="h4">Nose</h3>
+                            <div class="d-flex flex-column flex-fill">
+                                <h3 class="h4" style="margin-bottom:0px;">Nose</h3>
                                     <div class="text-center">
                                         <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
                                     </div>
-                                    <div class="card mb-3">
-                                        <div class="card-body">
-                                            <p>test.</p>
+                                    <div class="card mb-3 flex-fill d-flex flex-column">
+                                        <div class="card-body" style="padding-bottom:10px;">
+                                            <p>The nose, also known as the rhinarium, is present on the tip of the muzzle. This area is hairless with a slight texture, usually cold and slightly wet. Cerni has an incredible sense of smell, evolved to detect prey hundreds of miles away; for that reason, most Cerni are not very fond of strong smells and prefer subtle perfumes. It is considered very rude to wear strong smells in public.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -236,111 +323,57 @@
                         </div>
                     <div class="row mb-3 align-items-stretch">
                         <div class="col-lg-4 pr-lg-2 d-flex">
-                            <div class="flex-fill">
-                                <h3 class="h4">Coat</h3>
+                            <div class="d-flex flex-column flex-fill">
+                                <h3 class="h4" style="margin-bottom:0px;">Coat</h3>
                                 <div class="text-center">
                                     <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
                                 </div>
-                                <div class="card mb-3">
-                                    <div class="card-body">
-                                        <p>test.</p>
+                                <div class="card mb-3 flex-fill d-flex flex-column">
+                                    <div class="card-body" style="padding-bottom:10px;">
+                                        <p style="margin-bottom:0px;">Their coat can vary greatly in color, length, density, pattern, and texture. Colors and patterns must all be natural, if they can be found commonly in real mammals, they can be seen in Cerni; Small touches of unnatural hues are allowed in the coat (Example: Blueish grey). For unrealistic colors and coats, cosmetics are an option; however, offspring will only inherit the natural colors and patterns.</p>
                                     </div>
+                                    <div class="alert alert-info mb-0" style="border-top-left-radius:0px; border-top-right-radius:0px; box-shadow: rgba(70, 0, 136, 0) 0px 0px 6px 3px;">
+                                        <div class="pr-2">
+                                            <em class="fas fa-info-circle"></em>
+                                            Cerni can be fully or partially hairless with the Hairless mutation.
+                                        </div>
+                                    </div>    
                                 </div>
                             </div>
                         </div>
                         <div class="col-lg-4 pl-lg-2 pr-lg-2 d-flex">
-                            <div class="flex-fill">
-                                <h3 class="h4">Hooves</h3>
+                            <div class="d-flex flex-column flex-fill">
+                                <h3 class="h4" style="margin-bottom:0px;">Hooves</h3>
                                 <div class="text-center">
                                     <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
                                 </div>
-                                <div class="card mb-3">
-                                    <div class="card-body">
-                                        <p>test.</p>
+                                <div class="card mb-3 flex-fill d-flex flex-column">
+                                    <div class="card-body" style="padding-bottom:10px;">
+                                        <p style="margin-bottom:0px;">Deer-like hooves, better described as cloven (split) hooves consisting of two hard outer toes and two smaller, vestigial "dewclaws" located further up and behind the leg. Together, they form a distinct heart-shaped print! Size, width, and shape of the hooves can vary from individual to individual; some have wider hooves similar to cows, while others have thinner hooves. The only kind of care hooves usually need is being trimmed monthly.</p>
                                     </div>
+                                    <div class="alert alert-info mb-0" style="border-top-left-radius:0px; border-top-right-radius:0px; box-shadow: rgba(70, 0, 136, 0) 0px 0px 6px 3px;">
+                                        <div class="pr-2">
+                                            <em class="fas fa-info-circle"></em>
+                                            Cerni can have an extra vestigial dewclaw with the Polydactyly mutation.
+                                        </div>
+                                    </div>  
                                 </div>
                             </div>
                         </div>
                         <div class="col-lg-4 pl-lg-2 d-flex">
-                            <div class="flex-fill">
-                                <h3 class="h4">Tail</h3>
+                            <div class="d-flex flex-column flex-fill">
+                                <h3 class="h4" style="margin-bottom:0px;">Tail</h3>
                                     <div class="text-center">
                                         <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
                                     </div>
-                                    <div class="card mb-3">
-                                        <div class="card-body">
-                                            <p>test.</p>
+                                    <div class="card mb-3 flex-fill d-flex flex-column">
+                                        <div class="card-body" style="padding-bottom:10px;">
+                                            <p>Cerni's tail is normally quite long; its length can vary from twice the length of the torso to about the same length, the torso being from chest to rear (unless the Cerni has Long or Short Tail traits). They are extremely prehensile and flexible, being able to curl and coil in any direction. Accidents can still happen, in which a tail might end up with a kink, be broken, or even be amputated in the worst cases. Prosthetic tails are not common but they do exist, usually only wealthier Cerni have access to such luxury.</p>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    <div class="row">
-                        <div class="col-md-6 mb-40 mb-md-auto pr-lg-2">
-                            <h3 class="h4">Body</h3>
-                                <div class="text-center">
-                                    <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
-                                </div>
-                            <div class="card mb-3">
-                                <div class="card-body">
-                                <p>test.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6 mb-md-auto pl-lg-2">
-                            <h3 class="h4">Skeleton</h3>
-                                <div class="text-center">
-                                    <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
-                                </div>
-                            <div class="card mb-3">
-                                <div class="card-body">
-                                <p>test.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="tab-pane fade" id="society">
-                    <div class="card">
-                        <div class="card-body">
-                            <p>Truly with how similar their world is to ours in some sense, Cerni society is not too far to our own, perhaps
-                            a little more... Archaic. While their society is very advanced for their time, their world in set to what
-                            we would describe as the late medieval times; large kingdom ruled by the royal family, towns and even villages cared by
-                            the dukes and duchesses assigned to them. They do have access to many things we did not have access back then, all thanks
-                            to their clever nature and some usage of magic; while yes visually anyone walking into a cerni town would think they are back in the time by a few
-                            hundred years, soon would realize it is not such the case. Technology is not quite the same, instead of phones it is common to have little
-                            flaming birds carry messages around, or just the regular sparrows found around for the poorer families. Medicine has also come a long way, the scientific
-                            field is one admired by many actually! But not everything is so magical and nice, no, this world can be very cruel; cerni are not well viewed by most fae kind,
-                            and for good reason; discrimination is not unheard of, but not for reasons such as gender or sexuality, no cerni nature make such matter so little unless you happen to
-                            be expected to have heirs like the royal family does, no, instead many will judge you for how you conduct yourself, yours beliefs, your magic, social status... Without
-                            the help from someone in power it can be a true challenge to climb the social ranks, as it is practically defined upon birth. But as the years pass things have been changing
-                            a little, at least among the newer generations! It doesn't stop public executions or illegal activites from happening, but it offers some comfort.</p>
-                            <img class="img-fluid" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dlslj1d-e9222979-385b-4e2b-a45b-3ff12014b721.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZGxzbGoxZC1lOTIyMjk3OS0zODViLTRlMmItYTQ1Yi0zZmYxMjAxNGI3MjEucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.p026Wxlgf0cEzHN5UgyyAzfg2WWVUIKwlg-Ziy4PH_o">
-                        </div>
-                    </div>
-                </div>
-                <div class="tab-pane fade" id="magic">
-                    <div class="card">
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col-md-4 mb-md-auto">
-                                    <img class="img-fluid" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dlslj1d-e9222979-385b-4e2b-a45b-3ff12014b721.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZGxzbGoxZC1lOTIyMjk3OS0zODViLTRlMmItYTQ1Yi0zZmYxMjAxNGI3MjEucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.p026Wxlgf0cEzHN5UgyyAzfg2WWVUIKwlg-Ziy4PH_o">
-                                </div>
-                                <div class="col-md-6 mb-md-auto">
-                                    <p>test.</p>
-                                </div>
-                            </div>
-                            <h3 class="text-center">Wild Magic</h3>
-                            <div class="row">
-                                <div class="col">
-                                    <p>test.</p>
-                                </div>
-                                <div class="col-md-4 mb-md-auto">
-                                    <img class="img-fluid" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dlslj1d-e9222979-385b-4e2b-a45b-3ff12014b721.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZGxzbGoxZC1lOTIyMjk3OS0zODViLTRlMmItYTQ1Yi0zZmYxMjAxNGI3MjEucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.p026Wxlgf0cEzHN5UgyyAzfg2WWVUIKwlg-Ziy4PH_o">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
                 <div class="tab-pane fade" id="life">
                     <div class="card profile-currencies profile-assets-card">
@@ -354,25 +387,174 @@
                                 <li class="nav-item"><a class="nav-link" role="tab" href="#elder" data-toggle="tab">Elder, 70-110+ years</a></li>
                             </ul>
                         </div>
-                        <div class="card-body tab-content">
+                        <div class="card-body tab-content" style="padding-bottom:10px;">
                             <div id="conception" class="tab-pane fade show active">
-                                test
+                                <div class="row align-items-stretch mb-2">
+                                    <div class="col-md-5 pr-lg-0">
+                                        <div class="text-center" style="padding:0px;">
+                                            <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-7 pl-lg-0 d-flex flex-column">
+                                        <div class="card-body flex-grow-1" style="padding-bottom:10px;">
+                                            <p>Cerni reaches sexual maturity around 15 to 18 years old, once they start puberty. Most assigned female at birth Cerni become sexually mature after experiencing their first cycle, similarly to humans, but the discarded tissue is reabsorbed by the body instead of expelled. Some individuals may reach sexual maturity earlier or later.</p>
+                                            <p>In order to produce offspring, a Cerni must mate with another of the opposite sex (or intersex), the female being the one to carry the offspring for roughly 12 months, any time sooner it is considered a premature birth. Prematurely born fawns are much smaller and weaker than a regular fawn, they are only compatible with life after the tenth month.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p>Their gestation process is not much different from that of most mammals; it usually can be noticed around the second month as the abdomen distends to accommodate the fawn. In some Cerni, it can be visible sooner or later, and size may vary depending on genetics and whether there is more than one fawn. Some Cerni may feel sick doing this period, notice hormonal changes, etc.</p>
+                                <div class="row align-items-stretch">
+                                    <div class="col-md-6 pl-lg-0 d-flex flex-column">
+                                        <div class="card-body flex-grow-1" style="padding-bottom:10px;">
+                                            <p>Most Cerni have between one and two fawns at once, but triplets and even quadruplets aren't unheard of, but are definitely a challenge for most families. Large families are actually very uncommon in Cerni, as most mates only have between one to two offspring. Like most mammals, their mammary glands also grow large in the later months as they start to get ready to produce milk; each Cerni has two glands, located between their thighs.</p>
+                                            <p>Fawns depend entirely on their mother's milk for the following months. Gradual weaning usually starts after a year, being introduced to a soft diet; most yearlings are usually fully weaned between the ages of 2 and 4 years old.</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 pr-lg-0">
+                                        <div class="text-center" style="padding:0px;">
+                                            <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="alert alert-info mb-3">
+                                    <div class="pr-2">
+                                        <em class="fas fa-info-circle"></em>
+                                        The art in this tab can be downloaded as official bases on our <strong>Ko-fi shop</strong>! You can also find other official bases there.
+                                    </div>
+                                </div>  
                             </div>
                             <div id="fawn" class="tab-pane fade">
-                                test
+                                <div class="row align-items-stretch">
+                                    <div class="col-md-6 pl-lg-0 d-flex flex-column">
+                                        <div class="card-body flex-grow-1" style="padding-bottom:10px;">
+                                            <p>Fawns are born already quite developed, and are usually capable of standing and starting to learn how to walk a few days after birth; their eyes take about a day to open, while ears can stay folded for many months, sometimes even into yearlinghood. They are born with very small and dull horns, that will continuously grow in the following months. Newborn fawns tend to be about 2 feet tall at the shoulder, but may vary depending on the parents. They require the mother to lie down so they can nurse, but usually within a few months (about 5-7 months old), they are already tall and steady enough on their feet to be fed while standing.</p>
+                                            <p>They usually are born with no or very simplified markings and a lighter coat, with a line of lighter spots over their hide; all fawns have such markings, known as Fawn Spots. Those markings tend to fade as they get older, normally fully gone by the time they are older juveniles, but some Cerni carry such spots into adulthood.</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 pr-lg-0">
+                                        <div class="text-center" style="padding:0px;">
+                                            <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="alert alert-info mb-3">
+                                    <div class="pr-2">
+                                        <em class="fas fa-info-circle"></em>
+                                        The art in this tab can be downloaded as official bases on our <strong>Ko-fi shop</strong>! You can also find other official bases there.
+                                    </div>
+                                </div>  
                             </div>
                             <div id="yearling" class="tab-pane fade">
-                                test
+                                <div class="row align-items-stretch mb-2">
+                                    <div class="col-md-5 pr-lg-0">
+                                        <div class="text-center" style="padding:0px;">
+                                            <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-7 pl-lg-0 d-flex flex-column">
+                                        <div class="card-body flex-grow-1" style="padding-bottom:10px;">
+                                            <p>By the time a Cerni completes their first year, they usually can already walk and follow their parents around, and have already been learning how to speak. Running and jumping might still be a bit of a challenge, but it is only a matter of time until they get the hang of using their long legs. Their horns are yet to reach their final length, but are definitely getting there as they grow longer and sharper.</p>
+                                            <p>It is common for young fawns to have floppy ears; sometimes one ear, sometimes both, but usually by around 10 years old, their ears tend to be fully standing. Their coat also tends to get more color as the markings become clearer and the fawn spots start to fade slowly.</p>
+                                            <p>Usually around 4 years old, they start getting schooled, either at home or in academies, which are very similar to our own schooling system. It is also around that age they start being taught magic, and usually within a year or a little more have mastered the basics of it</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="alert alert-info mb-3">
+                                    <div class="pr-2">
+                                        <em class="fas fa-info-circle"></em>
+                                        The art in this tab can be downloaded as official bases on our <strong>Ko-fi shop</strong>! You can also find other official bases there.
+                                    </div>
+                                </div>
                             </div>
                             <div id="adolescent" class="tab-pane fade">
-                                test
+                                <div class="row align-items-stretch">
+                                    <div class="col-md-6 pl-lg-0 d-flex flex-column">
+                                        <div class="card-body flex-grow-1" style="padding-bottom:10px;">
+                                            <p>Fawns are born already quite developed, and are usually capable of standing and starting to learn how to walk a few days after birth; their eyes take about a day to open, while ears can stay folded for many months, sometimes even into yearlinghood. They are born with very small and dull horns, that will continuously grow in the following months. Newborn fawns tend to be about 2 feet tall at the shoulder, but may vary depending on the parents. They require the mother to lie down so they can nurse, but usually within a few months (about 5-7 months old), they are already tall and steady enough on their feet to be fed while standing.</p>
+                                            <p>They usually are born with no or very simplified markings and a lighter coat, with a line of lighter spots over their hide; all fawns have such markings, known as Fawn Spots. Those markings tend to fade as they get older, normally fully gone by the time they are older juveniles, but some Cerni carry such spots into adulthood.</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 pr-lg-0">
+                                        <div class="text-center" style="padding:0px;">
+                                            <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="alert alert-info mb-3">
+                                    <div class="pr-2">
+                                        <em class="fas fa-info-circle"></em>
+                                        The art in this tab can be downloaded as official bases on our <strong>Ko-fi shop</strong>! You can also find other official bases there.
+                                    </div>
+                                </div>  
                             </div>
                             <div id="adult" class="tab-pane fade">
-                                test
+                                <div class="row align-items-stretch mb-2">
+                                    <div class="col-md-5 pr-lg-0">
+                                        <div class="text-center" style="padding:0px;">
+                                            <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-7 pl-lg-0 d-flex flex-column">
+                                        <div class="card-body flex-grow-1" style="padding-bottom:10px;">
+                                            <p>By the time a Cerni completes their first year, they usually can already walk and follow their parents around, and have already been learning how to speak. Running and jumping might still be a bit of a challenge, but it is only a matter of time until they get the hang of using their long legs. Their horns are yet to reach their final length, but are definitely getting there as they grow longer and sharper.</p>
+                                            <p>It is common for young fawns to have floppy ears; sometimes one ear, sometimes both, but usually by around 10 years old, their ears tend to be fully standing. Their coat also tends to get more color as the markings become clearer and the fawn spots start to fade slowly.</p>
+                                            <p>Usually around 4 years old, they start getting schooled, either at home or in academies, which are very similar to our own schooling system. It is also around that age they start being taught magic, and usually within a year or a little more have mastered the basics of it</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="alert alert-info mb-3">
+                                    <div class="pr-2">
+                                        <em class="fas fa-info-circle"></em>
+                                        The art in this tab can be downloaded as official bases on our <strong>Ko-fi shop</strong>! You can also find other official bases there.
+                                    </div>
+                                </div>
                             </div>
                             <div id="elder" class="tab-pane fade">
-                                test
+                                <div class="row align-items-stretch">
+                                    <div class="col-md-6 pl-lg-0 d-flex flex-column">
+                                        <div class="card-body flex-grow-1" style="padding-bottom:10px;">
+                                            <p>Fawns are born already quite developed, and are usually capable of standing and starting to learn how to walk a few days after birth; their eyes take about a day to open, while ears can stay folded for many months, sometimes even into yearlinghood. They are born with very small and dull horns, that will continuously grow in the following months. Newborn fawns tend to be about 2 feet tall at the shoulder, but may vary depending on the parents. They require the mother to lie down so they can nurse, but usually within a few months (about 5-7 months old), they are already tall and steady enough on their feet to be fed while standing.</p>
+                                            <p>They usually are born with no or very simplified markings and a lighter coat, with a line of lighter spots over their hide; all fawns have such markings, known as Fawn Spots. Those markings tend to fade as they get older, normally fully gone by the time they are older juveniles, but some Cerni carry such spots into adulthood.</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 pr-lg-0">
+                                        <div class="text-center" style="padding:0px;">
+                                            <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="alert alert-info mb-3">
+                                    <div class="pr-2">
+                                        <em class="fas fa-info-circle"></em>
+                                        The art in this tab can be downloaded as official bases on our <strong>Ko-fi shop</strong>! You can also find other official bases there.
+                                    </div>
+                                </div>  
                             </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="society">
+                    <div class="card">
+                        <div class="card-body">
+                            <p>Truly with how similar their world is to ours in some sense, Cerni society is not too far to our own, perhaps
+                            a little more... Archaic. While their society is very advanced for their time, their world in set to what
+                            we would describe as the late medieval times; large kingdom ruled by the royal family, towns and even villages cared by
+                            the dukes and duchesses assigned to them. They do have access to many things we did not have access back then, all thanks
+                            to their clever nature and some usage of magic; while yes visually anyone walking into a cerni town would think they are back in the time by a few
+                            hundred years, soon would realize it is not such the case.</p>
+                            <p>Technology is not quite the same, instead of phones it is common to have little flaming birds carry messages around, or just the regular sparrows found around for the poorer families. Medicine has also come a long way, the scientific
+                            field is one admired by many actually! But not everything is so magical and nice, no, this world can be very cruel; cerni are not well viewed by most fae kind,
+                            and for good reason; discrimination is not unheard of, but not for reasons such as gender or sexuality, no cerni nature make such matter so little unless you happen to
+                            be expected to have heirs like the royal family does, no, instead many will judge you for how you conduct yourself, yours beliefs, your magic, social status... Without
+                            the help from someone in power it can be a true challenge to climb the social ranks, as it is practically defined upon birth. But as the years pass things have been changing
+                            a little, at least among the newer generations! It doesn't stop public executions or illegal activites from happening, but it offers some comfort.</p>
+                            <img class="img-fluid mb-3" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dlslj1d-e9222979-385b-4e2b-a45b-3ff12014b721.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZGxzbGoxZC1lOTIyMjk3OS0zODViLTRlMmItYTQ1Yi0zZmYxMjAxNGI3MjEucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.p026Wxlgf0cEzHN5UgyyAzfg2WWVUIKwlg-Ziy4PH_o">
+                        <div class="alert alert-info mb-2">
+                            <div class="pr-2">
+                                <em class="fas fa-info-circle"></em>
+                                You can learn more about their society and kingdom at the <strong>Library</strong> and <strong>World</strong> pages!
+                            </div>
+                        </div>  
                         </div>
                     </div>
                 </div>

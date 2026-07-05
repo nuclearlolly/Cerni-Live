@@ -13,7 +13,7 @@
                 <div class="p-2 row">
                     <div class="col">
                         @if (isset($collection->image_url))
-                            <img src="{{ $collection->imageUrl }}" class="collection-image mr-2" style="max-height:15px; width:auto;">
+                            <img src="{{ $collection->imageUrl }}" class="collection-image mr-2 img-move" style="max-height:15px; width:auto; filter: grayscale(50%)  blur(.15em); opacity: 0.75;">
                         @endif
                         <h4 class="mb-0 mt-0 d-inline col-form-label">{!! $collection->displayName !!}</h4>
                     </div>
@@ -28,7 +28,7 @@
                 <div class="p-2 row">
                     <div class="col">
                         @if (isset($collection->image_url))
-                            <img src="{{ $collection->imageUrl }}" class="collection-image mr-2" style="max-height:15px; width:auto;">
+                            <img src="{{ $collection->imageUrl }}" class="collection-image mr-2 img-move" style="max-height:15px; width:auto;">
                         @endif
                         <h4 class="mb-0 mt-0 d-inline col-form-label">{!! $collection->displayName !!}</h4>
                     </div>

@@ -318,3 +318,11 @@ Route::group(['prefix' => 'terms'], function() {
     Custom Pages
 **************************************************************************************************/
 Route::get('Anatomy', 'AnatomyController@getAnatomy');
+
+/**************************************************************************************************
+    but can it run doom
+**************************************************************************************************/
+Route::group(['prefix' => 'doom'], function () {
+    Route::get('/', 'DoomController@getGame');
+    Route::get('/embed', 'DoomController@getEmbed');
+});

@@ -28,6 +28,7 @@
                             {{ !$loop->last ? ',' : '' }}
                         @endforeach
                     </li>
+                    </div>
                 @endif
                 <div class="world-entry-text">
                     {!! $book->parsed_description !!}
@@ -36,3 +37,4 @@
         </div>
     </div>
 </div>
+

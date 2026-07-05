@@ -1,5 +1,9 @@
-<p>Create a new pairing of characters. If you pair your character with one that belongs to another person, it is highly recommended you ask them first, as their approval will be needed.</p>
-
+<div class="card-body" style="padding:0px;">
+    <div class="alert alert-info mb-0">
+        <em class="fas fa-info-circle"></em>
+        Create a new pairing of characters. If you pair your character with one that belongs to another person, it is highly recommended you ask them first, as their approval will be needed.
+    </div>
+</div>
 {!! Form::open(['url' => 'characters/pairings/create', 'id' => 'pairingForm']) !!}
 <div id="characterComponents" class="row justify-content-center">
     <div class="submission-character m-3 card col-md" id="character_1">
@@ -7,7 +11,7 @@
             <div class="row">
                 <div class="col-md-4 align-items-stretch d-flex">
                     <div class="d-flex text-center align-items-center">
-                        <div class="character-image-blank">Select character.</div>
+                        <div class="character-image-blank">Enter character code.</div>
                         <div class="character-image-loaded hide"></div>
                     </div>
                 </div>

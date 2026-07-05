@@ -6,7 +6,7 @@
             </h3>
             @if ($volume->isUnlocked(Auth::user() ?? null))
                 @if ($volume->imageUrl)
-                    <img src="{{ $volume->imageUrl }}" class="img-fluid mb-2" />
+                    <img src="{{ $volume->imageUrl }}" class="img-fluid img-move mb-2" />
                 @endif
             @endif
             @if ($volume->summary)

@@ -15,12 +15,12 @@
         @endif
     </div>
 <div class="row no-gutters align-items-center justify-content-center mb-3" style="margin-bottom:0px; margin-top:15px;">
-    <div class="col-md-3 text-center justify-content-center align-items-center pr-md-2 mb-3 mb-md-0">
+    <div class="col-md-3 text-center justify-content-center align-items-center mb-3 mb-md-0">
         <div class="shine-thumb-container">
             <img src="{{ $character->image->thumbnailUrl }}" class="img-thumbnail" style="max-height:270px; max-width:270px" />
         </div>
     </div>
-    <div class="col-md-9 pl-md-2">
+    <div class="col-md-9">
         <div class="card" style="min-height:250px;">
             <div class="character-bio">
                 <div class="card-header">
@@ -196,7 +196,7 @@
         </div>
     </div>
 </div>
-        <div class="text-center">
+        <div class="text-center mb-2">
             <a href="{{ $character->image->canViewFull(Auth::user() ?? null) && file_exists(public_path($character->image->imageDirectory . '/' . $character->image->fullsizeFileName)) ? $character->image->fullsizeUrl : $character->image->imageUrl }}"
                 data-lightbox="entry" data-title="{{ $character->fullName }}">
                 <img src="{{ $character->image->canViewFull(Auth::user() ?? null) && file_exists(public_path($character->image->imageDirectory . '/' . $character->image->fullsizeFileName)) ? $character->image->fullsizeUrl : $character->image->imageUrl }}"
@@ -332,7 +332,7 @@
                                         @include('character._pet_bonding_info', ['pet' => $pet])
                                     @else
                                         <div class="mx-2 mb-2">
-                                            <img src="{{ $pet->pet->image($pet->id) }}" style="max-width: 75px;" />
+                                            <img src="{{ $pet->pet->image($pet->id) }}" style="max-width: 75px;"/>
                                             <br>
                                             <span class="text-light badge badge-dark" style="font-size:95%;">{!! $pet->pet_name !!}</span>
                                         </div>
