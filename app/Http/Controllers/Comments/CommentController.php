@@ -7,6 +7,7 @@ use App\Facades\Settings;
 use App\Models\Character\Character;
 use App\Models\Comment\Comment;
 use App\Models\Gallery\GallerySubmission;
+use App\Models\Mail\ModMail;
 use App\Models\News;
 use App\Models\Report\Report;
 use App\Models\Sales\Sales;
@@ -153,6 +154,12 @@ class CommentController extends Controller {
                 $recipient = $character->user;
                 $post = $character->displayName;
                 $link = $character->url.'/#comment-'.$comment->getKey();
+                break;
+            case 'App\Models\Mail\ModMail':
+                $mail = ModMail::find($comment->commentable_id);
+                $recipient = $mail->staff;
+                $post = 'your sent mod mails';
+                $link = 'mail/staff-sent/view/'.$comment->commentable_id.'/#comment-'.$comment->getKey();
                 break;
             default:
                 throw new \Exception('Comment type not supported.');

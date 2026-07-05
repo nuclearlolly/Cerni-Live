@@ -190,7 +190,7 @@
                                         <h6 class="font-weight-bold text-uppercase text-center">Redeem</h6>
                                         <div class="dropdown-divider"></div>
                                         <ul class="list-unstyled">
-                                            <a class="dropdown-item" a href="{{ Auth::user()->url }}"><i class="fas fa-inbox"></i> Mail</a>
+                                            <a class="dropdown-item" a href="{{ url('mail') }}"><i class="fas fa-inbox"></i> Mail</a>
                                             <a class="dropdown-item" a href="{{ url('redeem-code') }}"><i class="fas fa-code"></i> Redeem Code</a>
                                             <a class="dropdown-item" a href="{{ url('') }}"><i class="fas fa-gifts"></i> Supporter</a>
                                             <a class="dropdown-item" a href="{{ url('trades/open') }}"><i class="fas fa-arrow-right"></i> Trades</a>

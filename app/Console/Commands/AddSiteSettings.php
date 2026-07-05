@@ -124,6 +124,7 @@ class AddSiteSettings extends Command {
 
         $this->addSiteSetting('shop_type', 0, '0: Default, 1: Collapsible.');
         $this->addSiteSetting('foraging_stamina', 1, 'How many times a user can forage a day.');
+        $this->addSiteSetting('max_strike_count', 3, 'Number of strikes a user can have before being automatically banned.');
 
         $this->addSiteSetting('is_maintenance_mode', 0, '0: Site is normal, 1: Users without the Has Maintenance Access power will be redirected to the home page.');
 

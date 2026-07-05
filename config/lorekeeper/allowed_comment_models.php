@@ -11,5 +11,7 @@ return [
     'App\Models\Gallery\GallerySubmission',
     'App\Models\Trade\TradeListing',
     'App\Models\Character\Character',
+    'App\Models\Mail\ModMail',
+    'App\Models\Mail\UserMail',
 
 ];

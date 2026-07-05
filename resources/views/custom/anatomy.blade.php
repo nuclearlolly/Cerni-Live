@@ -536,6 +536,14 @@
                 <div class="tab-pane fade" id="society">
                     <div class="card">
                         <div class="card-body">
+                    <div class="row align-items-stretch mb-2">
+                        <div class="col-md-2 pr-lg-0">
+                            <div class="text-center" style="padding:0px;">
+                                <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                            </div>
+                        </div>
+                        <div class="col-md-10 pl-lg-0 d-flex flex-column">
+                            <div class="card-body flex-grow-1" style="padding-bottom:10px;">
                             <p>Truly with how similar their world is to ours in some sense, Cerni society is not too far to our own, perhaps
                             a little more... Archaic. While their society is very advanced for their time, their world in set to what
                             we would describe as the late medieval times; large kingdom ruled by the royal family, towns and even villages cared by
@@ -548,15 +556,18 @@
                             be expected to have heirs like the royal family does, no, instead many will judge you for how you conduct yourself, yours beliefs, your magic, social status... Without
                             the help from someone in power it can be a true challenge to climb the social ranks, as it is practically defined upon birth. But as the years pass things have been changing
                             a little, at least among the newer generations! It doesn't stop public executions or illegal activites from happening, but it offers some comfort.</p>
-                            <img class="img-fluid mb-3" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dlslj1d-e9222979-385b-4e2b-a45b-3ff12014b721.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZGxzbGoxZC1lOTIyMjk3OS0zODViLTRlMmItYTQ1Yi0zZmYxMjAxNGI3MjEucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.p026Wxlgf0cEzHN5UgyyAzfg2WWVUIKwlg-Ziy4PH_o">
-                        <div class="alert alert-info mb-2">
-                            <div class="pr-2">
-                                <em class="fas fa-info-circle"></em>
-                                You can learn more about their society and kingdom at the <strong>Library</strong> and <strong>World</strong> pages!
                             </div>
-                        </div>  
                         </div>
                     </div>
+                    <img class="img-fluid mb-3" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dlslj1d-e9222979-385b-4e2b-a45b-3ff12014b721.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZGxzbGoxZC1lOTIyMjk3OS0zODViLTRlMmItYTQ1Yi0zZmYxMjAxNGI3MjEucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.p026Wxlgf0cEzHN5UgyyAzfg2WWVUIKwlg-Ziy4PH_o">
+                    <div class="alert alert-info mb-2">
+                        <div class="pr-2">
+                                <em class="fas fa-info-circle"></em>
+                                You can learn more about their society and kingdom at the <strong>Library</strong> and <strong>World</strong> pages!
+                        </div>
+                    </div>  
+                    </div> 
+                    </div> 
                 </div>
             </div>
         </div>

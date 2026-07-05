@@ -14,7 +14,8 @@ class UserSettings extends Model {
     protected $fillable = [
         'is_fto', 'submission_count', 'banned_at', 'ban_reason', 'birthday_setting',
         'deactivate_reason', 'deactivated_at', 'content_warning_visibility', 'allow_profile_comments', 'team_id', 'is_guide_active', 'character_comments', 'myo_comments', 
-        'selected_character_id', 'border_settings',
+        'selected_character_id', 'border_settings', 'strike_count',
+        'deactivate_reason', 'deactivated_at',
     ];
 
     /**
