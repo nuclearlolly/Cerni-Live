@@ -171,6 +171,8 @@ Route::group(['prefix' => 'world'], function () {
     Route::get('borders', 'WorldController@getBorders');
     Route::get('borders/{id}', 'WorldController@getBorder');
     Route::get('check-border', 'WorldController@getBorderPreview');
+    Route::get('criteria-guides', 'WorldController@getCriterionGuides');
+    Route::get('criteria-guides/{id}', 'WorldController@getCriterionGuide');
 });
 
 Route::group(['prefix' => 'prompts'], function () {

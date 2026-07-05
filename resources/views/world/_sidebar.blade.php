@@ -28,4 +28,8 @@
         <div class="sidebar-item"><a href="{{ url('world/awards') }}" class="{{ set_active('world/awards*') }}">All Awards</a></div>
         <div class="sidebar-item"><a href="{{ url('world/borders') }}" class="{{ set_active('world/borders*') }}">User Borders</a></div>
     </li>
+    <li class="sidebar-section">
+        <div class="sidebar-section-header">Other</div>
+        <div class="sidebar-item"><a href="{{ url('world/criteria-guides') }}" class="{{ set_active('world/criteria-guides*') }}">Criteria Guides</a></div>
+    </li>
 </ul>

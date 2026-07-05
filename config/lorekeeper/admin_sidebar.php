@@ -300,6 +300,10 @@ return [
                 'name' => 'Periodic Reward Defaults',
                 'url' => 'admin/data/periodic-defaults'
             ],
+            [
+                'name' => 'Criteria Rewards',
+                'url'  => 'admin/data/criteria',
+            ],
         ]
     ],
     'World_Expanded' => [

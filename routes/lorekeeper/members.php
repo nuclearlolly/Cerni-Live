@@ -233,6 +233,7 @@ Route::group(['prefix' => 'gallery'], function () {
     Route::get('submit/character/{slug}', 'GalleryController@getCharacterInfo');
     Route::get('edit/{id}', 'GalleryController@getEditGallerySubmission');
     Route::get('queue/{id}', 'GalleryController@getSubmissionLog');
+    Route::post('queue/totals/{id}', 'GalleryController@postSubmissionTotals');
     Route::post('submit', 'GalleryController@postCreateEditGallerySubmission');
     Route::post('edit/{id}', 'GalleryController@postCreateEditGallerySubmission');
 
@@ -404,4 +405,15 @@ Route::group(['prefix' => 'foraging', 'namespace' => 'Users'], function() {
     Route::post('/forage/{id}', 'ForagingController@postForage');
     Route::post('/claim', 'ForagingController@postClaim');
     Route::post('edit/character', 'ForagingController@postEditCharacter');
+});
+/**************************************************************************************************
+    Criteria
+**************************************************************************************************/
+Route::group(['prefix' => 'criteria'], function () {
+    Route::get('{entity}/{id}', 'CriterionController@getCriterionSelector')->where('entity', 'prompt|gallery');
+    Route::get('{entity}/{id}/{entity_id}/{form_id}', 'CriterionController@getCriterionForm')->where('entity', 'prompt|gallery');
+    Route::get('/character/{entity}/{id}', 'CriterionController@getCharacterCriterionSelector')->where('entity', 'prompt|gallery');
+    Route::get('/character/{slug}/{entity}/{id}/{entity_id}/{form_id}', 'CriterionController@getCharacterCriterionForm')->where('entity', 'prompt|gallery');
+    Route::get('{id}', 'CriterionController@getCriterionFormLimited');
+    Route::post('rewards/{id}', 'CriterionController@postCriterionRewards');
 });
