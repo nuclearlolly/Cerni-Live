@@ -21,6 +21,7 @@ function set_active($path, $class = 'active') {
     return call_user_func_array('Request::is', (array) $path) ? $class : '';
 }
 
+
 /**
  * Adds a help icon with a tooltip.
  *

@@ -308,6 +308,10 @@ return [
                 'name' => 'Criteria Rewards',
                 'url'  => 'admin/data/criteria',
             ],
+            [
+                        'name' => 'Games',
+                'url'  => 'admin/data/games',
+            ],
         ]
     ],
     'World_Expanded' => [

@@ -27,7 +27,7 @@
 
 <script>
     Dos(document.getElementById("dos"), {
-        url: "/games/doom.jsdos",
+        url: "/gam/doom.jsdos",
         style: "hidden",
         noSocialLinks: true
     });

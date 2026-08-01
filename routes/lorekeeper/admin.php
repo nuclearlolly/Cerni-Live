@@ -553,6 +553,26 @@ Route::group(['prefix' => 'data', 'namespace' => 'Data', 'middleware' => 'power:
     Route::post('criteria-defaults/edit/{id}', 'CriterionController@postCreateEditCriterionDefault');
     Route::get('criteria-defaults/delete/{id}', 'CriterionController@getDeleteCriterionDefault');
     Route::post('criteria-defaults/delete/{id}', 'CriterionController@postDeleteCriterionDefault');
+    //GAMES
+    Route::get('games', 'GameController@getIndex');
+    Route::get('games/create', 'GameController@getCreateGame');
+    Route::get('games/edit/{id}', 'GameController@getEditGame');
+    Route::get('games/delete/{id}', 'GameController@getDeleteGame');
+    Route::post('games/create', 'GameController@postCreateEditGame');
+    Route::post('games/edit/{id?}', 'GameController@postCreateEditGame');
+    Route::post('games/delete/{id}', 'GameController@postDeleteGame');
+    Route::post('games/sort', 'GameController@postSortGame');
+    Route::post('games/data/add/{id}', 'GameController@postAddGameData');
+    Route::post('games/data/edit/{id}', 'GameController@postEditGameData');
+
+    Route::get('game-categories', 'GameController@getCategoryIndex');
+    Route::get('game-categories/create', 'GameController@getCreateGameCategory');
+    Route::get('game-categories/edit/{id}', 'GameController@getEditGameCategory');
+    Route::get('game-categories/delete/{id}', 'GameController@getDeleteGameCategory');
+    Route::post('game-categories/create', 'GameController@postCreateEditGameCategory');
+    Route::post('game-categories/edit/{id?}', 'GameController@postCreateEditGameCategory');
+    Route::post('game-categories/delete/{id}', 'GameController@postDeleteGameCategory');
+    Route::post('game-categories/sort', 'GameController@postSortGameCategory');
 });
 
 // PAGES

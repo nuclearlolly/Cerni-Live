@@ -57,6 +57,8 @@ class Kernel extends ConsoleKernel {
             ->everyMinute();
         $schedule->command('reset-foraging')
             ->daily();
+        $schedule->command('reset-game-scores')
+            ->daily();
     }
 
     /**
