@@ -34,20 +34,20 @@
 <div class="card-body tab-content" style="padding-top:0px;">
     <div class="tab-pane fade show active" id="interact">
         <div class="text-center img-fluid">
-            <svg id="xraySvg" height="520">
-                <image xlink:href="https://f2.toyhou.se/file/f2-toyhou-se/images/122855984_hH9jbIVainu81bo.png?1783058344" width="100%"/>
+            <svg id="xraySvg">
+                <image xlink:href="https://f2.toyhou.se/file/f2-toyhou-se/images/122855984_hH9jbIVainu81bo.png?1783492862" width="100%"/>
                     <clipPath id="XrayMask">
                         <circle id="maskCircle" cx="50%" cy="50%" r="10%"/>
                     </clipPath>
-                <image clip-path="url(#XrayMask)" xlink:href="https://f2.toyhou.se/file/f2-toyhou-se/images/122855984_hH9jbIVainu81bo.png?1783058344" width="100%"/>
+                <image clip-path="url(#XrayMask)" xlink:href="https://f2.toyhou.se/file/f2-toyhou-se/images/123123054_PCsj6be6POeRiRo.png?1783492877" width="100%"/>
             </svg>
         </div>
     </div>
     <div class="tab-pane fade" id="whole">
-        <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/122855984_hH9jbIVainu81bo.png?1783058344">
+        <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/122855984_hH9jbIVainu81bo.png?1783492862">
     </div>
     <div class="tab-pane fade" id="skeleton">
-        test
+        <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/123213498_VihHluEQp7MU7TE.png?1783492871">
     </div>
 </div>
 <div class="alert alert-info mb-3">
@@ -66,7 +66,7 @@
                 <div class="card mb-2">
                     <div class="card-body" style="padding-bottom:10px;">
                         <p>Cerni are a fictional deer-like species, inspired mainly by unicorns; Normally lean and tall, they have a natural charm to them, elegance ingrained deep into their kind. Of course, you have a few outliers here and there, but being such proud creatures, most traditional Cerni might prefer dying over admitting the possibility of flaws in their kind, which made the lives of such outliers much more challenging before recent times.</p>
-                        <p>Built for speed and evasion, most Cerni aren't built for direct combat; it doesn't make them any less dangerous. Their species has evolved to be incredibly resourceful, and just one wrong move from whoever they are facing may as well mean being impaled by their horn or being torn apart by their sharp canines.</p>
+                        <p>Built for speed and evasion, most Cerni aren't built for direct combat; it doesn't make them any less dangerous. Their species has evolved to be incredibly resourceful, and just one wrong move from whoever they are facing may as well mean being impaled by their horn or being torn apart by their sharp canines. The only notable difference between females and males is a very small difference in height, with females being slightly shorter than males by a few inches.</p>
                     </div>
                 </div>
                 <img class="img-fluid mb-2" src="https://f2.toyhou.se/file/f2-toyhou-se/images/122858211_xFQkrR3LzXTD4RK.png?1783060774">
@@ -85,7 +85,7 @@
                 <div class="row align-items-stretch">
                     <div class="col-md-5 pr-lg-2">
                         <div class="text-center">
-                            <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                            <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/123276072_umhoz5n5ZWsyu0u.png?1783617467">
                         </div>
                     </div>
                     <div class="col-md-7  pl-lg-2 d-flex flex-column">
@@ -94,6 +94,12 @@
                                 <p>Injury can happen to any creature, even Cerni, and some may be life-changing. Losing a leg, an eye, a chunk of your horn, or simply born like it- Luckily, many individuals have pushed for technological advances to help those with disabilities!</p>
                                 <p>While not every Cerni may have access to the most advanced prosthetics on the market, there are many other options; prosthetics made of wood and other natural resources that can be found easily enough are very common among poverty, while those with better social status get to have ones made of a mix of hard and fine metals.</p>
                             </div>
+                            <div class="alert alert-info mb-0" style="border-top-left-radius:0px; border-top-right-radius:0px; box-shadow: rgba(70, 0, 136, 0) 0px 0px 6px 3px;">
+                                <div class="pr-2">
+                                    <em class="fas fa-info-circle"></em>
+                                    No items are required to give your Cerni prosthetics, however, the prosthetic must resemble the original body part (Example: You can't replace a missing hoof with a hand prosthetic).
+                                </div>
+                            </div>    
                         </div>
                     </div>
                 </div>
@@ -118,10 +124,10 @@
                     <div class= "text-center mb-1">
                         <img class="img-fluid img-move" style="max-width:150px;" src="https://f2.toyhou.se/file/f2-toyhou-se/images/122858661_8vrRCnKFh8hqUkC.png">
                     </div>
-                    <div class="card" style="margin-bottom:10px;">
+                    <div class="card mb-3" style="margin-bottom:10px;">
                         <div class="card-body" style="padding-bottom:10px;">
-                            <p>Cosmetics are purely visual traits that Cerni have access to, allowing them to more easily change their looks to their liking.</p>
-                            <p>It is very common for Cerni of all ages to make use of it, be it for aesthetic reasons, look more unique, etc.</p>
+                            <p>Cosmetics are purely visual traits that Cerni have access to, allowing them to more easily change their looks to their liking. Cosmetic Traits can be bought at the <strong>Glamour & Beauty Cosmetics</strong> shop.</p>
+                            <p>It is very common for Cerni of all ages to make use of it, be it for aesthetic reasons, look more unique, those who are not so happy with their own appearance, etc. It is very popular among the younger folk!</p>
                             <p>Cosmetic Traits can be added and removed from a Cerni at any point without the addition of any item. They cannot be passed down to offspring.</p>
                         </div>
                     </div>
@@ -136,9 +142,9 @@
                     <div class= "text-center mb-1">
                         <img class="img-fluid img-move" style="max-width:150px;" src="https://f2.toyhou.se/file/f2-toyhou-se/images/122860702_TUdKzXlLLdv9Ehc.png">
                     </div>
-                    <div class="card" style="margin-bottom:10px;">
+                    <div class="card mb-3" style="margin-bottom:10px;">
                         <div class="card-body" style="padding-bottom:10px;">
-                            <p>Mutations are traits Cerni are born with lore-wise (but can be added to existing Cerni at any point); they are extremely rare and looked down upon, mainly because of the implications they may have, as many Cerni believe such to be some sort of divine punishment. Even with no proof of such.</p>
+                            <p>Mutations are traits Cerni are born with lore-wise (but can be added to existing Cerni at any point); they are extremely rare and looked down upon, mainly because of the implications they may have, as many Cerni believe such to be some sort of divine punishment. Even with no proof of such. Mutation Traits can be bought at the <strong>Bio Alterations Laboratory</strong> shop.</p>
                             <p>To remove a mutation that has been inherited/added to a Cerni, users are required to attach a <strong>Design Change</strong> token to their submission.</p>
                             <p>Mutations have a 5% chance of being inherited; this percentage can be increased by using <strong>Tender Kin</strong> as a boost item (increases it to 15%).</p>
                         </div>
@@ -470,8 +476,8 @@
                                 <div class="row align-items-stretch">
                                     <div class="col-md-6 pl-lg-0 d-flex flex-column">
                                         <div class="card-body flex-grow-1" style="padding-bottom:10px;">
-                                            <p>Fawns are born already quite developed, and are usually capable of standing and starting to learn how to walk a few days after birth; their eyes take about a day to open, while ears can stay folded for many months, sometimes even into yearlinghood. They are born with very small and dull horns, that will continuously grow in the following months. Newborn fawns tend to be about 2 feet tall at the shoulder, but may vary depending on the parents. They require the mother to lie down so they can nurse, but usually within a few months (about 5-7 months old), they are already tall and steady enough on their feet to be fed while standing.</p>
-                                            <p>They usually are born with no or very simplified markings and a lighter coat, with a line of lighter spots over their hide; all fawns have such markings, known as Fawn Spots. Those markings tend to fade as they get older, normally fully gone by the time they are older juveniles, but some Cerni carry such spots into adulthood.</p>
+                                            <p>Juveniles are the equivalent of teenagers, having just started puberty and losing their fawn/yearling appearances, and mostly look like smaller versions of a fully mature Cerni. By then, their horns are fully developed, and so is their magic; some are more talented than others, but the very basics of levitation are expected of every single Cerni, as that is truly practically the only kind of magic usage they really teach kingdom-wide.</p>
+                                            <p>Puberty truly isn't that different in Cerni, mood swings, changes in personalities, irritating their parents- all very common and expected. Cerni were solitary creatures before the founding of the kingdoms, and even after a little over two millennia, they cannot overwrite thousands of years of evolution in such a short time. Most Cernis at that age have an urge to distance themselves from their families, but not all of course.</p>
                                         </div>
                                     </div>
                                     <div class="col-md-6 pr-lg-0">
@@ -489,16 +495,15 @@
                             </div>
                             <div id="adult" class="tab-pane fade">
                                 <div class="row align-items-stretch mb-2">
-                                    <div class="col-md-5 pr-lg-0">
+                                    <div class="col-md-6 pr-lg-0">
                                         <div class="text-center" style="padding:0px;">
                                             <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
                                         </div>
                                     </div>
-                                    <div class="col-md-7 pl-lg-0 d-flex flex-column">
+                                    <div class="col-md-6 pl-lg-0 d-flex flex-column">
                                         <div class="card-body flex-grow-1" style="padding-bottom:10px;">
-                                            <p>By the time a Cerni completes their first year, they usually can already walk and follow their parents around, and have already been learning how to speak. Running and jumping might still be a bit of a challenge, but it is only a matter of time until they get the hang of using their long legs. Their horns are yet to reach their final length, but are definitely getting there as they grow longer and sharper.</p>
-                                            <p>It is common for young fawns to have floppy ears; sometimes one ear, sometimes both, but usually by around 10 years old, their ears tend to be fully standing. Their coat also tends to get more color as the markings become clearer and the fawn spots start to fade slowly.</p>
-                                            <p>Usually around 4 years old, they start getting schooled, either at home or in academies, which are very similar to our own schooling system. It is also around that age they start being taught magic, and usually within a year or a little more have mastered the basics of it</p>
+                                            <p>The prime years of a Cerni, fully mature and ready as ever to start their own lives and contribute to their kingdoms. Horns are fully developed, and coat markings are fully visible; little will change from now on as they grow older. There is little that can be a true threat to a Cerni besides another Cerni. While biologically speaking, most Cerni can already produce offspring as young as juveniles, now is the most acceptable time to start a family for those who wish to (or for those who don't have much of an option...).</p>
+                                            <p>By that age, most Cerni are expected to already have a good idea of what they want for their lives and work for it, though one changing their mind later on is not really frowned upon.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -513,8 +518,8 @@
                                 <div class="row align-items-stretch">
                                     <div class="col-md-6 pl-lg-0 d-flex flex-column">
                                         <div class="card-body flex-grow-1" style="padding-bottom:10px;">
-                                            <p>Fawns are born already quite developed, and are usually capable of standing and starting to learn how to walk a few days after birth; their eyes take about a day to open, while ears can stay folded for many months, sometimes even into yearlinghood. They are born with very small and dull horns, that will continuously grow in the following months. Newborn fawns tend to be about 2 feet tall at the shoulder, but may vary depending on the parents. They require the mother to lie down so they can nurse, but usually within a few months (about 5-7 months old), they are already tall and steady enough on their feet to be fed while standing.</p>
-                                            <p>They usually are born with no or very simplified markings and a lighter coat, with a line of lighter spots over their hide; all fawns have such markings, known as Fawn Spots. Those markings tend to fade as they get older, normally fully gone by the time they are older juveniles, but some Cerni carry such spots into adulthood.</p>
+                                            <p>But as the years pass, one is bound to age, and not even the proufest of the creatures can escape it; by that age, most assigned female at birth Cerni will have gone through menopause in their mid to late 60s and can no longer reproduce, assigned male at birth Cerni also experience a similar effect, called andropause, as their testosterone levels begin to gradually get lower. Most Cerni by the time they are considered elders, have already retired and can enjoy their final years in some way.</p>
+                                            <p>Their colors grow duller, white fur begins to grow (mainly on the muzzle, but can be spotted all over the body in some individuals), and signs of aging become clearer. Because of how their society works, there isn't exactly a culture of respecting elders or encouragement to do so; if they can't contribute, then it usually means it's time to leave them, or at least some think.</p>
                                         </div>
                                     </div>
                                     <div class="col-md-6 pr-lg-0">
@@ -552,7 +557,7 @@
                             hundred years, soon would realize it is not such the case.</p>
                             <p>Technology is not quite the same, instead of phones it is common to have little flaming birds carry messages around, or just the regular sparrows found around for the poorer families. Medicine has also come a long way, the scientific
                             field is one admired by many actually! But not everything is so magical and nice, no, this world can be very cruel; cerni are not well viewed by most fae kind,
-                            and for good reason; discrimination is not unheard of, but not for reasons such as gender or sexuality, no cerni nature make such matter so little unless you happen to
+                            and for good reason; being a predatory species comes with the nature of taking advantage of the weaker. Discrimination is not unheard of, but not for reasons such as gender or sexuality, no cerni nature make such matter so little unless you happen to
                             be expected to have heirs like the royal family does, no, instead many will judge you for how you conduct yourself, yours beliefs, your magic, social status... Without
                             the help from someone in power it can be a true challenge to climb the social ranks, as it is practically defined upon birth. But as the years pass things have been changing
                             a little, at least among the newer generations! It doesn't stop public executions or illegal activites from happening, but it offers some comfort.</p>

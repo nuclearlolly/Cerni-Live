@@ -15,63 +15,63 @@
             <div class="card speech">
                 <div class="card-body">
                     <p class="typewriter"> "Ooo a visitor! Welcome to the <strong>Gallery</strong>, here you can find all of the wonderful work our community has done! I am <strong>Vivo</strong>, if you need anything, just yell my name! Oh, you don't know how to use the gallery? No biggie! Click on the <strong>Guide</strong> below to learn how to upload your prompt work!" </p>
-                    </div>
                 </div>
             </div>
         </div>
     </div>
+
 {!! Form::open(['method' => 'GET', 'class' => '']) !!}
 <div class="card mb-2">
-        <div class="card-body">
-            <h5 class="mb-3"><i class="fas fa-search text-green mr-2"></i>Quick Search</h5>
-            <div class="row">
-                <div class="col-md-4 mb-3">
-                    Book Name:
-                    <div class="input-group">
-                        <div class="input-group-prepend">
-                            <span class="input-group-text"><i class="fas fa-book-open"></i></span>
-                        </div>
-                        {!! Form::text('name', Request::get('name'), ['class' => 'form-control', 'placeholder' => 'Name']) !!}
+    <div class="card-body">
+        <h5 class="mb-3"><i class="fas fa-search text-green mr-2"></i>Quick Search</h5>
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                Book Name:
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-book-open"></i></span>
                     </div>
+                    {!! Form::text('name', Request::get('name'), ['class' => 'form-control', 'placeholder' => 'Name']) !!}
                 </div>
-                <div class="col-md-4 mb-3">
-                    Bookshelves:
-                    <div class="input-group">
-                        <div class="input-group-prepend">
-                            <span class="input-group-text"><i class="fas fa-book"></i></span>
-                        </div>
-                        {!! Form::select('bookshelf_id', $bookshelfOptions, Request::get('bookshelf_id'), ['class' => 'form-control']) !!}
+            </div>
+            <div class="col-md-4 mb-3">
+                Bookshelves:
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-book"></i></span>
                     </div>
+                    {!! Form::select('bookshelf_id', $bookshelfOptions, Request::get('bookshelf_id'), ['class' => 'form-control']) !!}
                 </div>
-                <div class="col-md-4 mb-3">
-                    {!! Form::label('Tags') !!}{!! add_help('Select one or more tags to filter ' . __('volumes.books') . ' by.') !!}
-                    <div class="input-group">
-                        <div class="input-group-prepend">
-                            <span class="input-group-text"><i class="fas fa-tag"></i></span>
-                        </div>
-            {!! Form::select('tags[]', $tags, Request::get('tags'), [
-                'id' => 'tagList',
-                'class' => 'form-control',
-                'multiple',
-                'placeholder' => 'Tag(s)',
-            ]) !!}
+            </div>
+            <div class="col-md-4 mb-3">
+                {!! Form::label('Tags') !!}{!! add_help('Select one or more tags to filter ' . __('volumes.books') . ' by.') !!}
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-tag"></i></span>
                     </div>
+                    {!! Form::select('tags[]', $tags, Request::get('tags'), [
+                        'id' => 'tagList',
+                        'class' => 'form-control',
+                        'multiple',
+                        'placeholder' => 'Tag(s)',
+                    ]) !!}
                 </div>
-            </div> 
+            </div>
+        </div> 
         <div class="d-flex justify-content-between align-items-center flex-wrap">
             <div class="form-inline mb-2 mb-md-0">
-            <span style="padding-right:8px;"> Sort: </span>
-                {!! Form::select(
-                    'sort',
-                    [
-                        'alpha' => 'Sort Alphabetically (A-Z)',
-                        'alpha-reverse' => 'Sort Alphabetically (Z-A)',
-                        'newest' => 'Newest First',
-                        'oldest' => 'Oldest First',
-                    ],
-                    Request::get('sort') ?: 'category',
-                    ['class' => 'form-control'],
-                ) !!}
+                <span style="padding-right:8px;"> Sort: </span>
+                    {!! Form::select(
+                        'sort',
+                        [
+                            'alpha' => 'Sort Alphabetically (A-Z)',
+                            'alpha-reverse' => 'Sort Alphabetically (Z-A)',
+                            'newest' => 'Newest First',
+                            'oldest' => 'Oldest First',
+                         ],
+                        Request::get('sort') ?: 'category',
+                        ['class' => 'form-control'],
+                    ) !!}
             </div>
             {!! Form::submit('Search', ['class' => 'btn btn-primary']) !!}
         </div>
@@ -121,6 +121,21 @@ label {
 </style>
 @section('scripts')
     <script>
+var coll = document.getElementsByClassName("collapsible");
+    var i;
+
+    for (i = 0; i < coll.length; i++) {
+        coll[i].addEventListener("click", function() {
+            this.classList.toggle("active");
+            var content = this.nextElementSibling;
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+            }
+        });
+    }
+
         $(document).ready(function() {
             $('#tagList').selectize({
                 maxItems: 10

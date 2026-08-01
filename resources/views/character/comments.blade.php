@@ -31,3 +31,9 @@
         @endif
     </div>
 @endsection
+<style>
+
+    body.modal-open .main-content {
+    backdrop-filter: none;
+}
+</style>

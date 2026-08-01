@@ -17,3 +17,10 @@
     <hr class="mb-5" />
     @comments(['model' => $news, 'perPage' => 5])
 @endsection
+
+<style>
+
+    body.modal-open .main-content {
+    backdrop-filter: none;
+}
+</style>

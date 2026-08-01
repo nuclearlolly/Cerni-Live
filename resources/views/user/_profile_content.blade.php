@@ -231,9 +231,13 @@
                     <div class="col-md-3 col-6 text-center">
                         <div>
                             @if ((Auth::check() && Auth::user()->settings->content_warning_visibility == 0 && isset($character->character_warning)) || (isset($character->character_warning) && !Auth::check()))
+                            <div class="shine-thumb-container">
                                 <a href="{{ $character->url }}"><img src="{{ asset('images/content-warning.png') }}" class="img-thumbnail" alt="Content Warning - {{ $character->fullName }}" /></a>
+                                </div>
                             @else
+                            <div class="shine-thumb-container">
                                 <a href="{{ $character->url }}"><img src="{{ $character->image->thumbnailUrl }}" class="img-thumbnail" alt="{{ $character->fullName }}" /></a>
+                                </div>
                             @endif
                         </div>
                         <div class="mt-1">
@@ -273,6 +277,11 @@
 @endif
 
 <style>
+
+    body.modal-open .main-content {
+    backdrop-filter: none;
+}
+
     .header-img {
         width: 100%;
         height: 100%;
