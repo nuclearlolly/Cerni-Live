@@ -13,8 +13,12 @@
     </h1>
 
     <div class="text-center">
+        <div class="card">
+            <div class="card-body">
         {!! $game->description !!}
         <p>You have played {{ $gameScore ? $gameScore->times_played : 0 }}/{{ $game->times_playable }} times {{ $timeframe }}.</p>
+            </div>
+        </div>
     </div>
 
     @if (isset($game->data))

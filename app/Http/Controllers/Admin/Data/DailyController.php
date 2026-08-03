@@ -36,6 +36,7 @@ class DailyController extends Controller
         return view('admin.dailies.dailies', [
             'dailies' => Daily::orderBy('sort', 'DESC')->get()
         ]);
+        
     }
 
     /**
