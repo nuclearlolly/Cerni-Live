@@ -78,6 +78,7 @@ class SubmissionController extends Controller {
         $promptCriteria = PromptCriterion::where('prompt_id', $prompt->id)->pluck('criterion_id')->toArray();
 
         return view('admin.submissions.submission', [
+            'prompt'           => $prompt,
             'submission'       => $submission,
             'inventory'        => $inventory,
             'rewardsData'      => isset($submission->data['rewards']) ? parseAssetData($submission->data['rewards']) : null,

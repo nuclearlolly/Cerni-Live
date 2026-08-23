@@ -161,6 +161,7 @@
                     'awards' => $characterAwards,
                     'character' => $character,
                     'expanded_rewards' => $expanded_rewards,
+                    'showLootTables' => true,
                 ])
             @endforeach
         </div>

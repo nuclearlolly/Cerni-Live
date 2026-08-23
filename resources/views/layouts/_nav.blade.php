@@ -57,8 +57,8 @@
                                     <ul class="list-unstyled">
                                         <a class="dropdown-item" href="https://discord.gg/cs9eZaVVS4"><i class="fab fa-discord"></i> Discord Server</a>
                                         <a class="dropdown-item" href="https://ko-fi.com/cerni"><i class="fas fa-coffee"></i> Ko-fi</a>
+                                        <a class="dropdown-item" href="https://acggoods.com/store/lollys-goodies?tab=all-items&category=Cerni+Merch"><i class="fas fa-shopping-cart"></i> Merch</a>
                                         <a class="dropdown-item" href="https://toyhou.se/~world/247045.cerni-arpg"><i class="fas fa-home"></i> Toyhouse</a>
-                                        <a class="dropdown-item" href="https://www.deviantart.com/cerni-arpg"><i class="fab fa-deviantart"></i> Deviantart</a>
                                     </ul>
                                 </div>
                             </div>
