@@ -126,8 +126,27 @@ function getAssetModelString($type, $namespaced = true) {
             break;
 
         case 'borders':
-            if($namespaced) return '\App\Models\Border\Border';
-            else return 'Border';
+            if($namespaced) {
+                 return '\App\Models\Border\Border';
+            } else { 
+                return 'Border';
+            }
+            break;
+
+        case 'dynamic':
+            if ($namespaced) {
+                return '\App\Models\Limit\DynamicLimit';
+            } else {
+                return 'DynamicLimit';
+            }
+            break;
+
+        case 'itemcategory': case 'itemcategoryrarity':
+            if ($namespaced) {
+                return '\App\Models\Item\ItemCategory';
+            } else {
+                return 'ItemCategory';
+            }
             break;
     }
 

@@ -85,12 +85,12 @@
             @endif
         </div>
     </div>
-    @if (count(getLimits($prompt)))
-        <hr />
-        @include('widgets._limits', [
-            'object' => $prompt,
-            'hideUnlock' => true,
-        ])
+    @if ($prompt->limits)
+                <hr />
+                @include('widgets._limits', [
+                    'object' => $prompt,
+                    'hideUnlock' => true,
+                ])
     @endif
     <div class="{{ $prompt->limit ? 'text-danger' : '' }}">
         @if ($prompt->children->count())
