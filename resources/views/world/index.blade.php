@@ -16,11 +16,11 @@
                     <h5 class="card-title">Support us</h5>
                 </div>
                 <ul class="list-group list-group-flush">
-                    <li class="list-group-item"><a href="{{ url('info/Anatomy') }}">Kofi</a></li>
-                    <li class="list-group-item"><a href="{{ url('info/Anatomy') }}">Official Customs</a></li>
-                    <li class="list-group-item"><a href="{{ url('info/Anatomy') }}">Discord Server</a></li>
-                    <li class="list-group-item"><a href="{{ url('info/Anatomy') }}">Toyhouse World</a></li>
-                    <li class="list-group-item"><a href="{{ url('info/Anatomy') }}">Deviantart</a></li>
+                    <li class="list-group-item"><a href="https://ko-fi.com/cerni">Kofi</a></li>
+                    <li class="list-group-item"><a href="https://lollycommissions.weebly.com/">Official Customs</a></li>
+                    <li class="list-group-item"><a href="https://discord.gg/cs9eZaVVS4">Discord Server</a></li>
+                    <li class="list-group-item"><a href="https://toyhou.se/~world/247045.cerni-arpg">Toyhouse World</a></li>
+                    <li class="list-group-item"><a href="https://acggoods.com/store/lollys-goodies?tab=all-items&category=Cerni+Merch">Merch</a></li>
                 </ul>
             </div>
         </div>
