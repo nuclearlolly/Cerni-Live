@@ -873,7 +873,7 @@ Route::group(['prefix' => 'pairings', 'middleware' => 'power:manage_raffles'], f
     Route::post('roller', 'PairingController@postRoll');
 });
 // MAPS
-Route::group(['prefix' => 'maps', 'middleware' => 'power:manage_maps'], function() {
+Route::group(['prefix' => 'maps', 'middleware' => 'power:manage_maps'], function () {
     Route::get('/', 'MapController@getMapIndex');
     Route::get('create', 'MapController@getCreateMap');
     Route::post('create', 'MapController@postCreateEditMap');

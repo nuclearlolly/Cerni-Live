@@ -1,5 +1,5 @@
 <div class="card text-center h-100">
-    <div class="card-header" style="padding-bottom:16px;">
+    <div class="card-header" style="padding-bottom:0px;">
         <h4><i class="fas fa-newspaper"></i> Recent News</h4>
     </div>
 
@@ -7,7 +7,9 @@
         <div class="row justify-content-center">
             @if ($newses->count())
                 @foreach ($newses as $news)
-                    <div class="col-md-4 col-6 text-center">
+                    <div class="col-md-4 col-6 text-center" style="padding-left:9px !important; padding-right:9px !important;">
+                        <div class="card h-100">
+                            <div class="card-body" style="padding-bottom:5px;">
                         <h5 class="mb-0">
                             {!! $news->displayName !!}
                         </h5>
@@ -16,10 +18,12 @@
                         </span>
                         @if ($textPreview)
                             <p class="mt-1">
-                                {!! substr(strip_tags(str_replace('<br />', '&nbsp;', $news->parsed_text)), 0, 180) !!}...
+                                {!! substr(strip_tags(str_replace('<br />', '&nbsp;', $news->parsed_text)), 0, 140) !!}...
                                 <a href="{!! $news->url !!}">Read more...</a>
                             </p>
                         @endif
+                    </div>
+                    </div>
                     </div>
                 @endforeach
             @else

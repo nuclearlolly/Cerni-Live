@@ -41,8 +41,10 @@
         </div>
     </div>
     <div class="col-md-4 pl-lg-2 d-flex mt-3 mt-md-0">
-        <div class="w-100">
-            @include('widgets._sales')
+        <div class="w-100 h-100 d-flex">
+            <div class="w-100 h-100">
+                @include('widgets._sales')
+            </div>
         </div>
     </div>
 </div>

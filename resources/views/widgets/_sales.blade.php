@@ -1,4 +1,4 @@
-<div class="card text-center">
+<div class="card text-center h-100">
     <div class="card-header justify-content-between align-items-center" style="padding-bottom:0px;">
         <h4><i class="fas fa-money-bill-wave"></i> Recent Sales</h4>
     </div>

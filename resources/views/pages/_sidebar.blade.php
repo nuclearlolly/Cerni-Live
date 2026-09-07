@@ -42,7 +42,6 @@
             '"If you complete a certain amount of prompts a month, you get special rewards!"',
             '"It is believes that Cerni and Dramodos have been fierce rivals since the beginning of time."',
             '"Make sure to check your dailies every day to win special rewards!"',
-            '"Cerni actually have metallic golden blood; it has made some fae creature believe they bleed literal gold, but such is not the case."',
         ];
         const randomFact = Math.floor(Math.random() * facts.length);
         document.getElementById('factDisplay').innerHTML = facts[randomFact];

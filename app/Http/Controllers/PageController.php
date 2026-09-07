@@ -32,13 +32,16 @@ class PageController extends Controller {
         }
 
         // replace @map(int) with the map's HTML
-        $text = $page->text;
-        $text = preg_replace_callback('/@map\((\d+)\)/', function($matches) {
+        $text = $page->parsed_text;
+        $text = preg_replace_callback('/@map\((\d+)\)/', function ($matches) {
             $map = Map::find($matches[1]);
-            if($map) return view('widgets._map', ['map' => $map])->render();
-            else return '';
+            if ($map) {
+                return view('widgets._map', ['map' => $map])->render();
+            } else {
+                return '';
+            }
         }, $text);
-        
+
         return view('pages.page', ['page' => $page, 'text' => $text]);
     }
 

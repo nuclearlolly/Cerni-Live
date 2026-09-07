@@ -4,6 +4,8 @@ namespace App\Models\Prompt;
 
 use App\Models\Model;
 use App\Models\Submission\Submission;
+use App\Models\Prompt\Prompt;
+use App\Models\Reward\Reward;
 use App\Traits\Limitable;
 use App\Traits\Rewardable;
 use Carbon\Carbon;

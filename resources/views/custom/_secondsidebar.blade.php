@@ -27,7 +27,6 @@
     (function newFact() {
         const facts = [
             '"Adult Cerni that identify as males are normally referred to as Stags, while those who identify as females are referred to as Does."',
-            '"Cerni actually have metallic golden blood; it has made some fae creature believe they bleed literal gold, but such is not the case."',
             '"Fawns are born with their hooves covered by a soft, rubbery protective layer called eponychium, or more commonly known as "fairy fingers"!"',
         ];
         const randomFact = Math.floor(Math.random() * facts.length);

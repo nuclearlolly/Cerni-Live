@@ -16,6 +16,7 @@ use App\Models\Item\Item;
 use App\Models\Item\ItemCategory;
 use App\Models\Pet\Pet;
 use App\Models\Pet\PetCategory;
+use App\Models\Map\Map;
 use App\Models\Rarity;
 use App\Models\Shop\Shop;
 use App\Models\Species\Species;
@@ -36,7 +37,6 @@ use Illuminate\Http\Request;
 use Auth;
 use App\Models\Collection\Collection;
 use App\Models\Collection\CollectionCategory;
-use App\Models\Map\Map;
 use App\Models\Weather\Weather;
 use App\Models\Weather\WeatherSeason;
 use App\Models\Weather\WeatherTable;
@@ -1161,20 +1161,23 @@ class WorldController extends Controller
     /**
      * shows all maps
      */
-    public function getMaps()
-    {
+    public function getMaps() {
         return view('world.maps', [
             'maps' => Map::active()->orderBy('name', 'DESC')->get(),
         ]);
     }
 
     /**
-     * Gets a map by its name
+     * Gets a map by its name.
+     *
+     * @param mixed $name
      */
-    public function getMap($name)
-    {
+    public function getMap($name) {
         $map = Map::active()->where('name', $name)->first();
-        if(!$map) abort(404);
+        if (!$map) {
+            abort(404);
+        }
+
         return view('world.map', [
             'map' => $map,
         ]);
