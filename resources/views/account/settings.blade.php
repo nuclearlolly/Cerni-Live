@@ -267,6 +267,31 @@
         </div>
         {!! Form::close() !!}
     </div>
+    <div class="card p-3 mb-2">
+        <h3>Auto-Select First Stack</h3>
+        {!! Form::open(['url' => 'account/stack-auto-select']) !!}
+        <p>
+            If enabled, using an item without explicitly selecting a stack will automatically select and use the first stack you own instead of doing nothing.
+        </p>
+        <div class="form-group row">
+            <label class="col-md-2 col-form-label">Setting</label>
+            <div class="col-md-10">
+                {!! Form::select(
+                    'stack_auto_selected',
+                    [
+                        '0' => '0: Disabled. You must select a stack yourself.',
+                        '1' => '1: Enabled. The first stack is used automatically.',
+                    ],
+                    Auth::user()->settings->stack_auto_selected,
+                    ['class' => 'form-control'],
+                ) !!}
+            </div>
+        </div>
+        <div class="text-right">
+            {!! Form::submit('Edit', ['class' => 'btn btn-primary']) !!}
+        </div>
+        {!! Form::close() !!}
+    </div>
 
     <div class="card p-3 mb-2">
         <h3>Character Warning Visibility</h3>

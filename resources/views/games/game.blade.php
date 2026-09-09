@@ -12,7 +12,7 @@
         {{ $game->name }}
     </h1>
 
-    <div class="text-center">
+    <div class="text-center mb-3">
         <div class="card">
             <div class="card-body">
         {!! $game->description !!}

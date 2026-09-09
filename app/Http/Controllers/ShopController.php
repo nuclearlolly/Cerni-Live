@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Models\Currency\Currency;
 use App\Models\Shop\UserItemDonation;
 use App\Models\Item\Item;
 use App\Models\Item\ItemTag;
@@ -34,11 +35,20 @@ class ShopController extends Controller {
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getIndex() {
-        return view('shops.index', [
-            'shops' => Shop::where('is_active', 1)->where('is_hidden', 0)->orderBy('sort', 'DESC')->get(),
-        ]);
-    }
+public function getIndex() {
+    return view('shops.index', [
+        'shops' => Shop::where('is_active', 1)
+            ->where('is_hidden', 0)
+            ->orderBy('sort', 'DESC')
+            ->get(),
+
+        'convertOptions' => Currency::where('is_user_owned', 1)
+            ->whereHas('conversions')
+            ->orderBy('sort_user', 'DESC')
+            ->pluck('name', 'id')
+            ->toArray(),
+    ]);
+}
 
     /**
      * Shows a shop.

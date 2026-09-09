@@ -1,5 +1,5 @@
 <div class="col-md-4">
-    <div class="card character-bio">
+    <div class="card character-bio" style="background-color: #a45625b2 !important; color: #3c1700 !important;">
         <div class="card-body tab-content">
             @if (Auth::check() && Auth::user()->hasPower('edit_data'))
                 <a data-toggle="tooltip" title="[ADMIN] Edit {{ __('volumes.book') }}" href="{{ url('admin/data/volumes/books/edit/') . '/' . $book->id }}" class="mb-2 float-right"><i class="fas fa-crown"></i></a>
@@ -36,7 +36,7 @@
                 @endif
                 @if ($book->volumes->count())
                     <button class="collapsible text-center" style="padding-bottom: 0px;">
-                        <h5>Show {{ __('volumes.volumes') }} ▾</h5>
+                        <h5 style="color: #3c1700 !important;">Show {{ __('volumes.volumes') }} ▾</h5>
                     </button>
                     <div class="content" style="border-bottom-right-radius: 0em; border-bottom-left-radius: 0em; padding-left: 30px; padding-right: 30px; background-color: #5114a200;">
                         <ul style="padding: 0px;">
@@ -54,7 +54,15 @@
         </div>
     </div>
 </div>
+<style>
+a {
+    color: #3c1700;
+}
+a:hover {
+    color: #652a06;
+}
 
+</style>
 <script>
     var coll = document.getElementsByClassName("collapsible");
     var i;

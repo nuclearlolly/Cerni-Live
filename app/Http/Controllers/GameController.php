@@ -59,12 +59,35 @@ class GameController extends Controller {
                 break;
         }
 
+        $leaderboardScores = GameScore::with('user')
+            ->where('game_id', $id)
+            ->where('high_score', '>', 0)
+            ->orderBy('high_score', 'DESC')
+            ->get();
+
+        $leaderboardScores->each(function ($score, $index) {
+            $score->rank = $index + 1;
+        });
+
+        $leaderboard = $leaderboardScores->take(5);
+
+        $currentUserScore = $leaderboardScores
+            ->firstWhere('user_id', Auth::user()->id);
+
+        $currentUserInTopFive = $currentUserScore &&
+            $currentUserScore->rank <= 5;
+
         return view('games.game', [
             'game'       => $game,
             'gameScore'  => GameScore::where('user_id', Auth::user()->id)->where('game_id', $id)->first() ?? null,
             'games'      => Game::with('category')->where('is_active', 1)->orderBy('sort', 'DESC')->get()->groupBy('category.id'),
             'categories' => GameCategory::all()->keyBy('id'),
             'timeframe'  => $timeframe,
+
+        // Leaderboard
+        'leaderboard'          => $leaderboard,
+        'currentUserScore'     => $currentUserScore,
+        'currentUserInTopFive'  => $currentUserInTopFive,
         ]);
     }
 

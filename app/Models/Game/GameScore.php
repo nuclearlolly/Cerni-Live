@@ -3,6 +3,7 @@
 namespace App\Models\Game;
 
 use App\Models\Model;
+use App\Models\User\User;
 
 class GameScore extends Model {
     /**
@@ -31,4 +32,9 @@ class GameScore extends Model {
      * @var string
      */
     public $timestamps = true;
+
+
+    public function user() {
+        return $this->belongsTo(User::class, 'user_id');
+    }
 }

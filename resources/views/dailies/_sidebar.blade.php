@@ -6,4 +6,7 @@
             <div class="sidebar-item"><a href="{{ $daily->url }}" class="{{ set_active('dailies/' . $daily->id) }}">{{ $daily->name }}</a></div>
         @endforeach
     </li>
+    <li class="sidebar-section">
+            <div class="sidebar-item"><a href="url('/games')" >Go back to Games</a></div>
+    </li>
 </ul>

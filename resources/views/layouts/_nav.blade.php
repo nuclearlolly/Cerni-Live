@@ -78,7 +78,8 @@
                                         <a class="dropdown-item" a href="{{ url('shops') }}"><i class="fas fa-coins"></i> Shops</a>
                                         <a class="dropdown-item" a href="{{ url('world/library') }}"><i class="fas fa-book"></i> Library</a>
                                         <a class="dropdown-item" a href="{{ url('gallery') }}"><i class="fas fa-palette"></i> Gallery</a>
-                                        <a class="dropdown-item" a href="{{ url('foraging') }}"><i class="fas fa-tree"></i> Explore</a>
+                                        <div class="dropdown wip"> <i class="fas fa-lock"></i> Explore</div>
+                                        {{-- ADD LATER <a class="dropdown-item" a href="{{ url('foraging') }}"><i class="fas fa-tree"></i> Explore</a> --}}
                                     </ul>
                                 </div>
                                 <div class="col-sm-3">
@@ -88,7 +89,8 @@
                                         <a class="dropdown-item" a href="{{ url('Anatomy') }}"><i class="fas fa-paw"></i> Anatomy</a>
                                         <a class="dropdown-item" a href="{{ url('world/species/1/traits') }}"><i class="fas fa-scroll"></i> Traits</a>
                                         <a class="dropdown-item" a href="{{ url('world/info') }}"><i class="fas fa-map"></i> World</a>
-                                        <a class="dropdown-item" a href="{{ url('characters/pairings') }}"> <i class="fas fa-palette"></i> Breeding</a>
+                                        <div class="dropdown wip"> <i class="fas fa-lock"></i> Breeding</div>
+                                        {{-- ADD LATER <a class="dropdown-item" a href="{{ url('characters/pairings') }}"> <i class="fas fa-palette"></i> Breeding</a> --}}
                                     </ul>
                                 </div>
                                 <div class="col-sm-3">
@@ -98,7 +100,8 @@
                                         <a class="dropdown-item" a href="{{ url('prompts/prompts') }}"><i class="fas fa-pen"></i> Prompts</a>
                                         <a class="dropdown-item" a href="{{ url('games') }}"><i class="fas fa-dice"></i> Arcade</a>
                                         <a class="dropdown-item" a href="{{ url('world/awards') }}"><i class="fas fa-award"></i> Awards</a>
-                                        <a class="dropdown-item" a href="{{ url('collection') }}"><i class="fas fa-book-open"></i> Collections</a>
+                                        <div class="dropdown wip"> <i class="fas fa-lock"></i> Collections</div>
+                                        {{-- ADD LATER <a class="dropdown-item" a href="{{ url('collection') }}"><i class="fas fa-book-open"></i> Collections</a> --}}
                                     </ul>
                                 </div>
                                 <div class="col-sm-3">
