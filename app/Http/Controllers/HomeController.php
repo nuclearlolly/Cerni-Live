@@ -2,24 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Character\Character;
 use App\Models\Gallery\GallerySubmission;
 use App\Models\News;
 use App\Models\Sales\Sales;
 use App\Models\SitePage;
 use App\Services\LinkService;
 use App\Services\UserService;
-use Config;
-use Carbon\Carbon;
-use Settings;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Laravel\Socialite\Facades\Socialite;
-use App\Models\Character\Character;
-use App\Services\DeviantArtService;
+use Settings;
 
-class HomeController extends Controller
-{
+class HomeController extends Controller {
     /*
     |--------------------------------------------------------------------------
     | Home Controller
@@ -42,11 +38,12 @@ class HomeController extends Controller
             $gallerySubmissions = [];
         }
 
-        if(Settings::get('featured_character')) {
+        if (Settings::get('featured_character')) {
             $character = Character::find(Settings::get('featured_character'));
+        } else {
+            $character = null;
         }
-        else $character = null;
-        
+
         $user = Auth::check() ? Auth::user() : null;
         $watchedSubmissions = [];
 
@@ -57,10 +54,10 @@ class HomeController extends Controller
         }
 
         return view('welcome', [
-            'about' => SitePage::where('key', 'about')->first(),
+            'about'               => SitePage::where('key', 'about')->first(),
             'guide'               => SitePage::where('key', 'guide')->first(),
             'gallerySubmissions'  => $gallerySubmissions,
-            'featured' => $character,
+            'featured'            => $character,
             'newses'              => News::visible()->orderBy('updated_at', 'DESC')->take(3)->get(),
             'saleses'             => Sales::visible()->orderBy('id', 'DESC')->take(2)->get(),
             'watchedSubmissions'  => $watchedSubmissions,
@@ -251,10 +248,11 @@ class HomeController extends Controller
         // I think there's no harm in linking multiple of the same site as people may want their activity separated into an ARPG account.
         // Uncomment the following to restrict to one account per site, however.
         // Check if the user already has a username associated with their account
-         if(DB::table('user_aliases')->where('site', $provider)->where('user_id', $user->id)->exists()) {
+        if (DB::table('user_aliases')->where('site', $provider)->where('user_id', $user->id)->exists()) {
             $this->error = 'You already have a username associated with this website linked to your account.';
+
             return false;
-         }
+        }
 
         return true;
     }

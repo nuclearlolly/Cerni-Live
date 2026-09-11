@@ -2,17 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
 use App\Models\Currency\Currency;
-use App\Models\Shop\UserItemDonation;
 use App\Models\Item\Item;
-use App\Models\Item\ItemTag;
 use App\Models\Item\ItemCategory;
+use App\Models\Item\ItemTag;
 use App\Models\Pet\Pet;
-use App\Models\Pet\PetCategory;
 use App\Models\Shop\Shop;
 use App\Models\Shop\ShopLog;
 use App\Models\Shop\ShopStock;
+use App\Models\Shop\UserItemDonation;
 use App\Models\SitePage;
 use App\Models\User\UserItem;
 use App\Services\LimitManager;
@@ -35,20 +33,20 @@ class ShopController extends Controller {
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-public function getIndex() {
-    return view('shops.index', [
-        'shops' => Shop::where('is_active', 1)
-            ->where('is_hidden', 0)
-            ->orderBy('sort', 'DESC')
-            ->get(),
+    public function getIndex() {
+        return view('shops.index', [
+            'shops' => Shop::where('is_active', 1)
+                ->where('is_hidden', 0)
+                ->orderBy('sort', 'DESC')
+                ->get(),
 
-        'convertOptions' => Currency::where('is_user_owned', 1)
-            ->whereHas('conversions')
-            ->orderBy('sort_user', 'DESC')
-            ->pluck('name', 'id')
-            ->toArray(),
-    ]);
-}
+            'convertOptions' => Currency::where('is_user_owned', 1)
+                ->whereHas('conversions')
+                ->orderBy('sort_user', 'DESC')
+                ->pluck('name', 'id')
+                ->toArray(),
+        ]);
+    }
 
     /**
      * Shows a shop.
@@ -235,8 +233,7 @@ public function getIndex() {
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getDonationShop()
-    {
+    public function getDonationShop() {
         $categories = ItemCategory::orderBy('sort', 'DESC')->get();
 
         $object = new UserItemDonation;
@@ -245,44 +242,45 @@ public function getIndex() {
             $object->displayStock()->orderBy('name')->get()->groupBy('item_category_id');
 
         return view('shops.donation_shop', [
-            'text' => SitePage::where('key', 'donation-shop')->first(),
+            'text'       => SitePage::where('key', 'donation-shop')->first(),
             'categories' => $categories->keyBy('id'),
-            'items' => $items,
-            'shops' => Shop::where('is_active', 1)->orderBy('sort', 'DESC')->get()
+            'items'      => $items,
+            'shops'      => Shop::where('is_active', 1)->orderBy('sort', 'DESC')->get(),
         ]);
     }
 
     /**
      * Gets the donation shop stock modal.
      *
-     * @param  App\Services\ShopManager  $service
-     * @param  int                       $id
+     * @param App\Services\ShopManager $service
+     * @param int                      $id
+     *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getDonationShopStock(ShopManager $service, $id)
-    {
+    public function getDonationShopStock(ShopManager $service, $id) {
         $stock = UserItemDonation::where('id', $id)->first();
 
         return view('shops._donation_stock_modal', [
-            'stock' => $stock
-		]);
+            'stock' => $stock,
+        ]);
     }
 
     /**
      * Collects an item from the donation shop.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  App\Services\ShopManager  $service
+     * @param App\Services\ShopManager $service
+     *
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function postCollect(Request $request, ShopManager $service)
-    {
-        if($service->collectDonation($request->only(['stock_id']), Auth::user())) {
+    public function postCollect(Request $request, ShopManager $service) {
+        if ($service->collectDonation($request->only(['stock_id']), Auth::user())) {
             flash('Successfully collected item.')->success();
+        } else {
+            foreach ($service->errors()->getMessages()['error'] as $error) {
+                flash($error)->error();
+            }
         }
-        else {
-            foreach($service->errors()->getMessages()['error'] as $error) flash($error)->error();
-        }
+
         return redirect()->back();
     }
 }

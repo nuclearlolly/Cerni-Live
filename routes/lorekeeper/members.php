@@ -58,7 +58,7 @@ Route::group(['prefix' => 'account', 'namespace' => 'Users'], function () {
     Route::get('deactivate', 'AccountController@getDeactivate');
     Route::get('deactivate-confirm', 'AccountController@getDeactivateConfirmation');
     Route::post('deactivate', 'AccountController@postDeactivate');
-    
+
     Route::post('border', 'AccountController@postBorder');
     Route::get('check-border', 'AccountController@getBorderVariants');
     Route::get('check-layers', 'AccountController@getBorderLayers');
@@ -193,11 +193,12 @@ Route::group(['prefix' => 'character', 'namespace' => 'Characters'], function ()
 
     Route::get('{slug}/image/colours', function ($slug) {
         if (!config('lorekeeper.character_pairing.colours')) {
-            return "";
+            return '';
         }
-        return \App\Models\Character\Character::where('slug', $slug)->first()?->image->displayColours();
+
+        return App\Models\Character\Character::where('slug', $slug)->first()?->image->displayColours();
     });
-    
+
     // LINKS
     Route::get('{slug}/links/edit', 'CharacterController@getCreateEditCharacterLinks');
     Route::post('{slug}/links/edit', 'CharacterController@postCreateEditCharacterLinks');
@@ -306,7 +307,7 @@ Route::group(['prefix' => 'designs', 'namespace' => 'Characters'], function () {
     Route::post('{id}/cancel', 'DesignController@postCancel');
 });
 
-Route::group(['prefix' => 'event-tracking'], function() {
+Route::group(['prefix' => 'event-tracking'], function () {
     Route::post('team/{id}', 'EventController@postJoinTeam');
 });
 
@@ -320,18 +321,16 @@ Route::group(['prefix' => 'shops'], function () {
     Route::get('history', 'ShopController@getPurchaseHistory');
 });
 
-
 /**************************************************************************************************
     Dailies
 **************************************************************************************************/
 
-Route::group(['prefix' => __('dailies.dailies')], function() {
+Route::group(['prefix' => __('dailies.dailies')], function () {
     // throttle requests to 1 per ~2 seconds
     Route::middleware('throttle:1,0.02')->group(function () {
         Route::post('{id}', 'DailyController@postRoll');
     });
 });
-
 
 /**************************************************************************************************
     Comments
@@ -375,13 +374,13 @@ Route::group(['prefix' => 'awardcase', 'namespace' => 'Users'], function () {
     Route::get('selector', 'AwardCaseController@getSelector');
 });
 
-Route::group(['prefix' => 'collection', 'namespace' => 'Users'], function() {
+Route::group(['prefix' => 'collection', 'namespace' => 'Users'], function () {
     Route::get('/', 'CollectionController@getIndex');
     Route::get('complete/{id}', 'CollectionController@getCompleteCollection');
     Route::post('complete/{id}', 'CollectionController@postCompleteCollection');
 });
 
-Route::group(['prefix' => 'redeem-code', 'namespace' => 'Users'], function() {
+Route::group(['prefix' => 'redeem-code', 'namespace' => 'Users'], function () {
     Route::get('/', 'PrizeCodeController@getIndex');
     Route::post('/redeem', 'PrizeCodeController@postRedeemPrize');
 });
@@ -398,10 +397,10 @@ Route::group(['prefix' => 'user_ads'], function () {
     Route::post('delete/{id}', 'Users\UserAdsController@postDeleteUserAds');
 });
 
-/**************************************************************************************************	
+/**************************************************************************************************
     Foraging
-**************************************************************************************************/	
-Route::group(['prefix' => 'foraging', 'namespace' => 'Users'], function() {
+**************************************************************************************************/
+Route::group(['prefix' => 'foraging', 'namespace' => 'Users'], function () {
     Route::get('/', 'ForagingController@getIndex');
     Route::post('/forage/{id}', 'ForagingController@postForage');
     Route::post('/claim', 'ForagingController@postClaim');

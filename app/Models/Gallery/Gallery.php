@@ -14,7 +14,7 @@ class Gallery extends Model {
     protected $fillable = [
         'id', 'parent_id', 'name', 'sort', 'description',
         'currency_enabled', 'votes_required', 'submissions_open',
-        'start_at', 'end_at', 'hide_before_start', 'prompt_selection', 'location_selection'
+        'start_at', 'end_at', 'hide_before_start', 'prompt_selection', 'location_selection',
     ];
 
     /**
@@ -109,8 +109,8 @@ class Gallery extends Model {
     public function criteria() {
         return $this->hasMany(GalleryCriterion::class, 'gallery_id');
     }
-    
-     /**
+
+    /**
      * Get the submissions that belong specifically
      * to children of this gallery.
      * (This is a builder, not a relation. Just put

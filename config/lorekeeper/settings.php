@@ -339,8 +339,8 @@ return [
 
     'donation_shop' => [
         'item_donations' => 0,
-        'cooldown' => 5,
-        'expiry' => 1,
+        'cooldown'       => 5,
+        'expiry'         => 1,
     ],
 
     /*
@@ -443,24 +443,24 @@ return [
     |
     */
     'enable_character_content_warnings'                 => 1,
-    
+
     /*
     |--------------------------------------------------------------------------
     | Terms Popup
     |--------------------------------------------------------------------------
     |
-    | Defines the content of the terms popup that appears on your site. 
+    | Defines the content of the terms popup that appears on your site.
     | For the text field, some html is fine.
     |
-    | 0: do not show terms popup ever. 
+    | 0: do not show terms popup ever.
     | 1: Show terms popup until the visitor or user agreed.
     */
 
     'show_terms_popup' => 1,
-    'terms_popup' => [
-        "title" => "Wait a second!", 
-        "text" => "This website is not suitable for users under 16. By proceeding, you agree to follow the site terms and let us know that you read this message.", 
-        "button" => "Accept"
+    'terms_popup'      => [
+        'title'  => 'Wait a second!',
+        'text'   => 'This website is not suitable for users under 16. By proceeding, you agree to follow the site terms and let us know that you read this message.',
+        'button' => 'Accept',
     ],
 
     /*

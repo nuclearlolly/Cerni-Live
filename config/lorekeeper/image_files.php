@@ -73,8 +73,8 @@ return [
         'filename'    => 'logo.png',
     ],
     'donation_shop' => [
-        'name' => 'Donation Shop Image',
+        'name'        => 'Donation Shop Image',
         'description' => 'Image used for the donation shop. PNG format, should be the same size as other shop images.',
-        'filename' => 'donation_shop.png'
+        'filename'    => 'donation_shop.png',
     ],
 ];

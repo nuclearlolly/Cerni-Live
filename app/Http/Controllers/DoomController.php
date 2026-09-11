@@ -2,9 +2,7 @@
 
 namespace App\Http\Controllers;
 
-
 class DoomController extends Controller {
-
     /**
      * Creates a new controller instance.
      */
@@ -13,14 +11,11 @@ class DoomController extends Controller {
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    
-    public function getGame()
-    {
+    public function getGame() {
         return view('doom');
     }
 
-    public function getEmbed()
-    {
+    public function getEmbed() {
         return view('doom_embed');
     }
 }

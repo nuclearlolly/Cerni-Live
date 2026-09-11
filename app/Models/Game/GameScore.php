@@ -33,7 +33,6 @@ class GameScore extends Model {
      */
     public $timestamps = true;
 
-
     public function user() {
         return $this->belongsTo(User::class, 'user_id');
     }

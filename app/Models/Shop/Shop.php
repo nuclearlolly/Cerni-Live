@@ -256,16 +256,17 @@ class Shop extends Model {
     public function displayStockCosts($id) {
         return $this->stock()->where('id', $id)->first()->displayCosts();
     }
-/**
+
+    /**
      * Gets a random quote from the shop's quotes data.
      *
      * @return string
      */
     public function getRandomQuoteAttribute() {
         if (!$this->quotes || !count($this->quotes)) {
-        return null;
-    }
+            return null;
+        }
 
-    return $this->quotes[array_rand($this->quotes)];
+        return $this->quotes[array_rand($this->quotes)];
     }
 }

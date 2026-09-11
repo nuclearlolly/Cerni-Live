@@ -4,15 +4,11 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddDiscloseLootsToLootTablesTable extends Migration
-{
+class AddDiscloseLootsToLootTablesTable extends Migration {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
-    {
+    public function up() {
         Schema::table('loot_tables', function (Blueprint $table) {
             $table->smallInteger('disclose_loots')->default(0);
         });
@@ -20,11 +16,8 @@ class AddDiscloseLootsToLootTablesTable extends Migration
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
-    {
+    public function down() {
         Schema::table('loot_tables', function (Blueprint $table) {
             $table->dropColumn('disclose_loots');
         });

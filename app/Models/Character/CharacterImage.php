@@ -120,8 +120,7 @@ class CharacterImage extends Model {
     /**
      * Get the title of the character image.
      */
-    public function title()
-    {
+    public function title() {
         return $this->belongsTo('App\Models\Character\CharacterTitle', 'title_id');
     }
 
@@ -338,7 +337,8 @@ class CharacterImage extends Model {
 
         return count($this->content_warnings ?? []) > 0;
     }
-     /**
+
+    /**
      * Gets the URL of the model's thumbnail image.
      *
      * @return string
@@ -357,7 +357,7 @@ class CharacterImage extends Model {
         $block_colours = [];
         foreach ($colours as $key=>$colour) {
             $block_colours[] = '<div style="background-color: '.$colour.'; width: 20px; height: 20px; display: inline-block; border-top: 0px solid #ddd; border-bottom: 0px solid #ddd;'
-            .($key == 0 ? 'border-bottom-left-radius: 0.5em; border-top-left-radius: 0.5em; border-left: 0px solid #ddd;' : '').($key == count($colours)-1 ? 'border-bottom-right-radius: 0.5em; border-top-right-radius: 0.5em; border-right: 0px solid #ddd;' : '').'"></div>';
+            .($key == 0 ? 'border-bottom-left-radius: 0.5em; border-top-left-radius: 0.5em; border-left: 0px solid #ddd;' : '').($key == count($colours) - 1 ? 'border-bottom-right-radius: 0.5em; border-top-right-radius: 0.5em; border-right: 0px solid #ddd;' : '').'"></div>';
         }
         $display_colours[] = ($is_myo ? '<div class="row">' : '').implode(' ', $block_colours).($is_myo ? '</div>' : '');
 
@@ -372,7 +372,6 @@ class CharacterImage extends Model {
 
             // now check if we are making alternative palettes
             if (config('lorekeeper.character_pairing.alternative_palettes')) {
-
                 // if we are we also display the blocks for the alternative palettes
                 // generate two different palettes
 
@@ -382,7 +381,7 @@ class CharacterImage extends Model {
                 ];
 
                 foreach ($filters as $filter) {
-                    $display_colours[] = '<div class="row" style="filter: '.$filter.'">'. implode(' ', $block_colours).'</div>';
+                    $display_colours[] = '<div class="row" style="filter: '.$filter.'">'.implode(' ', $block_colours).'</div>';
                     if (config('lorekeeper.character_pairing.blend_colours')) {
                         $display_colours[] = '<div class="row"><div style="background: linear-gradient(to right, '.implode(', ', $colours).'); width: '.config('lorekeeper.character_pairing.colour_count') * 20 * 2 .'px; height: 20px; display: inline-block; filter: '.$filter.'"></div></div>';
                     }
@@ -398,10 +397,12 @@ class CharacterImage extends Model {
      *
      * @return string
      */
-    public function getHasTitleAttribute()
-    {
-       if(isset($this->title_id) || isset($this->title_data)) return true;
-        else return false;
+    public function getHasTitleAttribute() {
+        if (isset($this->title_id) || isset($this->title_data)) {
+            return true;
+        } else {
+            return false;
+        }
     }
 
     /**
@@ -409,8 +410,7 @@ class CharacterImage extends Model {
      *
      * @return array
      */
-    public function getTitleDataAttribute()
-    {
+    public function getTitleDataAttribute() {
         return json_decode($this->attributes['title_data'], true);
     }
 }

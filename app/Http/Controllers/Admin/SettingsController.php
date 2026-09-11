@@ -89,7 +89,7 @@ class SettingsController extends Controller {
     public function postEditAjaxSearchSettings(Request $request) {
         $data = $request->only(['tables', 'custom_tables']);
 
-        //Custom Tables
+        // Custom Tables
         $c_tables = [];
         if ($data['custom_tables'] && count($data['custom_tables']) > 0) {
             foreach ($data['custom_tables']['table_name'] as $i => $table_name) {
@@ -107,7 +107,7 @@ class SettingsController extends Controller {
             }
         }
 
-        //Core Tables
+        // Core Tables
         $core_tables = [
             'characters'    => isset($data['tables']['characters']) ? 1 : 0,
             'site_pages'    => isset($data['tables']['site_pages']) ? 1 : 0,

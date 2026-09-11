@@ -2,17 +2,15 @@
 
 namespace App\Models;
 
-use App\Models\Model;
 use App\Services\PeriodicRewardsManager;
 
-class PeriodicReward extends Model
-{
+class PeriodicReward extends Model {
     /**
      * The attributes that are mass assignable.
      *
      * @var array
      */
-    protected $fillable = ['object_id', 'object_type', 'data', 'group_name', 'group_operator', 'group_quantity', 'reward_timeframe','recipient_type','reward_key'];
+    protected $fillable = ['object_id', 'object_type', 'data', 'group_name', 'group_operator', 'group_quantity', 'reward_timeframe', 'recipient_type', 'reward_key'];
 
     /**
      * The table associated with the model.
@@ -30,12 +28,12 @@ class PeriodicReward extends Model
     /**
      * Get the attachments.
      */
-    public function object()
-    {
+    public function object() {
         switch ($this->object_type) {
             case 'Prompt':
                 return $this->belongsTo('App\Models\Prompt\Prompt', 'object_id');
         }
+
         return null;
     }
 
@@ -50,8 +48,7 @@ class PeriodicReward extends Model
      *
      * @return array
      */
-    public function getDataAttribute()
-    {
+    public function getDataAttribute() {
         return json_decode($this->attributes['data'], true);
     }
 
@@ -60,8 +57,7 @@ class PeriodicReward extends Model
      *
      * @return array
      */
-    public function getRewardsAttribute()
-    {
+    public function getRewardsAttribute() {
         $assets = parseAssetData($this->data);
         $rewards = [];
         foreach ($assets as $type => $a) {
@@ -69,16 +65,16 @@ class PeriodicReward extends Model
             foreach ($a as $id => $asset) {
                 $rewards[] = (object) [
                     'rewardable_type' => $class,
-                    'rewardable_id' => $id,
-                    'quantity' => $asset['quantity'],
+                    'rewardable_id'   => $id,
+                    'quantity'        => $asset['quantity'],
                 ];
             }
         }
+
         return $rewards;
     }
 
-    public function getRewardLimitDateAttribute()
-    {
+    public function getRewardLimitDateAttribute() {
         switch ($this->reward_timeframe) {
             case 'yearly':
                 $date = strtotime('January 1st');
@@ -99,8 +95,7 @@ class PeriodicReward extends Model
         return $date;
     }
 
-    public function getRewardOperatorDisplayAttribute()
-    {
+    public function getRewardOperatorDisplayAttribute() {
         switch ($this->group_operator) {
             case '=':
                 $operator = 'equal to';
@@ -128,19 +123,18 @@ class PeriodicReward extends Model
         return $operator;
     }
 
-    public function rewardDisplay($act_type)
-    {
+    public function rewardDisplay($act_type) {
         if ($this->group_operator === 'every') {
             return '<strong>every</strong>
-        ' . $this->group_quantity . ' ' . $act_type . 's';
+        '.$this->group_quantity.' '.$act_type.'s';
         }
-        return 'if your ' . $act_type . ' count is
-        <strong>' . $this->rewardOperatorDisplay . '</strong>
-        ' . $this->group_quantity;
+
+        return 'if your '.$act_type.' count is
+        <strong>'.$this->rewardOperatorDisplay.'</strong>
+        '.$this->group_quantity;
     }
 
-    public function displayCount($reward, $logs)
-    {
+    public function displayCount($reward, $logs) {
         if ($this->reward_timeframe !== 'lifetime') {
             return (new PeriodicRewardsManager)->checkLogDates($reward, $logs)->count();
         } else {

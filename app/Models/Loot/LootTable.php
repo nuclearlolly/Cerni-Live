@@ -13,7 +13,7 @@ class LootTable extends Model {
      * @var array
      */
     protected $fillable = [
-        'name', 'display_name', 'disclose_loots'
+        'name', 'display_name', 'disclose_loots',
     ];
 
     /**
@@ -28,8 +28,8 @@ class LootTable extends Model {
      * @var array
      */
     public static $createRules = [
-        'name'         => 'required',
-        'display_name' => 'required',
+        'name'           => 'required',
+        'display_name'   => 'required',
         'disclose_loots' => 'required',
     ];
 
@@ -39,8 +39,8 @@ class LootTable extends Model {
      * @var array
      */
     public static $updateRules = [
-        'name'         => 'required',
-        'display_name' => 'required',
+        'name'           => 'required',
+        'display_name'   => 'required',
         'disclose_loots' => 'required',
     ];
 
@@ -140,14 +140,13 @@ class LootTable extends Model {
     public function getAdminPowerAttribute() {
         return 'edit_data';
     }
-    
-     /**
+
+    /**
      * Gets the URL of the model's encyclopedia page.
      *
      * @return string
      */
-    public function getUrlAttribute()
-    {
+    public function getUrlAttribute() {
         return url('world/loot-tables?name='.$this->name);
     }
 

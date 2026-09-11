@@ -3,16 +3,14 @@
 namespace App\Http\Controllers\Users;
 
 use App\Http\Controllers\Controller;
+use App\Models\Border\Border;
 use App\Models\Mail\ModMail;
 use App\Models\Notification;
-use Settings;
-use Image;
+use App\Models\User\StaffProfile;
 use App\Models\User\User;
 use App\Models\User\UserAlias;
-use App\Models\User\StaffProfile;
-use Illuminate\Support\Facades\Storage;
-use App\Models\WorldExpansion\Location;
 use App\Models\WorldExpansion\Faction;
+use App\Models\WorldExpansion\Location;
 use App\Services\LinkService;
 use App\Services\UserService;
 use BaconQrCode\Renderer\Color\Rgb;
@@ -25,10 +23,10 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
+use Image;
 use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider;
 use Laravel\Fortify\RecoveryCode;
-use App\Models\Border\Border;
-use File;
+use Settings;
 
 class AccountController extends Controller {
     /*
@@ -73,13 +71,11 @@ class AccountController extends Controller {
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getSettings()
-    {
+    public function getSettings() {
         $links = StaffProfile::where('user_id', Auth::user()->id)->first();
-        
+
         if (Auth::user()->isStaff) {
             $borderOptions = ['0' => 'Select Border'] + Border::base()->active(Auth::user() ?? null)->where('is_default', 1)->get()->pluck('settingsName', 'id')->toArray() + Border::base()->where('admin_only', 1)->get()->pluck('settingsName', 'id')->toArray();
-
         } else {
             $borderOptions = ['0' => 'Select Border'] + Border::base()->active(Auth::user() ?? null)->where('is_default', 1)->where('admin_only', 0)->get()->pluck('settingsName', 'id')->toArray();
         }
@@ -87,29 +83,29 @@ class AccountController extends Controller {
         $default = Border::base()->active(Auth::user() ?? null)->where('is_default', 1)->get();
         $admin = Border::base()->where('admin_only', 1)->get();
 
-        $interval = array(
+        $interval = [
             0 => 'whenever',
             1 => 'yearly',
             2 => 'quarterly',
             3 => 'monthly',
             4 => 'weekly',
-            5 => 'daily'
-        );
+            5 => 'daily',
+        ];
 
         return view('account.settings', [
-            'borders' => $borderOptions + Auth::user()->borders()->get()->pluck('settingsName', 'id')->toArray(),
-            'default' => $default,
-            'admin' => $admin,
-            'border_variants' => ['0' => 'Pick a Border First'],
-            'bottom_layers' => ['0' => 'Pick a Border First'],
-            'links' => $links ? $links : null,
-            'locations' => Location::all()->where('is_user_home')->pluck('style','id')->toArray(),
-            'factions' => Faction::all()->where('is_user_faction')->pluck('style','id')->toArray(),
-            'user_enabled' => Settings::get('WE_user_locations'),
+            'borders'              => $borderOptions + Auth::user()->borders()->get()->pluck('settingsName', 'id')->toArray(),
+            'default'              => $default,
+            'admin'                => $admin,
+            'border_variants'      => ['0' => 'Pick a Border First'],
+            'bottom_layers'        => ['0' => 'Pick a Border First'],
+            'links'                => $links ? $links : null,
+            'locations'            => Location::all()->where('is_user_home')->pluck('style', 'id')->toArray(),
+            'factions'             => Faction::all()->where('is_user_faction')->pluck('style', 'id')->toArray(),
+            'user_enabled'         => Settings::get('WE_user_locations'),
             'user_faction_enabled' => Settings::get('WE_user_factions'),
-            'char_enabled' => Settings::get('WE_character_locations'),
+            'char_enabled'         => Settings::get('WE_character_locations'),
             'char_faction_enabled' => Settings::get('WE_character_factions'),
-            'location_interval' => $interval[Settings::get('WE_change_timelimit')]
+            'location_interval'    => $interval[Settings::get('WE_change_timelimit')],
         ]);
     }
 
@@ -140,36 +136,36 @@ class AccountController extends Controller {
     /**
      * Edits the user's staff profile.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function postStaffProfile(Request $request, UserService $service)
-    {
-        $request->validate(staffProfile::$createRules);
-        if($service->updateStaffProfile($request->only(['text']), Auth::user())) {
+    public function postStaffProfile(Request $request, UserService $service) {
+        $request->validate(StaffProfile::$createRules);
+        if ($service->updateStaffProfile($request->only(['text']), Auth::user())) {
             flash('Staff profile updated successfully.')->success();
+        } else {
+            foreach ($service->errors()->getMessages()['error'] as $error) {
+                flash($error)->error();
+            }
         }
-        else {
-            foreach($service->errors()->getMessages()['error'] as $error) flash($error)->error();
-        }
+
         return redirect()->back();
     }
-    
+
     /**
      * Edits the user's staff contacts/links.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function postStaffLinks(Request $request, UserService $service)
-    {
-        $request->validate(staffProfile::$createRules);
-        if($service->updateStaffLinks($request->only(['site', 'url']), Auth::user())) {
+    public function postStaffLinks(Request $request, UserService $service) {
+        $request->validate(StaffProfile::$createRules);
+        if ($service->updateStaffLinks($request->only(['site', 'url']), Auth::user())) {
             flash('Staff links updated successfully.')->success();
+        } else {
+            foreach ($service->errors()->getMessages()['error'] as $error) {
+                flash($error)->error();
+            }
         }
-        else {
-            foreach($service->errors()->getMessages()['error'] as $error) flash($error)->error();
-        }
+
         return redirect()->back();
     }
 
@@ -197,34 +193,34 @@ class AccountController extends Controller {
     /**
      * Edits the user's location from a list of locations that users can make their home.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function postLocation(Request $request, UserService $service)
-    {
-        if($service->updateLocation($request->input('location'), Auth::user())) {
+    public function postLocation(Request $request, UserService $service) {
+        if ($service->updateLocation($request->input('location'), Auth::user())) {
             flash('Location updated successfully.')->success();
+        } else {
+            foreach ($service->errors()->getMessages()['error'] as $error) {
+                flash($error)->error();
+            }
         }
-        else {
-            foreach($service->errors()->getMessages()['error'] as $error) flash($error)->error();
-        }
+
         return redirect()->back();
     }
 
     /**
      * Edits the user's faction from a list of factions that users can make their home.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function postFaction(Request $request, UserService $service)
-    {
-        if($service->updateFaction($request->input('faction'), Auth::user())) {
+    public function postFaction(Request $request, UserService $service) {
+        if ($service->updateFaction($request->input('faction'), Auth::user())) {
             flash('Faction updated successfully.')->success();
+        } else {
+            foreach ($service->errors()->getMessages()['error'] as $error) {
+                flash($error)->error();
+            }
         }
-        else {
-            foreach($service->errors()->getMessages()['error'] as $error) flash($error)->error();
-        }
+
         return redirect()->back();
     }
 
@@ -353,14 +349,13 @@ class AccountController extends Controller {
         return redirect()->back();
     }
 
-     /**
+    /**
      * Changes user character/myo slot comment setting.
      *
      * @param App\Services\UserService $service
      *
      * @return \Illuminate\Http\RedirectResponse
      */
-
     public function postCharacterComments(Request $request, UserService $service) {
         if ($service->updateCharacterCommentsSetting($request->only(['character_comments', 'myo_comments']), Auth::user())) {
             flash('Setting updated successfully.')->success();
@@ -376,22 +371,19 @@ class AccountController extends Controller {
     /**
      * Changes user dashboard guide visibility setting from the home screen.
      *
-     * @param \Illuminate\Http\Request $request
-     *
      * @return \Illuminate\Http\RedirectResponse
      */
     public function guideVisibilityHome(Request $request) {
-
         $user = Auth::user();
-        if(Auth::user()) {
-
+        if (Auth::user()) {
             $user->settings->is_guide_active = 0;
             $user->settings->update();
             flash('The guide has been hidden. You can bring it back via your settings if you want to.')->success();
         }
 
-                return redirect()->back();
+        return redirect()->back();
     }
+
     /**
      * Changes the user's status message and when it clears.
      *
@@ -763,50 +755,46 @@ class AccountController extends Controller {
     /**
      * Edits the user's border.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function postBorder(Request $request, UserService $service)
-    {
-        if ($service->updateBorder($request->only('border', 'border_variant_id', 'bottom_border_id','top_border_id','border_flip'), Auth::user())) {
+    public function postBorder(Request $request, UserService $service) {
+        if ($service->updateBorder($request->only('border', 'border_variant_id', 'bottom_border_id', 'top_border_id', 'border_flip'), Auth::user())) {
             flash('Border updated successfully.')->success();
         } else {
             foreach ($service->errors()->getMessages()['error'] as $error) {
                 flash($error)->error();
             }
-
         }
+
         return redirect()->back();
     }
 
     /**
-     * Get applicable variants
+     * Get applicable variants.
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getBorderVariants(Request $request)
-    {
+    public function getBorderVariants(Request $request) {
         $border = $request->input('border');
 
         if (Border::where('parent_id', '=', $border)->where('border_type', 'variant')->active(Auth::user() ?? null)->count()) {
             $border_variants = ['0' => 'Select Border Variant'] + Border::where('parent_id', '=', $border)->where('border_type', 'variant')->active(Auth::user() ?? null)->get()->pluck('settingsName', 'id')
-            ->toArray();
-        }else{
+                ->toArray();
+        } else {
             $border_variants = ['0' => 'None Available'];
         }
 
         return view('account.border_variants', [
-            'border_variants' => $border_variants
+            'border_variants' => $border_variants,
         ]);
     }
 
     /**
-     * Get applicable layers
+     * Get applicable layers.
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getBorderLayers(Request $request)
-    {
+    public function getBorderLayers(Request $request) {
         $border = $request->input('border');
 
         $layeredborder = Border::find($border);
@@ -817,11 +805,11 @@ class AccountController extends Controller {
 
         return view('account.border_layers', [
             'top_layers' => $top_layers ?? ['0' => 'Select Top Layer'] + Border::where('parent_id', '=', $border)->where('border_type', 'top')->active(Auth::user() ?? null)->get()
-            ->pluck('settingsName', 'id')
-            ->toArray(),
+                ->pluck('settingsName', 'id')
+                ->toArray(),
             'bottom_layers' => $bottom_layers ?? ['0' => 'Select Bottom Layer'] + Border::where('parent_id', '=', $border)->where('border_type', 'bottom')->active(Auth::user() ?? null)->get()
-            ->pluck('settingsName', 'id')
-            ->toArray(),
+                ->pluck('settingsName', 'id')
+                ->toArray(),
         ]);
     }
 }

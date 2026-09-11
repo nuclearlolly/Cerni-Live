@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Map\Map;
 use App\Models\SitePage;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use App\Models\Map\Map;
 
 class PageController extends Controller {
     /*
@@ -24,8 +24,7 @@ class PageController extends Controller {
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getPage($key)
-    {
+    public function getPage($key) {
         $page = SitePage::where('key', $key)->visible(Auth::user() ?? null)->first();
         if (!$page) {
             abort(404);
