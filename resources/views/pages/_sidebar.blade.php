@@ -15,6 +15,7 @@
                     @endif {{ $featured->fullName }}
                 </a>
             </div>
+            {!! config('lorekeeper.extensions.badges_on_user_character_page') ? $featured->miniBadge : '' !!}
             <div class="small">
                 {!! $featured->displayOwner !!}
             </div>
