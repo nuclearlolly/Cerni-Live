@@ -544,25 +544,62 @@ class Character extends Model {
         }
     }
 
-     /**
-     * Gets the character's trading, gift art and gift writing status as badges.
-     * If this is a MYO slot, only returns trading status.
+    /**
+     * Gets the character's trading, gift art, gift writing and link status as badges.
+     * If this is a MYO slot, only returns trading and link status.
      *
      * @return string
      */
     public function getMiniBadgeAttribute() {
+
         $tradingCode = $this->is_trading ? 'badge-success' : 'badge-danger';
-        $tradingSection = "<span class='badge ".$tradingCode."'><i class='fas fa-comments-dollar'></i></span>";
+        $tradingTitle = $this->is_trading
+            ? 'OPEN for trades.'
+            : 'CLOSED for trades.';
+
+        $tradingSection = "<span class='badge {$tradingCode}' data-toggle='tooltip' title='{$tradingTitle}'><i class='fas fa-comments-dollar'></i></span>";
+
+        $linksCode = $this->is_links_open ? 'badge-success' : 'badge-danger';
+        $linksTitle = $this->is_links_open
+            ? 'OPEN for link requests.'
+            : 'CLOSED for link requests.';
+
+        $linksSection = "<span class='badge {$linksCode}' data-toggle='tooltip' title='{$linksTitle}'><i class='fas fa-link'></i></span>";
+
         $nonMyoSection = '';
 
         if (!$this->is_myo_slot) {
-            $artCode = $this->is_gift_art_allowed == 1 ? 'badge-success' : ($this->is_gift_art_allowed == 2 ? 'badge-warning text-light' : 'badge-danger');
-            $writingCode = $this->is_gift_writing_allowed == 1 ? 'badge-success' : ($this->is_gift_writing_allowed == 2 ? 'badge-warning text-light' : 'badge-danger');
-            $nonMyoSection = "<span class='badge ".$artCode."'><i class='fas fa-pencil-ruler'></i></span> <span class='badge ".$writingCode."'><i class='fas fa-file-alt'></i></span> ";
-        }
+            $artCode = $this->is_gift_art_allowed == 1
+                ? 'badge-success'
+                : ($this->is_gift_art_allowed == 2
+                    ? 'badge-warning text-light'
+                    : 'badge-danger');
 
-        return ' ・ <i class="fas fa-info-circle help-icon m-0" data-toggle="tooltip" data-html="true" title="'.$nonMyoSection.$tradingSection.'"></i>';
+            $artTitle = $this->is_gift_art_allowed == 1
+                ? 'OPEN for gift art.'
+                : ($this->is_gift_art_allowed == 2
+                    ? 'ASK before sending gift art.'
+                    : 'CLOSED for gift art.');
+
+            $writingCode = $this->is_gift_writing_allowed == 1
+            ? 'badge-success'
+                : ($this->is_gift_writing_allowed == 2
+                    ? 'badge-warning text-light'
+                    : 'badge-danger');
+
+            $writingTitle = $this->is_gift_writing_allowed == 1
+                ? 'OPEN for gift writing.'
+                : ($this->is_gift_writing_allowed == 2
+                    ? 'ASK before sending gift writing.'
+                    : 'CLOSED for gift writing.');
+        
+            $nonMyoSection =
+                "<span class='badge {$artCode}' data-toggle='tooltip' title='{$artTitle}'><i class='fas fa-pencil-ruler'></i></span> " .
+                "<span class='badge {$writingCode}' data-toggle='tooltip' title='{$writingTitle}'><i class='fas fa-file-alt'></i></span> ";
     }
+
+    return ' ' . $nonMyoSection . $tradingSection . ' ' . $linksSection;
+}
 
     /**********************************************************************************************
 

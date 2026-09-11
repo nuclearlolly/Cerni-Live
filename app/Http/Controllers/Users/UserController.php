@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Award\Award;
 use App\Models\Award\AwardCategory;
 use App\Models\Character\Character;
+use App\Models\Character\CharacterFolder;
 use App\Models\Character\CharacterImage;
 use App\Models\Character\Sublist;
 use DB;
@@ -31,7 +32,6 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\View;
 use Route;
 use App\Models\Character\CharacterCategory;
-use App\Models\Character\CharacterFolder;
 use App\Models\Collection\CollectionCategory;
 use App\Models\User\UserPrizeLog;
 use App\Models\Border\Border;
@@ -173,32 +173,32 @@ class UserController extends Controller
         ->groupBy(function($item) {
             return $item->folder ? $item->folder->name : 'Unsorted';
         });
+
         return view('user.characters', [
-            'user' => $this->user,
+            'user'       => $this->user,
             'characters' => $query,
-            'sublists' => Sublist::orderBy('sort', 'DESC')->get()
         ]);
     }
 
-        /**
+    /**
      * Shows a user's characters.
      *
-     * @param  string  $name
+     * @param string $name
+     * @param mixed  $folder
+     *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getUserCharacterFolder($name, $folder)
-    {
+    public function getUserCharacterFolder($name, $folder) {
         $folder = CharacterFolder::where('name', $folder)->where('user_id', $this->user->id)->first();
         $query = Character::myo(0)->where('user_id', $this->user->id)->where('folder_id', $folder->id);
         $imageQuery = CharacterImage::images(Auth::check() ? Auth::user() : null)->with('features')->with('rarity')->with('species')->with('features');
 
-        if($sublists = Sublist::where('show_main', 0)->get())
-        $subCategories = []; $subSpecies = [];
-        {   foreach($sublists as $sublist)
-            {
-                $subCategories = array_merge($subCategories, $sublist->categories->pluck('id')->toArray());
-                $subSpecies = array_merge($subSpecies, $sublist->species->pluck('id')->toArray());
-            }
+        if ($sublists = Sublist::where('show_main', 0)->get()) {
+            $subCategories = [];
+        } $subSpecies = [];
+        foreach ($sublists as $sublist) {
+            $subCategories = array_merge($subCategories, $sublist->categories->pluck('id')->toArray());
+            $subSpecies = array_merge($subSpecies, $sublist->species->pluck('id')->toArray());
         }
 
         $query->whereNotIn('character_category_id', $subCategories);

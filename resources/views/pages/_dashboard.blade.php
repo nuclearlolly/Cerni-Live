@@ -48,16 +48,14 @@
         </div>
     </div>
 </div>
-<div class="row" style="padding-top:15px;">
+<div class="row align-items-stretch" style="padding-top:15px;">
     <div class="col-lg-6 mb-2 d-flex pr-lg-2">
-        <div class="w-100">
-            @include('widgets._recent_gallery_submissions', [
-                'gallerySubmissions' => $gallerySubmissions
-            ])
-        </div>
+        @include('widgets._recent_gallery_submissions', [
+            'gallerySubmissions' => $gallerySubmissions
+        ])
     </div>
     <div class="col-lg-6 mb-2 d-flex pl-lg-2">
-        <div class="card text-center">
+        <div class="card text-center w-100 h-100">
             <div class="card-header">
                 <h4><i class="fas fa-star"></i> Recent Characters Submitted</h4>
             </div>
@@ -96,6 +94,7 @@
                                                 {{ $character->slug }}
                                             </a>
                                         </div>
+                                        {!! config('lorekeeper.extensions.badges_on_user_character_page') ? $character->miniBadge : '' !!}
                                         <div class="small">
                                             {!! $character->image->species_id ? $character->image->species->displayName : 'No Species' !!}
                                             ・{!! $character->displayOwner !!}
@@ -122,7 +121,7 @@
                 </a>
                 </div>
                 <div class="mt-auto text-right">
-                    <a href="gallery/all">
+                    <a href="/masterlist">
                         View all Recent Character Submissions...
                     </a>
                 </div>

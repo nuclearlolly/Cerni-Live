@@ -1137,8 +1137,11 @@ class CharacterManager extends Service {
             $count = 0;
             foreach ($characters as $character) {
                 $character->sort = $count;
-                if($folders[$count] == 'None') $character->folder_id = null; 
-                else $character->folder_id = $folders[$count];
+                if ($folders[$count] == 'None') {
+                    $character->folder_id = null;
+                } else {
+                    $character->folder_id = $folders[$count];
+                }
                 $character->save();
                 $count++;
             }
@@ -1976,6 +1979,10 @@ class CharacterManager extends Service {
             } else {
                 $character->transferrable_at = Carbon::now()->addDays($cooldown);
             }
+        }
+        if ($character->folder_id) {
+            $character->folder_id = null;
+            $character->save();
         }
         $character->save();
 

@@ -47,7 +47,6 @@
             </div>
         @endforeach
     </div>
-
     {!! Form::hidden('sort', null, ['id' => 'sortableOrder']) !!}
     {!! Form::submit('Save Order', ['class' => 'btn btn-primary']) !!}
     {!! Form::close() !!}
@@ -73,7 +72,6 @@
 @section('scripts')
     <script>
         $(document).ready(function() {
-
             $('.create-folder').click(function(e) {
                 e.preventDefault();
                 loadModal("{{ url('/characters/folder/create') }}", "Create New Folder");
