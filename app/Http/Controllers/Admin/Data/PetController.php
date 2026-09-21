@@ -14,6 +14,7 @@ use App\Models\User\UserPet;
 use App\Services\PetDropService;
 use App\Services\PetService;
 use Illuminate\Http\Request;
+use App\Models\Rarity;
 use Illuminate\Support\Facades\Auth;
 
 class PetController extends Controller {
@@ -167,17 +168,21 @@ class PetController extends Controller {
      */
     public function getPetIndex(Request $request) {
         $query = Pet::query();
-        $data = $request->only(['pet_category_id', 'name']);
+        $data = $request->only(['pet_category_id', 'rarity_id', 'name']);
         if (isset($data['pet_category_id']) && $data['pet_category_id'] != 'none') {
             $query->where('pet_category_id', $data['pet_category_id']);
         }
         if (isset($data['name'])) {
             $query->where('name', 'LIKE', '%'.$data['name'].'%');
         }
+        if (isset($data['rarity_id']) && $data['rarity_id'] != 'none') {
+            $query->where('rarity_id', $data['rarity_id']);
+        }
 
         return view('admin.pets.pets', [
             'pets'       => $query->paginate(20)->appends($request->query()),
             'categories' => ['none' => 'Any Category'] + PetCategory::orderBy('name', 'DESC')->pluck('name', 'id')->toArray(),
+            'rarities' => ['none' => 'Any Rarity'] + Rarity::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
         ]);
     }
 
@@ -191,6 +196,7 @@ class PetController extends Controller {
             'pet'        => new Pet,
             'pets'       => Pet::orderBy('name', 'DESC')->whereNull('parent_id')->pluck('name', 'id')->toArray(),
             'categories' => ['none' => 'No category'] + PetCategory::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
+            'rarities'    => Rarity::orderBy('rarities.sort', 'DESC')->pluck('name', 'id')->toArray(),
         ]);
     }
 
@@ -211,6 +217,7 @@ class PetController extends Controller {
             'pet'        => $pet,
             'pets'       => Pet::orderBy('name', 'DESC')->whereNull('parent_id')->where('id', '!=', $id)->pluck('name', 'id')->toArray(),
             'categories' => ['none' => 'No category'] + PetCategory::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
+            'rarities'    => Rarity::orderBy('rarities.sort', 'DESC')->pluck('name', 'id')->toArray(),
         ]);
     }
 
@@ -225,8 +232,13 @@ class PetController extends Controller {
     public function postCreateEditPet(Request $request, PetService $service, $id = null) {
         $id ? $request->validate(Pet::$updateRules) : $request->validate(Pet::$createRules);
         $data = $request->only([
-            'name', 'allow_transfer', 'pet_category_id', 'description', 'image', 'remove_image', 'limit', 'is_visible', 'parent_id',
+            'name', 'allow_transfer', 'pet_category_id', 'rarity_id', 'description', 'image', 'remove_image', 'limit', 'is_visible', 'parent_id',
         ]);
+
+        if ($data['rarity_id'] === 'no_rarity') {
+            $data['rarity_id'] = null;
+        }
+
         if ($id && $service->updatePet(Pet::find($id), $data, Auth::user())) {
             flash('Pet updated successfully.')->success();
         } elseif (!$id && $pet = $service->createPet($data, Auth::user())) {

@@ -79,19 +79,19 @@
     </div>
 </div>
 
-<img class="img-fluid w-100" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmsi7zl-62f4af97-b9df-4f8a-b41d-996377c03c1f.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG1zaTd6bC02MmY0YWY5Ny1iOWRmLTRmOGEtYjQxZC05OTYzNzdjMDNjMWYucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.1LXy4-51EOQVH2qCtWtfNL9HK7S2PuXhQDqbeJYlHFE">
+<img class="img-fluid w-100" src="https://f2.toyhou.se/file/f2-toyhou-se/images/128047368_NSPOqsyvcNSMTBv.png?1789856959">
     {!! $books->render() !!}
-    <div class="row books-row">
+    <div class="bookshelf">
         @if ($books->count())
             @foreach ($books as $categoryId => $categorybooks)
                 <div class="col-md-12" style="padding:0px;">
                     <div class="img-fluid bookshelf-header">
-                    <div class="card text-center" style="background-color: #ffcd9b !important;">
+                    <div class="card text-center" style="background-color: #ffcd9b00 !important;">
                         <div class="card-header d-flex flex-wrap no-gutters">
                             <h1 class="col-12">
                                 {!! isset($bookshelves[$categoryId]) ? '' . '<img src="' . $bookshelves[$categoryId]->imageUrl . '" style="margin-right: 10px">' . '' : ' ' !!} {!! isset($bookshelves[$categoryId]) ? '' . $bookshelves[$categoryId]->displayName . '' : 'Miscellaneous' !!} {!! isset($bookshelves[$categoryId]) ? '' . '<img src="' . $bookshelves[$categoryId]->imageUrl . '" style="margin-left: 10px">' . '' : ' ' !!}
                             </h1>
-                            <div class="col-12 text-center">
+                            <div class="col-12 text-center" style="color: #3c1700 !important;">
                                 {!! isset($bookshelves[$categoryId]) ? '' . $bookshelves[$categoryId]->summary . '' : ' ' !!}
                             </div>
                         </div>
@@ -99,9 +99,9 @@
                     </div>
                 </div>
                 <div class="img-fluid bookshelf-interior">
-                <div class="card-body" style="padding:0px;" id="{!! isset($bookshelves[$categoryId]) ? str_replace(' ', '', $bookshelves[$categoryId]->name) : 'miscellaneous' !!}">
+                <div class="card-body" id="{!! isset($bookshelves[$categoryId]) ? str_replace(' ', '', $bookshelves[$categoryId]->name) : 'miscellaneous' !!}">
                     @foreach ($categorybooks->chunk(3) as $chunk)
-                        <div class="row">
+                        <div class="row mb-1">
                             @foreach ($chunk as $bookId => $book)
                                 @include('world.volumes._book_entry', [
                                     'book' => $book,
@@ -109,6 +109,7 @@
                                 ])
                             @endforeach                            
                         </div>
+                        <img class="img-fluid w-100" src="https://f2.toyhou.se/file/f2-toyhou-se/images/128047548_WPR2xJZ8KW3lGRu.png">
                     @endforeach
                 </div>
                 </div>
@@ -116,7 +117,7 @@
         @endif
     </div>
     {!! $books->render() !!}
-    <img class="img-fluid w-100" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmsi7z5-bbb4b872-3048-4b6b-98a5-68642ae4c6ea.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG1zaTd6NS1iYmI0Yjg3Mi0zMDQ4LTRiNmItOThhNS02ODY0MmFlNGM2ZWEucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.B_lJ-qEnUO4QCo0HELq0v34gonNFGNBw0XTwTvZXuN8">
+    <img class="img-fluid w-100" src="https://f2.toyhou.se/file/f2-toyhou-se/images/128047536_CM5wfhMarbuo4GI.png?1789858881">
     <div class="text-center mt-4 small text-muted">{{ $books->total() }} result{{ $books->total() == 1 ? '' : 's' }} found.</div>
     
 @endsection
@@ -126,28 +127,47 @@ label {
     margin-bottom: 0rem !important;
 }
 
-.bookshelf-interior {
+.bookshelf {
     width: 100%;
-    
-    background-image: url("https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmsid33-95d2c373-8bdc-4682-a500-481854f0708f.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG1zaWQzMy05NWQyYzM3My04YmRjLTQ2ODItYTUwMC00ODE4NTRmMDcwOGYucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.0wtYzqUelp_JfJ9de98VERv8MvaS20y7SjClegjZbvc");
-    background-repeat: repeat-y;
-    background-position: center top;
-    background-size: 100% auto;
-    padding: 1% 12%;
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
-
 }
 
 .bookshelf-header {
     width: 100%;
-    
-    background-image: url("https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmsidte-e957afee-df87-4239-a643-0435246d3f1a.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG1zaWR0ZS1lOTU3YWZlZS1kZjg3LTQyMzktYTY0My0wNDM1MjQ2ZDNmMWEucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.KDrfcj13sYFNXSeaKaBX0xQeEOphtYpjAQGiONICnk0");
+    margin: 0;
+    padding: 0 12%;
+    box-sizing: border-box;
+    background-image: url("https://f2.toyhou.se/file/f2-toyhou-se/images/128047502_N4HidqsLKQI7ijX.png?1789859048");
     background-repeat: no-repeat;
     background-position: center top;
     background-size: 100% 100%;
-    padding: 0% 12%;
-    box-sizing: border-box;
+}
 
+.bookshelf-interior {
+    width: 100%;
+    margin: 0;
+    padding: 0 12%;
+    box-sizing: border-box;
+    background-image: url("https://f2.toyhou.se/file/f2-toyhou-se/images/128047531_8BlVsKFZ1MZ53oX.png?1789859045");
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: 100% 100%;
+}
+
+.bookshelf-interior .card-body {
+    padding-right: 20px;
+    padding-left: 20px;
+    padding-bottom: 0px;
+    padding-top: 5px;
+}
+
+h1 a {
+    color: #ffa857 !important;
+}
+h1 a:hover {
+    color: #ffba60 !important;
 }
 </style>
 @section('scripts')

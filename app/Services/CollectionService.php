@@ -10,7 +10,7 @@ use Config;
 use App\Models\User\User;
 use App\Models\User\UserItem;
 use App\Models\User\UserCollection;
-
+use App\Models\Rarity;
 use App\Models\Collection\Collection;
 use App\Models\Collection\CollectionIngredient;
 use App\Models\Collection\CollectionReward;
@@ -51,6 +51,10 @@ class CollectionService extends Service
 
             if(isset($data['collection_category_id']) && $data['collection_category_id'] == 'none') $data['collection_category_id'] = null;
             if((isset($data['collection_category_id']) && $data['collection_category_id']) && !CollectionCategory::where('id', $data['collection_category_id'])->exists()) throw new \Exception("The selected collection category is invalid.");
+
+            if(isset($data['rarity_id']) && $data['rarity_id'] && !Rarity::where('id', $data['rarity_id'])->exists()) {
+                throw new \Exception("The selected rarity is invalid.");
+            }
 
             if(isset($data['parent_id']) && $data['parent_id'] == 'none') $data['parent_id'] = null;
             if((isset($data['parent_id']) && $data['parent_id']) && !Collection::where('id', $data['parent_id'])->exists()) throw new \Exception("The selected collection is invalid.");
@@ -115,6 +119,9 @@ class CollectionService extends Service
             if(Collection::where('name', $data['name'])->where('id', '!=', $collection->id)->exists()) throw new \Exception("The name has already been taken.");
             if((isset($data['collection_category_id']) && $data['collection_category_id']) && !CollectionCategory::where('id', $data['collection_category_id'])->exists()) throw new \Exception("The selected collection category is invalid.");
 
+            if(isset($data['rarity_id']) && $data['rarity_id'] && !Rarity::where('id', $data['rarity_id'])->exists()) {
+                throw new \Exception("The selected rarity is invalid.");
+            }
             
             if(!isset($data['ingredient_type'])) throw new \Exception('Please add at least one ingredient.');
             if(!isset($data['rewardable_type'])) throw new \Exception('Please add at least one reward to the collection.');

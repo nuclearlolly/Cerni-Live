@@ -1,6 +1,19 @@
 <div class="row world-entry">
     @if ($item->imageUrl)
-        <div class="col-md-3 world-entry-image"><a href="{{ $item->imageUrl }}" data-lightbox="entry" data-title="{{ $item->name }}"><img src="{{ $item->imageUrl }}" class="world-entry-image" alt="{{ $item->name }}" /></a></div>
+    <div class="col-md-3 world-entry-image">
+        <a href="{{ $item->imageUrl }}" data-lightbox="entry" data-title="{{ $item->name }}">
+            <img src="{{ $item->imageUrl }}" class="world-entry-image" alt="{{ $item->name }}" />
+        </a>
+    </div>
+    @endif
+    @if (config('lorekeeper.extensions.item_entry_expansion.extra_fields'))
+          @if (isset($item->rarity) && $item->rarity)
+            <div class="mt-2 badge pl-3 pr-3" style="border-radius:2em; {{ $item->rarity->color ? 'background-color: hsla(from #' . $item->rarity->color . ' h s l / 0.2);' : '' }}">
+                  <p class="mb-1 mt-1">
+                    <span class="rarity-name">{!! $item->rarity->displayName !!}</span>
+                </p>
+            </div>
+        @endif
     @endif
     <div class="{{ $item->imageUrl ? 'col-md-9' : 'col-12' }}">
         <x-admin-edit title="Item" :object="$item" />
@@ -40,11 +53,6 @@
                 </div>
             @endif
             @if (config('lorekeeper.extensions.item_entry_expansion.extra_fields'))
-                @if (isset($item->rarity) && $item->rarity)
-                    <div class="col-md">
-                        <p><strong>Rarity:</strong> {!! $item->rarity->displayName !!}</p>
-                    </div>
-                @endif
                 @if (isset($item->itemArtist) && $item->itemArtist)
                     <div class="col-md">
                         <p><strong>Artist:</strong> {!! $item->itemArtist !!}</p>

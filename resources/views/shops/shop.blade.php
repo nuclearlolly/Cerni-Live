@@ -74,6 +74,15 @@
                                                 <a href="#" class="inventory-stack"><img src="{{ $item->imageUrl }}" alt="{{ $item->name }}" /></a>
                                             </div>
                                         @endif
+                                        @if (config('lorekeeper.extensions.item_entry_expansion.extra_fields'))
+                                            @if (isset($item->rarity) && $item->rarity)
+                                                <div class= "mb-2 badge pl-3 pr-3" style="border-radius:2em; {{ $item->rarity->color ? 'background-color: hsla(from #' . $item->rarity->color . ' h s l / 0.2);' : '' }}">
+                                                    <p class="mb-1 mt-1">
+                                                        <span class="rarity-name">{!! $item->rarity->displayName !!}</span>
+                                                    </p>
+                                                </div>
+                                            @endif
+                                        @endif
                                         <div>
                                             <a href="#" class="inventory-stack inventory-stack-name"><strong>{{ $item->name }}</strong></a>
                                             <div><strong>Cost: </strong> {!! $shop->displayStockCosts($item->pivot->id) ?? 'Free' !!}</div>

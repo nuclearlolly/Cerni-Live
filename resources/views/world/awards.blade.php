@@ -13,7 +13,7 @@
         <div class="card-body">
             <h5 class="mb-3"><i class="fas fa-search text-green mr-2"></i>Quick Search</h5>
             <div class="row">
-                <div class="col-md-4 mb-3">
+                <div class="col-md-3 mb-3">
                     Award Name:
                     <div class="input-group">
                         <div class="input-group-prepend">
@@ -22,7 +22,7 @@
                         {!! Form::text('name', Request::get('name'), ['class' => 'form-control', 'placeholder' => 'Name']) !!}
                     </div>
                 </div>
-                <div class="col-md-4 mb-3">
+                <div class="col-md-3 mb-3">
                     Category:
                     <div class="input-group">
                         <div class="input-group-prepend">
@@ -31,7 +31,16 @@
                         {!! Form::select('award_category_id', $categories, Request::get('name'), ['class' => 'form-control']) !!}
                     </div>
                 </div>
-                <div class="col-md-4 mb-3">
+                <div class="col-md-3 mb-3">
+                    Rarity:
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fas fa-gem"></i></span>
+                        </div>
+                        {!! Form::select('rarity_id', $rarities, Request::get('rarity_id') ?: 'none', ['class' => 'form-control']) !!}
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
                     Attachment
                     <div class="input-group">
                         <div class="input-group-prepend">
@@ -86,6 +95,12 @@
                     @endif
                     <div class="card-body text-center" style="padding-top:0px;">
                         <h5 class="mt-3">{!! $award->displayName !!}</h5>
+                        @if (isset($award->rarity) && $award->rarity)
+                            <div class="mt-2 badge pl-3 pr-3 d-table mx-auto"
+                                style="border-radius:2em; {{ $award->rarity->color ? 'background-color: hsla(from #' . $award->rarity->color . ' h s l / 0.2);' : '' }}">
+                                <span class="rarity-name">{!! $award->rarity->displayName !!}</span>
+                            </div>
+                        @endif
                         <div>
                             @if ($award->is_character_owned)
                                 <i class="fas fa-paw mx-2" data-toggle="tooltip" title="This award can be held by characters."></i>
@@ -95,13 +110,7 @@
                             @endif
                         </div>
                         @if (isset($award->category) && $award->category)
-                            {!! $award->category->displayName !!}
-                        @endif
-                        @if (isset($award->rarity) && isset($award->category))
-                            |
-                        @endif
-                        @if (isset($award->rarity) && $award->rarity)
-                            Rarity: {!! $award->rarity->displayName !!}
+                            <strong>Category:</strong> {!! $award->category->displayName !!}
                         @endif
                     </div>
                 </div>

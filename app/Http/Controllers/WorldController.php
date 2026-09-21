@@ -690,9 +690,12 @@ class WorldController extends Controller
      */
     public function getAwards(Request $request) {
         $query = Award::with('category');
-        $data = $request->only(['award_category_id', 'name', 'sort', 'ownership']);
+        $data = $request->only(['award_category_id', 'rarity_id', 'name', 'sort', 'ownership']);
         if (isset($data['award_category_id']) && $data['award_category_id'] != 'none') {
             $query->where('award_category_id', $data['award_category_id']);
+        }
+        if (isset($data['rarity_id']) && $data['rarity_id'] != 'none') {
+        $query->where('data->rarity_id', $data['rarity_id']);
         }
         if (isset($data['name'])) {
             $query->where('name', 'LIKE', '%'.$data['name'].'%');
@@ -740,6 +743,7 @@ class WorldController extends Controller
 
         return view('world.awards', [
             'awards'     => $query->paginate(20)->appends($request->query()),
+            'rarities' => ['none' => 'Any Rarity'] + Rarity::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
             'categories' => ['none' => 'Any Category'] + AwardCategory::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
             'shops'      => Shop::orderBy('sort', 'DESC')->get(),
         ]);
@@ -829,12 +833,15 @@ class WorldController extends Controller
         $query->where(function ($query) use ($categoryVisibleCheck) {
             $query->whereIn('pet_category_id', $categoryVisibleCheck)->orWhereNull('pet_category_id');
         });
-        $data = $request->only(['pet_category_id', 'name', 'sort']);
+        $data = $request->only(['pet_category_id', 'name', 'rarity_id', 'sort']);
         if (isset($data['pet_category_id']) && $data['pet_category_id'] != 'none') {
             $query->where('pet_category_id', $data['pet_category_id']);
         }
         if (isset($data['name'])) {
             $query->where('name', 'LIKE', '%'.$data['name'].'%');
+        }
+        if (isset($data['rarity_id']) && $data['rarity_id'] != 'none') {
+            $query->where('rarity_id', $data['rarity_id']);
         }
 
         if (isset($data['sort'])) {
@@ -862,6 +869,7 @@ class WorldController extends Controller
         return view('world.pets', [
             'pets'       => $query->paginate(20)->appends($request->query()),
             'categories' => ['none' => 'Any Category'] + PetCategory::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
+            'rarities' => ['none' => 'Any Rarity'] + Rarity::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
         ]);
     }
 
@@ -1089,11 +1097,14 @@ class WorldController extends Controller
     public function getCollections(Request $request)
     {
         $query = Collection::visible();
-        $data = $request->only(['name', 'sort', 'collection_category_id']);
+        $data = $request->only(['name', 'sort', 'rarity_id', 'collection_category_id']);
         if(isset($data['name']))
             $query->where('name', 'LIKE', '%'.$data['name'].'%');
         if(isset($data['collection_category_id']) && $data['collection_category_id'] != 'none') 
             $query->where('collection_category_id', $data['collection_category_id']);
+        if (isset($data['rarity_id']) && $data['rarity_id'] != 'none') {
+            $query->where('rarity_id', $data['rarity_id']);
+        }
 
         if(isset($data['sort']))
         {
@@ -1117,6 +1128,7 @@ class WorldController extends Controller
         return view('world.collections.collections', [
             'collections' => $query->paginate(20)->appends($request->query()),
             'categories' => ['none' => 'Any Category'] + CollectionCategory::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
+            'rarities' => ['none' => 'Any Rarity'] + Rarity::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
         ]);
     }
 

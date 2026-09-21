@@ -14,7 +14,7 @@ class Collection extends Model
      * @var array
      */
     protected $fillable = [
-        'name', 'has_image','description', 'parsed_description', 'reference_url', 'artist_alias' ,'artist_url', 'is_visible', 'collection_category_id', 'parent_id'
+        'name', 'has_image','description', 'parsed_description', 'reference_url', 'artist_alias' ,'artist_url', 'is_visible', 'collection_category_id', 'parent_id', 'rarity_id'
     ];
 
     protected $appends = ['image_url'];
@@ -76,6 +76,14 @@ class Collection extends Model
     public function category()
     {
         return $this->belongsTo('App\Models\Collection\CollectionCategory', 'collection_category_id');
+    }
+
+    /**
+     * Get the rarity of the collection.
+     */
+    public function rarity()
+    {
+        return $this->belongsTo('App\Models\Rarity', 'rarity_id');
     }
 
       /**

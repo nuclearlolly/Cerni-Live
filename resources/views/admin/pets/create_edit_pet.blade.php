@@ -51,6 +51,11 @@
     </div>
 
     <div class="form-group row no-gutters align-items-center">
+        {!! Form::label('rarity_id', 'Rarity (Optional)', ['class' => 'col-md mb-0']) !!}
+        {!! Form::select('rarity_id', $rarities, $pet->rarity_id, ['class' => 'col-md-9 form-control']) !!}
+    </div>
+
+    <div class="form-group row no-gutters align-items-center">
         <div class="col-md col-form-label">
             {!! Form::label('limit', 'Character Hold Limit (Optional)', ['class' => 'mb-0']) !!} {!! add_help('This limit is per pet and holds lower priority than category limits, if set. If there is a category set, it is only applicable if that category can be attached.') !!}
         </div>

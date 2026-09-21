@@ -5,6 +5,7 @@ namespace App\Models\Pet;
 use App\Models\Model;
 use App\Models\User\UserPet;
 use Illuminate\Support\Facades\DB;
+use App\Models\Rarity;
 
 class Pet extends Model {
     /**
@@ -14,7 +15,7 @@ class Pet extends Model {
      */
     protected $fillable = [
         'pet_category_id', 'name', 'has_image', 'description', 'parsed_description', 'allow_transfer', 'limit',
-        'parent_id', 'is_visible',
+        'parent_id', 'is_visible', 'rarity_id',
     ];
 
     /**
@@ -87,6 +88,13 @@ class Pet extends Model {
      */
     public function dropData() {
         return $this->hasOne(PetDropData::class);
+    }
+
+    /**
+     * Get the rarity of the pet.
+     */
+     public function rarity() {
+        return $this->belongsTo(Rarity::class);
     }
 
     /**********************************************************************************************

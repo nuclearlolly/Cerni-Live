@@ -4,8 +4,14 @@
             <a href="{{ $pet->imageUrl }}" data-lightbox="entry" data-title="{{ $pet->name }}">
                 <img src="{{ $pet->imageUrl }}" class="world-entry-image" alt="{{ $pet->name }}" />
             </a>
+            @if ($pet->rarity)
+                <div class="mt-2 mb-2 badge pl-3 pr-3 d-table mx-auto" style="border-radius:2em; {{ $pet->rarity->color ? 'background-color: hsla(from #' . $pet->rarity->color . ' h s l / 0.2);' : '' }}">
+                    <span class="rarity-name">{!! $pet->rarity->displayName !!}</span>
+                </div>
+            @endif
         </div>
     @endif
+
     <div class="{{ $pet->imageUrl ? 'col-md-9' : 'col-12' }}">
         <x-admin-edit title="Pet" :object="$pet" />
         <h2 class="h3">

@@ -5,7 +5,7 @@
                 <a data-toggle="tooltip" title="[ADMIN] Edit {{ __('volumes.book') }}" href="{{ url('admin/data/volumes/books/edit/') . '/' . $book->id }}" class="mb-2 float-right"><i class="fas fa-crown"></i></a>
             @endif
             <div class="text-center">
-                <h3>{!! $book->displayName !!}</h3>
+                <h3 style="color: #3c1700 !important;">{!! $book->displayName !!}</h3>
                 @if ($book->tags->count())
                     <li class="list-group-item" style="padding: 0px;">
                         <strong>Tags:</strong>
@@ -60,6 +60,13 @@ a {
 }
 a:hover {
     color: #652a06;
+}
+
+h3 a {
+    color: #dc7739 !important;
+}
+h3 a:hover {
+    color: #f39843 !important;
 }
 
 </style>

@@ -53,7 +53,7 @@ return [
         'resale_function' => 1,
         'loot_tables'     => [
             // Adds the ability to use either rarity criteria for items or item categories with rarity criteria in loot tables. Note that disabling this does not apply retroactively.
-            'enable'              => 0,
+            'enable'              => 1,
         ],
     ],
 

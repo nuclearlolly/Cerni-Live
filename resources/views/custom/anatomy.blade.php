@@ -171,6 +171,9 @@
                         <a class="nav-link btn btn-primary active" style="margin-right:5px; margin-left:5px;" id="AnatomyTab" data-toggle="tab" href="#anatomy" role="tab">Anatomy</a>
                     </li>
                     <li class="nav-item mb-2">
+                        <a class="nav-link btn btn-primary" style="margin-right:5px; margin-left:5px;" id="Colorstab" data-toggle="tab" href="#colors" role="tab">Colors</a>
+                    </li>
+                    <li class="nav-item mb-2">
                         <a class="nav-link btn btn-primary" style="margin-right:5px; margin-left:5px;" id="LifeTab" data-toggle="tab" href="#life" role="tab">Life Cycle</a>
                     </li>
                     <li class="nav-item mb-2">
@@ -288,7 +291,7 @@
                                     <div class="alert alert-info mb-0" style="border-top-left-radius:0px; border-top-right-radius:0px; box-shadow: rgba(70, 0, 136, 0) 0px 0px 6px 3px;">
                                         <div class="pr-2">
                                             <em class="fas fa-info-circle"></em>
-                                            Cerni can have darker scleras with the Dim Eyes trait.
+                                            Cerni can have darker scleras with the <strong>Dim Eyes trait.</strong>
                                         </div>
                                     </div> 
                                 </div>
@@ -307,7 +310,7 @@
                                     <div class="alert alert-info mb-0" style="border-top-left-radius:0px; border-top-right-radius:0px; box-shadow: rgba(70, 0, 136, 0) 0px 0px 6px 3px;">
                                         <div class="pr-2">
                                             <em class="fas fa-info-circle"></em>
-                                            Cerni can have different shape/lenghts of ears with the Rounded Ears, Long Ears, and Tiny Ears traits.
+                                            Cerni can have different shape/lenghts of ears with the <strong>Rounded Ears, Long Ears, and Tiny Ears traits.</strong>
                                         </div>
                                     </div> 
                                 </div>
@@ -336,12 +339,15 @@
                                 </div>
                                 <div class="card mb-3 flex-fill d-flex flex-column">
                                     <div class="card-body" style="padding-bottom:10px;">
-                                        <p style="margin-bottom:0px;">Their coat can vary greatly in color, length, density, pattern, and texture. Colors and patterns must all be natural, if they can be found commonly in real mammals, they can be seen in Cerni; Small touches of unnatural hues are allowed in the coat (Example: Blueish grey). For unrealistic colors and coats, cosmetics are an option; however, offspring will only inherit the natural colors and patterns.</p>
+                                        <p style="margin-bottom:0px;">Their coat can vary greatly in color, length, density, markings, and texture. Colors and markings must all be natural, 
+                                            if they can be found commonly in real mammals, they can be seen in Cerni. 
+                                            To learn more about coat colors, skin colors and markings, check <strong>Colors</strong>. 
+                                            For unrealistic colors and coats, cosmetics are an option; however, offspring will only inherit the natural colors and markings.</p>
                                     </div>
                                     <div class="alert alert-info mb-0" style="border-top-left-radius:0px; border-top-right-radius:0px; box-shadow: rgba(70, 0, 136, 0) 0px 0px 6px 3px;">
                                         <div class="pr-2">
                                             <em class="fas fa-info-circle"></em>
-                                            Cerni can be fully or partially hairless with the Hairless mutation.
+                                            Cerni can be fully or partially hairless with the <strong>Hairless mutation.</strong>
                                         </div>
                                     </div>    
                                 </div>
@@ -360,7 +366,7 @@
                                     <div class="alert alert-info mb-0" style="border-top-left-radius:0px; border-top-right-radius:0px; box-shadow: rgba(70, 0, 136, 0) 0px 0px 6px 3px;">
                                         <div class="pr-2">
                                             <em class="fas fa-info-circle"></em>
-                                            Cerni can have an extra vestigial dewclaw with the Polydactyly mutation.
+                                            Cerni can have an extra vestigial dewclaw with the <strong>Polydactyly mutation.</strong>
                                         </div>
                                     </div>  
                                 </div>
@@ -381,6 +387,268 @@
                             </div>
                         </div>
                 </div>
+                <div class="tab-pane fade" id="colors">
+                    <div class="row align-items-stretch">
+                    <div class="col-lg-6 pr-lg-2 d-flex">
+                            <div class="d-flex flex-column flex-fill">
+                                <h3 class="h4 mb-2" style="margin-bottom:0px;">Skin</h3>
+                                <div class="text-center mb-2">
+                                    <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/127852527_phw5FFdHjxzKSYS.png?1789694764">
+                                </div>
+                                <div class="card mb-3 flex-fill d-flex flex-column">
+                                    <div class="card-body" style="padding-bottom:10px;">
+                                        <p style="margin-bottom:0px;">Cerni's skin must always be a natural color, such as the one shown above; you can do minor tweaks to the gradients on top,
+ but avoid stepping too far from it and risk it looking unnatural, such as making it too saturated, etc. Cerni can also have things such as freckles,
+ beauty spots, etc; those still have to be a natural color, same for scars. The only exception being tattoos, which can be done for free
+ without the need to attach any items to it.
+                                        </p>
+                                    </div>
+                                    <div class="alert alert-info mb-0" style="border-top-left-radius:0px; border-top-right-radius:0px; box-shadow: rgba(70, 0, 136, 0) 0px 0px 6px 3px;">
+                                        <div class="pr-2">
+                                            <em class="fas fa-info-circle"></em>
+                                            The Dye potion can also be used for unnatural skin colors.
+                                        </div>
+                                    </div> 
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 pl-lg-2 d-flex">
+                            <div class="d-flex flex-column flex-fill">
+                                <h3 class="h4" style="margin-bottom:0px;">Markings</h3>
+                                <div class="text-center">
+                                    <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/127853253_qWjOKcamiDqi9c3.png">
+                                </div>
+                                <div class="card mb-3 flex-fill d-flex flex-column">
+                                    <div class="card-body" style="padding-bottom:10px;">
+                                        <p style="margin-bottom:0px;">Cerni can have all sorts of markings, as long as they can be found in <strong>real life mammals</strong>. They can also be combined
+ and tweaked a little for more unique markings, like stripes that are a little more wavy, etc. While certain markings can be found in real animals that resemble
+ shapes like hearts, stars, etc. If they look too defined, you will need <strong>Shaping Paint</strong>.</p>
+                                    </div>
+                                    <div class="alert alert-info mb-0" style="border-top-left-radius:0px; border-top-right-radius:0px; box-shadow: rgba(70, 0, 136, 0) 0px 0px 6px 3px;">
+                                        <div class="pr-2">
+                                            <em class="fas fa-info-circle"></em>
+                                            Markings must still be a natural color like the rest of the coat.
+                                        </div>
+                                    </div> 
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="h4">Coat</h3>
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <p>Cerni's coat can be any color, as long as it appears in <strong> real life mammals</strong>, just like markings. However,
+ some small tweaks in hue are allowed, such as a reddish brown or bluish grey. Below are a few examples of colors with gradients
+ of what sort of colors cerni can come in! You are not required to color pick from the examples below, but we encourage you to not use colors
+ too outside of those gradients, such as oversaturated colors, etc. You are also allowed to mix/match the palettes below and use multiple on the same design.</p>
+                            <div class="alert alert-info mb-0">
+                                <div class="pr-2">
+                                <em class="fas fa-exclamation"></em>
+                                    <strong>Dye potions</strong> can be used to change the coat color; however, you must still have the natural color palette listed in the reference, as that palette is what is passed down to offspring.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card" style="border-top-right-radius: 1.8em; border-top-left-radius: 1.7em; box-shadow: 0px 0px 6px 3px rgba(70, 0, 136, 0.08); padding-bottom: 0px;">
+                        <button class="collapsible text-center">
+                            <h5>Show Natural Coat Colors ▾</h5>
+                        </button>
+                        <div class="content" style="border-bottom-right-radius: 0em; border-bottom-left-radius: 0em; padding-left: 30px; padding-right: 30px; background-color: #5114a200;">            
+                            <div class="row align-items-stretch pl-lg-3">
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuacqp-3c82c6a3-9b84-4c24-8965-a092e03791f6.png/v1/fill/w_1280,h_1280/colors_4__by_nuclearlolly_dmuacqp-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNxcC0zYzgyYzZhMy05Yjg0LTRjMjQtODk2NS1hMDkyZTAzNzkxZjYucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.iLYDJ3sw1z8K4WS-YyM1BMrQ-uxn1Ayl95NFwqFUDvE">
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuacr0-1f188354-5839-4004-80ff-8cca71980b77.png/v1/fill/w_1280,h_1280/colors_2__by_nuclearlolly_dmuacr0-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNyMC0xZjE4ODM1NC01ODM5LTQwMDQtODBmZi04Y2NhNzE5ODBiNzcucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.hlJ5cMu14mE_NlIf1iowBvrtCVzh5RXAaiITbFiSrwk">
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuacqf-afbd3ea1-22bf-4240-9118-975c48c0c2cf.png/v1/fill/w_1280,h_1280/colors_5__by_nuclearlolly_dmuacqf-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNxZi1hZmJkM2VhMS0yMmJmLTQyNDAtOTExOC05NzVjNDhjMGMyY2YucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.6LVR_5Io7IFgdbCr0n5_qXtr2_ZpABEqZA1w-fh3W1Y">
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuacq0-9fd7555a-62bc-43bc-b6ce-2afbdad291f9.png/v1/fill/w_1280,h_1280/colors_7__by_nuclearlolly_dmuacq0-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNxMC05ZmQ3NTU1YS02MmJjLTQzYmMtYjZjZS0yYWZiZGFkMjkxZjkucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.9GvGRHfZWZly91_GdQvpWIijnJciWG-g6wQnkzinNbU">
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuacpq-931cbe85-3e7a-42e3-8d08-b06ed9b95718.png/v1/fill/w_1280,h_1280/colors_8__by_nuclearlolly_dmuacpq-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNwcS05MzFjYmU4NS0zZTdhLTQyZTMtOGQwOC1iMDZlZDliOTU3MTgucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.kqzeNOQTcsnFLLKnsfKi7L5Y5FDyp9dl_G-GGoUhqQA">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row align-items-stretch pl-lg-3">
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuacpe-73d2bd3f-1f7a-4aa3-be25-f0f4ac0ad445.png/v1/fill/w_1280,h_1280/colors_9__by_nuclearlolly_dmuacpe-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNwZS03M2QyYmQzZi0xZjdhLTRhYTMtYmUyNS1mMGY0YWMwYWQ0NDUucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.b-abR2SHWij1gJEK714oWrcoJW1-IqfVK-P3DYpxFuw">
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuacp3-79f47326-0b44-4bf3-a457-9cb172f3fd2d.png/v1/fill/w_1280,h_1280/colors_10__by_nuclearlolly_dmuacp3-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNwMy03OWY0NzMyNi0wYjQ0LTRiZjMtYTQ1Ny05Y2IxNzJmM2ZkMmQucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.d1NJVOqL9X07KpErXXygQ6HWBnTcVd9asFXGL3BwZ2U">
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuacor-a4218aa7-99a7-4ae5-b0be-4271554d3d96.png/v1/fill/w_1280,h_1280/colors_11__by_nuclearlolly_dmuacor-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNvci1hNDIxOGFhNy05OWE3LTRhZTUtYjBiZS00MjcxNTU0ZDNkOTYucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.0RXfpZg2ocXbwjun4bD5QbOVPjk7f6tBQego9CCo2fo">
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuacns-02881c61-96c3-4113-b428-3985f9de4106.png/v1/fill/w_1280,h_1280/colors_14__by_nuclearlolly_dmuacns-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNucy0wMjg4MWM2MS05NmMzLTQxMTMtYjQyOC0zOTg1ZjlkZTQxMDYucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.ib2U9suQk6ZIyCOaw1r2yPQamcacD13wjH1ua6-vu10">
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuacnc-2830bd20-a775-48bd-a7ad-936a1dffe62d.png/v1/fill/w_1280,h_1280/colors_16__by_nuclearlolly_dmuacnc-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNuYy0yODMwYmQyMC1hNzc1LTQ4YmQtYTdhZC05MzZhMWRmZmU2MmQucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.mwKctt9mo-Ta_p-veugL9beNyQ6Pn_ikZ8AcU5K_8dc">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row align-items-stretch pl-lg-3">                   
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuacmd-ee770d5c-23c3-4c35-b835-615bb7eb9328.png/v1/fill/w_1280,h_1280/colors_20__by_nuclearlolly_dmuacmd-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNtZC1lZTc3MGQ1Yy0yM2MzLTRjMzUtYjgzNS02MTViYjdlYjkzMjgucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.3ztDmrVp0LdFSUU5i5wX5GHSBZdVPmM4jZC_gF0JHqk">
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuacly-0bb4f5cd-f384-413c-a337-4dd3a5f6294f.png/v1/fill/w_1280,h_1280/colors_21__by_nuclearlolly_dmuacly-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNseS0wYmI0ZjVjZC1mMzg0LTQxM2MtYTMzNy00ZGQzYTVmNjI5NGYucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.rkrZz8jKIdQrr2d-EPypkGS5h9NAACBDfXM2r4pYiWQ">
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuacku-24de6b4e-fb98-4041-b680-a53cb4e0caf9.png/v1/fill/w_1280,h_1280/colors_25__by_nuclearlolly_dmuacku-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNrdS0yNGRlNmI0ZS1mYjk4LTQwNDEtYjY4MC1hNTNjYjRlMGNhZjkucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.I3e08UJXNu_1PHabbr6T8XNcivYdWeJG1oFig_4jC_E">
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuackk-456bfd42-a7b0-4af8-b5cc-4fdd737903c3.png/v1/fill/w_1280,h_1280/colors_26__by_nuclearlolly_dmuackk-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNray00NTZiZmQ0Mi1hN2IwLTRhZjgtYjVjYy00ZmRkNzM3OTAzYzMucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.KywGdWy1ZhMqw395TEh4pFxXvIKWuzZ09zDAYtm4fw4">
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuack6-0af39b1c-ce4e-46fc-a870-654a1759f268.png/v1/fill/w_1280,h_1280/colors_28__by_nuclearlolly_dmuack6-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNrNi0wYWYzOWIxYy1jZTRlLTQ2ZmMtYTg3MC02NTRhMTc1OWYyNjgucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.ZjyojTj-m3h9eRRaNJWqwgAHQKQitPu42gK_roHwi50">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row align-items-stretch pl-lg-3">
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuacj1-a4ecb507-e722-4f8d-8ca1-2676c02e5c88.png/v1/fill/w_1280,h_1280/colors_33__by_nuclearlolly_dmuacj1-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNqMS1hNGVjYjUwNy1lNzIyLTRmOGQtOGNhMS0yNjc2YzAyZTVjODgucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.tljiFb3Zgi0W6X7DCudTQi4-hM8zKqLlbbyqysX0GIY">
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuacis-513f167f-6ff9-4c16-bfe4-2ed7a95fbd88.png/v1/fill/w_1280,h_1280/colors_34__by_nuclearlolly_dmuacis-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNpcy01MTNmMTY3Zi02ZmY5LTRjMTYtYmZlNC0yZWQ3YTk1ZmJkODgucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.3OUq32_dQIep-mziNF-AQPL9u-Ps2dX-JNagFgX07wQ">
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuacii-104c3b62-1e9c-40a9-b180-71988640a1ab.png/v1/fill/w_1280,h_1280/colors_35__by_nuclearlolly_dmuacii-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNpaS0xMDRjM2I2Mi0xZTljLTQwYTktYjE4MC03MTk4ODY0MGExYWIucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.e8U9JjF48592zi6psMBfhCWzTFmttyfTnPK3HsZLG5c">
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuachs-24a63ede-b86d-4869-a92b-aa0b287586e2.png/v1/fill/w_1280,h_1280/colors_38__by_nuclearlolly_dmuachs-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNocy0yNGE2M2VkZS1iODZkLTQ4NjktYTkyYi1hYTBiMjg3NTg2ZTIucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.msdO-LwdT5w7N0zhWg666NRt2aElPz9PV4oCOUGTrtA">
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuacha-c86072d7-b52f-4db7-b917-66f8b1642a4d.png/v1/fill/w_1280,h_1280/colors_41__by_nuclearlolly_dmuacha-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNoYS1jODYwNzJkNy1iNTJmLTRkYjctYjkxNy02NmY4YjE2NDJhNGQucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.g1n-459f0x9PRYlrnYZYpOne1dDjXfxU42N8SocDBBs">
+                                    </div>
+                                </div> 
+                            </div>
+                            <div class="row align-items-stretch pl-lg-3">                   
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuacgr-2e1e0449-3054-4686-a317-35ce5d7b5d6e.png/v1/fill/w_1280,h_1280/colors_43__by_nuclearlolly_dmuacgr-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNnci0yZTFlMDQ0OS0zMDU0LTQ2ODYtYTMxNy0zNWNlNWQ3YjVkNmUucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.Ae2XTzmXFSPgd1eoo6_cFv01AAhshL1ZYfaIHi5IKZQ">
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuacg8-5923ff9f-9793-490f-9f9b-f375573c273f.png/v1/fill/w_1280,h_1280/colors_45__by_nuclearlolly_dmuacg8-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNnOC01OTIzZmY5Zi05NzkzLTQ5MGYtOWY5Yi1mMzc1NTczYzI3M2YucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.1viZudJ78HoHhPyI--WiymnqeLAPgPcWM1Ab9IQfBE0">
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuacg1-a7798746-adff-45b0-9de8-e2339e5efb7d.png/v1/fill/w_1280,h_1280/colors_46__by_nuclearlolly_dmuacg1-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNnMS1hNzc5ODc0Ni1hZGZmLTQ1YjAtOWRlOC1lMjMzOWU1ZWZiN2QucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.OTVzmC1tAdD6dguGY1Q_hQTOYxPjJhqGO34vj8DQ4vM">
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuacfw-25280020-6eb5-425d-80b0-0a18af20323f.png/v1/fill/w_1280,h_1280/colors_47__by_nuclearlolly_dmuacfw-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNmdy0yNTI4MDAyMC02ZWI1LTQyNWQtODBiMC0wYTE4YWYyMDMyM2YucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.YnNZtirkDNwaaFSrU4mXt23WhiFNs8hLiKNzM1rDbi0">
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuacfl-2241a4c6-488c-4f08-a52e-54a4f1d08ae5.png/v1/fill/w_1280,h_1280/colors_48__by_nuclearlolly_dmuacfl-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNmbC0yMjQxYTRjNi00ODhjLTRmMDgtYTUyZS01NGE0ZjFkMDhhZTUucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.yUeg2fDyLM_w7U8O2xauzLiR_OfO7qjngIFfv2bTiw8">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row align-items-stretch pl-lg-3">                    
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuacfb-f5d1af64-0bf6-44df-b915-b9b889b0d8af.png/v1/fill/w_1280,h_1280/colors_50__by_nuclearlolly_dmuacfb-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNmYi1mNWQxYWY2NC0wYmY2LTQ0ZGYtYjkxNS1iOWI4ODliMGQ4YWYucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.yQClhUWDY8BqFe8sw6Xjoj69uU8EkCyBhEERr3_Is-E">
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuacf0-c471681f-26e6-418e-aefb-924a9bc76a10.png/v1/fill/w_1280,h_1280/colors_52__by_nuclearlolly_dmuacf0-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNmMC1jNDcxNjgxZi0yNmU2LTQxOGUtYWVmYi05MjRhOWJjNzZhMTAucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.hsJH-e1-8anmAefKrBzWN9z8PmIoktIsacLPbXOyeu8">
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuacel-086b038c-2e6b-48d7-a3a5-af462fe57eec.png/v1/fill/w_1280,h_1280/colors_54__by_nuclearlolly_dmuacel-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNlbC0wODZiMDM4Yy0yZTZiLTQ4ZDctYTNhNS1hZjQ2MmZlNTdlZWMucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.PT5A6ncVYAAys5odddarkOFI6UZGl2BA7XIzZTSlruk">
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuacei-96903811-3123-4821-ba4a-fdeb9d388ed2.png/v1/fill/w_1280,h_1280/colors_55__by_nuclearlolly_dmuacei-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNlaS05NjkwMzgxMS0zMTIzLTQ4MjEtYmE0YS1mZGViOWQzODhlZDIucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.uf5GZ-mY1YhBcuAhm63Z335d5qNpu4mzsJuhAn29ANw">
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-fill mb-2">
+                                    <div class="d-flex flex-column flex-fill">
+                                        <img class="img-fluid" style="max-width:162px;" 
+                                        src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmuacdk-2f183213-6f55-4f38-9719-74b69f733f2a.png/v1/fill/w_1280,h_1280/colors_59__by_nuclearlolly_dmuacdk-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG11YWNkay0yZjE4MzIxMy02ZjU1LTRmMzgtOTcxOS03NGI2OWY3MzNmMmEucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.jQt2Hqr3Iq1T7W04uWP-oYpmQcOMHPNJjCeREtc4w2s">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>                    
+                </div> 
                 <div class="tab-pane fade" id="life">
                     <div class="card profile-currencies profile-assets-card">
                         <div class="card-header">
@@ -571,12 +839,12 @@
                                 You can learn more about their society and kingdom at the <strong>Library</strong> and <strong>World</strong> pages!
                         </div>
                     </div>  
-                    </div> 
-                    </div> 
-                </div>
-            </div>
+                </div> 
+            </div> 
         </div>
     </div>
+</div>
+</div>
 </div>
 
 

@@ -13,7 +13,7 @@
         <div class="card-body">
             <h5 class="mb-2"><i class="fas fa-search text-green mr-2"></i>Quick Search</h5>
             <div class="row">
-                <div class="col-md-6 mb-3">
+                <div class="col-md-4 mb-3">
                     Pet Name:
                     <div class="input-group">
                         <div class="input-group-prepend">
@@ -22,13 +22,22 @@
                         {!! Form::text('name', Request::get('name'), ['class' => 'form-control', 'placeholder' => 'Name']) !!}
                     </div>
                 </div>
-                <div class="col-md-6 mb-3">
+                <div class="col-md-4 mb-3">
                     Category:
                     <div class="input-group">
                         <div class="input-group-prepend">
                             <span class="input-group-text"><i class="fas fa-list"></i></span>
                         </div>
                         {!! Form::select('pet_category_id', $categories, Request::get('pet_category_id'), ['class' => 'form-control']) !!}
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    Rarity:
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fas fa-gem"></i></span>
+                        </div>
+                        {!! Form::select('rarity_id', $rarities, Request::get('rarity_id') ?: 'none', ['class' => 'form-control']) !!}
                     </div>
                 </div>
             </div> 

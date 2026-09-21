@@ -38,21 +38,6 @@
             @elseif($prompt->hide_submissions == 2)
                 <p class="text-info">Submissions to this prompt are hidden.</p>
             @endif
-            @include('widgets._periodic_loot_rewards', [
-                'object' => $prompt,
-                'act_type' => 'submission',
-                'logs' => Auth::check() ? \App\Models\Submission\Submission::approved($prompt->id, Auth::user()->id)->get() : null,
-                'recipient' => 'User',
-                'reward_key' => 'periodicRewards',
-            ])
-            @include('widgets._periodic_loot_rewards', [
-                'object' => $prompt,
-                'act_type' => 'submission',
-                'recipient' => 'Character',
-                'showHr' => true,
-                'reward_key' => 'periodicCharacterRewards',
-                'info' => ' Only focus characters will recieve these rewards.',
-            ])
             </div>
         </div>
     </div>
@@ -85,6 +70,27 @@
             @endif
         </div>
     </div>
+    @if (count($prompt->periodicRewards))
+            @include('widgets._periodic_loot_rewards', [
+                'object' => $prompt,
+                'act_type' => 'submission',
+                'logs' => Auth::check() ? \App\Models\Submission\Submission::approved($prompt->id, Auth::user()->id)->get() : null,
+                'recipient' => 'User',
+                'reward_key' => 'periodicRewards',
+            ])
+            @endif
+            {{--
+            @if (count($prompt->periodicRewards))
+            @include('widgets._periodic_loot_rewards', [
+                'object' => $prompt,
+                'act_type' => 'submission',
+                'recipient' => 'Character',
+                'showHr' => true,
+                'reward_key' => 'periodicCharacterRewards',
+                'info' => ' Only focus characters will recieve these rewards.',
+            ])
+            @endif
+            --}}
     @if ($prompt->limits)
                 <hr />
                 @include('widgets._limits', [

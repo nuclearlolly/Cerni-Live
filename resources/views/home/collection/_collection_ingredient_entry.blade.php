@@ -1,4 +1,4 @@
-<div class="card-body tab-content">
+<div class="tab-content pb-3">
     <div>
         <div class="row mb-3">
             @foreach ($collection->ingredients as $ingredient)
