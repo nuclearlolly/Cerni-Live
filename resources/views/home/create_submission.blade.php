@@ -98,12 +98,12 @@
 
                 @if (!$isClaim)
                     var $prompt = $('#prompt');
-                    var $rewards = $('#rewards');
+                    var $promptDetails = $('#promptDetails');
                     var $requirementsWarning = $('#requirementsWarning');
 
                     $prompt.selectize();
                     $prompt.on('change', function(e) {
-                        $rewards.load('{{ url('submissions/new/prompt') }}/' + $(this).val());
+                        $promptDetails.load('{{ url('submissions/new/prompt') }}/' + $(this).val());
                         $requirementsWarning.load('{{ url('submissions/new/prompt') }}/' + $(this).val() + '/requirements');
                         $('#copy-calc').load('{{ url('criteria/prompt') }}/' + $(this).val());
                         $('#copy-character-calc').load('{{ url('criteria/character/prompt') }}/' + $(this).val());
@@ -111,11 +111,20 @@
                         else $('#criterion-section').addClass('hide');
                         if ($(this).val()) $('.criterion-character-section').removeClass('hide');
                         else $('.criterion-character-section').addClass('hide');
+
+                        $('#characters .character-prompt-count').each(function(index, element) {
+                            var characterSlug = $(this).closest('.submission-character').find('.character-code').val();
+                            $(this).load('{{ url('submissions/counts/character') }}/' + $prompt.val() + '/' + characterSlug);
+                        });
                     });
 
                     if ($prompt.val()) {
-                        $rewards.load('{{ url('submissions/new/prompt') }}/' + $prompt.val());
+                        $promptDetails.load('{{ url('submissions/new/prompt') }}/' + $prompt.val());
                         $requirementsWarning.load('{{ url('submissions/new/prompt') }}/' + $prompt.val() + '/requirements');
+                        $('#characters .character-prompt-count').each(function(index, element) {
+                            var characterSlug = $(this).closest('.submission-character').find('.character-code').val();
+                            $(this).load('{{ url('submissions/counts/character') }}/' + $prompt.val() + '/' + characterSlug);
+                        });
                     }
                 @endif
 

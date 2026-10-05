@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin\Data;
 
+use App\Facades\Settings;
 use App\Http\Controllers\Controller;
 use App\Models\Criteria\Criterion;
 use App\Models\Prompt\Prompt;
@@ -148,7 +149,7 @@ class PromptController extends Controller {
 
         PROMPTS
 
-    **********************************************************************************************/
+     **********************************************************************************************/
 
     /**
      * Shows the prompt index.
@@ -236,6 +237,7 @@ class PromptController extends Controller {
             'categories'    => ['none' => 'No category'] + PromptCategory::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
             'limit_periods' => config('lorekeeper.extensions.limit_periods'),
             'criteria'      => Criterion::active()->orderBy('name')->pluck('name', 'id'),
+            'reset_days'    => ['' => 'Default ('.get_day_name(Settings::get('weekly_reset_day') ?? 1).')', 0 => 'Sunday', 1 => 'Monday', 2 => 'Tuesday', 3 => 'Wednesday', 4 => 'Thursday', 5 => 'Friday', 6 => 'Saturday'],
         ]);
     }
 
@@ -258,6 +260,7 @@ class PromptController extends Controller {
             'categories'    => ['none' => 'No category'] + PromptCategory::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
             'limit_periods' => config('lorekeeper.extensions.limit_periods'),
             'criteria'      => Criterion::active()->orderBy('name')->pluck('name', 'id'),
+            'reset_days'    => ['' => 'Default ('.get_day_name(Settings::get('weekly_reset_day') ?? 1).')', 0 => 'Sunday', 1 => 'Monday', 2 => 'Tuesday', 3 => 'Wednesday', 4 => 'Thursday', 5 => 'Friday', 6 => 'Saturday'],
         ]);
     }
 
@@ -275,7 +278,7 @@ class PromptController extends Controller {
             'name', 'prompt_category_id', 'summary', 'description', 'start_at', 'end_at', 'hide_before_start', 'hide_after_end', 'is_active', 'image', 'remove_image', 'prefix', 'hide_submissions', 'staff_only',
             'rewardable_type', 'rewardable_id', 'quantity', 'rewardable_recipient',
             'limit', 'limit_period', 'limit_character', 'parent_id', 'parent_quantity', 'is_details_visible',
-            'criterion_id', 'criterion', 'criterion_currency_id', 'default_criteria',
+            'criterion_id', 'criterion', 'criterion_currency_id', 'default_criteria', 'reset_day',
         ]);
         if ($id && $service->updatePrompt(Prompt::find($id), $data, Auth::user())) {
             flash('Prompt updated successfully.')->success();

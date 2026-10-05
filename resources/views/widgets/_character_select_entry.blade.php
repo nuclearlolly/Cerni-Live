@@ -25,10 +25,12 @@
                     {!! Form::label('slug[]', 'Character Code') !!}
                     {!! Form::select('slug[]', $characters, $character->character ? $character->character->slug : $character->slug, ['class' => 'form-control character-code', 'placeholder' => 'Select Character']) !!}
                 </div>
-                @if (isset($submission))
-                    <div class="form-group col-6">
-                        {!! Form::label('character_is_focus[' . ($character->character ? $character->character->id : $character->id) . ']', 'Focus Character?', ['class' => 'mr-2']) !!}
-                        {!! Form::select('character_is_focus[' . ($character->character ? $character->character->id : $character->id) . ']', [0 => 'No', 1 => 'Yes'], $character->is_focus, ['class' => 'form-control character-is-focus']) !!}
+                @if (isset($submission) && (isset($isClaim) && !$isClaim))
+                    <div class="character-prompt-count">
+                        @include('widgets._character_prompt_count', [
+                            'character' => $character->character ? $character->character : $character,
+                            'prompt' => $submission->prompt ?? null,
+                        ])
                     </div>
                 @endif
                 <div class="character-rewards">
