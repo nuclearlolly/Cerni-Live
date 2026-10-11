@@ -60,13 +60,6 @@
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <div class="masterlist-search-field">
-                        {!! Form::label('theme', ucfirst(__('character_theme.theme')).': ') !!} 
-                        {!! Form::text('theme', Request::get('theme'), ['class'=> 'form-control mr-2', 'style' => 'width: 250px', 'placeholder' => 'Type a '. ucfirst(__('character_theme.theme'))]) !!}
-                    </div>
-                
-                </div>
-                <div class="col-md-6">
                    <div class="masterlist-search-field">
                         {!! Form::label('title_id', 'Title: ') !!}
                         {!! Form::select('title_id', $titles, Request::get('title_id'), ['class' => 'form-control', 'id' => 'customTitle']) !!}
@@ -244,7 +237,7 @@
                 <th>Rarity</th>
                 <th>Species</th>
                 @if(Settings::get('character_title_display'))
-                    <th>Title</th>
+                    <th>Occupation</th>
                 @endif
                 @if(config('lorekeeper.extensions.character_theme.show_on_masterlist'))
                     <th>{{ucfirst(__('character_theme.theme'))}}</th>
