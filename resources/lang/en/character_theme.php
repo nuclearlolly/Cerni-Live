@@ -10,6 +10,6 @@ return [
     /
     */
 
-    'theme' => 'Pronouns',                         // use __
+    'theme' => 'Theme',                         // use __
 
 ];

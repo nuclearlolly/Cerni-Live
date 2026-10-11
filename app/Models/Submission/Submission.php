@@ -239,6 +239,20 @@ class Submission extends Model {
     }
 
     /**
+     * Get an image URL out of the URL if is image of the submission/claim.
+     *
+     * @return string
+     */
+    public function getImageOfUrlAttribute() {
+        // png,jpeg,jpg,gif,webp only
+        if (str_contains($this->url, '.png') || str_contains($this->url, '.jpeg') || str_contains($this->url, '.jpg') || str_contains($this->url, '.gif') || str_contains($this->url, '.webp')) {
+            return '<a href="'.$this->url.'" rel="noopener noreferrer" target="_blank"><img src="'.$this->url.'" class=" img-thumbnail" style="max-height:500px; max-width:50%;"></a>';
+        }
+
+        return null;
+    }
+
+    /**
      * Get the rewards for the submission/claim.
      *
      * @return array

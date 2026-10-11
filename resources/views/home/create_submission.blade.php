@@ -67,6 +67,11 @@
                 </div>
             </div>
         </div>
+        <style>
+            body.modal-open .main-content {
+            backdrop-filter: none;
+            }
+        </style>
     @endif
 @endsection
 
@@ -97,9 +102,17 @@
                 var $draftSubmit = $('#draftSubmit');
 
                 @if (!$isClaim)
+                    const promptIdURL = window.location.search;
+                    const promptIdParams = new URLSearchParams(promptIdURL);
+                    var $promptId = parseInt(promptIdParams.get("prompt_id"), 10);
+                    var $galleryId = parseInt(promptIdParams.get("gallery_submission_id"), 10);
+
                     var $prompt = $('#prompt');
                     var $promptDetails = $('#promptDetails');
                     var $requirementsWarning = $('#requirementsWarning');
+                    var $rewards = $('#rewards');
+                    var $gallery = $('#gallery_submission_id');
+                    var $galleryPreview = $('#gallery-preview');
 
                     $prompt.selectize();
                     $prompt.on('change', function(e) {
@@ -118,9 +131,22 @@
                         });
                     });
 
+                    $gallery.selectize();
+                    $gallery.on('change', function(e) {
+                        if ($(this).val() != '') {
+                            $galleryPreview.load('{{ url('submissions/new/gallery/') }}/' + $(this).val());
+                        } else {
+                            $galleryPreview.load('{{ url('submissions/new/gallery/') }}/' + 0);
+                        }
+                    });
+
                     if ($prompt.val()) {
                         $promptDetails.load('{{ url('submissions/new/prompt') }}/' + $prompt.val());
                         $requirementsWarning.load('{{ url('submissions/new/prompt') }}/' + $prompt.val() + '/requirements');
+                        if ($gallery.val() != '' || $galleryId != null) {
+                            $galleryVal = $gallery.val() ?? $galleryId ?? null;
+                            $galleryPreview.load('{{ url('submissions/new/gallery/') }}/' + $galleryVal);
+                        }
                         $('#characters .character-prompt-count').each(function(index, element) {
                             var characterSlug = $(this).closest('.submission-character').find('.character-code').val();
                             $(this).load('{{ url('submissions/counts/character') }}/' + $prompt.val() + '/' + characterSlug);

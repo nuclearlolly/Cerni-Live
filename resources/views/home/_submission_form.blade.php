@@ -53,6 +53,11 @@
         </div>
     @endif
 </div>
+@if (config('lorekeeper.settings.allow_gallery_submissions_on_prompts') && !$isClaim)
+        <div class="mx-auto">
+            <div id="gallery-preview" class="mb-3"></div>
+        </div>
+    @endif
 
 <div class="form-group">
     {!! Form::label('comments', 'Comments (Optional)') !!} {!! add_help('Enter a comment for your ' . ($isClaim ? 'claim' : 'submission') . ' (no HTML). This will be viewed by the mods when reviewing your ' . ($isClaim ? 'claim' : 'submission') . '.') !!}

@@ -269,6 +269,28 @@ class SubmissionController extends Controller {
     }
 
     /**
+     * Shows gallery preview.
+     *
+     * @param int $id
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function getGalleryPreview($id) {
+        if (config('lorekeeper.settings.allow_gallery_submissions_on_prompts')) {
+            $gallery = GallerySubmission::visible()->where('status', 'Accepted')->where('id', $id)->first();
+            if (!$gallery) {
+                return false;
+            }
+
+            return view('home._prompt_gallery_preview', [
+                'submission' => $gallery,
+            ]);
+        }
+
+        return false;
+    }
+
+    /**
      * Creates a new submission.
      *
      * @param App\Services\SubmissionManager $service

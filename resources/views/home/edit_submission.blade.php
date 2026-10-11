@@ -129,6 +129,9 @@
                     var $prompt = $('#prompt');
                     var $promptDetails = $('#promptDetails');
                     var $requirementsWarning = $('#requirementsWarning');
+                    var $rewards = $('#rewards');
+                    var $gallery = $('#gallery_submission_id');
+                    var $galleryPreview = $('#gallery-preview');
 
                     $prompt.selectize();
                     $prompt.on('change', function(e) {
@@ -140,6 +143,20 @@
                             var characterSlug = $(this).closest('.submission-character').find('.character-code').val();
                             $(this).load('{{ url('submissions/counts/character') }}/' + $prompt.val() + '/' + characterSlug);
                         });
+                    });
+                    
+                    if ($gallery.val() != '') {
+                        $galleryVal = $gallery.val() ?? null;
+                        $galleryPreview.load('{{ url('submissions/new/gallery/') }}/' + $galleryVal);
+                    }
+
+                    $gallery.selectize();
+                    $gallery.on('change', function(e) {
+                        if ($(this).val() != '') {
+                            $galleryPreview.load('{{ url('submissions/new/gallery/') }}/' + $(this).val());
+                        } else {
+                            $galleryPreview.load('{{ url('submissions/new/gallery/') }}/' + 0);
+                        }
                     });
                 @endif
 
