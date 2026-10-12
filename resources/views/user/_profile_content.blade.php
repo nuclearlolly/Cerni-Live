@@ -18,22 +18,35 @@
     @else
     <div class="pfp" style="margin-top: -100px;"><img class="avatar rounded btn" img src="/images/avatars/{{ $user->avatar }}"></div>
     @endif
-    <div class="username">
-        <h1> {!! $user->displayName !!}
+   <div class="username">
+    <div class="d-flex align-items-baseline flex-wrap">
+        <h1 class="mb-0 mr-2">
+            {!! $user->displayName !!}
+        </h1>
+        <h5 class="mb-0 d-flex align-items-center mr-2">
+            @if ($user->profile->pronouns)
+                <span class="mr-2">{{ $user->profile->pronouns }}</span>
+            @endif
+            <span>
+                {!! $user->isOnline() !!}
+            </span>
+        </h5>
+        <h1 class="mb-0" style="line-height: 1;">
             <a href="{{ url('reports/new?url=') . $user->url }}">
-                <i class="fas fa-exclamation-triangle fa-xs" data-toggle="tooltip" title="Click here to report this user." style="opacity: 50%; font-size:0.5em;"></i>
+                <i class="fas fa-exclamation-triangle fa-xs" data-toggle="tooltip" title="Click here to report this user." style="opacity: 50%; font-size: 0.5em;"></i>
             </a>
-            {!! $user->isOnline() !!}
-            @if (Auth::check() && Auth::user()->id != $user->id)
-                {!! Form::open(['route' => ['user.watch', $user->id], 'class' => 'd-inline']) !!}
-                <button type="submit" class="btn {{ Auth::user()->isWatching($user->id) ? 'btn-outline-danger' : 'btn-primary' }} float-md-right" style="margin-left:50px; margin-right:50px; margin-top:3px;">
+        </h1>
+        @if (Auth::check() && Auth::user()->id != $user->id)
+            {!! Form::open(['route' => ['user.watch', $user->id], 'class' => 'd-inline ml-2']) !!}
+                <button type="submit"
+                    class="btn {{ Auth::user()->isWatching($user->id) ? 'btn-outline-danger' : 'btn-primary' }}">
                     <i class="fas {{ Auth::user()->isWatching($user->id) ? 'fa-eye-slash' : 'fa-eye' }} mr-1"></i>
                     {{ Auth::user()->isWatching($user->id) ? 'Unwatch' : 'Watch' }}
                 </button>
-                {!! Form::close() !!}
-            @endif
-        </h1>
+            {!! Form::close() !!}
+        @endif
     </div>
+</div>
 </div>
 
 <div class="card" style="margin-bottom:15px;">
@@ -375,7 +388,7 @@
             width: 120px;
             height: 120px;
             margin-top: -40px !important;
-            margin-bottom: 15px;
+            margin-bottom: 0px;
         }
 
         .username h1 {
