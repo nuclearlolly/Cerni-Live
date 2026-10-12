@@ -46,6 +46,9 @@
         <i class="fas fa-eye-slash"></i>
     @endif
     {!! $character->displayName !!}
+    @if ($character->profile->pronouns)
+        <span class="h3">({!! $character->profile->pronouns !!})</span>
+    @endif
     @if (!$character->is_myo_slot)
         <i data-toggle="tooltip" title="Click to Copy the Character Code" id="copy" style="font-size: 14px; vertical-align: middle;" class="far fa-copy text-small"></i>
     @endif

@@ -219,9 +219,9 @@
                 @if (count($character->image->content_warnings ?? []) && (!Auth::check() || (Auth::check() && Auth::user()->settings->content_warning_visibility < 2)))
                     <p class="mb-0"><span class="text-danger mr-1"><strong>Character Warning:</strong></span> {{ implode(', ', $character->image->content_warnings) }}</p>
                 @endif
-                    @if(config('lorekeeper.extensions.character_theme.show_on_masterlist'))
-                        {!! $character->image->theme ? ' ・ ' . $character->image->theme : '' !!}
-                    @endif
+                @if ($character->profile->pronouns)
+                    ・ ({!! $character->profile->pronouns !!})
+                @endif
             </div>
         </div>
         @endforeach

@@ -58,7 +58,7 @@ class Submission extends Model {
      * @var array
      */
     public static $updateRules = [
-        'url' => 'nullable|url',
+        'url' => 'nullable|url|max:200',
     ];
 
     /**********************************************************************************************

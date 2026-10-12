@@ -21,7 +21,7 @@
         </div>
     </div>
     <div class="col-md-9">
-        <div class="card" style="min-height:250px;">
+        <div class="card" style="min-height:210px;">
             <div class="character-bio">
                 <div class="card-header">
                     <ul class="nav nav-tabs card-header-tabs">
