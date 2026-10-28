@@ -101,7 +101,7 @@ function getAssetModelString($type, $namespaced = true) {
             }
             break;
 
-        case 'characters':
+        case 'characters': case 'character':
             if ($namespaced) {
                 return '\App\Models\Character\Character';
             } else {
@@ -366,6 +366,23 @@ function parseDropAssetData($array) {
 // --------------------------------------------
 
 /**
+ * Processes the associated Rewards objects into an asset array.
+ *
+ * @param Illuminate\Database\Eloquent\Collection $rewards
+ * @param bool                                    $isCharacter
+ *
+ * @return array
+ */
+function processRewards($rewards, $isCharacter = false) {
+    $assets = createAssetsArray($isCharacter);
+    foreach ($rewards as $reward) {
+        addAsset($assets, $reward->reward, $reward->quantity);
+    }
+
+    return $assets;
+}
+
+/**
  * Creates an asset array directly from dataReadyAssets, without needing to parse it first.
  *
  * @param array $array
@@ -531,7 +548,7 @@ function fillUserAssets($assets, $sender, $recipient, $logType, $data, &$lootRol
         } elseif ($key == 'characters' && count($contents)) {
             $service = new App\Services\CharacterManager;
             foreach ($contents as $asset) {
-                if (!$service->moveCharacter($asset['asset'], $recipient, $data, $asset['quantity'], $logType)) {
+                if (!$service->moveCharacter($asset['asset'], $recipient, $data['data'] ?? $data, $asset['quantity'], $logType)) {
                     foreach ($service->errors()->getMessages()['error'] as $error) {
                         flash($error)->error();
                     }
@@ -924,7 +941,8 @@ function getRewardTypes($showData, $recipient) {
     if ($recipient == 'User') {
         return ['Item' => 'Item', 'Currency' => 'Currency', 'Award' => 'Award', 'Pet' => 'Pet'] +
             ($showData['showLootTables'] ? ['LootTable' => 'Loot Table'] : []) +
-            ($showData['showRaffles'] ? ['Raffle' => 'Raffle Ticket'] : []);
+            ($showData['showRaffles'] ? ['Raffle' => 'Raffle Ticket'] : []) +
+            ($showData['showCharacters'] ? ['Character' => 'Character'] : []);
     } elseif ($recipient == 'Character') {
         return ['Item' => 'Item', 'Currency' => 'Currency', 'Award' => 'Award'] +
             ($showData['showLootTables'] ? ['LootTable' => 'Loot Table'] : []);
@@ -1003,6 +1021,8 @@ function getRewardLootData($showData, $recipient = 'User', $useCustomSelectize =
                         $query->where('allow_user_to_user', 1);
                     }
                 });
+            case 'Character':
+                $query = App\Models\Character\Character::myo(0)->orderBy('slug');
                 break;
                 // Add the query builder for your other assets here, set with the matching key in getRewardTypes
                 // If your asset type does not have a model, you may need to add special handling here.
@@ -1017,19 +1037,23 @@ function getRewardLootData($showData, $recipient = 'User', $useCustomSelectize =
 
         // If your asset type does not have a model with an id and name value, then you may need to add special handling here.
         if ($useCustomSelectize) {
-            $data = $query->get()->mapWithKeys(function ($item) {
+            $data = $query->get()->mapWithKeys(function ($item) use ($rewardKey) {
                 return [
                     $item->id => json_encode([
-                        'name'      => $item->name,
+                        'name'      => $rewardKey == 'Character' ? $item->fullName : $item->name,
                         'image_url' => $item->imageUrl ?? null,
                     ]),
                 ];
             });
-        } elseif ($rewardKey == 'Pet') {
-            $data = $query->get()->sortBy(['parent_id', 'fullName'])->pluck('fullName', 'id')->toArray();
-        } else {
-            $data = $query->pluck('name', 'id')->toArray();
-        }
+            } elseif ($rewardKey == 'Pet') {
+                $data = $query->get()->sortBy(['parent_id', 'fullName'])->pluck('fullName', 'id')->toArray();
+            } else {
+                if ($rewardKey == 'Character') {
+                    $data = $query->get()->pluck('fullName', 'id')->toArray();
+                } else {
+                    $data = $query->pluck('name', 'id')->toArray();
+                }
+            }
 
         // Finally, add the data to the array.
         $rewardLootData[$rewardKey] = $data;

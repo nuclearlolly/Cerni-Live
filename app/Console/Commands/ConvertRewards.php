@@ -53,11 +53,12 @@ class ConvertRewards extends Command {
             $this->info('No prompt rewards to convert.');
         }
 
-        if (Schema::table('award_rewards')) {
+        if (Schema::hasTable('award_rewards')) {
             $this->line("\nConverting award rewards...\n");
             $awardRewards = DB::table('award_rewards')->get();
             $bar = $this->output->createProgressBar(count($awardRewards));
             $bar->start();
+
             foreach ($awardRewards as $awardReward) {
                 Reward::create([
                     'object_model'    => 'App\Models\Award\Award',
@@ -69,11 +70,38 @@ class ConvertRewards extends Command {
 
                 $bar->advance();
             }
+
             $bar->finish();
             $this->info("\nDone!");
             Schema::dropIfExists('award_rewards');
         } else {
             $this->info('No award rewards to convert.');
+        }
+
+        $this->line("\nConverting raffle entry rewards...\n");
+        if (Schema::hasTable('raffle_entry_rewards')) {
+            $raffleRewards = DB::table('raffle_entry_rewards')->get();
+            $bar = $this->output->createProgressBar(count($raffleRewards));
+            $bar->start();
+
+            foreach ($raffleRewards as $raffleReward) {
+                Reward::create([
+                    'object_model'    => 'App\Models\Raffle\Raffle',
+                    'object_id'       => $raffleReward->raffle_id,
+                    'rewardable_type' => $raffleReward->rewardable_type,
+                    'rewardable_id'   => $raffleReward->rewardable_id,
+                    'quantity'        => $raffleReward->quantity,
+                    'data'            => ['type' => 'winner_reward', 'position' => null],
+                ]);
+
+                $bar->advance();
+            }
+
+            $bar->finish();
+            $this->info("\nDone!");
+            Schema::dropIfExists('raffle_entry_rewards');
+        } else {
+            $this->info('No raffle entry rewards to convert.');
         }
 
         // Add other object types here as needed...

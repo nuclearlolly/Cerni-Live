@@ -600,6 +600,16 @@ class Character extends Model {
 
     return ' ' . $nonMyoSection . $tradingSection . ' ' . $linksSection;
 }
+    /**
+     * Returns the image URL of the character's thumbnail, or the full image if no thumbnail exists.
+     */
+    public function getImageUrlAttribute() {
+        if ($this->image) {
+            return $this->image->thumbnail_url ?? $this->image->url;
+        }
+
+        return null;
+    }
 
     /**********************************************************************************************
 

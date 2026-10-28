@@ -461,3 +461,5 @@ Route::group(['prefix' => 'games'], function () {
 
     /*********** END ROUTES FOR SPECIFIC GAMES ****************************/
 });
+// RAFFLE SELF ENTRY - NEWT
+Route::post('raffles/enter/{id}', 'RaffleController@postSelfEnter');
