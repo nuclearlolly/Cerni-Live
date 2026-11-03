@@ -46,6 +46,11 @@
         $rewardLootData = getRewardLootData($showData, $recipient, $useCustomSelectize);
         $rewardTypes = getRewardTypes($showData, $recipient);
     }
+    if (isset($showThemes) && $showThemes) {
+        $themes = \App\Models\Theme::orderBy('name')
+            ->where('is_user_selectable', 0)
+            ->pluck('name', 'id');
+    }
 @endphp
 <div class="text-right mb-3">
     <a href="#" class="btn btn-outline-info" id="{{ $prefix }}addLoot">Add {{ $type }}</a>

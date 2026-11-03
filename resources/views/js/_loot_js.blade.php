@@ -40,6 +40,9 @@
         @if(isset($showBorders) && $showBorders)
             else if (val == 'Border') $clone = $borderSelect.clone();
         @endif
+        @if (isset($showThemes) && $showThemes)
+            var $themeSelect = $('#lootRowData').find('.theme-select');
+        @endif
 
         $('#{{ $prefix }}addLoot').on('click', function(e) {
             e.preventDefault();

@@ -97,6 +97,9 @@ class BoxService extends Service {
                     case 'Border':
                         $type = 'App\Models\Border\Border';
                         break;
+                    case 'Theme':
+                        $type = 'App\Models\Theme';
+                        break;
                 }
                 $asset = $type::find($data['rewardable_id'][$key]);
                 addAsset($assets, $asset, $data['quantity'][$key]);

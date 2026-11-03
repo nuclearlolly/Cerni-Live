@@ -33,6 +33,7 @@ Route::group(['prefix' => 'account', 'namespace' => 'Users'], function () {
     Route::post('faction', 'AccountController@postFaction');
     Route::post('avatar', 'AccountController@postAvatar');
     Route::post('profile_img', 'AccountController@postProfileImg');
+    Route::post('theme', 'AccountController@postTheme');
     Route::post('username', 'AccountController@postUsername');
     Route::get('aliases', 'AccountController@getAliases');
     Route::get('make-primary/{id}', 'AccountController@getMakePrimary');

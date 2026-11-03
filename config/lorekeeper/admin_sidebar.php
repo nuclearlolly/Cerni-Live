@@ -392,6 +392,10 @@ return [
                 'name' => 'Ajax Search Settings',
                 'url'  => 'admin/ajax-search',
             ],
+            [
+                'name' => 'Theme Manager',
+                'url'  => 'admin/themes',
+            ],
         ],
     ],
 ];

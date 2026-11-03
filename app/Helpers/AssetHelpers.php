@@ -20,7 +20,7 @@
  */
 function getAssetKeys($isCharacter = false) {
     if (!$isCharacter) {
-        return ['items', 'currencies', 'pets', 'raffle_tickets', 'loot_tables', 'user_items', 'characters', 'awards', 'user_awards', 'borders'];
+        return ['items', 'currencies', 'pets', 'raffle_tickets', 'loot_tables', 'user_items', 'characters', 'awards', 'user_awards', 'borders', 'themes'];
     } else {
         return ['currencies', 'items', 'character_items', 'loot_tables', 'awards'];
     }
@@ -146,6 +146,13 @@ function getAssetModelString($type, $namespaced = true) {
                 return '\App\Models\Item\ItemCategory';
             } else {
                 return 'ItemCategory';
+            }
+            break;
+        case 'themes':
+            if ($namespaced) {
+                return '\App\Models\Theme';
+            } else {
+                return 'Theme';
             }
             break;
     }
@@ -619,6 +626,13 @@ function takeUserAssets($assets, $sender, $recipient, $logType, $data, $selected
                         flash($error)->error();
                     }
 
+                    return false;
+                }
+            }
+        } elseif ($key == 'themes' && count($contents)) {
+            $service = new App\Services\ThemeManager;
+            foreach ($contents as $asset) {
+                if (!$service->creditTheme($recipient, $asset['asset'])) {
                     return false;
                 }
             }

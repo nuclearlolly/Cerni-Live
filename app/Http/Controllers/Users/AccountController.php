@@ -7,6 +7,7 @@ use App\Models\Mail\ModMail;
 use App\Models\Notification;
 use Settings;
 use Image;
+use App\Models\Theme;
 use App\Models\User\User;
 use App\Models\User\UserAlias;
 use App\Models\User\StaffProfile;
@@ -96,7 +97,22 @@ class AccountController extends Controller {
             5 => 'daily'
         );
 
+
+        $user = Auth::user();
+
+        if ($user->isStaff || $user->isAdmin) {
+            // staff can see all active themes
+            $themeOptions = ['0' => 'Select Theme'] + Theme::where('is_active', 1)->where('theme_type', 'base')->get()->pluck('displayName', 'id')->toArray();
+        } else {
+            // members can only see active themes that are user selectable
+            $themeOptions = ['0' => 'Select Theme'] + Theme::where('is_active', 1)->where('theme_type', 'base')->where('is_user_selectable', 1)->get()->pluck('displayName', 'id')->toArray();
+        }
+
+        $decoratorOptions = ['0' => 'Select Decorator Theme'] + Theme::where('is_active', 1)->where('theme_type', 'decorator')->where('is_user_selectable', 1)->get()->pluck('displayName', 'id')->toArray();
+
         return view('account.settings', [
+            'themeOptions'    => $themeOptions + Auth::user()->themes()->where('theme_type', 'base')->get()->pluck('displayName', 'id')->toArray(),
+            'decoratorThemes' => $decoratorOptions + Auth::user()->themes()->where('theme_type', 'decorator')->get()->pluck('displayName', 'id')->toArray(),
             'borders' => $borderOptions + Auth::user()->borders()->get()->pluck('settingsName', 'id')->toArray(),
             'default' => $default,
             'admin' => $admin,
@@ -237,6 +253,24 @@ class AccountController extends Controller {
     public function postProfileImg(Request $request, UserService $service) {
         if ($service->updateProfileImg($request->file('profile_img'), Auth::user())) {
             flash('Profile Image updated successfully.')->success();
+
+        } else {
+            foreach ($service->errors()->getMessages()['error'] as $error) {
+                flash($error)->error();
+            }
+        }
+
+        return redirect()->back();
+    }
+     
+     /**
+     * Edits the user's theme.
+     *
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function postTheme(Request $request, UserService $service) {
+        if ($service->updateTheme($request->only(['theme', 'decorator_theme']), Auth::user())) {
+            flash('Theme updated successfully.')->success();
         } else {
             foreach ($service->errors()->getMessages()['error'] as $error) {
                 flash($error)->error();

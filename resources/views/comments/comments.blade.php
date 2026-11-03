@@ -16,6 +16,21 @@
     if (!isset($commentType)) {
         $commentType = 'comment';
     }
+
+    $theme = Auth::user()->theme ?? (App\Models\Theme::where('is_default', true)->first() ?? null);
+    $conditionalTheme = null;
+    if (class_exists('\App\Models\Weather\WeatherSeason')) {
+        $conditionalTheme =
+            App\Models\Theme::where('link_type', 'season')
+                ->where('link_id', Settings::get('site_season'))
+                ->first() ??
+            (App\Models\Theme::where('link_type', 'weather')
+                ->where('link_id', Settings::get('site_weather'))
+                ->first() ??
+                $theme);
+    }
+
+    $decoratorTheme = Auth::user()->decoratorTheme ?? null;
 @endphp
 
 <div class="row">
@@ -112,6 +127,35 @@
 
             $('#{{ $commentType }}-sort').change(function() {
                 sortComments();
+            });
+            
+            tinymce.init({
+                selector: '.comment-wysiwyg',
+                height: 250,
+                menubar: false,
+                convert_urls: false,
+                plugins: [
+                    'advlist autolink lists link image charmap print preview anchor',
+                    'searchreplace visualblocks code fullscreen spoiler',
+                    'insertdatetime media table paste code help wordcount'
+                ],
+                toolbar: 'undo redo | formatselect | bold italic backcolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image | spoiler-add spoiler-remove | removeformat | code',
+                content_css: [
+                    '{{ asset('css/app.css') }}',
+                    '{{ asset('css/lorekeeper.css?v=' . filemtime(public_path('css/lorekeeper.css'))) }}',
+                    '{{ asset('css/all.min.css') }}',
+                    {!! file_exists(public_path() . '/css/custom.css') ? "'" . asset('css/custom.css?v=') . filemtime(public_path('css/custom.css')) . "'," : '' !!}
+                    {!! $theme?->cssUrl ? "'" . asset($theme?->cssUrl) . "'," : '' !!}
+                    {!! $conditionalTheme?->cssUrl ? "'" . asset($conditionalTheme?->cssUrl) . "'," : '' !!}
+                    {!! $decoratorTheme?->cssUrl ? "'" . asset($decoratorTheme?->cssUrl) . "'," : '' !!}
+                ],
+                content_style: `
+                    {!! str_replace(['<style>', '</style>'], '', view('layouts.editable_theme', ['theme' => $theme])) !!}
+                    {!! isset($conditionalTheme) && $conditionalTheme ? str_replace(['<style>', '</style>'], '', view('layouts.editable_theme', ['theme' => $conditionalTheme])) : '' !!}
+                    {!! isset($decoratorTheme) && $decoratorTheme ? str_replace(['<style>', '</style>'], '', view('layouts.editable_theme', ['theme' => $decoratorTheme])) : '' !!}
+                `,
+                spoiler_caption: 'Toggle Spoiler',
+                target_list: false
             });
 
             $('#{{ $commentType }}-perPage').change(function() {

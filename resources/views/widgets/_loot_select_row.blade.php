@@ -45,6 +45,11 @@
         $rewardLootData = getRewardLootData($showData, $recipient, $useCustomSelectize);
         $rewardTypes = getRewardTypes($showData, $recipient);
     }
+    if (isset($showThemes) && $showThemes) {
+        $themes = \App\Models\Theme::orderBy('name')
+            ->where('is_user_selectable', 0)
+            ->pluck('name', 'id');
+    }
 @endphp
 
 <div id="{{ $prefix }}lootRowData" class="hide">
@@ -100,5 +105,8 @@
         @foreach ($rewardTypes as $rewardKey => $rewardType)
             {!! Form::select($prefix . 'rewardable_id[]', $rewardLootData[$rewardKey], null, ['class' => 'form-control object-select ' . strtolower($rewardKey) . '-select', 'placeholder' => 'Select ' . $rewardType]) !!}
         @endforeach
+    @endif
+    @if (isset($showThemes) && $showThemes)
+        {!! Form::select('rewardable_id[]', $themes, null, ['class' => 'form-control theme-select', 'placeholder' => 'Select Theme']) !!}
     @endif
 </div>
