@@ -140,6 +140,7 @@ Route::group(['prefix' => 'world'], function () {
     Route::get('universaltraits', 'WorldController@getUniversalFeatures');
     Route::get('all-traits-index', 'WorldController@getKitchenSinkFeatures');
     Route::get('item-categories', 'WorldController@getItemCategories');
+    Route::get('item-subcategories', 'WorldController@getItemSubcategories');
     Route::get('items', 'WorldController@getItems');
     Route::get('award-categories', 'WorldController@getAwardCategories');
     Route::get('awards', 'WorldController@getAwards');

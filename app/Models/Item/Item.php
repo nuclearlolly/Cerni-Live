@@ -3,6 +3,8 @@
 namespace App\Models\Item;
 
 use App\Models\Model;
+use App\Models\Item\ItemCategory;
+use App\Models\Item\ItemSubcategory;
 use App\Models\Prompt\Prompt;
 use App\Models\Rarity;
 use App\Models\Shop\Shop;
@@ -18,7 +20,7 @@ class Item extends Model {
      */
     protected $fillable = [
         'item_category_id', 'name', 'has_image', 'description', 'parsed_description', 'allow_transfer',
-        'data', 'reference_url', 'artist_alias', 'artist_url', 'artist_id', 'is_released', 'hash', 'is_deletable', 'is_recorded',
+        'data', 'reference_url', 'artist_alias', 'artist_url', 'artist_id', 'is_released', 'hash', 'is_deletable', 'is_recorded', 'item_subcategory_id'
     ];
 
     protected $appends = ['image_url'];
@@ -55,6 +57,7 @@ class Item extends Model {
      */
     public static $createRules = [
         'item_category_id'   => 'nullable',
+        'item_subcategory_id' => 'nullable',
         'name'               => 'required|unique:items|between:3,100',
         'description'        => 'nullable',
         'image'              => 'mimes:png',
@@ -72,6 +75,7 @@ class Item extends Model {
      */
     public static $updateRules = [
         'item_category_id'  => 'nullable',
+        'item_subcategory_id' => 'nullable',
         'name'              => 'required|between:3,100',
         'description'       => 'nullable',
         'image'             => 'mimes:png',
@@ -92,6 +96,14 @@ class Item extends Model {
      */
     public function category() {
         return $this->belongsTo(ItemCategory::class, 'item_category_id');
+    }
+
+      /**
+     * Get the subcategory the item belongs to.
+     */
+    public function subcategory()
+    {
+        return $this->belongsTo('App\Models\Item\ItemSubcategory', 'item_subcategory_id');
     }
 
     /**
@@ -153,6 +165,18 @@ class Item extends Model {
         }
 
         return $query;
+    }
+
+    /**
+     * Scope a query to sort items in subcategory order.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeSortSubcategory($query)
+    {
+        $ids = ItemSubcategory::orderBy('sort', 'DESC')->pluck('id')->toArray();
+        return count($ids) ? $query->orderByRaw(DB::raw('FIELD(item_subcategory_id, '.implode(',', $ids).')')) : $query;
     }
 
     /**

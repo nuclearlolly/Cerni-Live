@@ -10,6 +10,7 @@ use App\Models\Currency\Currency;
 use App\Models\Currency\CurrencyCategory;
 use App\Models\Border\Border;
 use App\Models\Border\BorderCategory;
+use App\Models\Item\ItemSubcategory;
 use App\Models\Feature\FeatureCategory;
 use App\Models\Feature\Feature;
 use App\Models\Item\Item;
@@ -282,6 +283,23 @@ class WorldController extends Controller
 
         return view('world.award_categories', [
             'categories' => $query->orderBy('sort', 'DESC')->paginate(20)->appends($request->query()),
+        ]);
+    }
+
+
+     /**
+     * Shows the item subcategories page.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function getItemSubcategories(Request $request)
+    {
+        $query = ItemSubcategory::query();
+        $name = $request->get('name');
+        if($name) $query->where('name', 'LIKE', '%'.$name.'%');
+        return view('world.item_subcategories', [
+            'subcategories' => $query->orderBy('sort', 'DESC')->paginate(20)->appends($request->query()),
         ]);
     }
 
@@ -600,7 +618,7 @@ class WorldController extends Controller
         $query->where(function ($query) use ($categoryVisibleCheck) {
             $query->whereIn('item_category_id', $categoryVisibleCheck)->orWhereNull('item_category_id');
         });
-        $data = $request->only(['item_category_id', 'name', 'sort', 'artist', 'rarity_id']);
+        $data = $request->only(['item_category_id', 'name', 'sort', 'artist', 'rarity_id', 'item_subcategory_id']);
         if (isset($data['item_category_id'])) {
             if ($data['item_category_id'] == 'withoutOption') {
                 $query->whereNull('item_category_id');
@@ -608,6 +626,11 @@ class WorldController extends Controller
                 $query->where('item_category_id', $data['item_category_id']);
             }
         }
+
+        if(isset($data['item_subcategory_id']) && $data['item_subcategory_id'] != 'none') {
+            $query->where('item_subcategory_id', $data['item_subcategory_id']);
+        }
+
         if (isset($data['name'])) {
             $query->where('name', 'LIKE', '%'.$data['name'].'%');
         }
@@ -633,6 +656,9 @@ class WorldController extends Controller
                 case 'category':
                     $query->sortCategory();
                     break;
+                case 'subcategory':
+                    $query->sortSubcategory();
+                    break;
                 case 'newest':
                     $query->sortNewest();
                     break;
@@ -647,6 +673,7 @@ class WorldController extends Controller
         return view('world.items', [
             'items'       => $query->orderBy('id')->paginate(20)->appends($request->query()),
             'categories'  => ['withoutOption' => 'Without Category'] + ItemCategory::visible(Auth::user() ?? null)->orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
+            'subcategories' => ['none' => 'Any Subcategory'] + ItemSubcategory::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
             'shops'       => Shop::orderBy('sort', 'DESC')->get(),
             'artists'     => User::whereIn('id', Item::whereNotNull('artist_id')->pluck('artist_id')->toArray())->pluck('name', 'id')->toArray(),
             'rarities'    => ['withoutOption' => 'Without Rarity'] + Rarity::orderBy('rarities.sort', 'DESC')->pluck('name', 'id')->toArray(),

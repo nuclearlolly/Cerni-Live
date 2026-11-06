@@ -17,6 +17,7 @@
             <a class="btn btn-primary" href="{{ url('admin/grants/item-search') }}"><i class="fas fa-search"></i> Item Search</a>
         @endif
         <a class="btn btn-primary" href="{{ url('admin/data/item-categories') }}"><i class="fas fa-folder"></i> Item Categories</a>
+        <a class="btn btn-primary" href="{{ url('admin/data/item-subcategories') }}"><i class="fas fa-folder"></i> Item Subcategories</a>
         <a class="btn btn-primary" href="{{ url('admin/data/items/create') }}"><i class="fas fa-plus"></i> Create New Item</a>
     </div>
 
@@ -28,6 +29,9 @@
             </div>
             <div class="form-group ml-3 mb-3">
                 {!! Form::select('item_category_id', $categories, Request::get('item_category_id'), ['class' => 'form-control', 'placeholder' => 'Any Category']) !!}
+            </div>
+            <div class="form-group ml-3 mb-3">
+                {!! Form::select('item_subcategory_id', $subcategories, Request::get('name'), ['class' => 'form-control', 'placeholder' => 'Any subcategory']) !!}
             </div>
             @if (config('lorekeeper.extensions.item_entry_expansion.extra_fields'))
                 <div class="form-group ml-3 mb-3">
@@ -57,6 +61,7 @@
                         'alpha' => 'Sort Alphabetically (A-Z)',
                         'alpha-reverse' => 'Sort Alphabetically (Z-A)',
                         'category' => 'Sort by Category',
+                        'subcategory' => 'Sort by Subcategory',
                         'newest' => 'Newest First',
                         'oldest' => 'Oldest First',
                     ],
@@ -81,11 +86,14 @@
                     <div class="{{ config('lorekeeper.extensions.item_entry_expansion.extra_fields') ? 'col-6 col-md-5' : 'col-5 col-md-6' }}">
                         <div class="logs-table-cell">Name</div>
                     </div>
-                    <div class="{{ config('lorekeeper.extensions.item_entry_expansion.extra_fields') ? 'col-6 col-md-3' : 'col-5 col-md-5' }}">
+                    <div class="{{ config('lorekeeper.extensions.item_entry_expansion.extra_fields') ? 'col-6 col-md-2' : 'col-5 col-md-5' }}">
                         <div class="logs-table-cell">Category</div>
                     </div>
+                    <div class="{{ config('lorekeeper.extensions.item_entry_expansion.extra_fields') ? 'col-6 col-md-2' : 'col-5 col-md-5' }}">
+                        <div class="logs-table-cell">Subcategory</div>
+                    </div>
                     @if (config('lorekeeper.extensions.item_entry_expansion.extra_fields'))
-                        <div class="col-6 col-md-3">
+                        <div class="col-6 col-md-2">
                             <div class="logs-table-cell">Rarity</div>
                         </div>
                     @endif
@@ -103,11 +111,14 @@
                                     {{ $item->name }}
                                 </div>
                             </div>
-                            <div class="{{ config('lorekeeper.extensions.item_entry_expansion.extra_fields') ? 'col-6 col-md-3' : 'col-4 col-md-5' }}">
+                            <div class="{{ config('lorekeeper.extensions.item_entry_expansion.extra_fields') ? 'col-6 col-md-2' : 'col-4 col-md-5' }}">
                                 <div class="logs-table-cell">{{ $item->category ? $item->category->name : '---' }}</div>
                             </div>
+                            <div class="{{ config('lorekeeper.extensions.item_entry_expansion.extra_fields') ? 'col-6 col-md-2' : 'col-4 col-md-5' }}">
+                                <div class="logs-table-cell">{{ $item->subcategory ? $item->subcategory->name : '' }}</div>
+                            </div>
                             @if (config('lorekeeper.extensions.item_entry_expansion.extra_fields'))
-                                <div class="col-6 col-md-3">
+                                <div class="col-6 col-md-2">
                                     <div class="logs-table-cell">{!! $item->rarity ? $item->rarity->displayName : '---' !!}</div>
                                 </div>
                             @endif

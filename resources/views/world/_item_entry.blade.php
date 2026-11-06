@@ -57,6 +57,11 @@
                     </p>
                 </div>
             @endif
+            @if(isset($item->subcategory) && $item->subcategory)
+                <div class="col-md">
+                    <p><strong>Subcategory:</strong> <a href="{{  $item->subcategory->searchUrl }}">{!! $item->subcategory->name !!}</a></p>
+                </div>
+            @endif
             @if (config('lorekeeper.extensions.item_entry_expansion.extra_fields'))
                 @if (isset($item->itemArtist) && $item->itemArtist)
                     <div class="col-md">
@@ -137,7 +142,7 @@
                         <div class="row">
                             @if (isset($item->source) && $item->source)
                                 <div class="col">
-                                    <p>
+                                    <p class="mb-0">
                                         <strong>Source:</strong>
                                     </p>
                                     <p>
@@ -147,7 +152,7 @@
                             @endif
                             @if ($item->shop_stock_count)
                                 <div class="col">
-                                    <p>
+                                    <p class="mb-0">
                                         <strong>Purchaseable At:</strong>
                                     </p>
                                     <div class="row">
@@ -163,7 +168,7 @@
                             @endif
                             @if (isset($item->data['prompts']) && $item->data['prompts'])
                                 <div class="col">
-                                    <p>
+                                    <p class="mb-0">
                                         <strong>Drops From:</strong>
                                     </p>
                                     <div class="row">
