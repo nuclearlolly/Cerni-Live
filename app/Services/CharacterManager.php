@@ -1046,7 +1046,7 @@ class CharacterManager extends Service {
 
         try {
             $ids = explode(',', $data['sort']);
-            $images = CharacterImage::whereIn('id', $ids)->where('character_id', $character->id)->orderBy(DB::raw('FIELD(id, '.implode(',', $ids).')'))->get();
+            $images = CharacterImage::whereIn('id', $ids)->where('character_id', $character->id)->get();
 
             if (count($images) != count($ids)) {
                 throw new \Exception('Invalid image included in sorting order.');
@@ -1055,17 +1055,10 @@ class CharacterManager extends Service {
                 throw new \Exception("Cannot set a non-visible image as the character's active image.");
             }
 
-            $count = 0;
+            $order = array_flip($ids);
             foreach ($images as $image) {
-                // if($count == 1)
-                // {
-                //    // Set the first one as the active image
-                //    $image->character->image_id = $image->id;
-                //    $image->character->save();
-                // }
-                $image->sort = $count;
+                $image->sort = $order[$image->id];
                 $image->save();
-                $count++;
             }
 
             // Add a log for the character
@@ -1134,7 +1127,7 @@ class CharacterManager extends Service {
                 throw new \Exception('Invalid character included in sorting order.');
             }
 
-            $count = 0;
+            $order = array_flip($ids);
             foreach ($characters as $character) {
                 $character->sort = $count;
                 if ($folders[$count] == 'None') {
@@ -1143,7 +1136,6 @@ class CharacterManager extends Service {
                     $character->folder_id = $folders[$count];
                 }
                 $character->save();
-                $count++;
             }
 
             return $this->commitReturn(true);

@@ -16,7 +16,7 @@ class Feature extends Model {
      * @var array
      */
     protected $fillable = [
-        'feature_category_id', 'species_id', 'rarity_id', 'name', 'has_image', 'description', 'parsed_description', 'is_visible', 'hash', 'has_example_image','example_hash','example_summary',
+        'feature_category_id', 'species_id', 'rarity_id', 'name', 'has_image', 'description', 'parsed_description', 'is_visible', 'hash', 'has_example_image','example_hash','example_summary', 'image_extension',
     ];
 
     /**
@@ -36,7 +36,7 @@ class Feature extends Model {
         'rarity_id'           => 'required|exists:rarities,id',
         'name'                => 'required|unique:features|between:3,100',
         'description'         => 'nullable',
-        'image'               => 'mimes:png',
+        'image'               => 'mimes:png,gif,jpg,jpeg,webp,apng',
     ];
 
     /**
@@ -50,7 +50,7 @@ class Feature extends Model {
         'rarity_id'           => 'required|exists:rarities,id',
         'name'                => 'required|between:3,100',
         'description'         => 'nullable',
-        'image'               => 'mimes:png',
+        'image'               => 'mimes:png,gif,jpg,jpeg,webp,apng',
     ];
 
     /**********************************************************************************************
@@ -239,7 +239,7 @@ class Feature extends Model {
      * @return string
      */
     public function getImageFileNameAttribute() {
-        return $this->id.'-'.$this->hash.'-image.png';
+        return $this->id.'-'.$this->hash.'-image.'.$this->image_extension;
     }
 
     /**

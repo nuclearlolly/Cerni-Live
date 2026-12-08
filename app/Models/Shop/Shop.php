@@ -17,7 +17,7 @@ class Shop extends Model {
      */
     protected $fillable = [
         'name', 'sort', 'has_image', 'description', 'parsed_description', 'is_active', 'hash', 'is_staff', 'use_coupons', 'is_fto', 'allowed_coupons', 'is_timed_shop', 'start_at', 'end_at',
-        'is_hidden', 'data', 'quotes', 'blurb', 'parsed_blurb',
+        'is_hidden', 'data', 'quotes', 'blurb', 'parsed_blurb', 'image_extension',
     ];
 
     /**
@@ -47,7 +47,7 @@ class Shop extends Model {
         'name'        => 'required|unique:shops|between:3,100',
         'description' => 'nullable',
         'blurb'       => 'nullable',
-        'image'       => 'mimes:png',
+        'image'       => 'mimes:png,gif,jpg,jpeg,webp,apng',
     ];
 
     /**
@@ -59,7 +59,7 @@ class Shop extends Model {
         'name'        => 'required|between:3,100',
         'description' => 'nullable',
         'blurb'       => 'nullable',
-        'image'       => 'mimes:png',
+        'image'       => 'mimes:png,gif,jpg,jpeg,webp,apng',
     ];
 
     /**********************************************************************************************
@@ -133,7 +133,7 @@ class Shop extends Model {
      * @return string
      */
     public function getShopImageFileNameAttribute() {
-        return $this->id.'-'.$this->hash.'-image.png';
+        return $this->id.'-'.$this->hash.'-image.'.$this->image_extension;
     }
 
     /**

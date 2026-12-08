@@ -12,7 +12,7 @@ class Subtype extends Model {
      * @var array
      */
     protected $fillable = [
-        'species_id', 'name', 'sort', 'has_image', 'description', 'parsed_description', 'is_visible', 'inherit_chance', 'hash',
+        'species_id', 'name', 'sort', 'has_image', 'description', 'parsed_description', 'is_visible', 'inherit_chance', 'hash', 'image_extension',
     ];
 
     /**
@@ -31,7 +31,7 @@ class Subtype extends Model {
         'species_id'     => 'required',
         'name'           => 'required|between:3,100',
         'description'    => 'nullable',
-        'image'          => 'mimes:png',
+        'image'          => 'mimes:png,gif,jpg,jpeg,webp,apng',
         'inherit_chance' => 'numeric|min:1|max:100',
     ];
 
@@ -44,7 +44,7 @@ class Subtype extends Model {
         'species_id'  => 'required',
         'name'        => 'required|between:3,100',
         'description' => 'nullable',
-        'image'       => 'mimes:png',
+        'image'       => 'mimes:png,gif,jpg,jpeg,webp,apng',
     ];
 
     /**********************************************************************************************
@@ -177,7 +177,7 @@ class Subtype extends Model {
      * @return string
      */
     public function getSubtypeImageFileNameAttribute() {
-        return $this->id.'-'.$this->hash.'-image.png';
+        return $this->id.'-'.$this->hash.'-image.'.$this->image_extension;
     }
 
     /**

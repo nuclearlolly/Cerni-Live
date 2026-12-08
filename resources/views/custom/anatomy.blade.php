@@ -31,23 +31,27 @@
         </li>
     </ul>
 </div>
+
 <div class="card-body tab-content" style="padding-top:0px;">
     <div class="tab-pane fade show active" id="interact">
-        <div class="text-center img-fluid">
-            <svg id="xraySvg">
-                <image xlink:href="https://f2.toyhou.se/file/f2-toyhou-se/images/122855984_hH9jbIVainu81bo.png?1783492862" width="100%"/>
-                    <clipPath id="XrayMask">
-                        <circle id="maskCircle" cx="50%" cy="50%" r="10%"/>
-                    </clipPath>
-                <image clip-path="url(#XrayMask)" xlink:href="https://f2.toyhou.se/file/f2-toyhou-se/images/123123054_PCsj6be6POeRiRo.png?1783492877" width="100%"/>
+        <div class="text-center">
+            <svg id="xraySvg" class="img-fluid w-100" style="display:block; width:100%; height:auto;" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet">
+                <image xlink:href="https://f2.toyhou.se/file/f2-toyhou-se/images/122855984_hH9jbIVainu81bo.png?1783492862" x="0" y="0" width="1600" height="900"/>
+
+                <clipPath id="XrayMask">
+                    <circle id="maskCircle" cx="50%" cy="50%" r="10%"/>
+                </clipPath>
+
+                <image clip-path="url(#XrayMask)" xlink:href="https://f2.toyhou.se/file/f2-toyhou-se/images/123123054_PCsj6be6POeRiRo.png?1783492877" x="0" y="0" width="1600" height="900"/>
             </svg>
         </div>
     </div>
     <div class="tab-pane fade" id="whole">
-        <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/122855984_hH9jbIVainu81bo.png?1783492862">
+        <img class="img-fluid w-100" style="display:block; width:100%; height:auto;" src="https://f2.toyhou.se/file/f2-toyhou-se/images/122855984_hH9jbIVainu81bo.png?1783492862" alt="">
     </div>
+
     <div class="tab-pane fade" id="skeleton">
-        <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/123213498_VihHluEQp7MU7TE.png?1783492871">
+        <img class="img-fluid w-100" style="display:block; width:100%; height:auto;" src="https://f2.toyhou.se/file/f2-toyhou-se/images/123213498_VihHluEQp7MU7TE.png?1783492871" alt="">
     </div>
 </div>
 <div class="alert alert-info mb-3">
@@ -864,38 +868,22 @@
         });
     }
 
-    let animate = document.getElementById("maskCircle");
-        let svg = document.getElementById("xraySvg");
+    const svg = document.getElementById('xraySvg');
+    const maskCircle = document.getElementById('maskCircle');
 
-        function handleMove(e) {
-            let x, y;
+    svg.addEventListener('mousemove', function(event) {
+        const point = svg.createSVGPoint();
 
-            if (e.touches) {
-                // Handle touch events
-                x = e.touches[0].clientX;
-                y = e.touches[0].clientY;
+        point.x = event.clientX;
+        point.y = event.clientY;
 
-                // Prevent scrolling during X-ray interaction
-                e.preventDefault();
-            } else {
-                // Handle mouse events
-                x = e.clientX;
-                y = e.clientY;
-            }
+        const svgPoint = point.matrixTransform(
+            svg.getScreenCTM().inverse()
+        );
 
-            // Get the position relative to the SVG container
-            let svgRect = svg.getBoundingClientRect();
-            x -= svgRect.left;
-            y -= svgRect.top;
-
-            // Set the circle position
-            animate.setAttribute("cx", x);
-            animate.setAttribute("cy", y);
-        }
-
-        // Add event listeners for both touch and mouse events
-        svg.addEventListener('touchmove', handleMove, { passive: false });
-        svg.addEventListener('mousemove', handleMove, false);
+        maskCircle.setAttribute('cx', svgPoint.x);
+        maskCircle.setAttribute('cy', svgPoint.y);
+    });
 </script>
 
 @endsection

@@ -43,6 +43,9 @@
 
     <div class="card p-3 mb-2">
         <h3>Profile Header Image</h3>
+        <div class="alert alert-info">
+            Allowed header image types: jpeg, jpg, gif, png, webp. Max upload size is 1 MB.
+        </div>
         {!! Form::open(['url' => 'account/profile_img', 'files' => true]) !!}
         <div class="form-group row">
             {!! Form::label('profile_img', 'Update', ['class' => 'col-md-2 col-form-label']) !!}

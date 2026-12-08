@@ -19,7 +19,7 @@ class Item extends Model {
      * @var array
      */
     protected $fillable = [
-        'item_category_id', 'name', 'has_image', 'description', 'parsed_description', 'allow_transfer',
+        'item_category_id', 'name', 'has_image', 'description', 'parsed_description', 'allow_transfer', 'image_extension',
         'data', 'reference_url', 'artist_alias', 'artist_url', 'artist_id', 'is_released', 'hash', 'is_deletable', 'is_recorded', 'item_subcategory_id'
     ];
 
@@ -60,12 +60,13 @@ class Item extends Model {
         'item_subcategory_id' => 'nullable',
         'name'               => 'required|unique:items|between:3,100',
         'description'        => 'nullable',
-        'image'              => 'mimes:png',
+        'image'              => 'mimes:png,gif,jpg,jpeg,webp,apng',
         'rarity_id'          => 'nullable',
         'reference_url'      => 'nullable|between:3,200',
         'uses'               => 'nullable|between:3,250',
         'release'            => 'nullable|between:3,100',
         'currency_quantity'  => 'nullable|integer|min:1',
+
     ];
 
     /**
@@ -78,7 +79,7 @@ class Item extends Model {
         'item_subcategory_id' => 'nullable',
         'name'              => 'required|between:3,100',
         'description'       => 'nullable',
-        'image'             => 'mimes:png',
+        'image'             => 'mimes:png,gif,jpg,jpeg,webp,apng',
         'reference_url'     => 'nullable|between:3,200',
         'uses'              => 'nullable|between:3,250',
         'release'           => 'nullable|between:3,100',
@@ -263,7 +264,7 @@ class Item extends Model {
      * @return string
      */
     public function getImageFileNameAttribute() {
-        return $this->id.'-'.$this->hash.'-image.png';
+        return $this->id.'-'.$this->hash.'-image.'.$this->image_extension;
     }
 
     /**
