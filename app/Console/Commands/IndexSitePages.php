@@ -67,7 +67,7 @@ class IndexSitePages extends Command {
      */
     public function handle() {
         if (Schema::hasTable('site_temp_index')) {
-            //A. ------------------ Clear the temp table for extra insurance
+            // A. ------------------ Clear the temp table for extra insurance
             DB::table('site_temp_index')->truncate();
 
             $index_core = true;

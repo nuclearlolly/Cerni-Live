@@ -4,15 +4,11 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddCharacterPeriodicRewards extends Migration
-{
+class AddCharacterPeriodicRewards extends Migration {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
-    {
+    public function up() {
         Schema::table('periodic_rewards', function (Blueprint $table) {
             $table->string('recipient_type')->default('User');
             $table->string('reward_key')->default('periodicRewards');
@@ -35,11 +31,8 @@ class AddCharacterPeriodicRewards extends Migration
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
-    {
+    public function down() {
         Schema::table('periodic_rewards', function (Blueprint $table) {
             $table->dropColumn('recipient_type');
             $table->dropColumn('reward_key');

@@ -2,10 +2,9 @@
 
 namespace App\Services;
 
-use Config;
-use App\Models\Item\ItemSubcategory;
 use App\Models\Item\Item;
 use App\Models\Item\ItemCategory;
+use App\Models\Item\ItemSubcategory;
 use App\Models\Item\ItemTag;
 use Illuminate\Support\Facades\DB;
 
@@ -185,148 +184,138 @@ ITEM SUBCATEGORIES
 
 **********************************************************************************************/
 
-/**
-* Create a subcategory.
-*
-* @param  array                 $data
-* @param  \App\Models\User\User $user
-* @return \App\Models\Item\ItemSubcategory|bool
-*/
-public function createItemSubcategory($data, $user)
-{
-DB::beginTransaction();
+    /**
+     * Create a subcategory.
+     *
+     * @param array                 $data
+     * @param \App\Models\User\User $user
+     *
+     * @return bool|ItemSubcategory
+     */
+    public function createItemSubcategory($data, $user) {
+        DB::beginTransaction();
 
-try {
+        try {
+            $data = $this->populateSubcategoryData($data);
 
-    $data = $this->populateSubcategoryData($data);
+            $image = null;
+            if (isset($data['image']) && $data['image']) {
+                $data['has_image'] = 1;
+                $image = $data['image'];
+                unset($data['image']);
+            } else {
+                $data['has_image'] = 0;
+            }
 
-    $image = null;
-    if(isset($data['image']) && $data['image']) {
-        $data['has_image'] = 1;
-        $image = $data['image'];
-        unset($data['image']);
-    }
-    else $data['has_image'] = 0;
+            $subcategory = ItemSubcategory::create($data);
 
-    $subcategory = ItemSubcategory::create($data);
+            if ($image) {
+                $this->handleImage($image, $subcategory->subcategoryImagePath, $subcategory->subcategoryImageFileName);
+            }
 
-    if ($image) $this->handleImage($image, $subcategory->subcategoryImagePath, $subcategory->subcategoryImageFileName);
+            return $this->commitReturn($subcategory);
+        } catch (\Exception $e) {
+            $this->setError('error', $e->getMessage());
+        }
 
-    return $this->commitReturn($subcategory);
-} catch(\Exception $e) {
-    $this->setError('error', $e->getMessage());
-}
-return $this->rollbackReturn(false);
-}
-
-/**
-* Update a subcategory.
-*
-* @param  \App\Models\Item\ItemSubcategory  $subcategory
-* @param  array                          $data
-* @param  \App\Models\User\User          $user
-* @return \App\Models\Item\ItemSubcategory|bool
-*/
-public function updateItemSubcategory($subcategory, $data, $user)
-{
-DB::beginTransaction();
-
-try {
-    // More specific validation
-    if(ItemSubcategory::where('name', $data['name'])->where('id', '!=', $subcategory->id)->exists()) throw new \Exception("The name has already been taken.");
-
-    $data = $this->populateSubcategoryData($data, $subcategory);
-
-    $image = null;
-    if(isset($data['image']) && $data['image']) {
-        $data['has_image'] = 1;
-        $image = $data['image'];
-        unset($data['image']);
+        return $this->rollbackReturn(false);
     }
 
-    $subcategory->update($data);
+    /**
+     * Update a subcategory.
+     *
+     * @param ItemSubcategory       $subcategory
+     * @param array                 $data
+     * @param \App\Models\User\User $user
+     *
+     * @return bool|ItemSubcategory
+     */
+    public function updateItemSubcategory($subcategory, $data, $user) {
+        DB::beginTransaction();
 
-    if ($subcategory) $this->handleImage($image, $subcategory->subcategoryImagePath, $subcategory->subcategoryImageFileName);
+        try {
+            // More specific validation
+            if (ItemSubcategory::where('name', $data['name'])->where('id', '!=', $subcategory->id)->exists()) {
+                throw new \Exception('The name has already been taken.');
+            }
 
-    return $this->commitReturn($subcategory);
-} catch(\Exception $e) {
-    $this->setError('error', $e->getMessage());
-}
-return $this->rollbackReturn(false);
-}
+            $data = $this->populateSubcategoryData($data, $subcategory);
 
-/**
-* Handle subcategory data.
-*
-* @param  array                               $data
-* @param  \App\Models\Item\ItemSubcategory|null  $subcategory
-* @return array
-*/
-private function populateSubcategoryData($data, $subcategory = null)
-{
-if(isset($data['description']) && $data['description']) $data['parsed_description'] = parse($data['description']);
+            $image = null;
+            if (isset($data['image']) && $data['image']) {
+                $data['has_image'] = 1;
+                $image = $data['image'];
+                unset($data['image']);
+            }
 
-if(isset($data['remove_image']))
-{
-    if($subcategory && $subcategory->has_image && $data['remove_image'])
-    {
-        $data['has_image'] = 0;
-        $this->deleteImage($subcategory->subcategoryImagePath, $subcategory->subcategoryImageFileName);
-    }
-    unset($data['remove_image']);
-}
+            $subcategory->update($data);
 
-return $data;
-}
+            if ($subcategory) {
+                $this->handleImage($image, $subcategory->subcategoryImagePath, $subcategory->subcategoryImageFileName);
+            }
 
-/**
-* Delete a subcategory.
-*
-* @param  \App\Models\Item\ItemSubcategory  $subcategory
-* @return bool
-*/
-public function deleteItemSubcategory($subcategory)
-{
-DB::beginTransaction();
+            return $this->commitReturn($subcategory);
+        } catch (\Exception $e) {
+            $this->setError('error', $e->getMessage());
+        }
 
-try {
-    // Check first if the subcategory is currently in use
-    if(Item::where('item_subcategory_id', $subcategory->id)->exists()) throw new \Exception("An item with this subcategory exists. Please change its subcategory first.");
-
-    if($subcategory->has_image) $this->deleteImage($subcategory->subcategoryImagePath, $subcategory->subcategoryImageFileName);
-    $subcategory->delete();
-
-    return $this->commitReturn(true);
-} catch(\Exception $e) {
-    $this->setError('error', $e->getMessage());
-}
-return $this->rollbackReturn(false);
-}
-
-/**
-* Sorts subcategory order.
-*
-* @param  array  $data
-* @return bool
-*/
-public function sortItemSubcategory($data)
-{
-DB::beginTransaction();
-
-try {
-    // explode the sort array and reverse it since the order is inverted
-    $sort = array_reverse(explode(',', $data));
-
-    foreach($sort as $key => $s) {
-        ItemSubcategory::where('id', $s)->update(['sort' => $key]);
+        return $this->rollbackReturn(false);
     }
 
-    return $this->commitReturn(true);
-} catch(\Exception $e) {
-    $this->setError('error', $e->getMessage());
-}
-return $this->rollbackReturn(false);
-}
+    /**
+     * Delete a subcategory.
+     *
+     * @param ItemSubcategory $subcategory
+     *
+     * @return bool
+     */
+    public function deleteItemSubcategory($subcategory) {
+        DB::beginTransaction();
+
+        try {
+            // Check first if the subcategory is currently in use
+            if (Item::where('item_subcategory_id', $subcategory->id)->exists()) {
+                throw new \Exception('An item with this subcategory exists. Please change its subcategory first.');
+            }
+
+            if ($subcategory->has_image) {
+                $this->deleteImage($subcategory->subcategoryImagePath, $subcategory->subcategoryImageFileName);
+            }
+            $subcategory->delete();
+
+            return $this->commitReturn(true);
+        } catch (\Exception $e) {
+            $this->setError('error', $e->getMessage());
+        }
+
+        return $this->rollbackReturn(false);
+    }
+
+    /**
+     * Sorts subcategory order.
+     *
+     * @param array $data
+     *
+     * @return bool
+     */
+    public function sortItemSubcategory($data) {
+        DB::beginTransaction();
+
+        try {
+            // explode the sort array and reverse it since the order is inverted
+            $sort = array_reverse(explode(',', $data));
+
+            foreach ($sort as $key => $s) {
+                ItemSubcategory::where('id', $s)->update(['sort' => $key]);
+            }
+
+            return $this->commitReturn(true);
+        } catch (\Exception $e) {
+            $this->setError('error', $e->getMessage());
+        }
+
+        return $this->rollbackReturn(false);
+    }
 
     /**********************************************************************************************
 
@@ -354,9 +343,13 @@ return $this->rollbackReturn(false);
                 throw new \Exception('The selected item category is invalid.');
             }
 
-            if(isset($data['item_subcategory_id']) && $data['item_subcategory_id'] == 'none') $data['item_subcategory_id'] = null;
+            if (isset($data['item_subcategory_id']) && $data['item_subcategory_id'] == 'none') {
+                $data['item_subcategory_id'] = null;
+            }
 
-            if((isset($data['item_subcategory_id']) && $data['item_subcategory_id']) && !ItemSubcategory::where('id', $data['item_subcategory_id'])->exists()) throw new \Exception("The selected item subcategory is invalid.");
+            if ((isset($data['item_subcategory_id']) && $data['item_subcategory_id']) && !ItemSubcategory::where('id', $data['item_subcategory_id'])->exists()) {
+                throw new \Exception('The selected item subcategory is invalid.');
+            }
 
             $data = $this->populateData($data);
 
@@ -417,7 +410,7 @@ return $this->rollbackReturn(false);
             }
 
             if (isset($data['item_subcategory_id']) && $data['item_subcategory_id'] == 'none') {
-            $data['item_subcategory_id'] = null;
+                $data['item_subcategory_id'] = null;
             }
 
             // More specific validation
@@ -427,8 +420,8 @@ return $this->rollbackReturn(false);
             if ((isset($data['item_category_id']) && $data['item_category_id']) && !ItemCategory::where('id', $data['item_category_id'])->exists()) {
                 throw new \Exception('The selected item category is invalid.');
             }
-            if((isset($data['item_subcategory_id']) && $data['item_subcategory_id']) && !ItemSubcategory::where('id', $data['item_subcategory_id'])->exists()) {
-                throw new \Exception("The selected item subcategory is invalid.");
+            if ((isset($data['item_subcategory_id']) && $data['item_subcategory_id']) && !ItemSubcategory::where('id', $data['item_subcategory_id'])->exists()) {
+                throw new \Exception('The selected item subcategory is invalid.');
             }
 
             $data = $this->populateData($data, $item);
@@ -661,6 +654,30 @@ return $this->rollbackReturn(false);
         }
 
         return $this->rollbackReturn(false);
+    }
+
+    /**
+     * Handle subcategory data.
+     *
+     * @param array                $data
+     * @param ItemSubcategory|null $subcategory
+     *
+     * @return array
+     */
+    private function populateSubcategoryData($data, $subcategory = null) {
+        if (isset($data['description']) && $data['description']) {
+            $data['parsed_description'] = parse($data['description']);
+        }
+
+        if (isset($data['remove_image'])) {
+            if ($subcategory && $subcategory->has_image && $data['remove_image']) {
+                $data['has_image'] = 0;
+                $this->deleteImage($subcategory->subcategoryImagePath, $subcategory->subcategoryImageFileName);
+            }
+            unset($data['remove_image']);
+        }
+
+        return $data;
     }
 
     /**

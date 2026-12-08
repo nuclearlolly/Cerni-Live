@@ -254,13 +254,13 @@ class Shop extends Model {
      * @param mixed $id
      */
     public function displayStockCosts($id) {
-    $stock = $this->relationLoaded('stock')
-        ? $this->stock->firstWhere('id', $id)
-        : $this->stock()->with('costs')->find($id);
+        $stock = $this->relationLoaded('stock')
+            ? $this->stock->firstWhere('id', $id)
+            : $this->stock()->with('costs')->find($id);
 
-    return $stock ? $stock->displayCosts() : null;
+        return $stock ? $stock->displayCosts() : null;
     }
-    
+
     /**
      * Gets a random quote from the shop's quotes data.
      *
@@ -268,9 +268,9 @@ class Shop extends Model {
      */
     public function getRandomQuoteAttribute() {
         if (!$this->quotes || !count($this->quotes)) {
-        return null;
-    }
+            return null;
+        }
 
-    return $this->quotes[array_rand($this->quotes)];
+        return $this->quotes[array_rand($this->quotes)];
     }
 }

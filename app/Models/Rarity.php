@@ -39,10 +39,10 @@ class Rarity extends Model {
      * @var array
      */
     public static $updateRules = [
-        'name'        => 'required|between:3,100',
-        'color'       => 'nullable|regex:/^#?[0-9a-fA-F]{6}$/i',
-        'description' => 'nullable',
-        'image'       => 'mimes:png,gif,jpg,jpeg,webp,apng',
+        'name'           => 'required|between:3,100',
+        'color'          => 'nullable|regex:/^#?[0-9a-fA-F]{6}$/i',
+        'description'    => 'nullable',
+        'image'          => 'mimes:png,gif,jpg,jpeg,webp,apng',
         'inherit_chance' => 'numeric|min:1|max:100',
     ];
 

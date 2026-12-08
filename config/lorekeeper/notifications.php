@@ -597,28 +597,28 @@ return [
 
     // BIRTHDAY_REWARDED
     1105 => [
-        'name' => 'Happy Birthday to You',
+        'name'    => 'Happy Birthday to You',
         'message' => 'It\'s your birthday this month, {user_name}! A gift has been left in your inventory. (<a href="{url}">View Inventory</a>)',
-        'url' => 'inventory'
+        'url'     => 'inventory',
     ],
 
     // REFERRAL
     905 => [
-        'name' => 'Referral Rewards',
+        'name'    => 'Referral Rewards',
         'message' => 'You\'ve received the following rewards for referring {count} user(s): {rewards}',
-        'url' => ''
+        'url'     => '',
     ],
-    
+
     // BORDER_GRANT
     1106 => [
-        'name' => 'Border Grant',
+        'name'    => 'Border Grant',
         'message' => 'You have received a staff grant of the user border {border_name} from <a href="{sender_url}">{sender_name}</a>. (<a href="{url}">View Borders</a>)',
-        'url' => 'user/{recipient_name}/borders'
+        'url'     => 'user/{recipient_name}/borders',
     ],
     // DIRECT_MESSAGE_RECEIVED
     1005 => [
         'name'    => 'Direct Message Received',
         'message' => '<a href="{sender_url}">{sender_name}</a> has sent you a direct message with the subject line: "{subject}". <a href="{url}">See Context</a>.',
         'url'     => 'mail/view/{mail_id}',
-    ]
+    ],
 ];

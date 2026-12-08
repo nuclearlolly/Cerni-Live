@@ -4,48 +4,42 @@ namespace App\Http\Controllers;
 
 use App\Models\Award\Award;
 use App\Models\Award\AwardCategory;
+use App\Models\Border\Border;
+use App\Models\Border\BorderCategory;
 use App\Models\Character\CharacterCategory;
+use App\Models\Character\CharacterTitle;
+use App\Models\Collection\Collection;
+use App\Models\Collection\CollectionCategory;
 use App\Models\Criteria\Criterion;
 use App\Models\Currency\Currency;
 use App\Models\Currency\CurrencyCategory;
-use App\Models\Border\Border;
-use App\Models\Border\BorderCategory;
-use App\Models\Item\ItemSubcategory;
-use App\Models\Feature\FeatureCategory;
 use App\Models\Feature\Feature;
+use App\Models\Feature\FeatureCategory;
 use App\Models\Item\Item;
 use App\Models\Item\ItemCategory;
+use App\Models\Item\ItemSubcategory;
+use App\Models\Loot\Loot;
+use App\Models\Loot\LootTable;
+use App\Models\Map\Map;
 use App\Models\Pet\Pet;
 use App\Models\Pet\PetCategory;
-use App\Models\Map\Map;
 use App\Models\Rarity;
 use App\Models\Shop\Shop;
 use App\Models\Species\Species;
 use App\Models\Species\Subtype;
-use App\Models\Loot\Loot;
-use App\Models\Loot\LootTable;
-use App\Models\Character\CharacterTitle;
-use App\Models\Prompt\PromptCategory;
-use App\Models\Prompt\Prompt;
 use App\Models\User\User;
-use App\Models\Shop\ShopStock;
 use App\Models\Volume\Book;
 use App\Models\Volume\Bookshelf;
 use App\Models\Volume\BookTag;
 use App\Models\Volume\Volume;
-use Config;
-use Illuminate\Http\Request;
-use Auth;
-use App\Models\Collection\Collection;
-use App\Models\Collection\CollectionCategory;
 use App\Models\Weather\Weather;
 use App\Models\Weather\WeatherSeason;
-use App\Models\Weather\WeatherTable;
+use Auth;
+use Config;
+use Illuminate\Http\Request;
 use Settings;
 
-
-class WorldController extends Controller
-{
+class WorldController extends Controller {
     /*
     |--------------------------------------------------------------------------
     | World Controller
@@ -286,18 +280,18 @@ class WorldController extends Controller
         ]);
     }
 
-
-     /**
+    /**
      * Shows the item subcategories page.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getItemSubcategories(Request $request)
-    {
+    public function getItemSubcategories(Request $request) {
         $query = ItemSubcategory::query();
         $name = $request->get('name');
-        if($name) $query->where('name', 'LIKE', '%'.$name.'%');
+        if ($name) {
+            $query->where('name', 'LIKE', '%'.$name.'%');
+        }
+
         return view('world.item_subcategories', [
             'subcategories' => $query->orderBy('sort', 'DESC')->paginate(20)->appends($request->query()),
         ]);
@@ -627,7 +621,7 @@ class WorldController extends Controller
             }
         }
 
-        if(isset($data['item_subcategory_id']) && $data['item_subcategory_id'] != 'none') {
+        if (isset($data['item_subcategory_id']) && $data['item_subcategory_id'] != 'none') {
             $query->where('item_subcategory_id', $data['item_subcategory_id']);
         }
 
@@ -671,12 +665,12 @@ class WorldController extends Controller
         }
 
         return view('world.items', [
-            'items'       => $query->orderBy('id')->paginate(20)->appends($request->query()),
-            'categories'  => ['withoutOption' => 'Without Category'] + ItemCategory::visible(Auth::user() ?? null)->orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
+            'items'         => $query->orderBy('id')->paginate(20)->appends($request->query()),
+            'categories'    => ['withoutOption' => 'Without Category'] + ItemCategory::visible(Auth::user() ?? null)->orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
             'subcategories' => ['none' => 'Any Subcategory'] + ItemSubcategory::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
-            'shops'       => Shop::orderBy('sort', 'DESC')->get(),
-            'artists'     => User::whereIn('id', Item::whereNotNull('artist_id')->pluck('artist_id')->toArray())->pluck('name', 'id')->toArray(),
-            'rarities'    => ['withoutOption' => 'Without Rarity'] + Rarity::orderBy('rarities.sort', 'DESC')->pluck('name', 'id')->toArray(),
+            'shops'         => Shop::orderBy('sort', 'DESC')->get(),
+            'artists'       => User::whereIn('id', Item::whereNotNull('artist_id')->pluck('artist_id')->toArray())->pluck('name', 'id')->toArray(),
+            'rarities'      => ['withoutOption' => 'Without Rarity'] + Rarity::orderBy('rarities.sort', 'DESC')->pluck('name', 'id')->toArray(),
         ]);
     }
 
@@ -722,7 +716,7 @@ class WorldController extends Controller
             $query->where('award_category_id', $data['award_category_id']);
         }
         if (isset($data['rarity_id']) && $data['rarity_id'] != 'none') {
-        $query->where('data->rarity_id', $data['rarity_id']);
+            $query->where('data->rarity_id', $data['rarity_id']);
         }
         if (isset($data['name'])) {
             $query->where('name', 'LIKE', '%'.$data['name'].'%');
@@ -770,7 +764,7 @@ class WorldController extends Controller
 
         return view('world.awards', [
             'awards'     => $query->paginate(20)->appends($request->query()),
-            'rarities' => ['none' => 'Any Rarity'] + Rarity::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
+            'rarities'   => ['none' => 'Any Rarity'] + Rarity::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
             'categories' => ['none' => 'Any Category'] + AwardCategory::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
             'shops'      => Shop::orderBy('sort', 'DESC')->get(),
         ]);
@@ -896,7 +890,7 @@ class WorldController extends Controller
         return view('world.pets', [
             'pets'       => $query->paginate(20)->appends($request->query()),
             'categories' => ['none' => 'Any Category'] + PetCategory::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
-            'rarities' => ['none' => 'Any Rarity'] + Rarity::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
+            'rarities'   => ['none' => 'Any Rarity'] + Rarity::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
         ]);
     }
 
@@ -916,15 +910,13 @@ class WorldController extends Controller
     /**
      * Shows the items page.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getVolumes(Request $request)
-    {
+    public function getVolumes(Request $request) {
         $query = Volume::visible(Auth::user() ?? null);
         $data = $request->only(['name', 'sort', 'book_id']);
         if (isset($data['name'])) {
-            $query->where('name', 'LIKE', '%' . $data['name'] . '%');
+            $query->where('name', 'LIKE', '%'.$data['name'].'%');
         }
 
         if (isset($data['book_id']) && $data['book_id'] != 'none') {
@@ -952,18 +944,18 @@ class WorldController extends Controller
 
         return view('world.volumes.volumes', [
             'volumes' => $query->paginate(20)->appends($request->query()),
-            'books' => ['none' => 'Any Book'] + Book::visible(Auth::user() ?? null)->orderBy('name', 'DESC')->pluck('name', 'id')->toArray(),
+            'books'   => ['none' => 'Any Book'] + Book::visible(Auth::user() ?? null)->orderBy('name', 'DESC')->pluck('name', 'id')->toArray(),
         ]);
     }
 
     /**
      * Shows an individual volume's page.
      *
-     * @param  int  $id
+     * @param int $id
+     *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getVolume($id)
-    {
+    public function getVolume($id) {
         $volume = Volume::visible(Auth::user() ?? null)->where('id', $id)->first();
         if (!$volume) {
             abort(404);
@@ -977,16 +969,14 @@ class WorldController extends Controller
     /**
      * Shows the library page.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getLibrary(Request $request)
-    {
+    public function getLibrary(Request $request) {
         $bookshelves = Bookshelf::orderBy('sort', 'DESC')->get();
         $query = Book::visible(Auth::user() ?? null);
         $data = $request->only(['name', 'sort', 'bookshelf_id', 'tags']);
         if (isset($data['name'])) {
-            $query->where('name', 'LIKE', '%' . $data['name'] . '%');
+            $query->where('name', 'LIKE', '%'.$data['name'].'%');
         }
 
         if (isset($data['bookshelf_id']) && $data['bookshelf_id'] != 'none') {
@@ -1018,9 +1008,9 @@ class WorldController extends Controller
             $query->sortAlphabetical();
         }
 
-        $books = count($bookshelves) ? $query->orderByRaw('FIELD(bookshelf_id,' . implode(',', $bookshelves->pluck('id')->toArray()) . ')')->orderBy('name')->get()->groupBy('bookshelf_id') : $query->orderBy('name')->get()->groupBy('bookshelf_id');
+        $books = count($bookshelves) ? $query->orderByRaw('FIELD(bookshelf_id,'.implode(',', $bookshelves->pluck('id')->toArray()).')')->orderBy('name')->get()->groupBy('bookshelf_id') : $query->orderBy('name')->get()->groupBy('bookshelf_id');
 
-        //get all the tags
+        // get all the tags
         $tags = BookTag::pluck('tag')->unique();
 
         if (isset($tags) && count($tags)) {
@@ -1030,30 +1020,31 @@ class WorldController extends Controller
         }
 
         return view('world.volumes.library', [
-            'books' => $books->paginate(24)->appends($request->query()),
-            'bookshelves' => $bookshelves->keyBy('id'),
+            'books'            => $books->paginate(24)->appends($request->query()),
+            'bookshelves'      => $bookshelves->keyBy('id'),
             'bookshelfOptions' => ['none' => 'Any Bookshelf'] + Bookshelf::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
-            'tags'            => $taglist ?? [],
+            'tags'             => $taglist ?? [],
         ]);
     }
 
     /**
      * Shows the character titles page.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getCharacterTitles(Request $request)
-    {
+    public function getCharacterTitles(Request $request) {
         $query = CharacterTitle::query();
         $title = $request->get('title');
         $rarity = $request->get('rarity_id');
-        if($title) $query->where('title', 'LIKE', '%'.$title.'%');
-        if(isset($rarity) && $rarity != 'none')
+        if ($title) {
+            $query->where('title', 'LIKE', '%'.$title.'%');
+        }
+        if (isset($rarity) && $rarity != 'none') {
             $query->where('rarity_id', $rarity);
+        }
 
         return view('world.character_titles', [
-            'titles' => $query->orderBy('sort', 'DESC')->paginate(20)->appends($request->query()),
+            'titles'   => $query->orderBy('sort', 'DESC')->paginate(20)->appends($request->query()),
             'rarities' => ['none' => 'Any Rarity'] + Rarity::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
         ]);
     }
@@ -1061,18 +1052,17 @@ class WorldController extends Controller
     /**
      * Shows the loot tables page.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getLootTables(Request $request)
-    {
+    public function getLootTables(Request $request) {
         $query = LootTable::query();
         $data = $request->only(['name', 'sort']);
-        if(isset($data['name']))
+        if (isset($data['name'])) {
             $query->where('name', 'LIKE', '%'.$data['name'].'%');
+        }
 
         if (isset($data['name'])) {
-            $query->where('name', 'LIKE', '%' . $data['name'] . '%');
+            $query->where('name', 'LIKE', '%'.$data['name'].'%');
         }
 
         if (isset($data['sort'])) {
@@ -1100,11 +1090,11 @@ class WorldController extends Controller
     /**
      * Shows an individual book's page.
      *
-     * @param  int  $id
+     * @param int $id
+     *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getBook($id)
-    {
+    public function getBook($id) {
         $book = Book::visible(Auth::user() ?? null)->where('id', $id)->first();
         if (!$book) {
             abort(404);
@@ -1118,24 +1108,23 @@ class WorldController extends Controller
     /**
      * Shows the items page.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getCollections(Request $request)
-    {
+    public function getCollections(Request $request) {
         $query = Collection::visible();
         $data = $request->only(['name', 'sort', 'rarity_id', 'collection_category_id']);
-        if(isset($data['name']))
+        if (isset($data['name'])) {
             $query->where('name', 'LIKE', '%'.$data['name'].'%');
-        if(isset($data['collection_category_id']) && $data['collection_category_id'] != 'none') 
+        }
+        if (isset($data['collection_category_id']) && $data['collection_category_id'] != 'none') {
             $query->where('collection_category_id', $data['collection_category_id']);
+        }
         if (isset($data['rarity_id']) && $data['rarity_id'] != 'none') {
             $query->where('rarity_id', $data['rarity_id']);
         }
 
-        if(isset($data['sort']))
-        {
-            switch($data['sort']) {
+        if (isset($data['sort'])) {
+            switch ($data['sort']) {
                 case 'alpha':
                     $query->sortAlphabetical();
                     break;
@@ -1149,56 +1138,58 @@ class WorldController extends Controller
                     $query->sortOldest();
                     break;
             }
+        } else {
+            $query->sortNewest();
         }
-        else $query->sortNewest();
 
         return view('world.collections.collections', [
             'collections' => $query->paginate(20)->appends($request->query()),
-            'categories' => ['none' => 'Any Category'] + CollectionCategory::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
-            'rarities' => ['none' => 'Any Rarity'] + Rarity::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
+            'categories'  => ['none' => 'Any Category'] + CollectionCategory::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
+            'rarities'    => ['none' => 'Any Rarity'] + Rarity::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
         ]);
     }
 
     /**
      * Shows an individual collection;ss page.
      *
-     * @param  int  $id
+     * @param int $id
+     *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-
-    public function getCollection($id)
-    {
+    public function getCollection($id) {
         $collection = Collection::visible()->where('id', $id)->first();
         $categories = CollectionCategory::orderBy('sort', 'DESC')->get();
-        if(!$collection) abort(404);
+        if (!$collection) {
+            abort(404);
+        }
 
         return view('world.collections._collection_page', [
-            'collection' => $collection,
-            'imageUrl' => $collection->imageUrl,
-            'name' => $collection->displayName,
+            'collection'  => $collection,
+            'imageUrl'    => $collection->imageUrl,
+            'name'        => $collection->displayName,
             'description' => $collection->parsed_description,
         ]);
     }
 
-     /**
+    /**
      * Shows the collection categories page.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getCollectionCategories(Request $request)
-    {
+    public function getCollectionCategories(Request $request) {
         $query = CollectionCategory::query();
         $data = $request->only(['name']);
-        if(isset($data['name'])) 
+        if (isset($data['name'])) {
             $query->where('name', 'LIKE', '%'.$data['name'].'%');
-        return view('world.collection_categories', [  
-            'categories' => $query->orderBy('sort', 'DESC')->paginate(20)->appends($request->query())
+        }
+
+        return view('world.collection_categories', [
+            'categories' => $query->orderBy('sort', 'DESC')->paginate(20)->appends($request->query()),
         ]);
     }
 
     /**
-     * shows all maps
+     * shows all maps.
      */
     public function getMaps() {
         return view('world.maps', [
@@ -1222,20 +1213,19 @@ class WorldController extends Controller
         ]);
     }
 
-    /// weather
+    // / weather
 
     /**
      * Shows the seasons page.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getSeasons(Request $request)
-    {
+    public function getSeasons(Request $request) {
         $query = WeatherSeason::visible();
         $data = $request->only(['name', 'sort']);
-        if(isset($data['name']))
+        if (isset($data['name'])) {
             $query->where('name', 'LIKE', '%'.$data['name'].'%');
+        }
 
         if (isset($data['sort'])) {
             switch ($data['sort']) {
@@ -1255,7 +1245,7 @@ class WorldController extends Controller
                     $query->sortOldest();
                     break;
             }
-        } 
+        }
 
         return view('world.seasons', [
             'seasons' => $query->paginate(20)->appends($request->query()),
@@ -1265,45 +1255,42 @@ class WorldController extends Controller
     /**
      * Shows the weather page.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getWeather(Request $request)
-    {
+    public function getWeather(Request $request) {
         $query = Weather::visible();
         $name = $request->get('name');
-        if($name) $query->where('name', 'LIKE', '%'.$name.'%');
+        if ($name) {
+            $query->where('name', 'LIKE', '%'.$name.'%');
+        }
+
         return view('world.weathers', [
             'weathers' => $query->orderBy('name', 'DESC')->paginate(20)->appends($request->query()),
         ]);
     }
 
-     /**
+    /**
      * Shows the forecast page.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getForecast(Request $request)
-    {
-        return view('world.forecast',[
+    public function getForecast(Request $request) {
+        return view('world.forecast', [
             'weather' => Weather::where('id', Settings::get('site_weather'))->first(),
-            'season' => WeatherSeason::where('id', Settings::get('site_season'))->first()
+            'season'  => WeatherSeason::where('id', Settings::get('site_season'))->first(),
         ]);
     }
-     /**
+
+    /**
      * Shows the border categories page.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Contracts\Support\Renderable
      */
-
-    public function getBorderCategories(Request $request)
-    {
+    public function getBorderCategories(Request $request) {
         $query = BorderCategory::query();
         $name = $request->get('name');
         if ($name) {
-            $query->where('name', 'LIKE', '%' . $name . '%');
+            $query->where('name', 'LIKE', '%'.$name.'%');
         }
 
         return view('world.border_categories', [
@@ -1314,12 +1301,9 @@ class WorldController extends Controller
     /**
      * Shows the borders page.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Contracts\Support\Renderable
      */
-
-    public function getBorders(Request $request)
-    {
+    public function getBorders(Request $request) {
         $query = Border::base()->active(Auth::user() ?? null);
         $data = $request->only(['border_category_id', 'name', 'sort', 'is_default', 'artist']);
         if (isset($data['border_category_id']) && $data['border_category_id'] != 'none') {
@@ -1331,7 +1315,7 @@ class WorldController extends Controller
         }
 
         if (isset($data['name'])) {
-            $query->where('name', 'LIKE', '%' . $data['name'] . '%');
+            $query->where('name', 'LIKE', '%'.$data['name'].'%');
         }
 
         if (isset($data['artist']) && $data['artist'] != 'none') {
@@ -1361,36 +1345,35 @@ class WorldController extends Controller
         }
 
         return view('world.borders', [
-            'borders' => $query->paginate(20)->appends($request->query()),
+            'borders'    => $query->paginate(20)->appends($request->query()),
             'categories' => ['none' => 'Any Category'] + BorderCategory::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
             'is_default' => ['none' => 'Any Type', '0' => 'Unlockable', '1' => 'Default'],
-            'artists' => ['none' => 'Any Artist'] + User::whereIn('id', Border::whereNotNull('artist_id')->pluck('artist_id')->toArray())->pluck('name', 'id')->toArray(),
+            'artists'    => ['none' => 'Any Artist'] + User::whereIn('id', Border::whereNotNull('artist_id')->pluck('artist_id')->toArray())->pluck('name', 'id')->toArray(),
         ]);
     }
 
     /**
      * Shows an individual border's page.
      *
-     * @param  int  $id
+     * @param int $id
+     *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getBorder($id)
-    {
+    public function getBorder($id) {
         $border = Border::base()->where('id', $id)->active()->first();
         if (!$border) {
             abort(404);
         }
 
         return view('world._border_page', [
-            'border' => $border,
-            'imageUrl' => $border->imageUrl,
-            'name' => $border->displayName,
+            'border'      => $border,
+            'imageUrl'    => $border->imageUrl,
+            'name'        => $border->displayName,
             'description' => $border->parsed_description,
         ]);
     }
 
-    public function getBorderPreview(Request $request)
-    {
+    public function getBorderPreview(Request $request) {
         $border = Border::find($request->input('border'));
         $top = Border::find($request->input('top'));
         $bottom = Border::find($request->input('bottom'));
@@ -1400,11 +1383,12 @@ class WorldController extends Controller
         }
 
         return view('world._border_ajax', [
-            'top' => $top,
+            'top'    => $top,
             'bottom' => $bottom,
             'border' => $border,
-            ]);
+        ]);
     }
+
     /**
      * returns a criterion's guide page.
      *

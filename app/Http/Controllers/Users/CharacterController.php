@@ -3,23 +3,14 @@
 namespace App\Http\Controllers\Users;
 
 use App\Facades\Settings;
-use Illuminate\Http\Request;
-
-use DB;
-use Route;
-use App\Models\Character\CharacterFolder;
-use App\Models\Currency\Currency;
-use App\Models\Currency\CurrencyLog;
-use App\Models\User\UserCurrency;
-use App\Models\Character\CharacterCurrency;
-use App\Services\CurrencyManager;
-use App\Services\FolderManager;
-
 use App\Http\Controllers\Controller;
 use App\Models\Character\Character;
+use App\Models\Character\CharacterFolder;
 use App\Models\Character\CharacterTransfer;
 use App\Models\User\User;
 use App\Services\CharacterManager;
+use App\Services\FolderManager;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class CharacterController extends Controller {
@@ -66,8 +57,7 @@ class CharacterController extends Controller {
      *
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function postSortCharacters(Request $request, CharacterManager $service)
-    {
+    public function postSortCharacters(Request $request, CharacterManager $service) {
         if ($service->sortCharacters($request->only(['sort', 'folder_ids']), Auth::user())) {
             flash('Characters sorted successfully.')->success();
 
@@ -99,7 +89,7 @@ class CharacterController extends Controller {
     }
 
     /**
-     * Gets the create folder modal
+     * Gets the create folder modal.
      */
     public function getCreateFolder() {
         return view('home._create_edit_folder', [
@@ -181,19 +171,21 @@ class CharacterController extends Controller {
     /**
      * Sets the user's selected character.
      *
-     * @param  \Illuminate\Http\Request       $request
-     * @param  App\Services\CharacterManager  $service
+     * @param App\Services\CharacterManager $service
+     *
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function postSelectCharacter(Request $request, CharacterManager $service)
-    {
+    public function postSelectCharacter(Request $request, CharacterManager $service) {
         if ($service->selectCharacter($request->only(['character_id']), Auth::user())) {
             flash('Character selected successfully.')->success();
+
             return redirect()->back();
+        } else {
+            foreach ($service->errors()->getMessages()['error'] as $error) {
+                flash($error)->error();
+            }
         }
-        else {
-            foreach($service->errors()->getMessages()['error'] as $error) flash($error)->error();
-        }
+
         return redirect()->back();
     }
 

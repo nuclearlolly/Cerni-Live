@@ -16,7 +16,7 @@ class Feature extends Model {
      * @var array
      */
     protected $fillable = [
-        'feature_category_id', 'species_id', 'rarity_id', 'name', 'has_image', 'description', 'parsed_description', 'is_visible', 'hash', 'has_example_image','example_hash','example_summary', 'image_extension',
+        'feature_category_id', 'species_id', 'rarity_id', 'name', 'has_image', 'description', 'parsed_description', 'is_visible', 'hash', 'has_example_image', 'example_hash', 'example_summary', 'image_extension',
     ];
 
     /**
@@ -87,7 +87,7 @@ class Feature extends Model {
         return $this->belongsToMany(Subtype::class, 'feature_subtypes');
     }
 
-        /**
+    /**
      * Get the example images.
      */
     public function exampleImages() {
@@ -95,7 +95,7 @@ class Feature extends Model {
     }
 
     /**
-     * Get the FIRST example image (if only 1)
+     * Get the FIRST example image (if only 1).
      */
     public function singleExample() {
         return $this->hasOne('App\Models\Feature\FeatureExample', 'feature_id');
@@ -269,8 +269,7 @@ class Feature extends Model {
      *
      * @return string
      */
-    public function getExampleImageFileNameAttribute()
-    {
+    public function getExampleImageFileNameAttribute() {
         return $this->example_hash.$this->id.'-example-image.png';
     }
 
@@ -279,10 +278,12 @@ class Feature extends Model {
      *
      * @return string
      */
-    public function getExampleImageUrlAttribute()
-    {
-        if (!$this->has_example_image) return null;
-        return asset($this->imageDirectory . '/' . $this->exampleImageFileName);
+    public function getExampleImageUrlAttribute() {
+        if (!$this->has_example_image) {
+            return null;
+        }
+
+        return asset($this->imageDirectory.'/'.$this->exampleImageFileName);
     }
 
     /**

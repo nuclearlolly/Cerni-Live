@@ -47,7 +47,7 @@ return [
         'background_color' => '#ff5ca8',
         'description'      => 'This item can be redeemed at an eligible shop for a discount.',
     ],
-    
+
     'pairing' => [
         'name'             => 'Pairing',
         'text_color'       => 'antiquewhite',
@@ -61,33 +61,33 @@ return [
     ],
 
     'volume' => [
-        'name' => 'Volume',
-        'text_color' => '#ffffff',
-        'background_color' => '#1fd1a7'
+        'name'             => 'Volume',
+        'text_color'       => '#ffffff',
+        'background_color' => '#1fd1a7',
     ],
 
     'book' => [
-        'name' => 'Book',
-        'text_color' => '#ffffff',
-        'background_color' => '#1fd1a7'
+        'name'             => 'Book',
+        'text_color'       => '#ffffff',
+        'background_color' => '#1fd1a7',
     ],
 
     'slot' => [
-        'name' => 'Slot',
-        'text_color' => '#ffffff',
-        'background_color' => '#1fd1a7'
+        'name'             => 'Slot',
+        'text_color'       => '#ffffff',
+        'background_color' => '#1fd1a7',
     ],
 
     'donateable' => [
-        'name' => 'Donateable',
-        'text_color' => '#ffffff',
-        'background_color' => '#9e5663'
+        'name'             => 'Donateable',
+        'text_color'       => '#ffffff',
+        'background_color' => '#9e5663',
     ],
-    
+
     'border' => [
-        'name' => 'Border',
-        'text_color' => '#ffffff',
-        'background_color' => '#bb6e7d'
+        'name'             => 'Border',
+        'text_color'       => '#ffffff',
+        'background_color' => '#bb6e7d',
     ],
 
     'theme' => [

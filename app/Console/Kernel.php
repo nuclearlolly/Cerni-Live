@@ -50,7 +50,7 @@ class Kernel extends ConsoleKernel {
         $schedule->command('clear-week-old-user-ads')
             ->daily();
         $schedule->command('update-timed-daily')
-            ->everyMinute();          
+            ->everyMinute();
         $schedule->command('clean-donations')
             ->everyMinute();
         $schedule->command('cycle-site-weather')

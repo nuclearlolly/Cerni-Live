@@ -84,10 +84,10 @@ class GameController extends Controller {
             'categories' => GameCategory::all()->keyBy('id'),
             'timeframe'  => $timeframe,
 
-        // Leaderboard
-        'leaderboard'          => $leaderboard,
-        'currentUserScore'     => $currentUserScore,
-        'currentUserInTopFive'  => $currentUserInTopFive,
+            // Leaderboard
+            'leaderboard'           => $leaderboard,
+            'currentUserScore'      => $currentUserScore,
+            'currentUserInTopFive'  => $currentUserInTopFive,
         ]);
     }
 

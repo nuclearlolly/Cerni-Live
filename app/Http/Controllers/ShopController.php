@@ -2,17 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
 use App\Models\Currency\Currency;
-use App\Models\Shop\UserItemDonation;
 use App\Models\Item\Item;
-use App\Models\Item\ItemTag;
 use App\Models\Item\ItemCategory;
+use App\Models\Item\ItemTag;
 use App\Models\Pet\Pet;
-use App\Models\Pet\PetCategory;
 use App\Models\Shop\Shop;
 use App\Models\Shop\ShopLog;
 use App\Models\Shop\ShopStock;
+use App\Models\Shop\UserItemDonation;
 use App\Models\SitePage;
 use App\Models\User\UserItem;
 use App\Services\LimitManager;
@@ -35,20 +33,20 @@ class ShopController extends Controller {
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-public function getIndex() {
-    return view('shops.index', [
-        'shops' => Shop::where('is_active', 1)
-            ->where('is_hidden', 0)
-            ->orderBy('sort', 'DESC')
-            ->get(),
+    public function getIndex() {
+        return view('shops.index', [
+            'shops' => Shop::where('is_active', 1)
+                ->where('is_hidden', 0)
+                ->orderBy('sort', 'DESC')
+                ->get(),
 
-        'convertOptions' => Currency::where('is_user_owned', 1)
-            ->whereHas('conversions')
-            ->orderBy('sort_user', 'DESC')
-            ->pluck('name', 'id')
-            ->toArray(),
-    ]);
-}
+            'convertOptions' => Currency::where('is_user_owned', 1)
+                ->whereHas('conversions')
+                ->orderBy('sort_user', 'DESC')
+                ->pluck('name', 'id')
+                ->toArray(),
+        ]);
+    }
 
     /**
      * Shows a shop.
@@ -102,96 +100,96 @@ public function getIndex() {
         }
 
         // Get all types of stock in the shop and combine their categories
-            $stock_types = ShopStock::where('shop_id', $shop->id)->pluck('stock_type')->unique();
+        $stock_types = ShopStock::where('shop_id', $shop->id)->pluck('stock_type')->unique();
 
-            $stocks = ['all' => collect()];
+        $stocks = ['all' => collect()];
 
-            foreach ($stock_types as $type) {
-                // Get the model for the stock type (item, pet, etc.)
-                    $type = strtolower($type);
-                    $model = getAssetModelString($type);
+        foreach ($stock_types as $type) {
+            // Get the model for the stock type (item, pet, etc.)
+            $type = strtolower($type);
+            $model = getAssetModelString($type);
 
-                // Prepare the stock query
-                    $stockQuery = $shop->displayStock($model, $type)
-                        ->where('stock_type', $type);
+            // Prepare the stock query
+            $stockQuery = $shop->displayStock($model, $type)
+                ->where('stock_type', $type);
 
-                // Eager-load item relationships to prevent duplicate queries
-                    if ($type === 'item') {
-                        $stockQuery->with(['subcategory', 'category', 'rarity']);
-                    }
-
-                // Get the category model
-                    $categoryClass = $model . 'Category';
-            
-                    if (!class_exists($categoryClass)) {
-                        $stock = $stockQuery
-                            ->orderBy('name')
-                            ->get()
-                            ->groupBy($type . '_category_id');
-                    } else {
-                        // Get the categories for this stock type
-                        $stock_category = $categoryClass::orderBy('sort', 'DESC')->get();
-
-                        // Order the stock by category, then by name
-                        $stock = count($stock_category)
-                            ? $stockQuery
-                                ->orderByRaw('FIELD(' . $type . '_category_id,' . implode(',', $stock_category->pluck('id')->toArray()) . ')')
-                                ->orderBy('name')
-                                ->get()
-                                ->groupBy($type . '_category_id')
-                            : $stockQuery
-                                ->orderBy('name')
-                                ->get()
-                                ->groupBy($type . '_category_id');
-
-                        // Put miscellaneous categories last
-                        $stock = $stock->sortBy(function ($item, $key) {
-                            return $key == '' ? 1 : 0;
-                        });
-                    }
-
-                // Combine categories while keeping pet and item category IDs separate
-                foreach ($stock as $categoryId => $categoryItems) {
-                    $key = $type . '_' . ($categoryId === null || $categoryId === '' ? 'misc' : $categoryId);
-    
-                    $stocks['all']->put($key, $categoryItems);
-                }
+            // Eager-load item relationships to prevent duplicate queries
+            if ($type === 'item') {
+                $stockQuery->with(['subcategory', 'category', 'rarity']);
             }
 
-            // Preload stock costs for display
-$stockIds = $stocks['all']->flatten(1)
-    ->pluck('pivot.id')
-    ->filter()
-    ->unique();
+            // Get the category model
+            $categoryClass = $model.'Category';
 
-$shopStocks = ShopStock::whereIn('id', $stockIds)
-    ->with('costs')
-    ->get();
+            if (!class_exists($categoryClass)) {
+                $stock = $stockQuery
+                    ->orderBy('name')
+                    ->get()
+                    ->groupBy($type.'_category_id');
+            } else {
+                // Get the categories for this stock type
+                $stock_category = $categoryClass::orderBy('sort', 'DESC')->get();
 
-// Group costs by type to retrieve their assets in batches
-$costs = $shopStocks->pluck('costs')->flatten();
+                // Order the stock by category, then by name
+                $stock = count($stock_category)
+                    ? $stockQuery
+                        ->orderByRaw('FIELD('.$type.'_category_id,'.implode(',', $stock_category->pluck('id')->toArray()).')')
+                        ->orderBy('name')
+                        ->get()
+                        ->groupBy($type.'_category_id')
+                    : $stockQuery
+                        ->orderBy('name')
+                        ->get()
+                        ->groupBy($type.'_category_id');
 
-foreach ($costs as $cost) {
-    $cost->setRelation('item', null);
-}
+                // Put miscellaneous categories last
+                $stock = $stock->sortBy(function ($item, $key) {
+                    return $key == '' ? 1 : 0;
+                });
+            }
 
-foreach ($costs->groupBy('cost_type') as $costType => $typeCosts) {
-    $model = getAssetModelString(strtolower($costType));
+            // Combine categories while keeping pet and item category IDs separate
+            foreach ($stock as $categoryId => $categoryItems) {
+                $key = $type.'_'.($categoryId === null || $categoryId === '' ? 'misc' : $categoryId);
 
-    if (!$model || !class_exists($model)) {
-        continue;
-    }
+                $stocks['all']->put($key, $categoryItems);
+            }
+        }
 
-    $assets = $model::whereIn('id', $typeCosts->pluck('cost_id')->unique())
-        ->get()
-        ->keyBy('id');
+        // Preload stock costs for display
+        $stockIds = $stocks['all']->flatten(1)
+            ->pluck('pivot.id')
+            ->filter()
+            ->unique();
 
-    foreach ($typeCosts as $cost) {
-        $cost->setRelation('item', $assets->get($cost->cost_id));
-    }
-}
+        $shopStocks = ShopStock::whereIn('id', $stockIds)
+            ->with('costs')
+            ->get();
 
-$shop->setRelation('stock', $shopStocks);
+        // Group costs by type to retrieve their assets in batches
+        $costs = $shopStocks->pluck('costs')->flatten();
+
+        foreach ($costs as $cost) {
+            $cost->setRelation('item', null);
+        }
+
+        foreach ($costs->groupBy('cost_type') as $costType => $typeCosts) {
+            $model = getAssetModelString(strtolower($costType));
+
+            if (!$model || !class_exists($model)) {
+                continue;
+            }
+
+            $assets = $model::whereIn('id', $typeCosts->pluck('cost_id')->unique())
+                ->get()
+                ->keyBy('id');
+
+            foreach ($typeCosts as $cost) {
+                $cost->setRelation('item', $assets->get($cost->cost_id));
+            }
+        }
+
+        $shop->setRelation('stock', $shopStocks);
 
         return view('shops.shop', [
             'shop'       => $shop,
@@ -299,8 +297,7 @@ $shop->setRelation('stock', $shopStocks);
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getDonationShop()
-    {
+    public function getDonationShop() {
         $categories = ItemCategory::orderBy('sort', 'DESC')->get();
 
         $object = new UserItemDonation;
@@ -309,44 +306,45 @@ $shop->setRelation('stock', $shopStocks);
             $object->displayStock()->orderBy('name')->get()->groupBy('item_category_id');
 
         return view('shops.donation_shop', [
-            'text' => SitePage::where('key', 'donation-shop')->first(),
+            'text'       => SitePage::where('key', 'donation-shop')->first(),
             'categories' => $categories->keyBy('id'),
-            'items' => $items,
-            'shops' => Shop::where('is_active', 1)->orderBy('sort', 'DESC')->get()
+            'items'      => $items,
+            'shops'      => Shop::where('is_active', 1)->orderBy('sort', 'DESC')->get(),
         ]);
     }
 
     /**
      * Gets the donation shop stock modal.
      *
-     * @param  App\Services\ShopManager  $service
-     * @param  int                       $id
+     * @param App\Services\ShopManager $service
+     * @param int                      $id
+     *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getDonationShopStock(ShopManager $service, $id)
-    {
+    public function getDonationShopStock(ShopManager $service, $id) {
         $stock = UserItemDonation::where('id', $id)->first();
 
         return view('shops._donation_stock_modal', [
-            'stock' => $stock
-		]);
+            'stock' => $stock,
+        ]);
     }
 
     /**
      * Collects an item from the donation shop.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  App\Services\ShopManager  $service
+     * @param App\Services\ShopManager $service
+     *
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function postCollect(Request $request, ShopManager $service)
-    {
-        if($service->collectDonation($request->only(['stock_id']), Auth::user())) {
+    public function postCollect(Request $request, ShopManager $service) {
+        if ($service->collectDonation($request->only(['stock_id']), Auth::user())) {
             flash('Successfully collected item.')->success();
+        } else {
+            foreach ($service->errors()->getMessages()['error'] as $error) {
+                flash($error)->error();
+            }
         }
-        else {
-            foreach($service->errors()->getMessages()['error'] as $error) flash($error)->error();
-        }
+
         return redirect()->back();
     }
 }

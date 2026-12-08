@@ -63,17 +63,17 @@ return [
         'links' => [
             [
                 'name' => 'Pages',
-                'url' => 'admin/pages'
+                'url'  => 'admin/pages',
             ],
             [
                 'name' => 'Templates',
-                'url' => 'admin/templates'
+                'url'  => 'admin/templates',
             ],
             [
                 'name' => 'Maps',
-                'url' => 'admin/maps'
-            ]
-        ]
+                'url'  => 'admin/maps',
+            ],
+        ],
     ],
     'User_Ads' => [
         'power' => 'manage_user_ads',
@@ -139,7 +139,7 @@ return [
             ],
             [
                 'name' => 'Event Settings',
-                'url' => 'admin/event-settings'
+                'url'  => 'admin/event-settings',
             ],
             [
                 'name' => 'Loot Table Grants',
@@ -164,13 +164,13 @@ return [
         'links' => [
             [
                 'name' => 'Forages',
-                'url' => 'admin/data/forages'
+                'url'  => 'admin/data/forages',
             ],
             [
                 'name' => 'Border Grants',
-                'url' => 'admin/grants/borders'
+                'url'  => 'admin/grants/borders',
             ],
-        ]
+        ],
     ],
     'Masterlist' => [
         'power' => 'manage_characters',
@@ -234,7 +234,7 @@ return [
             ],
             [
                 'name' => 'Character Titles',
-                'url' => 'admin/data/character-titles'
+                'url'  => 'admin/data/character-titles',
             ],
             [
                 'name' => 'Shops',
@@ -242,7 +242,7 @@ return [
             ],
             [
                 'name' => 'Dailies',
-                'url' => 'admin/data/dailies'
+                'url'  => 'admin/data/dailies',
             ],
             [
                 'name' => 'Currencies',
@@ -278,78 +278,78 @@ return [
             ],
             [
                 'name' => 'Library',
-                'url' => 'admin/data/volumes'
+                'url'  => 'admin/data/volumes',
             ],
             [
                 'name' => 'Collections',
-                'url' => 'admin/data/collections'
+                'url'  => 'admin/data/collections',
             ],
             [
                 'name' => 'Codes',
-                'url' => 'admin/prizecodes'
+                'url'  => 'admin/prizecodes',
             ],
             [
                 'name' => 'Weather',
-                'url' => 'admin/weather/weathers'
+                'url'  => 'admin/weather/weathers',
             ],
             [
                 'name' => 'Referrals',
-                'url' => 'admin/data/referrals'
+                'url'  => 'admin/data/referrals',
             ],
             [
                 'name' => 'User Borders',
-                'url' => 'admin/data/borders'
+                'url'  => 'admin/data/borders',
             ],
             [
                 'name' => 'Periodic Reward Defaults',
-                'url' => 'admin/data/periodic-defaults'
+                'url'  => 'admin/data/periodic-defaults',
             ],
             [
                 'name' => 'Criteria Rewards',
                 'url'  => 'admin/data/criteria',
             ],
             [
-                        'name' => 'Games',
+                'name' => 'Games',
                 'url'  => 'admin/data/games',
             ],
-        ]
+        ],
     ],
     'World_Expanded' => [
         'power' => 'manage_world',
         'links' => [
             [
                 'name' => 'Glossary',
-                'url' => 'admin/world/glossary'
+                'url'  => 'admin/world/glossary',
             ],
             [
                 'name' => 'Locations',
-                'url' => 'admin/world/locations'
+                'url'  => 'admin/world/locations',
             ],
             [
                 'name' => 'Fauna',
-                'url' => 'admin/world/faunas'
+                'url'  => 'admin/world/faunas',
             ],
             [
                 'name' => 'Flora',
-                'url' => 'admin/world/floras'
+                'url'  => 'admin/world/floras',
             ],
             [
                 'name' => ' Events',
-                'url' => 'admin/world/events'
+                'url'  => 'admin/world/events',
             ],
             [
                 'name' => ' Figures',
-                'url' => 'admin/world/figures'
+                'url'  => 'admin/world/figures',
             ],
             [
                 'name' => 'Factions',
-                'url' => 'admin/world/factions'
+                'url'  => 'admin/world/factions',
             ],
             [
                 'name' => 'Concepts',
-                'url' => 'admin/world/concepts'
+                'url'  => 'admin/world/concepts',
             ],
-        ]
+        ],
     ],
     'Raffles'    => [
         'power' => 'manage_raffles',

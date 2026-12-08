@@ -2,18 +2,14 @@
 
 namespace App\Models;
 
-use App\Models\Model;
-
-class PeriodicRewardLog extends Model
-{
-
+class PeriodicRewardLog extends Model {
     /**
      * The attributes that are mass assignable.
      *
      * @var array
      */
     protected $fillable = [
-        'object_id', 'object_type', 'user_id','user_type','log_key'
+        'object_id', 'object_type', 'user_id', 'user_type', 'log_key',
     ];
 
     /**
@@ -36,9 +32,9 @@ class PeriodicRewardLog extends Model
      * @var array
      */
     public static $createRules = [
-        'object_id' => 'required',
+        'object_id'   => 'required',
         'object_type' => 'required',
-        'user_id' => 'required',
+        'user_id'     => 'required',
     ];
 
     /**********************************************************************************************
@@ -47,23 +43,25 @@ class PeriodicRewardLog extends Model
      **********************************************************************************************/
 
     /**
-     * Get the user
+     * Get the user.
      */
-    public function user()
-    {
-        if($this->user_type == 'User')return $this->belongsTo('App\Models\User\User', 'user_id');
-        else return $this->belongsTo('App\Models\Character\Character', 'user_id');
+    public function user() {
+        if ($this->user_type == 'User') {
+            return $this->belongsTo('App\Models\User\User', 'user_id');
+        } else {
+            return $this->belongsTo('App\Models\Character\Character', 'user_id');
+        }
     }
 
     /**
-     * Get the object
+     * Get the object.
      */
-    public function object()
-    {
+    public function object() {
         switch ($this->object_type) {
             case 'Prompt':
                 return $this->belongsTo('App\Models\Prompt\Prompt', 'object_id');
         }
+
         return null;
     }
 
@@ -75,11 +73,14 @@ class PeriodicRewardLog extends Model
     /**
      * Scope a query to only include user's logs.
      *
-     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @param \Illuminate\Database\Eloquent\Builder $query
+     * @param mixed                                 $object
+     * @param mixed                                 $user
+     * @param mixed                                 $logKey
+     *
      * @return \Illuminate\Database\Eloquent\Builder
      */
-    public function scopeLogCount($query, $object, $user, $logKey)
-    {
+    public function scopeLogCount($query, $object, $user, $logKey) {
         return $query->where([
             ['object_id', $object->id],
             ['user_id', $user->id],
@@ -88,5 +89,4 @@ class PeriodicRewardLog extends Model
             ['log_key', $logKey],
         ]);
     }
-
 }

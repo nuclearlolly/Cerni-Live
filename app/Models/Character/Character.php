@@ -5,18 +5,8 @@ namespace App\Models\Character;
 use App\Facades\Notifications;
 use App\Models\Award\Award;
 use App\Models\Award\AwardLog;
-use Config;
-use DB;
-use Settings;
-use App\Models\Character\Character;
-use App\Models\Character\CharacterCategory;
-use App\Models\Character\CharacterTransfer;
-use App\Models\Character\CharacterBookmark;
-use App\Models\Character\CharacterCurrency;
 use App\Models\Currency\Currency;
 use App\Models\Currency\CurrencyLog;
-use App\Models\Character\CharacterLineage;
-use App\Models\Character\CharacterLineageBlacklist;
 use App\Models\Gallery\GalleryCharacter;
 use App\Models\Item\Item;
 use App\Models\Item\ItemLog;
@@ -27,12 +17,11 @@ use App\Models\Submission\SubmissionCharacter;
 use App\Models\Trade\Trade;
 use App\Models\User\User;
 use App\Models\User\UserCharacterLog;
+use App\Models\WorldExpansion\FactionRankMember;
 use App\Traits\Commentable;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\SoftDeletes;
-
-use App\Models\WorldExpansion\FactionRank;
-use App\Models\WorldExpansion\FactionRankMember;
+use Settings;
 
 class Character extends Model {
     use Commentable;
@@ -49,8 +38,8 @@ class Character extends Model {
         'is_sellable', 'is_tradeable', 'is_giftable',
         'sale_value', 'transferrable_at', 'is_visible',
         'is_gift_art_allowed', 'is_gift_writing_allowed', 'is_trading', 'sort',
-        'is_myo_slot', 'name', 'trade_id', 'owner_url', 'is_links_open', 'folder_id', 'comment_override', 
-        'faction_id', 'faction_changed'
+        'is_myo_slot', 'name', 'trade_id', 'owner_url', 'is_links_open', 'folder_id', 'comment_override',
+        'faction_id', 'faction_changed',
     ];
 
     /**
@@ -70,18 +59,18 @@ class Character extends Model {
     ];
 
     /**
+     * Dates on the model to convert to Carbon instances.
+     *
+     * @var array
+     */
+    protected $dates = ['transferrable_at', 'home_changed', 'faction_changed'];
+
+    /**
      * Whether the model contains timestamps to be saved and updated.
      *
      * @var string
      */
     public $timestamps = true;
-
-    /**
-     * Dates on the model to convert to Carbon instances.
-     *
-     * @var array
-     */
-    protected $dates = ['transferrable_at','home_changed', 'faction_changed'];
 
     /**
      * Accessors to append to the model.
@@ -200,16 +189,14 @@ class Character extends Model {
     /**
      * Get the trade this character is attached to.
      */
-    public function home()
-    {
+    public function home() {
         return $this->belongsTo('App\Models\WorldExpansion\Location', 'home_id');
     }
 
     /**
      * Get the faction this character is attached to.
      */
-    public function faction()
-    {
+    public function faction() {
         return $this->belongsTo('App\Models\WorldExpansion\Faction', 'faction_id');
     }
 
@@ -241,24 +228,21 @@ class Character extends Model {
     /**
      * Get the lineage of the character.
      */
-    public function lineage()
-    {
+    public function lineage() {
         return $this->hasOne(CharacterLineage::class, 'character_id');
     }
 
     /**
      * Get the character's children from the lineages.
      */
-    public function children()
-    {
+    public function children() {
         return $this->hasMany(CharacterLineage::class, 'parent_1_id')->orWhere('parent_2_id', $this->id);
     }
 
     /**
      * Gets which folder the character currently resides in.
      */
-    public function folder()
-    {
+    public function folder() {
         return $this->belongsTo('App\Models\Character\CharacterFolder', 'folder_id');
     }
 
@@ -269,7 +253,7 @@ class Character extends Model {
         // character id can be in either column
         return $this->hasMany(CharacterRelation::class, 'character_1_id')->orWhere('character_2_id', $this->id);
     }
-    
+
     /**
      * Get the character's awards.
      */
@@ -473,57 +457,72 @@ class Character extends Model {
         return 'Character';
     }
 
-    public function getHomeSettingAttribute()
-    {
+    public function getHomeSettingAttribute() {
         return intval(Settings::get('WE_character_locations'));
     }
 
-    public function getLocationAttribute()
-    {
+    public function getLocationAttribute() {
         $setting = $this->homeSetting;
 
-
-        switch($setting) {
+        switch ($setting) {
             case 1:
-                if(!$this->user) return null;
-                elseif(!$this->user->home) return null;
-                else return $this->user->home->fullDisplayName;
+                if (!$this->user) {
+                    return null;
+                } elseif (!$this->user->home) {
+                    return null;
+                } else {
+                    return $this->user->home->fullDisplayName;
+                }
 
             case 2:
-                if(!$this->home) return null;
-                else return $this->home->fullDisplayName;
+                if (!$this->home) {
+                    return null;
+                } else {
+                    return $this->home->fullDisplayName;
+                }
 
             case 3:
-                if(!$this->home) return null;
-                else return $this->home->fullDisplayName;
+                if (!$this->home) {
+                    return null;
+                } else {
+                    return $this->home->fullDisplayName;
+                }
 
             default:
                 return null;
         }
     }
 
-    public function getFactionSettingAttribute()
-    {
+    public function getFactionSettingAttribute() {
         return intval(Settings::get('WE_character_factions'));
     }
 
-    public function getCurrentFactionAttribute()
-    {
+    public function getCurrentFactionAttribute() {
         $setting = $this->factionSetting;
 
-        switch($setting) {
+        switch ($setting) {
             case 1:
-                if(!$this->user) return null;
-                elseif(!$this->user->faction) return null;
-                else return $this->user->faction->fullDisplayName;
+                if (!$this->user) {
+                    return null;
+                } elseif (!$this->user->faction) {
+                    return null;
+                } else {
+                    return $this->user->faction->fullDisplayName;
+                }
 
             case 2:
-                if(!$this->faction) return null;
-                else return $this->faction->fullDisplayName;
+                if (!$this->faction) {
+                    return null;
+                } else {
+                    return $this->faction->fullDisplayName;
+                }
 
             case 3:
-                if(!$this->faction) return null;
-                else return $this->faction->fullDisplayName;
+                if (!$this->faction) {
+                    return null;
+                } else {
+                    return $this->faction->fullDisplayName;
+                }
 
             default:
                 return null;
@@ -533,13 +532,19 @@ class Character extends Model {
     /**
      * Get character's faction rank.
      */
-    public function getFactionRankAttribute()
-    {
-        if(!isset($this->faction_id) || !$this->faction->ranks()->count()) return null;
-        if(FactionRankMember::where('member_type', 'character')->where('member_id', $this->id)->first()) return FactionRankMember::where('member_type', 'character')->where('member_id', $this->id)->first()->rank;
-        if($this->faction->ranks()->where('is_open', 1)->count()) {
+    public function getFactionRankAttribute() {
+        if (!isset($this->faction_id) || !$this->faction->ranks()->count()) {
+            return null;
+        }
+        if (FactionRankMember::where('member_type', 'character')->where('member_id', $this->id)->first()) {
+            return FactionRankMember::where('member_type', 'character')->where('member_id', $this->id)->first()->rank;
+        }
+        if ($this->faction->ranks()->where('is_open', 1)->count()) {
             $standing = $this->getCurrencies(true)->where('id', Settings::get('WE_faction_currency'))->first();
-            if(!$standing) return $this->faction->ranks()->where('is_open', 1)->where('breakpoint', 0)->first();
+            if (!$standing) {
+                return $this->faction->ranks()->where('is_open', 1)->where('breakpoint', 0)->first();
+            }
+
             return $this->faction->ranks()->where('is_open', 1)->where('breakpoint', '<=', $standing->quantity)->orderBy('breakpoint', 'DESC')->first();
         }
     }
@@ -551,7 +556,6 @@ class Character extends Model {
      * @return string
      */
     public function getMiniBadgeAttribute() {
-
         $tradingCode = $this->is_trading ? 'badge-success' : 'badge-danger';
         $tradingTitle = $this->is_trading
             ? 'OPEN for trades.'
@@ -592,14 +596,15 @@ class Character extends Model {
                 : ($this->is_gift_writing_allowed == 2
                     ? 'ASK before sending gift writing.'
                     : 'CLOSED for gift writing.');
-        
+
             $nonMyoSection =
-                "<span class='badge {$artCode}' data-toggle='tooltip' title='{$artTitle}'><i class='fas fa-pencil-ruler'></i></span> " .
+                "<span class='badge {$artCode}' data-toggle='tooltip' title='{$artTitle}'><i class='fas fa-pencil-ruler'></i></span> ".
                 "<span class='badge {$writingCode}' data-toggle='tooltip' title='{$writingTitle}'><i class='fas fa-file-alt'></i></span> ";
+        }
+
+        return ' '.$nonMyoSection.$tradingSection.' '.$linksSection;
     }
 
-    return ' ' . $nonMyoSection . $tradingSection . ' ' . $linksSection;
-}
     /**
      * Returns the image URL of the character's thumbnail, or the full image if no thumbnail exists.
      */
@@ -841,37 +846,38 @@ class Character extends Model {
      * Finds the lineage blacklist level of this character.
      * 0 is no restriction at all
      * 1 is ancestors but no children
-     * 2 is no lineage at all
+     * 2 is no lineage at all.
+     *
+     * @param mixed $maxLevel
      *
      * @return int
      */
-    public function getLineageBlacklistLevel($maxLevel = 2)
-    {
+    public function getLineageBlacklistLevel($maxLevel = 2) {
         return CharacterLineageBlacklist::getBlacklistLevel($this, $maxLevel);
     }
 
     /**
-     * Gets the character's parent type (ex father, mother, parent) based on sex
-     * 
+     * Gets the character's parent type (ex father, mother, parent) based on sex.
      */
     public function getParentTypeAttribute() {
         if (!$this->image->sex) {
-            return "Parent";
-        } else if ($this->image->sex == "Male") {
-            return "Father";
+            return 'Parent';
+        } elseif ($this->image->sex == 'Male') {
+            return 'Father';
         } else {
-            return "Mother";
+            return 'Mother';
         }
     }
 
     /**
-     * get the character's approved submissions for a specific prompt
+     * get the character's approved submissions for a specific prompt.
      *
-     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @param mixed $prompt_id
+     * @param mixed $character_id
+     *
      * @return \Illuminate\Database\Eloquent\Builder
      */
-    public function approvedSubmissions($prompt_id, $character_id)
-    {
+    public function approvedSubmissions($prompt_id, $character_id) {
         return Submission::with('user.rank')->with('prompt')->where('status', 'Approved')->whereIn('id', SubmissionCharacter::where('character_id', $character_id)->pluck('submission_id')->toArray())->where('prompt_id', $prompt_id)->where('status', 'Approved');
     }
 }

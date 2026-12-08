@@ -4,18 +4,14 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddAdditionalRewardCriteria extends Migration
-{
+class AddAdditionalRewardCriteria extends Migration {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
-    {
+    public function up() {
         Schema::table('periodic_rewards', function (Blueprint $table) {
             $table->text('reward_timeframe')->nullable()->default(null);
-            //default or usual
+            // default or usual
             DB::statement("ALTER TABLE periodic_rewards MODIFY COLUMN group_operator ENUM('>', '=','<','!=','<=','>=','every')");
         });
 
@@ -29,11 +25,8 @@ class AddAdditionalRewardCriteria extends Migration
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
-    {
+    public function down() {
         Schema::table('periodic_rewards', function (Blueprint $table) {
             $table->dropColumn('reward_timeframe');
         });

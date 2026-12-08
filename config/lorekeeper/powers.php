@@ -76,15 +76,15 @@ return [
         'description' => 'Allow rank to edit/delete user ads.',
     ],
     'manage_world' => [
-        'name' => 'Manage World',
-        'description' => 'Allow rank to edit world information related to the World Expansion extension.'
+        'name'        => 'Manage World',
+        'description' => 'Allow rank to edit world information related to the World Expansion extension.',
     ],
     'manage_reports' => [
-        'name' => 'Manage Reports',
-        'description' => 'Allow rank to view the reports queue.'
+        'name'        => 'Manage Reports',
+        'description' => 'Allow rank to view the reports queue.',
     ],
     'send_mod_mail' => [
         'name'        => 'Send Mod Mail',
         'description' => 'Allow rank to send mod mail to other site members.',
-    ]
+    ],
 ];

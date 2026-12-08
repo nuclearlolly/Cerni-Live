@@ -85,8 +85,7 @@ class SubmissionCharacter extends Model {
      *
      * @return array
      */
-    public function getPeriodicDataAttribute()
-    {
+    public function getPeriodicDataAttribute() {
         return json_decode($this->attributes['periodic_data'], true);
     }
 }

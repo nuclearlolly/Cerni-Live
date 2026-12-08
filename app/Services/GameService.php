@@ -29,7 +29,7 @@ class GameService extends Service {
      * @param array                 $data
      * @param \App\Models\User\User $user
      *
-     * @return \App\Models\game\Game|bool
+     * @return bool|Game
      */
     public function createGame($data, $user) {
         DB::beginTransaction();
@@ -68,7 +68,7 @@ class GameService extends Service {
      * @param \App\Models\User\User $user
      * @param mixed                 $game
      *
-     * @return \App\Models\game\Game|bool
+     * @return bool|Game
      */
     public function updateGame($game, $data, $user) {
         DB::beginTransaction();
@@ -106,7 +106,7 @@ class GameService extends Service {
     /**
      * Deletes a game.
      *
-     * @param \App\Models\Game\Game $game
+     * @param Game $game
      *
      * @return bool
      */
@@ -114,8 +114,8 @@ class GameService extends Service {
         DB::beginTransaction();
 
         try {
-            //since data is tied to the tag rather than the game itself, any uploaded files are preserved
-            //they will need to be manually removed/removed using the UI if available
+            // since data is tied to the tag rather than the game itself, any uploaded files are preserved
+            // they will need to be manually removed/removed using the UI if available
 
             if ($game->has_image) {
                 $this->deleteImage($game->gameImagePath, $game->gameImageFileName);
@@ -154,9 +154,9 @@ class GameService extends Service {
     /**
      * Adds game data tag to a game.
      *
-     * @param \App\Models\Game\Game $game
-     * @param mixed                 $user
-     * @param mixed                 $gameOption
+     * @param Game  $game
+     * @param mixed $user
+     * @param mixed $gameOption
      *
      * @return bool|string
      */
@@ -267,7 +267,7 @@ class GameService extends Service {
      * @param array                 $data
      * @param \App\Models\User\User $user
      *
-     * @return \App\Models\game\Game|bool
+     * @return bool|Game
      */
     public function createGameCategory($data, $user) {
         DB::beginTransaction();
@@ -310,7 +310,7 @@ class GameService extends Service {
      * @param \App\Models\User\User $user
      * @param mixed                 $category
      *
-     * @return \App\Models\game\Game|bool
+     * @return bool|Game
      */
     public function updateGameCategory($category, $data, $user) {
         DB::beginTransaction();
@@ -402,8 +402,8 @@ class GameService extends Service {
     /**
      * Processes user input for creating/updating a game.
      *
-     * @param array                 $data
-     * @param \App\Models\game\Game $game
+     * @param array $data
+     * @param Game  $game
      *
      * @return array
      */

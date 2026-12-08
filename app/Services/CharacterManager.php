@@ -4,10 +4,6 @@ namespace App\Services;
 
 use App\Facades\Notifications;
 use App\Facades\Settings;
-use File;
-use App\Services\CurrencyManager;
-use App\Services\InventoryManager;
-use App\Models\User\UserItem;
 use App\Models\Character\Character;
 use App\Models\Character\CharacterBookmark;
 use App\Models\Character\CharacterCategory;
@@ -16,29 +12,25 @@ use App\Models\Character\CharacterDesignUpdate;
 use App\Models\Character\CharacterFeature;
 use App\Models\Character\CharacterImage;
 use App\Models\Character\CharacterImageSubtype;
+use App\Models\Character\CharacterLineage;
 use App\Models\Character\CharacterLog;
 use App\Models\Character\CharacterTransfer;
-use App\Models\Character\CharacterLineage;
+use App\Models\Rarity;
 use App\Models\Sales\SalesCharacter;
-use App\Models\Character\CharacterTitle;
 use App\Models\Species\Subtype;
 use App\Models\User\User;
 use App\Models\User\UserCharacterLog;
 use App\Models\User\UserPet;
+use App\Models\WorldExpansion\FactionRankMember;
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 use Intervention\Image\Facades\Image;
-use App\Models\Rarity;
-use App\Models\Currency\Currency;
-use App\Models\Feature\Feature;
-use App\Models\WorldExpansion\FactionRankMember;
-
-use League\ColorExtractor\Palette;
-use League\ColorExtractor\ColorExtractor;
 use League\ColorExtractor\Color;
+use League\ColorExtractor\ColorExtractor;
+use League\ColorExtractor\Palette;
 
 class CharacterManager extends Service {
     /*
@@ -134,20 +126,21 @@ class CharacterManager extends Service {
                 $data['subtype_ids'] = null;
             }
 
-            //check theme stuff if enabled
-            if(isset($data['theme']) && $data['theme'])
-            {
-                //if enabled unique
-                if(Config::get('lorekeeper.extensions.character_theme.is_unique')){
+            // check theme stuff if enabled
+            if (isset($data['theme']) && $data['theme']) {
+                // if enabled unique
+                if (Config::get('lorekeeper.extensions.character_theme.is_unique')) {
                     $imageQuery = CharacterImage::images(Auth::check() ? Auth::user() : null)->with('features')->with('rarity')->with('species')->with('features');
 
-                    if($imageQuery->where('theme', $data['theme'])->exists()) throw new \Exception(ucfirst(__('character_theme.theme')).' must be unique.');
+                    if ($imageQuery->where('theme', $data['theme'])->exists()) {
+                        throw new \Exception(ucfirst(__('character_theme.theme')).' must be unique.');
+                    }
                 }
-            }
-            elseif(Config::get('lorekeeper.extensions.character_theme.is_required') && !$isMyo){
+            } elseif (Config::get('lorekeeper.extensions.character_theme.is_required') && !$isMyo) {
                 throw new \Exception(ucfirst(__('character_theme.theme')).' is required.');
+            } else {
+                $data['theme'] = null;
             }
-            else $data['theme'] = null;
 
             // Get owner info
             $url = null;
@@ -524,21 +517,21 @@ class CharacterManager extends Service {
                 $data['subtype_ids'] = null;
             }
 
-            //check theme stuff if enabled
-            if(isset($data['theme']) && $data['theme'])
-            {
-                //if enabled unique
-                if(Config::get('lorekeeper.extensions.character_theme.is_unique')){
+            // check theme stuff if enabled
+            if (isset($data['theme']) && $data['theme']) {
+                // if enabled unique
+                if (Config::get('lorekeeper.extensions.character_theme.is_unique')) {
                     $imageQuery = CharacterImage::images(Auth::check() ? Auth::user() : null)->with('features')->with('rarity')->with('species')->with('features');
 
-                    
-                    if($imageQuery->where('character_id', '<>', $character->id)->where('theme', $data['theme'])->exists()) throw new \Exception(ucfirst(__('character_theme.theme')).' must be unique.');
+                    if ($imageQuery->where('character_id', '<>', $character->id)->where('theme', $data['theme'])->exists()) {
+                        throw new \Exception(ucfirst(__('character_theme.theme')).' must be unique.');
+                    }
                 }
-            }
-            elseif(Config::get('lorekeeper.extensions.character_theme.is_required')){
+            } elseif (Config::get('lorekeeper.extensions.character_theme.is_required')) {
                 throw new \Exception(ucfirst(__('character_theme.theme')).' is required.');
+            } else {
+                $data['theme'] = null;
             }
-            else $data['theme'] = null;
 
             $data['is_visible'] = 1;
 
@@ -628,20 +621,21 @@ class CharacterManager extends Service {
                 throw new \Exception('Failed to log admin action.');
             }
 
-            //check theme stuff if enabled
-            if(isset($data['theme']) && $data['theme'])
-            {
-                //if enabled unique
-                if(Config::get('lorekeeper.extensions.character_theme.is_unique')){
+            // check theme stuff if enabled
+            if (isset($data['theme']) && $data['theme']) {
+                // if enabled unique
+                if (Config::get('lorekeeper.extensions.character_theme.is_unique')) {
                     $imageQuery = CharacterImage::images(Auth::check() ? Auth::user() : null)->with('features')->with('rarity')->with('species')->with('features');
 
-                    if($imageQuery->where('character_id', '<>', $image->character_id)->where('theme', $data['theme'])->exists()) throw new \Exception(ucfirst(__('character_theme.theme')).' must be unique.');
+                    if ($imageQuery->where('character_id', '<>', $image->character_id)->where('theme', $data['theme'])->exists()) {
+                        throw new \Exception(ucfirst(__('character_theme.theme')).' must be unique.');
+                    }
                 }
-            }
-            elseif(Config::get('lorekeeper.extensions.character_theme.is_required')){
+            } elseif (Config::get('lorekeeper.extensions.character_theme.is_required')) {
                 throw new \Exception(ucfirst(__('character_theme.theme')).' is required.');
+            } else {
+                $data['theme'] = null;
             }
-            else $data['theme'] = null;
 
             // Log old features
             $old = [];
@@ -1075,6 +1069,10 @@ class CharacterManager extends Service {
 
     /**
      * Generates a colour palette based on the image.
+     *
+     * @param mixed      $character_image
+     * @param mixed      $user
+     * @param mixed|null $colours
      */
     public function imageColours($character_image, $user, $colours = null) {
         DB::beginTransaction();
@@ -1096,7 +1094,7 @@ class CharacterManager extends Service {
             $character_image->colours = json_encode($colours);
             $character_image->save();
 
-            $this->createLog($user->id, null, null, null, $character_image->character_id, 'Image Colours ' . ($created ? 'Generated' : 'Updated'), '', 'character');
+            $this->createLog($user->id, null, null, null, $character_image->character_id, 'Image Colours '.($created ? 'Generated' : 'Updated'), '', 'character');
 
             return $this->commitReturn(true);
         } catch (\Exception $e) {
@@ -1180,32 +1178,37 @@ class CharacterManager extends Service {
         return $this->rollbackReturn(false);
     }
 
-     /**
+    /**
      * Selects a character for a user.
      *
-     * @param  array                                 $data
-     * @param  \App\Models\User\User                 $user
-     * @return  bool
+     * @param array $data
+     * @param User  $user
+     *
+     * @return bool
      */
-    public function selectCharacter($data, $user)
-    {
+    public function selectCharacter($data, $user) {
         DB::beginTransaction();
 
         try {
             // Ensure the character is present and visible to be selected,
             // and belongs to the user
             $character = Character::visible()->where('id', $data['character_id'])->first();
-            if(!$character) throw new \Exception('Invalid character selected.');
-            if($character->user_id != $user->id) throw new \Exception('You can\'t select a character that doesn\'t belong to you.');
+            if (!$character) {
+                throw new \Exception('Invalid character selected.');
+            }
+            if ($character->user_id != $user->id) {
+                throw new \Exception('You can\'t select a character that doesn\'t belong to you.');
+            }
 
             $user->settings->update([
                 'selected_character_id' => $character->id,
             ]);
 
             return $this->commitReturn(true);
-        } catch(\Exception $e) {
+        } catch (\Exception $e) {
             $this->setError('error', $e->getMessage());
         }
+
         return $this->rollbackReturn(false);
     }
 
@@ -1439,23 +1442,32 @@ class CharacterManager extends Service {
             $character->save();
 
             // Update the character's location
-            if(isset($data['location']) && $data['location']) $character->home_id = (int)$data['location'];
+            if (isset($data['location']) && $data['location']) {
+                $character->home_id = (int) $data['location'];
+            }
             $character->save();
 
             // Update the character's faction
-            if(isset($data['faction']) && $data['faction']) {
-                if($character->faction_id) $old = $character->faction_id;
+            if (isset($data['faction']) && $data['faction']) {
+                if ($character->faction_id) {
+                    $old = $character->faction_id;
+                }
 
-                $character->faction_id = (int)$data['faction'];
+                $character->faction_id = (int) $data['faction'];
                 $character->save();
 
                 // Reset standing/remove from closed rank
-                if(isset($old) && $character->faction_id != $old) {
+                if (isset($old) && $character->faction_id != $old) {
                     $standing = $character->getCurrencies(true)->where('id', Settings::get('WE_faction_currency'))->first();
-                    if($standing && $standing->quantity > 0) if(!$debit = (new CurrencyManager)->debitCurrency($character, null, 'Changed Factions', null, $standing, $standing->quantity))
-                        throw new \Exception('Failed to reset standing.');
+                    if ($standing && $standing->quantity > 0) {
+                        if (!$debit = (new CurrencyManager)->debitCurrency($character, null, 'Changed Factions', null, $standing, $standing->quantity)) {
+                            throw new \Exception('Failed to reset standing.');
+                        }
+                    }
 
-                    if(FactionRankMember::where('member_type', 'character')->where('member_id', $character->id)->first()) FactionRankMember::where('member_type', 'character')->where('member_id', $character->id)->first()->delete();
+                    if (FactionRankMember::where('member_type', 'character')->where('member_id', $character->id)->first()) {
+                        FactionRankMember::where('member_type', 'character')->where('member_id', $character->id)->first()->delete();
+                    }
                 }
             }
 
@@ -1923,12 +1935,11 @@ class CharacterManager extends Service {
      * @param int       $cooldown
      * @param string    $logType
      */
-    public function moveCharacter($character, $recipient, $data, $cooldown = -1, $logType = null)
-    {   
-        if($character->folder_id) {
+    public function moveCharacter($character, $recipient, $data, $cooldown = -1, $logType = null) {
+        if ($character->folder_id) {
             $character->folder_id = null;
             $character->save();
-        } 
+        }
         $sender = $character->user;
         if (!$sender) {
             $sender = $character->owner_url;
@@ -1947,7 +1958,7 @@ class CharacterManager extends Service {
         }
 
         // Unset the owner's selected character if it's this character
-        if($character->user && $character->user->settings->selected_character_id == $character->id) {
+        if ($character->user && $character->user->settings->selected_character_id == $character->id) {
             $character->user->settings->update([
                 'selected_character_id' => null,
             ]);
@@ -2019,6 +2030,45 @@ class CharacterManager extends Service {
         );
 
         return true;
+    }
+
+    /**
+     * Updates a character's lineage.
+     *
+     * @param array     $data
+     * @param Character $character
+     * @param User      $user
+     * @param bool      $isAdmin
+     *
+     * @return bool
+     */
+    public function updateCharacterLineage($data, $character, $user, $isAdmin = false) {
+        DB::beginTransaction();
+
+        try {
+            if (!$user->hasPower('manage_characters')) {
+                throw new \Exception('You do not have the required permissions to do this.');
+            }
+
+            if (!$character->lineage) {
+                return $this->handleCharacterLineage($data, $character);
+            } else {
+                $character->lineage->update([
+                    'parent_1_id'   => $data['parent_1_id'] ?? null,
+                    'parent_1_name' => $data['parent_1_id'] ? null : ($data['parent_1_name'] ?? null),
+                    'parent_1_id'   => $data['parent_2_id'] ?? null,
+                    'parent_2_name' => $data['parent_2_id'] ? null : ($data['parent_2_name'] ?? null),
+                    'depth'         => $data['depth'] ?? 0,
+                ]);
+            }
+            // CUSTOM ANCESTRY - TODO
+
+            return $this->commitReturn(true);
+        } catch (\Exception $e) {
+            $this->setError('error', $e->getMessage());
+        }
+
+        return $this->rollbackReturn(false);
     }
 
     /**
@@ -2209,20 +2259,21 @@ class CharacterManager extends Service {
                 }
             }
 
-            //check theme stuff if enabled
-            if(isset($data['theme']) && $data['theme'])
-            {
-                //if enabled unique
-                if(Config::get('lorekeeper.extensions.character_theme.is_unique')){
+            // check theme stuff if enabled
+            if (isset($data['theme']) && $data['theme']) {
+                // if enabled unique
+                if (Config::get('lorekeeper.extensions.character_theme.is_unique')) {
                     $imageQuery = CharacterImage::images(Auth::check() ? Auth::user() : null)->with('features')->with('rarity')->with('species')->with('features');
 
-                    if($imageQuery->where('theme', $data['theme'])->exists()) throw new \Exception(ucfirst(__('character_theme.theme')).' must be unique.');
+                    if ($imageQuery->where('theme', $data['theme'])->exists()) {
+                        throw new \Exception(ucfirst(__('character_theme.theme')).' must be unique.');
+                    }
                 }
-            }
-            elseif(Config::get('lorekeeper.extensions.character_theme.is_required')){
+            } elseif (Config::get('lorekeeper.extensions.character_theme.is_required')) {
                 throw new \Exception(ucfirst(__('character_theme.theme')).' is required.');
+            } else {
+                $data['theme'] = null;
             }
-            else $data['theme'] = null;
 
             // Attach features
             foreach ($data['feature_id'] as $key => $featureId) {
@@ -2232,7 +2283,7 @@ class CharacterManager extends Service {
             }
 
             // Update other stats
-            $data['theme'] = $data['theme'] ?? null;
+            $data['theme'] ??= null;
 
             return $image;
         } catch (\Exception $e) {
@@ -2278,53 +2329,16 @@ class CharacterManager extends Service {
     }
 
     /**
-     * Updates a character's lineage.
-     *
-     * @param  array                            $data
-     * @param  \App\Models\Character\Character  $character
-     * @param  \App\Models\User\User            $user
-     * @param  bool                             $isAdmin
-     * @return  bool
-     */
-    public function updateCharacterLineage($data, $character, $user, $isAdmin = false)
-    {
-        DB::beginTransaction();
-
-        try {
-            if(!$user->hasPower('manage_characters')) throw new \Exception('You do not have the required permissions to do this.');
-
-            if (!$character->lineage) {
-                return $this->handleCharacterLineage($data, $character);
-            } else {
-                $character->lineage->update([
-                    'parent_1_id'   => $data['parent_1_id'] ?? null,
-                    'parent_1_name' => $data['parent_1_id'] ? null : ($data['parent_1_name'] ?? null),
-                    'parent_1_id'   => $data['parent_2_id'] ?? null,
-                    'parent_2_name' => $data['parent_2_id'] ? null : ($data['parent_2_name'] ?? null),
-                    'depth'       => $data['depth'] ?? 0,
-                ]);
-            }
-            // CUSTOM ANCESTRY - TODO
-
-            return $this->commitReturn(true);
-        } catch(\Exception $e) {
-            $this->setError('error', $e->getMessage());
-        }
-        return $this->rollbackReturn(false);
-    }
-
-    /**
      * Handles character lineage data.
      *
-     * @param  array                            $data
-     * @return \App\Models\Character\Character  $character
-     * @param  bool                             $isMyo
-     * @return \App\Models\Character\CharacterLineage|bool
+     * @param array $data
+     * @param mixed $character
+     *
+     * @return Character             $character
+     * @return bool|CharacterLineage
      */
-    private function handleCharacterLineage($data, $character)
-    {
+    private function handleCharacterLineage($data, $character) {
         try {
-
             if (!isset($data['parent_1_id']) && !isset($data['parent_1_name']) && !isset($data['parent_2_id']) && !isset($data['parent_2_name'])) {
                 throw new \Exception('No lineage data provided.');
             }
@@ -2353,10 +2367,10 @@ class CharacterManager extends Service {
             ]);
 
             return $this->commitReturn($lineage);
-        } catch(\Exception $e) {
+        } catch (\Exception $e) {
             $this->setError('error', $e->getMessage());
         }
-        return false;
 
+        return false;
     }
 }
