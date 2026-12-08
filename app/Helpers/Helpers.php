@@ -21,7 +21,6 @@ function set_active($path, $class = 'active') {
     return call_user_func_array('Request::is', (array) $path) ? $class : '';
 }
 
-
 /**
  * Get the day name for a given day number.
  *
@@ -580,12 +579,12 @@ function hasRewards($object) {
         return false;
     }
 }
- /**
+/**
  * Returns the euclidean distance between two colours.
- * 
+ *
  * @param array $rgb1
  * @param array $rgb2
- * 
+ *
  * @return float
  */
 function colourDistance($rgb1, $rgb2) {
@@ -593,30 +592,33 @@ function colourDistance($rgb1, $rgb2) {
 }
 
 // World Expansion attachments
-function allAttachments($model)
-{
+function allAttachments($model) {
     $attachments = $model->attachments;
     $attachers = $model->attachers;
     $totals = [];
-    if($attachments){
-        foreach($attachments as $attach){
+    if ($attachments) {
+        foreach ($attachments as $attach) {
             $class = class_basename($attach->attachment);
-            if(!isset($totals[$class])) $totals[$class] = [];
+            if (!isset($totals[$class])) {
+                $totals[$class] = [];
+            }
             $totals[$class][] = $attach->attachment;
             $totals[$class] = array_unique($totals[$class]);
         }
     }
-    if($attachers){
-        foreach($attachers as $attach){
+    if ($attachers) {
+        foreach ($attachers as $attach) {
             $class = class_basename($attach->attacher);
-            if(!isset($totals[$class])) $totals[$class] = [];
+            if (!isset($totals[$class])) {
+                $totals[$class] = [];
+            }
             $totals[$class][] = $attach->attacher;
             $totals[$class] = array_unique($totals[$class]);
         }
     }
+
     return $totals;
 }
-
 
 /**
  * Gets the valid limit types, based on the config file.

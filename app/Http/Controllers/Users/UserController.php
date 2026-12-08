@@ -5,12 +5,12 @@ namespace App\Http\Controllers\Users;
 use App\Http\Controllers\Controller;
 use App\Models\Award\Award;
 use App\Models\Award\AwardCategory;
+use App\Models\Border\Border;
 use App\Models\Character\Character;
 use App\Models\Character\CharacterFolder;
 use App\Models\Character\CharacterImage;
 use App\Models\Character\Sublist;
-use DB;
-use Settings;
+use App\Models\Collection\CollectionCategory;
 use App\Models\Currency\Currency;
 use App\Models\Currency\CurrencyCategory;
 use App\Models\Gallery\Gallery;
@@ -31,13 +31,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\View;
 use Route;
-use App\Models\Character\CharacterCategory;
-use App\Models\Collection\CollectionCategory;
-use App\Models\User\UserPrizeLog;
-use App\Models\Border\Border;
+use Settings;
 
-class UserController extends Controller
-{
+class UserController extends Controller {
     /*
     |--------------------------------------------------------------------------
     | User Controller
@@ -108,16 +104,16 @@ class UserController extends Controller
         }
 
         return view('user.profile', [
-            'user'       => $this->user,
-            'name'       => $name,
-            'items'      => $this->user->items()->where('count', '>', 0)->orderBy('user_items.updated_at', 'DESC')->take(4)->get(),
-            'collections' => $this->user->collections()->orderBy('user_collections.updated_at', 'DESC')->take(3)->get(),
-            'characters' => $characters,
-            'aliases'    => $aliases->orderBy('is_primary_alias', 'DESC')->orderBy('site')->get(),
-            'pets'       => $this->user->pets()->orderBy('user_pets.updated_at', 'DESC')->take(3)->get(),
-            'user_enabled' => Settings::get('WE_user_locations'),
+            'user'                  => $this->user,
+            'name'                  => $name,
+            'items'                 => $this->user->items()->where('count', '>', 0)->orderBy('user_items.updated_at', 'DESC')->take(4)->get(),
+            'collections'           => $this->user->collections()->orderBy('user_collections.updated_at', 'DESC')->take(3)->get(),
+            'characters'            => $characters,
+            'aliases'               => $aliases->orderBy('is_primary_alias', 'DESC')->orderBy('site')->get(),
+            'pets'                  => $this->user->pets()->orderBy('user_pets.updated_at', 'DESC')->take(3)->get(),
+            'user_enabled'          => Settings::get('WE_user_locations'),
             'user_factions_enabled' => Settings::get('WE_user_factions'),
-            'awards'     => $this->user->awards()->where('count', '>', 0)->orderBy('user_awards.updated_at', 'DESC')->get()->groupBy('id')->map(function ($group) {
+            'awards'                => $this->user->awards()->where('count', '>', 0)->orderBy('user_awards.updated_at', 'DESC')->get()->groupBy('id')->map(function ($group) {
                 return $group->first();
             })->take(5),
         ]);
@@ -167,12 +163,14 @@ class UserController extends Controller
 
         $query->whereIn('id', $imageQuery->pluck('character_id'));
 
-        if(!Auth::check() || !(Auth::check() && Auth::user()->hasPower('manage_characters'))) $query->visible();
+        if (!Auth::check() || !(Auth::check() && Auth::user()->hasPower('manage_characters'))) {
+            $query->visible();
+        }
         $query = $query->orderBy('sort', 'DESC')->get()
         // group query folder, getting the name from the id
-        ->groupBy(function($item) {
-            return $item->folder ? $item->folder->name : 'Unsorted';
-        });
+            ->groupBy(function ($item) {
+                return $item->folder ? $item->folder->name : 'Unsorted';
+            });
 
         return view('user.characters', [
             'user'       => $this->user,
@@ -206,11 +204,13 @@ class UserController extends Controller
 
         $query->whereIn('id', $imageQuery->pluck('character_id'));
 
-        if(!Auth::check() || !(Auth::check() && Auth::user()->hasPower('manage_characters'))) $query->visible();
+        if (!Auth::check() || !(Auth::check() && Auth::user()->hasPower('manage_characters'))) {
+            $query->visible();
+        }
 
         return view('user.character_folder', [
-            'user' => $this->user,
-            'folder' => $folder,
+            'user'       => $this->user,
+            'folder'     => $folder,
             'characters' => $query->orderBy('sort', 'DESC')->get(),
         ]);
     }
@@ -243,13 +243,14 @@ class UserController extends Controller
 
         $query->whereIn('id', $imageQuery->pluck('character_id'));
 
-        if(!Auth::check() || !(Auth::check() && Auth::user()->hasPower('manage_characters'))) $query->visible();
+        if (!Auth::check() || !(Auth::check() && Auth::user()->hasPower('manage_characters'))) {
+            $query->visible();
+        }
         $query = $query->orderBy('sort', 'DESC')->get()
         // group query folder, getting the name from the id
-        ->groupBy(function($item) {
-            return $item->folder ? $item->folder->name : 'Unsorted';
-        });
-
+            ->groupBy(function ($item) {
+                return $item->folder ? $item->folder->name : 'Unsorted';
+            });
 
         return view('user.sublist', [
             'user'       => $this->user,
@@ -268,11 +269,13 @@ class UserController extends Controller
     public function getUserMyoSlots($name) {
         $myo = $this->user->myoSlots();
 
-        if(!Auth::check() || !(Auth::check() && Auth::user()->hasPower('manage_characters'))) $myo->visible()
-        // group query folder, getting the name from the id
-        ->groupBy(function($item) {
-            return $item->folder ? $item->folder->name : 'Unsorted';
-        });
+        if (!Auth::check() || !(Auth::check() && Auth::user()->hasPower('manage_characters'))) {
+            $myo->visible()
+            // group query folder, getting the name from the id
+                ->groupBy(function ($item) {
+                    return $item->folder ? $item->folder->name : 'Unsorted';
+                });
+        }
 
         return view('user.myo_slots', [
             'user' => $this->user,
@@ -378,14 +381,14 @@ class UserController extends Controller
         ]);
     }
 
-     /**
+    /**
      * Shows a user's awardcase.
      *
      * @param string $name
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-        public function getUserAwardCase($name) {
+    public function getUserAwardCase($name) {
         $categories = AwardCategory::orderBy('sort', 'DESC')->get();
         $awards = count($categories) ?
             $this->user->awards()
@@ -518,10 +521,10 @@ class UserController extends Controller
         return view('user.pet_logs', [
             'user' => $this->user,
             'logs' => $this->user->getPetLogs(0),
-            ]);
+        ]);
     }
-    
-     /**
+
+    /**
      * Shows a user's award logs.
      *
      * @param string $name
@@ -608,8 +611,8 @@ class UserController extends Controller
 
         return view('user.character_designs', [
             'user'        => $this->user,
-            'characters'  => $characters->get()->groupBy(function($item) {
-            return $item->folder ? $item->folder->name : 'Unsorted';
+            'characters'  => $characters->get()->groupBy(function ($item) {
+                return $item->folder ? $item->folder->name : 'Unsorted';
             }),
             'isDesign'    => false,
         ]);
@@ -635,8 +638,8 @@ class UserController extends Controller
 
         return view('user.character_designs', [
             'user'        => $this->user,
-            'characters'  => $characters->get()->groupBy(function($item) {
-            return $item->folder ? $item->folder->name : 'Unsorted';
+            'characters'  => $characters->get()->groupBy(function ($item) {
+                return $item->folder ? $item->folder->name : 'Unsorted';
             }),
             'isDesign'    => true,
         ]);
@@ -709,11 +712,11 @@ class UserController extends Controller
     /**
      * Shows a user's collection logs.
      *
-     * @param  string  $name
+     * @param string $name
+     *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getUserCollectionLogs($name)
-    {
+    public function getUserCollectionLogs($name) {
         $user = $this->user;
         $categories = CollectionCategory::orderBy('sort', 'DESC')->get();
         $collections = count($categories) ?
@@ -728,64 +731,66 @@ class UserController extends Controller
             ->orderBy('updated_at')
             ->get()
             ->groupBy(['collection_category_id', 'id']);
+
         return view('user.collection_logs', [
-            'user' => $this->user,
-            'logs' => $this->user->getCollectionLogs(0),
-            'categories' => $categories->keyBy('id'),
+            'user'        => $this->user,
+            'logs'        => $this->user->getCollectionLogs(0),
+            'categories'  => $categories->keyBy('id'),
             'collections' => $collections,
-            'sublists' => Sublist::orderBy('sort', 'DESC')->get()
+            'sublists'    => Sublist::orderBy('sort', 'DESC')->get(),
         ]);
     }
 
     /**
      * Shows a user's redeem logs.
      *
-     * @param  string  $name
+     * @param string $name
+     *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getUserRedeemLogs($name)
-    {
+    public function getUserRedeemLogs($name) {
         $user = $this->user;
+
         return view('home._redeem_logs', [
-            'user' => $this->user,
-            'logs' => $this->user->getRedeemLogs(0),
-            'sublists' => Sublist::orderBy('sort', 'DESC')->get()
+            'user'     => $this->user,
+            'logs'     => $this->user->getRedeemLogs(0),
+            'sublists' => Sublist::orderBy('sort', 'DESC')->get(),
         ]);
     }
 
     /**
      * Shows a user's borders.
      *
-     * @param  string  $name
+     * @param string $name
+     *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getUserBorders($name)
-    {
-        $default =  Border::base()->active(Auth::user() ?? null)->where('is_default', 1)->get();
+    public function getUserBorders($name) {
+        $default = Border::base()->active(Auth::user() ?? null)->where('is_default', 1)->get();
         $admin = Border::base()->where('admin_only', 1)->get();
-        
+
         return view('user.borders', [
-            'user' => $this->user,
+            'user'    => $this->user,
             'default' => $default,
-            'admin' => $admin,
-            'logs' => $this->user->getBorderLogs(),
+            'admin'   => $admin,
+            'logs'    => $this->user->getBorderLogs(),
         ]);
     }
 
     /**
      * Shows a user's border logs.
      *
-     * @param  string  $name
+     * @param string $name
+     *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getUserBorderLogs($name)
-    {
+    public function getUserBorderLogs($name) {
         $user = $this->user;
 
         return view('user.border_logs', [
-            'user' => $this->user,
-            'logs' => $this->user->getBorderLogs(0),
-            'sublists' => Sublist::orderBy('sort', 'DESC')->get()
+            'user'     => $this->user,
+            'logs'     => $this->user->getBorderLogs(0),
+            'sublists' => Sublist::orderBy('sort', 'DESC')->get(),
         ]);
     }
 }

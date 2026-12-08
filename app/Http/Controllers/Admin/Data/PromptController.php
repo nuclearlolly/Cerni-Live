@@ -233,7 +233,7 @@ class PromptController extends Controller {
     public function getCreatePrompt() {
         return view('admin.prompts.create_edit_prompt', [
             'prompt'        => new Prompt,
-            'prompts'    => ['none' => 'No parent'] + Prompt::active()->pluck('name', 'id')->toArray(),
+            'prompts'       => ['none' => 'No parent'] + Prompt::active()->pluck('name', 'id')->toArray(),
             'categories'    => ['none' => 'No category'] + PromptCategory::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
             'limit_periods' => config('lorekeeper.extensions.limit_periods'),
             'criteria'      => Criterion::active()->orderBy('name')->pluck('name', 'id'),
@@ -256,7 +256,7 @@ class PromptController extends Controller {
 
         return view('admin.prompts.create_edit_prompt', [
             'prompt'        => $prompt,
-            'prompts'    => ['none' => 'No parent'] + Prompt::active()->where('id', '!=', $prompt->id)->pluck('name', 'id')->toArray(),
+            'prompts'       => ['none' => 'No parent'] + Prompt::active()->where('id', '!=', $prompt->id)->pluck('name', 'id')->toArray(),
             'categories'    => ['none' => 'No category'] + PromptCategory::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
             'limit_periods' => config('lorekeeper.extensions.limit_periods'),
             'criteria'      => Criterion::active()->orderBy('name')->pluck('name', 'id'),

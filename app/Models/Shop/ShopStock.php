@@ -171,24 +171,24 @@ class ShopStock extends Model {
      * Makes the costs an array of arrays.
      */
     public function getCostGroupsAttribute() {
-    $costs = $this->relationLoaded('costs')
-        ? $this->costs
-        : $this->costs()->get();
+        $costs = $this->relationLoaded('costs')
+            ? $this->costs
+            : $this->costs()->get();
 
-    $groupedCosts = [];
+        $groupedCosts = [];
 
-    foreach ($costs->groupBy('group') as $group => $costGroup) {
-        $assets = createAssetsArray();
+        foreach ($costs->groupBy('group') as $group => $costGroup) {
+            $assets = createAssetsArray();
 
-        foreach ($costGroup as $cost) {
-            addAsset($assets, $cost->item, $cost->quantity);
+            foreach ($costGroup as $cost) {
+                addAsset($assets, $cost->item, $cost->quantity);
+            }
+
+            $groupedCosts[$group] = $assets;
         }
 
-        $groupedCosts[$group] = $assets;
+        return $groupedCosts;
     }
-
-    return $groupedCosts;
-}
 
     /*
      * Gets the current date associated to the current stocks purchase limit timeframe

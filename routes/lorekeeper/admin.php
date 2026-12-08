@@ -11,8 +11,6 @@ use Illuminate\Support\Facades\Route;
 |
  */
 
-use App\Models\Rank\Rank;
-
 Route::get('/', 'HomeController@getIndex');
 
 Route::get('admin-logs', 'HomeController@getLogs');
@@ -72,7 +70,7 @@ Route::group(['prefix' => 'invitations', 'middleware' => 'power:edit_site_settin
 });
 
 // PRIZE CODES
-Route::group(['prefix' => 'prizecodes', 'middleware' => 'power:edit_site_settings'], function() {
+Route::group(['prefix' => 'prizecodes', 'middleware' => 'power:edit_site_settings'], function () {
     Route::get('/', 'PrizeCodeController@getIndex');
     Route::get('/create', 'PrizeCodeController@getCreatePrize');
     Route::get('/edit/{id}', 'PrizeCodeController@getEditPrize');
@@ -202,7 +200,7 @@ Route::group(['prefix' => 'data', 'namespace' => 'Data', 'middleware' => 'power:
     Route::post('item-categories/edit/{id?}', 'ItemController@postCreateEditItemCategory');
     Route::post('item-categories/delete/{id}', 'ItemController@postDeleteItemCategory');
     Route::post('item-categories/sort', 'ItemController@postSortItemCategory');
-    
+
     Route::get('item-subcategories', 'ItemController@getSubcategoryIndex');
     Route::get('item-subcategories/create', 'ItemController@getCreateItemSubcategory');
     Route::get('item-subcategories/edit/{id}', 'ItemController@getEditItemSubcategory');
@@ -424,7 +422,7 @@ Route::group(['prefix' => 'data', 'namespace' => 'Data', 'middleware' => 'power:
     Route::post('limits/create', 'LimitController@postCreateEditLimit');
     Route::post('limits/edit/{id?}', 'LimitController@postCreateEditLimit');
     Route::post('limits/delete/{id}', 'LimitController@postDeleteLimit');
-    
+
     // FAQ
     Route::get('faq', 'FaqController@getFaqIndex');
     Route::get('faq/create', 'FaqController@getCreateFaqQuestion');
@@ -471,7 +469,7 @@ Route::group(['prefix' => 'data', 'namespace' => 'Data', 'middleware' => 'power:
     Route::post('volumes/bookshelves/delete/{id}', 'VolumeController@postDeleteBookshelf');
     Route::post('volumes/bookshelves/books/{id}', 'VolumeController@postSortBooks');
     Route::post('volumes/bookshelves/sort', 'VolumeController@postSortBookshelves');
-    
+
     // COLLECTIONS
     Route::get('collections', 'CollectionController@getCollectionIndex');
     Route::get('collections/create', 'CollectionController@getCreateCollection');
@@ -490,7 +488,7 @@ Route::group(['prefix' => 'data', 'namespace' => 'Data', 'middleware' => 'power:
     Route::post('collections/collection-categories/edit/{id?}', 'CollectionController@postCreateEditCollectionCategory');
     Route::post('collections/collection-categories/delete/{id}', 'CollectionController@postDeleteCollectionCategory');
     Route::post('collections/collection-categories/sort', 'CollectionController@postSortCollectionCategory');
-    
+
     // DAILIES
     Route::get('dailies', 'DailyController@getIndex');
     Route::get('dailies/create', 'DailyController@getCreateDaily');
@@ -499,7 +497,7 @@ Route::group(['prefix' => 'data', 'namespace' => 'Data', 'middleware' => 'power:
     Route::post('dailies/create', 'DailyController@postCreateEditDaily');
     Route::post('dailies/edit/{id?}', 'DailyController@postCreateEditDaily');
     Route::post('dailies/delete/{id}', 'DailyController@postDeleteDaily');
-    Route::post('dailies/sort', 'DailyController@postSortDaily'); 
+    Route::post('dailies/sort', 'DailyController@postSortDaily');
 
     // REFERRALS
     Route::get('referrals', 'ReferralController@getIndex');
@@ -511,22 +509,22 @@ Route::group(['prefix' => 'data', 'namespace' => 'Data', 'middleware' => 'power:
     Route::post('referrals/delete/{id}', 'ReferralController@postDelete');
 
     // BORDERS
-     Route::get('border-categories', 'BorderController@getIndex');
-     Route::get('border-categories/create', 'BorderController@getCreateBorderCategory');
-     Route::get('border-categories/edit/{id}', 'BorderController@getEditBorderCategory');
-     Route::get('border-categories/delete/{id}', 'BorderController@getDeleteBorderCategory');
-     Route::post('border-categories/create', 'BorderController@postCreateEditBorderCategory');
-     Route::post('border-categories/edit/{id?}', 'BorderController@postCreateEditBorderCategory');
-     Route::post('border-categories/delete/{id}', 'BorderController@postDeleteBorderCategory');
-     Route::post('border-categories/sort', 'BorderController@postSortBorderCategory');
+    Route::get('border-categories', 'BorderController@getIndex');
+    Route::get('border-categories/create', 'BorderController@getCreateBorderCategory');
+    Route::get('border-categories/edit/{id}', 'BorderController@getEditBorderCategory');
+    Route::get('border-categories/delete/{id}', 'BorderController@getDeleteBorderCategory');
+    Route::post('border-categories/create', 'BorderController@postCreateEditBorderCategory');
+    Route::post('border-categories/edit/{id?}', 'BorderController@postCreateEditBorderCategory');
+    Route::post('border-categories/delete/{id}', 'BorderController@postDeleteBorderCategory');
+    Route::post('border-categories/sort', 'BorderController@postSortBorderCategory');
 
-     Route::get('borders', 'BorderController@getBorderIndex');
-     Route::get('borders/create', 'BorderController@getCreateBorder');
-     Route::get('borders/edit/{id}', 'BorderController@getEditBorder');
-     Route::get('borders/delete/{id}', 'BorderController@getDeleteBorder');
-     Route::post('borders/create', 'BorderController@postCreateEditBorder');
-     Route::post('borders/edit/{id?}', 'BorderController@postCreateEditBorder');
-     Route::post('borders/delete/{id}', 'BorderController@postDeleteBorder');
+    Route::get('borders', 'BorderController@getBorderIndex');
+    Route::get('borders/create', 'BorderController@getCreateBorder');
+    Route::get('borders/edit/{id}', 'BorderController@getEditBorder');
+    Route::get('borders/delete/{id}', 'BorderController@getDeleteBorder');
+    Route::post('borders/create', 'BorderController@postCreateEditBorder');
+    Route::post('borders/edit/{id?}', 'BorderController@postCreateEditBorder');
+    Route::post('borders/delete/{id}', 'BorderController@postDeleteBorder');
 
     Route::get('borders/edit/{border_id}/{type}s/create', 'BorderController@getCreateEditVariant');
     Route::get('borders/edit/{border_id}/{type}s/edit/{id}', 'BorderController@getCreateEditVariant');
@@ -534,10 +532,10 @@ Route::group(['prefix' => 'data', 'namespace' => 'Data', 'middleware' => 'power:
     Route::post('borders/edit/{border_id}/{type}s/edit/{id}', 'BorderController@postCreateEditVariant');
 
     Route::post('borders/item/{id}', 'BorderController@postCreateItem');
-    
+
     // PERIODIC REWARDS
     Route::post('periodic-rewards/edit/{model}/{id}', 'PeriodicRewardsController@editPeriodicReward');
-    
+
     Route::get('periodic-defaults', 'PeriodicRewardsController@getDefaultIndex');
     Route::get('periodic-defaults/create', 'PeriodicRewardsController@getCreateEditPeriodicDefault');
     Route::post('periodic-defaults/create', 'PeriodicRewardsController@postCreateEditPeriodicDefault');
@@ -574,7 +572,7 @@ Route::group(['prefix' => 'data', 'namespace' => 'Data', 'middleware' => 'power:
     Route::post('criteria-defaults/edit/{id}', 'CriterionController@postCreateEditCriterionDefault');
     Route::get('criteria-defaults/delete/{id}', 'CriterionController@getDeleteCriterionDefault');
     Route::post('criteria-defaults/delete/{id}', 'CriterionController@postDeleteCriterionDefault');
-    //GAMES
+    // GAMES
     Route::get('games', 'GameController@getIndex');
     Route::get('games/create', 'GameController@getCreateGame');
     Route::get('games/edit/{id}', 'GameController@getEditGame');
@@ -598,7 +596,6 @@ Route::group(['prefix' => 'data', 'namespace' => 'Data', 'middleware' => 'power:
 
 // PAGES
 Route::group(['prefix' => 'pages', 'middleware' => 'power:edit_pages'], function () {
-
     Route::get('/', 'PageController@getIndex');
     Route::get('create', 'PageController@getCreatePage');
     Route::get('edit/{id}', 'PageController@getEditPage');
@@ -652,8 +649,7 @@ Route::group(['prefix' => 'settings', 'middleware' => 'power:edit_site_settings'
 });
 
 // TEMPLATE TAGS
-Route::group(['prefix' => 'templates', 'middleware' => 'power:edit_pages'], function() {
-
+Route::group(['prefix' => 'templates', 'middleware' => 'power:edit_pages'], function () {
     Route::get('/', 'TemplateController@getIndex');
     Route::get('create', 'TemplateController@getCreateTemplate');
     Route::get('edit/{id}', 'TemplateController@getEditTemplate');
@@ -689,7 +685,7 @@ Route::group(['prefix' => 'grants', 'namespace' => 'Users', 'middleware' => 'pow
 
     Route::get('awards', 'GrantController@getAwards');
     Route::post('awards', 'GrantController@postAwards');
-    
+
     Route::get('borders', 'GrantController@getBorders');
     Route::post('borders', 'GrantController@postBorders');
 
@@ -704,7 +700,7 @@ Route::group(['prefix' => 'pets', 'middleware' => 'power:edit_inventories'], fun
 });
 
 // EVENT SETTINGS
-Route::group(['prefix' => 'event-settings', 'middleware' => 'power:edit_inventories'], function() {
+Route::group(['prefix' => 'event-settings', 'middleware' => 'power:edit_inventories'], function () {
     Route::get('/', 'EventController@getEventSettings');
     Route::get('clear', 'EventController@getClearEventCurrency');
     Route::post('clear', 'EventController@postClearEventCurrency');
@@ -913,33 +909,31 @@ Route::group(['prefix' => 'maps', 'middleware' => 'power:manage_maps'], function
     Route::post('locations/delete/{id}', 'MapController@postDeleteLocation');
 });
 
-//WEATHER
+// WEATHER
 
-Route::group(['prefix' => 'weather', 'namespace' => 'Data', 'middleware' => 'power:edit_data'], function() {
+Route::group(['prefix' => 'weather', 'namespace' => 'Data', 'middleware' => 'power:edit_data'], function () {
+    // SEASONS
+    Route::get('seasons', 'WeatherController@getIndex');
+    Route::get('seasons/create', 'WeatherController@getCreateSeason');
+    Route::get('seasons/edit/{id}', 'WeatherController@getEditSeason');
+    Route::get('seasons/delete/{id}', 'WeatherController@getDeleteSeason');
+    Route::get('seasons/roll/{id}', 'WeatherController@getRollSeason');
+    Route::post('seasons/create', 'WeatherController@postCreateEditSeason');
+    Route::post('seasons/edit/{id?}', 'WeatherController@postCreateEditSeason');
+    Route::post('seasons/delete/{id}', 'WeatherController@postDeleteSeason');
 
- // SEASONS
- Route::get('seasons', 'WeatherController@getIndex');
- Route::get('seasons/create', 'WeatherController@getCreateSeason');
- Route::get('seasons/edit/{id}', 'WeatherController@getEditSeason');
- Route::get('seasons/delete/{id}', 'WeatherController@getDeleteSeason');
- Route::get('seasons/roll/{id}', 'WeatherController@getRollSeason');
- Route::post('seasons/create', 'WeatherController@postCreateEditSeason');
- Route::post('seasons/edit/{id?}', 'WeatherController@postCreateEditSeason');
- Route::post('seasons/delete/{id}', 'WeatherController@postDeleteSeason');
-
- // WEATHER
-Route::get('weathers', 'WeatherController@getWeatherIndex');
-Route::get('weathers/create', 'WeatherController@getCreateWeather');
-Route::get('weathers/edit/{id}', 'WeatherController@getEditWeather');
-Route::get('weathers/delete/{id}', 'WeatherController@getDeleteWeather');
-Route::post('weathers/create', 'WeatherController@postCreateEditWeather');
-Route::post('weathers/edit/{id?}', 'WeatherController@postCreateEditWeather');
-Route::post('weathers/delete/{id}', 'WeatherController@postDeleteWeather');
+    // WEATHER
+    Route::get('weathers', 'WeatherController@getWeatherIndex');
+    Route::get('weathers/create', 'WeatherController@getCreateWeather');
+    Route::get('weathers/edit/{id}', 'WeatherController@getEditWeather');
+    Route::get('weathers/delete/{id}', 'WeatherController@getDeleteWeather');
+    Route::post('weathers/create', 'WeatherController@postCreateEditWeather');
+    Route::post('weathers/edit/{id?}', 'WeatherController@postCreateEditWeather');
+    Route::post('weathers/delete/{id}', 'WeatherController@postDeleteWeather');
 });
 
 // WORLD EXPANSION
-Route::group(['prefix' => 'world',  'namespace' => 'World', 'middleware' => 'power:manage_world'], function() {
-
+Route::group(['prefix' => 'world',  'namespace' => 'World', 'middleware' => 'power:manage_world'], function () {
     // LOCATIONS
     Route::get('location-types', 'LocationController@getIndex');
     Route::get('location-types/create', 'LocationController@getCreateLocationType');
@@ -1073,7 +1067,6 @@ Route::group(['prefix' => 'world',  'namespace' => 'World', 'middleware' => 'pow
     Route::post('concepts/delete/{id}', 'ConceptController@postDeleteConcept');
     Route::post('concepts/sort', 'ConceptController@postSortConcept');
 
-
     Route::get('glossary', 'GlossaryController@getGlossaryIndex');
     Route::post('glossary/toggle-setting', 'GlossaryController@postToggleSetting');
     Route::get('glossary/create', 'GlossaryController@getCreateEditTerm');
@@ -1082,7 +1075,6 @@ Route::group(['prefix' => 'world',  'namespace' => 'World', 'middleware' => 'pow
     Route::post('glossary/edit/{id}', 'GlossaryController@postCreateEditTerm');
     Route::get('glossary/delete/{id}', 'GlossaryController@getDeleteTerm');
     Route::post('glossary/delete/{id}', 'GlossaryController@postDeleteTerm');
-
 });
 
 // MOD MAIL

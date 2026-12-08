@@ -3,21 +3,19 @@
 namespace App\Http\Controllers;
 
 use App\Facades\Settings;
-use DB;
-use App\Models\Rank\RankPower;
 use App\Models\Character\Character;
 use App\Models\Character\CharacterCategory;
 use App\Models\Character\CharacterImage;
+use App\Models\Character\CharacterTitle;
 use App\Models\Character\Sublist;
+use App\Models\Faq;
 use App\Models\Feature\Feature;
 use App\Models\Rank\Rank;
+use App\Models\Rank\RankPower;
 use App\Models\Rarity;
-use App\Models\Character\CharacterTitle;
 use App\Models\Species\Species;
 use App\Models\Species\Subtype;
 use App\Models\User\User;
-use App\Models\Faq;
-use Config;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -120,15 +118,15 @@ class BrowseController extends Controller {
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function getTeamIndex()
-    {
+    public function getTeamIndex() {
         $staffRanks = RankPower::distinct()->get(['rank_id']);
-        $staffRanks->push(User::where("id",Settings::get('admin_user'))->first()->rank_id);
-        $staff = User::join('ranks','users.rank_id',"=",'ranks.id')->select('users.*')->whereIn('rank_id', $staffRanks)->orderBy('sort', 'DESC')->get()->groupBy('rank_id');
+        $staffRanks->push(User::where('id', Settings::get('admin_user'))->first()->rank_id);
+        $staff = User::join('ranks', 'users.rank_id', '=', 'ranks.id')->select('users.*')->whereIn('rank_id', $staffRanks)->orderBy('sort', 'DESC')->get()->groupBy('rank_id');
         $ranks = Rank::orderBy('id')->get()->keyBy('id');
+
         return view('browse.team_index', [
             'staff' => $staff,
-            'ranks' => $ranks
+            'ranks' => $ranks,
         ]);
     }
 
@@ -186,16 +184,19 @@ class BrowseController extends Controller {
 
         $query = $this->handleMasterlistSearch($request, $query, $imageQuery);
 
-        if($request->get('title_id')) {
-            if($request->get('title_id') == 'custom') $imageQuery->whereNull('title_id')->whereNotNull('title_data');
-            else $imageQuery->where('title_id', $request->get('title_id'));
+        if ($request->get('title_id')) {
+            if ($request->get('title_id') == 'custom') {
+                $imageQuery->whereNull('title_id')->whereNotNull('title_data');
+            } else {
+                $imageQuery->where('title_id', $request->get('title_id'));
+            }
         }
-        if($request->get('title_id') == 'custom' && $request->get('title_data')) {
-            $imageQuery->where('title_data','LIKE', '%'.$request->get('title_data').'%');
+        if ($request->get('title_id') == 'custom' && $request->get('title_data')) {
+            $imageQuery->where('title_data', 'LIKE', '%'.$request->get('title_data').'%');
         }
 
-        if($request->get('theme')) {
-            $imageQuery->where('theme', 'LIKE', '%' . $request->get('theme') . '%');    
+        if ($request->get('theme')) {
+            $imageQuery->where('theme', 'LIKE', '%'.$request->get('theme').'%');
         }
 
         $contentWarnings = CharacterImage::whereNotNull('content_warnings')->pluck('content_warnings')->flatten()->map(function ($warnings) {
@@ -217,7 +218,7 @@ class BrowseController extends Controller {
             'sublists'        => Sublist::orderBy('sort', 'DESC')->get(),
             'userOptions'     => User::query()->orderBy('name')->pluck('name', 'id')->toArray(),
             'contentWarnings' => $contentWarnings,
-            'titles' => [0 => 'Any Title', 'custom' => 'Custom Title'] + CharacterTitle::orderBy('character_titles.sort', 'DESC')->pluck('title', 'id')->toArray(),
+            'titles'          => [0 => 'Any Title', 'custom' => 'Custom Title'] + CharacterTitle::orderBy('character_titles.sort', 'DESC')->pluck('title', 'id')->toArray(),
         ]);
     }
 
@@ -299,6 +300,69 @@ class BrowseController extends Controller {
             'sublists'        => Sublist::orderBy('sort', 'DESC')->get(),
             'userOptions'     => User::query()->orderBy('name')->pluck('name', 'id')->toArray(),
             'contentWarnings' => $contentWarnings,
+        ]);
+    }
+
+    /**
+     * Shows the frequently asked questions page.
+     *
+     * @param mixed|null $id
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function getFaq(Request $request, $id = null) {
+        $tags = config('lorekeeper.faq');
+        // tags is an array of names, make it so their key is their name also
+        $tags = array_combine($tags, $tags);
+        $tags = array_map(function ($tag) {
+            return ucwords($tag);
+        }, $tags);
+        ksort($tags);
+
+        return view('browse.faq', [
+            'id'   => $id ?? null,
+            'faqs' => Faq::visible(Auth::check() ? Auth::user() : null)->orderBy('created_at', 'DESC')->get(),
+            'tags' => $tags,
+        ]);
+    }
+
+    /**
+     * Returns a single FAQ question in modal.
+     *
+     * @param mixed $id
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function getFaqQuestion($id) {
+        $faq = Faq::visible(Auth::check() ? Auth::user() : null)->find($id);
+
+        return view('browse._faq_modal', [
+            'faq' => $faq,
+        ]);
+    }
+
+    /**
+     * Returns query for the FAQ page.
+     */
+    public function getFaqSearch(Request $request) {
+        $tags = $request->get('tags') ?? [];
+        $content = $request->get('content') ?? null;
+
+        return view('browse._faq_content', [
+            'faqs' => Faq::visible(Auth::check() ? Auth::user() : null)->where(function ($query) use ($tags, $content) {
+                if ($tags) {
+                    // the query must contain ALL tags that are selected
+                    foreach ($tags as $tag) {
+                        // json decode the tag column
+                        $query->whereJsonContains('tags', $tag);
+                    }
+                }
+                if ($content) {
+                    $query->where(function ($query) use ($content) {
+                        $query->where('question', 'LIKE', '%'.$content.'%')->orWhere('answer', 'LIKE', '%'.$content.'%');
+                    });
+                }
+            })->orderBy('created_at', 'DESC')->get(),
         ]);
     }
 
@@ -407,15 +471,18 @@ class BrowseController extends Controller {
             }
         }
 
-        if($request->get('title_id')) {
-            if($request->get('title_id') == 'custom') $imageQuery->whereNull('title_id')->whereNotNull('title_data');
-            else $imageQuery->where('title_id', $request->get('title_id'));
+        if ($request->get('title_id')) {
+            if ($request->get('title_id') == 'custom') {
+                $imageQuery->whereNull('title_id')->whereNotNull('title_data');
+            } else {
+                $imageQuery->where('title_id', $request->get('title_id'));
+            }
         }
-        if($request->get('title_id') == 'custom' && $request->get('title_data')) {
-            $imageQuery->where('title_data','LIKE', '%'.$request->get('title_data').'%');
+        if ($request->get('title_id') == 'custom' && $request->get('title_data')) {
+            $imageQuery->where('title_data', 'LIKE', '%'.$request->get('title_data').'%');
         }
 
-        if($request->get('artist')) {
+        if ($request->get('artist')) {
             $artist = User::find($request->get('artist'));
             $imageQuery->whereHas('artists', function ($query) use ($artist) {
                 $query->where('user_id', $artist->id);
@@ -444,10 +511,10 @@ class BrowseController extends Controller {
             $excludedTags = $request->get('excluded_tags', []);
             $includedTags = $request->get('included_tags', []);
 
-        //search theme
-        if($request->get('theme')) {
-            $imageQuery->where('theme', 'LIKE', '%' . $request->get('theme') . '%');    
-        }
+            // search theme
+            if ($request->get('theme')) {
+                $imageQuery->where('theme', 'LIKE', '%'.$request->get('theme').'%');
+            }
 
             $imageQuery->chunk(100, function ($images) use (&$filteredImageIds, $excludedTags, $includedTags) {
                 // excluded tags
@@ -576,64 +643,5 @@ class BrowseController extends Controller {
         $query->visible(Auth::user() ?? null);
 
         return $query;
-    }
-
-    /**
-     * Shows the frequently asked questions page.
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function getFaq(Request $request, $id = null) {
-        $tags = config('lorekeeper.faq');
-        // tags is an array of names, make it so their key is their name also
-        $tags = array_combine($tags, $tags);
-        $tags = array_map(function ($tag) {
-            return ucwords($tag);
-        }, $tags);
-        ksort($tags);
-        return view('browse.faq', [
-            'id'   => $id ?? null,
-            'faqs' => Faq::visible(Auth::check() ? Auth::user() : null)->orderBy('created_at', 'DESC')->get(),
-            'tags' => $tags,
-        ]);
-    }
-
-    /**
-     * Returns a single FAQ question in modal.
-     * 
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function getFaqQuestion($id) {
-        $faq = Faq::visible(Auth::check() ? Auth::user() : null)->find($id);
-
-        return view('browse._faq_modal', [
-            'faq' => $faq,
-        ]);
-    }
-
-    /**
-     * Returns query for the FAQ page.
-     *
-     */
-    public function getFaqSearch(Request $request) {
-        $tags = $request->get('tags') ?? [];
-        $content = $request->get('content') ?? null;
-
-        return view('browse._faq_content', [
-            'faqs' => Faq::visible(Auth::check() ? Auth::user() : null)->where(function ($query) use ($tags, $content) {
-                if ($tags) {
-                    // the query must contain ALL tags that are selected
-                    foreach ($tags as $tag) {
-                        // json decode the tag column
-                        $query->whereJsonContains('tags', $tag);
-                    }
-                }
-                if ($content) {
-                    $query->where(function ($query) use ($content) {
-                        $query->where('question', 'LIKE', '%'.$content.'%')->orWhere('answer', 'LIKE', '%'.$content.'%');
-                    });
-                }
-            })->orderBy('created_at', 'DESC')->get(),
-        ]);
     }
 }

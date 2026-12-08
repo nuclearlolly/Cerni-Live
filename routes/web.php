@@ -29,12 +29,13 @@ Route::feeds('feeds');
 
 // User Ads
 Route::get('/random-ad', function () {
-    $randomAd = \App\Models\UserAds::with('user')
+    $randomAd = App\Models\UserAds::with('user')
         ->inRandomOrder()
         ->first();
     if (!$randomAd) {
         return response()->json(null);
     }
+
     return response()->json([
         'user' => $randomAd->user->displayName,
         'text' => $randomAd->text,

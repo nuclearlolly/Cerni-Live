@@ -4,15 +4,14 @@ namespace App\Models\User;
 
 use App\Models\Award\Award;
 use App\Models\Award\AwardLog;
-use Settings;
-use Config;
-use Cache;
+use App\Models\Border\Border;
 use App\Models\Character\Character;
 use App\Models\Character\CharacterBookmark;
 use App\Models\Character\CharacterBookmarkFolder;
 use App\Models\Character\CharacterDesignUpdate;
 use App\Models\Character\CharacterImageCreator;
 use App\Models\Character\CharacterTransfer;
+use App\Models\Collection\Collection;
 use App\Models\Comment\CommentLike;
 use App\Models\Currency\Currency;
 use App\Models\Currency\CurrencyCategory;
@@ -31,27 +30,21 @@ use App\Models\Rank\Rank;
 use App\Models\Report\Report;
 use App\Models\Shop\ShopLog;
 use App\Models\Submission\Submission;
-use App\Models\WorldExpansion\FactionRank;
-use App\Models\WorldExpansion\FactionRankMember;
-use App\Models\Trade\Trade;
 use App\Models\Theme;
+use App\Models\Trade\Trade;
+use App\Models\Volume\Volume;
+use App\Models\WorldExpansion\FactionRankMember;
 use App\Traits\Commenter;
+use Cache;
 use Carbon\Carbon;
+use Config;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Laravel\Fortify\TwoFactorAuthenticatable;
-use App\Models\User\UserVolume;
-use App\Models\Volume\Volume;
-use App\Models\Volume\Book;
-use App\Models\Collection\Collection;
-use App\Models\User\UserCollection;
-use App\Models\User\UserCollectionLog;
-use App\Models\Border\Border;
-use App\Models\User\UserBorder;
-use App\Models\User\UserBorderLog;
+use Settings;
 use Throwable;
 
 class User extends Authenticatable implements MustVerifyEmail {
@@ -199,8 +192,7 @@ class User extends Authenticatable implements MustVerifyEmail {
     /**
      * Get user staff profile data.
      */
-    public function staffProfile()
-    {
+    public function staffProfile() {
         return $this->hasOne('App\Models\User\StaffProfile');
     }
 
@@ -256,16 +248,14 @@ class User extends Authenticatable implements MustVerifyEmail {
     /**
      * Get the user's rank data.
      */
-    public function home()
-    {
+    public function home() {
         return $this->belongsTo('App\Models\WorldExpansion\Location', 'home_id');
     }
 
     /**
      * Get the user's rank data.
      */
-    public function faction()
-    {
+    public function faction() {
         return $this->belongsTo('App\Models\WorldExpansion\Faction', 'faction_id');
     }
 
@@ -291,13 +281,12 @@ class User extends Authenticatable implements MustVerifyEmail {
     }
 
     /**
-     * Returns user's foraging stats
+     * Returns user's foraging stats.
      */
-    public function foraging()
-    {
+    public function foraging() {
         return $this->hasOne('App\Models\User\UserForaging');
     }
-    
+
     /**
      * Get all of the user's gallery submissions.
      */
@@ -350,8 +339,8 @@ class User extends Authenticatable implements MustVerifyEmail {
     public function folders() {
         return $this->hasMany('App\Models\Character\CharacterFolder');
     }
-    
-     /**
+
+    /**
      * Gets all of a user's list of people they follow from database.
      */
     public function follows() {
@@ -370,40 +359,35 @@ class User extends Authenticatable implements MustVerifyEmail {
     /**
      * Get user's unlocked borders.
      */
-    public function borders()
-    {
+    public function borders() {
         return $this->belongsToMany('App\Models\Border\Border', 'user_borders')->withPivot('id');
     }
 
     /**
      * Get the border associated with this user.
      */
-    public function border()
-    {
+    public function border() {
         return $this->belongsTo('App\Models\Border\Border', 'border_id');
     }
 
     /**
      * Get the border associated with this user.
      */
-    public function borderVariant()
-    {
+    public function borderVariant() {
         return $this->belongsTo('App\Models\Border\Border', 'border_variant_id');
     }
 
     /**
      * Get the border associated with this user.
      */
-    public function borderTopLayer()
-    {
+    public function borderTopLayer() {
         return $this->belongsTo('App\Models\Border\Border', 'top_border_id');
     }
 
     /**
      * Get the border associated with this user.
      */
-    public function borderBottomLayer()
-    {
+    public function borderBottomLayer() {
         return $this->belongsTo('App\Models\Border\Border', 'bottom_border_id');
     }
 
@@ -589,13 +573,15 @@ class User extends Authenticatable implements MustVerifyEmail {
      *
      * @return string
      */
-    public function getDisplayNamePronounsAttribute()
-    {
-        if($this->profile->pronouns) return ($this->displayName.' ('.$this->profile->pronouns.')');
-        else return ($this->displayName);
+    public function getDisplayNamePronounsAttribute() {
+        if ($this->profile->pronouns) {
+            return $this->displayName.' ('.$this->profile->pronouns.')';
+        } else {
+            return $this->displayName;
+        }
     }
 
-        /**
+    /**
      * Displays the user's name, linked to their profile page.
      *
      * @return string
@@ -687,42 +673,68 @@ class User extends Authenticatable implements MustVerifyEmail {
      *
      * @return string
      */
-    public function getCanChangeLocationAttribute()
-    {
-        if(!isset($this->home_changed)) return true;
+    public function getCanChangeLocationAttribute() {
+        if (!isset($this->home_changed)) {
+            return true;
+        }
         $limit = Settings::get('WE_change_timelimit');
-        switch($limit){
+        switch ($limit) {
             case 0:
                 return true;
             case 1:
                 // Yearly
-                if(now()->year == $this->home_changed->year) return false;
-                else return true;
+                if (now()->year == $this->home_changed->year) {
+                    return false;
+                } else {
+                    return true;
+                }
 
             case 2:
                 // Quarterly
-                if(now()->year != $this->home_changed->year) return true;
-                if(now()->quarter != $this->home_changed->quarter) return true;
-                else return false;
+                if (now()->year != $this->home_changed->year) {
+                    return true;
+                }
+                if (now()->quarter != $this->home_changed->quarter) {
+                    return true;
+                } else {
+                    return false;
+                }
 
             case 3:
                 // Monthly
-                if(now()->year != $this->home_changed->year) return true;
-                if(now()->month != $this->home_changed->month) return true;
-                else return false;
+                if (now()->year != $this->home_changed->year) {
+                    return true;
+                }
+                if (now()->month != $this->home_changed->month) {
+                    return true;
+                } else {
+                    return false;
+                }
 
             case 4:
                 // Weekly
-                if(now()->year != $this->home_changed->year) return true;
-                if(now()->week != $this->home_changed->week) return true;
-                else return false;
+                if (now()->year != $this->home_changed->year) {
+                    return true;
+                }
+                if (now()->week != $this->home_changed->week) {
+                    return true;
+                } else {
+                    return false;
+                }
 
             case 5:
                 // Daily
-                if(now()->year != $this->home_changed->year) return true;
-                if(now()->month != $this->home_changed->month) return true;
-                if(now()->day != $this->home_changed->day) return true;
-                else return false;
+                if (now()->year != $this->home_changed->year) {
+                    return true;
+                }
+                if (now()->month != $this->home_changed->month) {
+                    return true;
+                }
+                if (now()->day != $this->home_changed->day) {
+                    return true;
+                } else {
+                    return false;
+                }
 
             default:
                 return true;
@@ -730,17 +742,18 @@ class User extends Authenticatable implements MustVerifyEmail {
     }
 
     // Check if user is online and display When they were online
-    public function isOnline()
-    {
+    public function isOnline() {
+        $onlineStatus = Cache::has('user-is-online-'.$this->id);
+        $online = Carbon::createFromTimeStamp(strtotime(Cache::get('user-is-online-time-'.$this->id)));
+        $onlineTime = isset($this->last_seen) ? Carbon::parse($this->last_seen)->diffForHumans() : 'A long time ago.';
 
-      $onlineStatus = Cache::has('user-is-online-' . $this->id);
-      $online = Carbon::createFromTimeStamp(strtotime(Cache::get('user-is-online-time-' . $this->id)));
-      $onlineTime = isset($this->last_seen) ? Carbon::parse($this->last_seen)->diffForHumans() : 'A long time ago.';
+        if ($onlineStatus) {
+            $result = '<i class="fas fa-circle text-success mr-2" data-toggle="tooltip" title="This user is online."></i>';
+        } else {
+            $result = '<i class="far fa-circle text-secondary mr-2" data-toggle="tooltip" title="This user was last online '.$onlineTime.'."></i>';
+        }
 
-      if($onlineStatus) $result = '<i class="fas fa-circle text-success mr-2" data-toggle="tooltip" title="This user is online."></i>';
-      else  $result = '<i class="far fa-circle text-secondary mr-2" data-toggle="tooltip" title="This user was last online ' . $onlineTime .'."></i>';
-
-      return $result;
+        return $result;
     }
 
     /**
@@ -772,13 +785,15 @@ class User extends Authenticatable implements MustVerifyEmail {
                 break;
             case 3:
                 return $bday->format('d M Y').$icon;
-            break;
+                break;
             case 4:
-                if(Auth::check()) return $bday->format('M');
-            break;
+                if (Auth::check()) {
+                    return $bday->format('M');
+                }
+                break;
             case 5:
                 return $bday->format('M');
-            break;
+                break;
         }
     }
 
@@ -794,18 +809,15 @@ class User extends Authenticatable implements MustVerifyEmail {
         }
     }
 
-     /**
+    /**
      * Get the user's completed collections.
      */
-    public function collections()
-    {
+    public function collections() {
         return $this->belongsToMany('App\Models\Collection\Collection', 'user_collections')->withPivot('id');
     }
 
-    public function getIncompletedCollectionsAttribute()
-    { 
-        return Collection::visible()->whereNotIn('id', UserCollection::where('user_id',$this->id)->pluck('collection_id')->unique());
-
+    public function getIncompletedCollectionsAttribute() {
+        return Collection::visible()->whereNotIn('id', UserCollection::where('user_id', $this->id)->pluck('collection_id')->unique());
     }
 
     /**
@@ -813,63 +825,93 @@ class User extends Authenticatable implements MustVerifyEmail {
      *
      * @return int
      */
-    public function getDonationShopCooldownAttribute()
-    {
+    public function getDonationShopCooldownAttribute() {
         // Fetch log for most recent collection
         $log = ItemLog::where('recipient_id', $this->id)->where('log_type', 'Collected from Donation Shop')->orderBy('id', 'DESC')->first();
         // If there is no log, by default, the cooldown is null
-        if(!$log) return null;
+        if (!$log) {
+            return null;
+        }
 
         $expiryTime = $log->created_at->addMinutes(Config::get('lorekeeper.settings.donation_shop.cooldown'));
         // If the cooldown would already be up, it is null
-        if($expiryTime <= Carbon::now()) return null;
+        if ($expiryTime <= Carbon::now()) {
+            return null;
+        }
+
         // Otherwise, calculate the remaining time
         return $expiryTime;
 
         return null;
     }
-    
+
     /**
      * Checks if the user can change faction.
      *
      * @return string
      */
-    public function getCanChangeFactionAttribute()
-    {
-        if(!isset($this->faction_changed)) return true;
+    public function getCanChangeFactionAttribute() {
+        if (!isset($this->faction_changed)) {
+            return true;
+        }
         $limit = Settings::get('WE_change_timelimit');
-        switch($limit){
+        switch ($limit) {
             case 0:
                 return true;
             case 1:
                 // Yearly
-                if(now()->year == $this->faction_changed->year) return false;
-                else return true;
+                if (now()->year == $this->faction_changed->year) {
+                    return false;
+                } else {
+                    return true;
+                }
 
             case 2:
                 // Quarterly
-                if(now()->year != $this->faction_changed->year) return true;
-                if(now()->quarter != $this->faction_changed->quarter) return true;
-                else return false;
+                if (now()->year != $this->faction_changed->year) {
+                    return true;
+                }
+                if (now()->quarter != $this->faction_changed->quarter) {
+                    return true;
+                } else {
+                    return false;
+                }
 
             case 3:
                 // Monthly
-                if(now()->year != $this->faction_changed->year) return true;
-                if(now()->month != $this->faction_changed->month) return true;
-                else return false;
+                if (now()->year != $this->faction_changed->year) {
+                    return true;
+                }
+                if (now()->month != $this->faction_changed->month) {
+                    return true;
+                } else {
+                    return false;
+                }
 
             case 4:
                 // Weekly
-                if(now()->year != $this->faction_changed->year) return true;
-                if(now()->week != $this->faction_changed->week) return true;
-                else return false;
+                if (now()->year != $this->faction_changed->year) {
+                    return true;
+                }
+                if (now()->week != $this->faction_changed->week) {
+                    return true;
+                } else {
+                    return false;
+                }
 
             case 5:
                 // Daily
-                if(now()->year != $this->faction_changed->year) return true;
-                if(now()->month != $this->faction_changed->month) return true;
-                if(now()->day != $this->faction_changed->day) return true;
-                else return false;
+                if (now()->year != $this->faction_changed->year) {
+                    return true;
+                }
+                if (now()->month != $this->faction_changed->month) {
+                    return true;
+                }
+                if (now()->day != $this->faction_changed->day) {
+                    return true;
+                } else {
+                    return false;
+                }
 
             default:
                 return true;
@@ -879,13 +921,19 @@ class User extends Authenticatable implements MustVerifyEmail {
     /**
      * Get user's faction rank.
      */
-    public function getFactionRankAttribute()
-    {
-        if(!isset($this->faction_id) || !$this->faction->ranks()->count()) return null;
-        if(FactionRankMember::where('member_type', 'user')->where('member_id', $this->id)->first()) return FactionRankMember::where('member_type', 'user')->where('member_id', $this->id)->first()->rank;
-        if($this->faction->ranks()->where('is_open', 1)->count()) {
+    public function getFactionRankAttribute() {
+        if (!isset($this->faction_id) || !$this->faction->ranks()->count()) {
+            return null;
+        }
+        if (FactionRankMember::where('member_type', 'user')->where('member_id', $this->id)->first()) {
+            return FactionRankMember::where('member_type', 'user')->where('member_id', $this->id)->first()->rank;
+        }
+        if ($this->faction->ranks()->where('is_open', 1)->count()) {
             $standing = $this->getCurrencies(true)->where('id', Settings::get('WE_faction_currency'))->first();
-            if(!$standing) return $this->faction->ranks()->where('is_open', 1)->where('breakpoint', 0)->first();
+            if (!$standing) {
+                return $this->faction->ranks()->where('is_open', 1)->where('breakpoint', 0)->first();
+            }
+
             return $this->faction->ranks()->where('is_open', 1)->where('breakpoint', '<=', $standing->quantity)->orderBy('breakpoint', 'DESC')->first();
         }
     }
@@ -1037,21 +1085,22 @@ class User extends Authenticatable implements MustVerifyEmail {
             $query->where('sender_id', $user->id)->whereNotIn('log_type', ['Staff Grant', 'Staff Removal']);
         })->orWhere(function ($query) use ($user) {
             $query->where('recipient_id', $user->id);
-                })->orderBy('id', 'DESC');
+        })->orderBy('id', 'DESC');
         if ($limit) {
             return $query->take($limit)->get();
         } else {
             return $query->paginate(30);
         }
     }
-     /**
+
+    /**
      * Get the user's award logs.
      *
      * @param int $limit
      *
      * @return \Illuminate\Pagination\LengthAwarePaginator|\Illuminate\Support\Collection
      */
-        public function getAwardLogs($limit = 10) {
+    public function getAwardLogs($limit = 10) {
         $user = $this;
         $query = AwardLog::with('award')->where(function ($query) use ($user) {
             $query->with('sender')->where('sender_type', 'User')->where('sender_id', $user->id)->whereNotIn('log_type', ['Staff Grant', 'Prompt Rewards', 'Claim Rewards']);
@@ -1182,138 +1231,159 @@ class User extends Authenticatable implements MustVerifyEmail {
     /**
      * Get the user's owned volumes.
      */
-    public function volumes()
-    {
+    public function volumes() {
         return $this->belongsToMany('App\Models\Volume\Volume', 'user_volumes')->withPivot('id');
     }
 
     /**
      * Get the user's volume logs.
      *
-     * @param  int  $limit
-     * @return \Illuminate\Support\Collection|\Illuminate\Pagination\LengthAwarePaginator
+     * @param int $limit
+     *
+     * @return \Illuminate\Pagination\LengthAwarePaginator|\Illuminate\Support\Collection
      */
-    public function getVolumeLogs($limit = 10)
-    {
+    public function getVolumeLogs($limit = 10) {
         $user = $this;
-        $query = UserVolumeLog::with('volume')->where(function($query) use ($user) {
+        $query = UserVolumeLog::with('volume')->where(function ($query) use ($user) {
             $query->with('sender')->where('sender_id', $user->id)->whereNotIn('log_type', ['Staff Grant', 'Prompt Rewards', 'Claim Rewards']);
-        })->orWhere(function($query) use ($user) {
+        })->orWhere(function ($query) use ($user) {
             $query->with('recipient')->where('recipient_id', $user->id)->where('log_type', '!=', 'Staff Removal');
         })->orderBy('id', 'DESC');
-        if($limit) return $query->take($limit)->get();
-        else return $query->paginate(30);
+        if ($limit) {
+            return $query->take($limit)->get();
+        } else {
+            return $query->paginate(30);
+        }
     }
 
-     /**
-     * Checks if the user has the named volume
+    /**
+     * Checks if the user has the named volume.
+     *
+     * @param mixed $volume_id
      *
      * @return bool
      */
-    public function hasVolume($volume_id)
-    {
+    public function hasVolume($volume_id) {
         $volume = Volume::find($volume_id);
         $user_has = $this->volumes->contains($volume);
+
         return $user_has;
     }
 
-
     /**
      * Returned volume listed that are owned
-     * Reversal simply
+     * Reversal simply.
+     *
+     * @param mixed $ids
+     * @param mixed $reverse
      *
      * @return object
      */
-    public function ownedVolumes($ids, $reverse = false)
-    {
-        $volumes = Volume::find($ids); $ownedvolumes = [];
-        foreach($volumes as $volume)
-        {
-            if($reverse) {
-                if(!$this->volumes->contains($volume)) $ownedvolumes[] = $volume;
-            }
-            else {
-                if($this->volumes->contains($volume)) $ownedvolumes[] = $volume;
+    public function ownedVolumes($ids, $reverse = false) {
+        $volumes = Volume::find($ids);
+        $ownedvolumes = [];
+        foreach ($volumes as $volume) {
+            if ($reverse) {
+                if (!$this->volumes->contains($volume)) {
+                    $ownedvolumes[] = $volume;
+                }
+            } else {
+                if ($this->volumes->contains($volume)) {
+                    $ownedvolumes[] = $volume;
+                }
             }
         }
+
         return $ownedvolumes;
     }
 
     /**
      * Get the user's collection logs.
      *
-     * @param  int  $limit
-     * @return \Illuminate\Support\Collection|\Illuminate\Pagination\LengthAwarePaginator
+     * @param int $limit
+     *
+     * @return \Illuminate\Pagination\LengthAwarePaginator|\Illuminate\Support\Collection
      */
-
-    public function getCollectionLogs($limit = 10)
-    {
+    public function getCollectionLogs($limit = 10) {
         $user = $this;
-        $query = UserCollectionLog::with('collection')->where(function($query) use ($user) {
+        $query = UserCollectionLog::with('collection')->where(function ($query) use ($user) {
             $query->with('sender')->where('sender_id', $user->id)->whereNotIn('log_type', ['Staff Grant', 'Prompt Rewards', 'Claim Rewards']);
-        })->orWhere(function($query) use ($user) {
+        })->orWhere(function ($query) use ($user) {
             $query->with('recipient')->where('recipient_id', $user->id)->where('log_type', '!=', 'Staff Removal');
         })->orderBy('id', 'DESC');
-        if($limit) return $query->take($limit)->get();
-        else return $query->paginate(30);
+        if ($limit) {
+            return $query->take($limit)->get();
+        } else {
+            return $query->paginate(30);
+        }
     }
 
     /**
-     * Checks if the user has the named collection
+     * Checks if the user has the named collection.
+     *
+     * @param mixed $collection_id
      *
      * @return bool
      */
-    public function hasCollection($collection_id)
-    {
+    public function hasCollection($collection_id) {
         $collection = Collection::find($collection_id);
         $user_has = $this->collections->contains($collection);
+
         return $user_has;
     }
-    
 
     /**
      * Returned collections listed that are completed
-     * Reversal simply
+     * Reversal simply.
+     *
+     * @param mixed $ids
+     * @param mixed $reverse
      *
      * @return object
      */
-    public function ownedCollections($ids, $reverse = false)
-    {
-        $collections = Collection::find($ids); $collectionCollection = [];
-        foreach($collections as $collection)
-        {
-            if($reverse) {
-                if(!$this->collections->contains($collection)) $collectionCollection[] = $collection;
-            }
-            else {
-                if($this->collections->contains($collection)) $collectionCollection[] = $collection;
+    public function ownedCollections($ids, $reverse = false) {
+        $collections = Collection::find($ids);
+        $collectionCollection = [];
+        foreach ($collections as $collection) {
+            if ($reverse) {
+                if (!$this->collections->contains($collection)) {
+                    $collectionCollection[] = $collection;
+                }
+            } else {
+                if ($this->collections->contains($collection)) {
+                    $collectionCollection[] = $collection;
+                }
             }
         }
+
         return $collectionCollection;
     }
 
     /**
      * Get the user's redeem logs.
      *
-     * @param  int  $limit
-     * @return \Illuminate\Support\Collection|\Illuminate\Pagination\LengthAwarePaginator
+     * @param int $limit
+     *
+     * @return \Illuminate\Pagination\LengthAwarePaginator|\Illuminate\Support\Collection
      */
-    public function getRedeemLogs($limit = 10)
-    {
+    public function getRedeemLogs($limit = 10) {
         $user = $this;
         $query = UserPrizeLog::with('prize')->where('user_id', $user->id)->orderBy('id', 'DESC');
-        if($limit) return $query->take($limit)->get();
-        else return $query->paginate(30);
+        if ($limit) {
+            return $query->take($limit)->get();
+        } else {
+            return $query->paginate(30);
+        }
     }
+
     /**
      * Get the user's border logs.
      *
-     * @param  int  $limit
-     * @return \Illuminate\Support\Collection|\Illuminate\Pagination\LengthAwarePaginator
+     * @param int $limit
+     *
+     * @return \Illuminate\Pagination\LengthAwarePaginator|\Illuminate\Support\Collection
      */
-    
-    public function getBorderLogs($limit = 10)
-    {
+    public function getBorderLogs($limit = 10) {
         $user = $this;
         $query = UserBorderLog::with('border')->where(function ($query) use ($user) {
             $query->with('sender')->where('sender_id', $user->id)->whereNotIn('log_type', ['Staff Grant', 'Prompt Rewards', 'Claim Rewards']);
@@ -1325,36 +1395,35 @@ class User extends Authenticatable implements MustVerifyEmail {
         } else {
             return $query->paginate(30);
         }
-
     }
 
     /**
-     * Checks if the user has the named border
+     * Checks if the user has the named border.
+     *
+     * @param mixed $border_id
      *
      * @return bool
      */
-    public function hasBorder($border_id)
-    {
+    public function hasBorder($border_id) {
         $border = Border::find($border_id);
         $user_has = $this->borders->contains($border);
         $default = $border->is_default;
+
         return $default ? true : $user_has;
     }
 
     /**
-     * display the user's icon and border styling
-     *
+     * display the user's icon and border styling.
      */
-    public function UserBorder()
-    {
-        //basically just an ugly ass string of html for copypasting use
-        //would you want to keep posting this everywhere? yeah i thought so. me neither
-        //there's probably a less hellish way to do this but it beats having to paste this over everywhere... EVERY SINGLE TIME.
-        //especially with the checks
+    public function UserBorder() {
+        // basically just an ugly ass string of html for copypasting use
+        // would you want to keep posting this everywhere? yeah i thought so. me neither
+        // there's probably a less hellish way to do this but it beats having to paste this over everywhere... EVERY SINGLE TIME.
+        // especially with the checks
 
-        //get some fun variables for later
+        // get some fun variables for later
         $avatar = '<!-- avatar -->
-                <img class="avatar" src="' . $this->avatarUrl . '" alt="Avatar of ' . $this->name . '">';
+                <img class="avatar" src="'.$this->avatarUrl.'" alt="Avatar of '.$this->name.'">';
 
         // Check if variant border or regular border is under or over
         if (isset($this->borderVariant) && $this->borderVariant->border_style == 0) {
@@ -1367,54 +1436,56 @@ class User extends Authenticatable implements MustVerifyEmail {
 
         $styling = '<div class="user-avatar">';
 
-        if(isset($this->settings->border_settings['border_flip']) && $this->settings->border_settings['border_flip']){
-            $flip =  'transform: scaleX(-1)';
-        }else{
+        if (isset($this->settings->border_settings['border_flip']) && $this->settings->border_settings['border_flip']) {
+            $flip = 'transform: scaleX(-1)';
+        } else {
             $flip = null;
         }
 
         $allStyle = $flip;
 
-        //if the user has a border, we apply it
+        // if the user has a border, we apply it
         if (isset($this->border) || isset($this->borderBottomLayer) && isset($this->borderTopLayer) || isset($this->borderVariant)) {
-            //layers supersede variants
-            //variants supersede regular borders
+            // layers supersede variants
+            // variants supersede regular borders
             if (isset($this->borderBottomLayer) && isset($this->borderTopLayer)) {
                 if ($this->borderTopLayer->border_style == 0 && $this->borderBottomLayer->border_style == 0) {
                     // If both layers are UNDER layers
                     // top layer's image
-                    $mainframe = '<img src="' . $this->borderTopLayer->imageUrl . '" class="avatar-border under" alt="' . $this->borderTopLayer->name . ' Avatar Frame" style="'.$allStyle.'">';
+                    $mainframe = '<img src="'.$this->borderTopLayer->imageUrl.'" class="avatar-border under" alt="'.$this->borderTopLayer->name.' Avatar Frame" style="'.$allStyle.'">';
                     // bottom layer's image
-                    $secondframe = '<img src="' . $this->borderBottomLayer->imageUrl . '" class="avatar-border bottom" alt="' . $this->borderBottomLayer->name . ' Avatar Frame" style="'.$allStyle.'">';
+                    $secondframe = '<img src="'.$this->borderBottomLayer->imageUrl.'" class="avatar-border bottom" alt="'.$this->borderBottomLayer->name.' Avatar Frame" style="'.$allStyle.'">';
                 } elseif ($this->borderTopLayer->border_style == 1 && $this->borderBottomLayer->border_style == 1) {
                     // If both layers are OVER layers
                     // top layer's image
-                    $mainframe = '<img src="' . $this->borderTopLayer->imageUrl . '" class="avatar-border top" alt="' . $this->borderTopLayer->name . ' Avatar Frame" style="'.$allStyle.'">';
+                    $mainframe = '<img src="'.$this->borderTopLayer->imageUrl.'" class="avatar-border top" alt="'.$this->borderTopLayer->name.' Avatar Frame" style="'.$allStyle.'">';
                     // bottom layer's image
-                    $secondframe = '<img src="' . $this->borderBottomLayer->imageUrl . '" class="avatar-border" alt="' . $this->borderBottomLayer->name . ' Avatar Frame" style="'.$allStyle.'">';
+                    $secondframe = '<img src="'.$this->borderBottomLayer->imageUrl.'" class="avatar-border" alt="'.$this->borderBottomLayer->name.' Avatar Frame" style="'.$allStyle.'">';
                 } else {
                     // If one layer is UNDER and one is OVER
                     $mainlayer = ($this->borderTopLayer->border_style == 0 ? 'under' : ' ');
                     $secondlayer = ($this->borderBottomLayer->border_style == 0 ? 'under' : ' ');
 
                     // top layer's image
-                    $mainframe = '<img src="' . $this->borderTopLayer->imageUrl . '" class="avatar-border ' . $mainlayer . '" alt="' . $this->borderTopLayer->name . ' Avatar Frame" style="'.$allStyle.'">';
+                    $mainframe = '<img src="'.$this->borderTopLayer->imageUrl.'" class="avatar-border '.$mainlayer.'" alt="'.$this->borderTopLayer->name.' Avatar Frame" style="'.$allStyle.'">';
                     // bottom layer's image
-                    $secondframe = '<img src="' . $this->borderBottomLayer->imageUrl . '" class="avatar-border ' . $secondlayer . '" alt="' . $this->borderBottomLayer->name . ' Avatar Frame" style="'.$allStyle.'">';
+                    $secondframe = '<img src="'.$this->borderBottomLayer->imageUrl.'" class="avatar-border '.$secondlayer.'" alt="'.$this->borderBottomLayer->name.' Avatar Frame" style="'.$allStyle.'">';
                 }
-                return $styling . $avatar . $mainframe . $secondframe . '</div>';
+
+                return $styling.$avatar.$mainframe.$secondframe.'</div>';
             } elseif (isset($this->borderVariant)) {
-                $mainframe = '<img src="' . $this->borderVariant->imageUrl . '" class="avatar-border ' . $layer . '" alt="' . $this->borderVariant->name . ' ' . $this->border->name . ' Avatar Frame" style="'.$allStyle.'">';
+                $mainframe = '<img src="'.$this->borderVariant->imageUrl.'" class="avatar-border '.$layer.'" alt="'.$this->borderVariant->name.' '.$this->border->name.' Avatar Frame" style="'.$allStyle.'">';
             } else {
-                $mainframe = '<img src="' . $this->border->imageUrl . '" class="avatar-border '. $layer .'" alt="' . $this->border->name . ' Avatar Frame" style="'.$allStyle.'">';
+                $mainframe = '<img src="'.$this->border->imageUrl.'" class="avatar-border '.$layer.'" alt="'.$this->border->name.' Avatar Frame" style="'.$allStyle.'">';
             }
 
             if (!isset($this->borderBottomLayer) && !isset($this->borderTopLayer)) {
-                return $styling . $avatar . $mainframe . '</div>';
+                return $styling.$avatar.$mainframe.'</div>';
             }
         }
-        //if no border return standard avatar style
-        return $styling . $avatar . '</div>';
+
+        // if no border return standard avatar style
+        return $styling.$avatar.'</div>';
     }
 
     /*

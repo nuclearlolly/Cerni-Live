@@ -180,8 +180,8 @@ class Notification extends Model {
     public const FORCED_AWARD_TRANSFER = 344;
     public const CHARACTER_AWARD_GRANT = 345;
     public const CHARACTER_AWARD_REMOVAL = 346;
-    public const BIRTHDAY_REWARDED    = 1105;
-    public const REFERRAL           = 905;
-    public const BORDER_GRANT        = 1106;
+    public const BIRTHDAY_REWARDED = 1105;
+    public const REFERRAL = 905;
+    public const BORDER_GRANT = 1106;
     public const DIRECT_MESSAGE_RECEIVED = 1005;
 }

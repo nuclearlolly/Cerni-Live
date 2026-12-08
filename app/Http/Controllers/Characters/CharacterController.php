@@ -8,11 +8,6 @@ use App\Models\Award\Award;
 use App\Models\Award\AwardCategory;
 use App\Models\Character\Character;
 use App\Models\Character\CharacterAward;
-use App\Models\Species\Species;
-use App\Models\WorldExpansion\Location;
-use App\Models\WorldExpansion\Faction;
-use App\Models\Feature\Feature;
-use App\Models\Currency\CurrencyLog;
 use App\Models\Character\CharacterCurrency;
 use App\Models\Character\CharacterItem;
 use App\Models\Character\CharacterProfile;
@@ -27,8 +22,10 @@ use App\Models\User\User;
 use App\Models\User\UserAward;
 use App\Models\User\UserCurrency;
 use App\Models\User\UserItem;
-use App\Services\CharacterLinkService;
+use App\Models\WorldExpansion\Faction;
+use App\Models\WorldExpansion\Location;
 use App\Services\AwardCaseManager;
+use App\Services\CharacterLinkService;
 use App\Services\CharacterManager;
 use App\Services\CurrencyManager;
 use App\Services\DesignUpdateManager;
@@ -197,13 +194,13 @@ class CharacterController extends Controller {
         }
 
         return view('character.edit_profile', [
-            'character' => $this->character,
-            'locations' => Location::all()->where('is_character_home')->pluck('style','id')->toArray(),
-            'factions' => Faction::all()->where('is_character_faction')->pluck('style','id')->toArray(),
-            'user_enabled' => Settings::get('WE_user_locations'),
+            'character'            => $this->character,
+            'locations'            => Location::all()->where('is_character_home')->pluck('style', 'id')->toArray(),
+            'factions'             => Faction::all()->where('is_character_faction')->pluck('style', 'id')->toArray(),
+            'user_enabled'         => Settings::get('WE_user_locations'),
             'user_faction_enabled' => Settings::get('WE_user_factions'),
-            'char_enabled' => Settings::get('WE_character_locations'),
-            'char_faction_enabled' => Settings::get('WE_character_factions')
+            'char_enabled'         => Settings::get('WE_character_locations'),
+            'char_faction_enabled' => Settings::get('WE_character_factions'),
         ]);
     }
 
@@ -847,6 +844,17 @@ class CharacterController extends Controller {
     }
 
     /**
+     * Shows the characters pets.
+     *
+     * @param string $slug
+     */
+    public function getCharacterPets($slug) {
+        return view('character.pets', [
+            'character'             => $this->character,
+        ]);
+    }
+
+    /**
      * Transfers inventory awards back to a user.
      *
      * @param App\Services\InventoryManager $service
@@ -882,17 +890,6 @@ class CharacterController extends Controller {
         }
 
         return redirect()->back();
-    }
-
-    /**
-     * Shows the characters pets.
-     *
-     * @param string $slug
-     */
-    public function getCharacterPets($slug) {
-        return view('character.pets', [
-            'character'             => $this->character,
-        ]);
     }
 
     /**

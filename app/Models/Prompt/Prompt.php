@@ -4,9 +4,8 @@ namespace App\Models\Prompt;
 
 use App\Facades\Settings;
 use App\Models\Model;
-use App\Models\Submission\Submission;
-use App\Models\Prompt\Prompt;
 use App\Models\Reward\Reward;
+use App\Models\Submission\Submission;
 use App\Traits\Limitable;
 use App\Traits\Rewardable;
 use Carbon\Carbon;
@@ -22,7 +21,7 @@ class Prompt extends Model {
     protected $fillable = [
         'prompt_category_id', 'name', 'summary', 'description', 'parsed_description', 'is_active',
         'start_at', 'end_at', 'hide_before_start', 'hide_after_end', 'has_image', 'prefix',
-        'hide_submissions', 'staff_only', 'hash', 'limit', 'limit_period', 'limit_character', 'parent_id', 
+        'hide_submissions', 'staff_only', 'hash', 'limit', 'limit_period', 'limit_character', 'parent_id',
         'parent_quantity', 'is_details_visible', 'reset_day', 'image_extension',
     ];
 
@@ -100,8 +99,7 @@ class Prompt extends Model {
     /**
      * Get the rewards attached to this prompt.
      */
-    public function periodicRewards()
-    {
+    public function periodicRewards() {
         return $this->hasMany('App\Models\PeriodicReward', 'object_id')->where([
             ['object_type', class_basename($this)],
             ['recipient_type', 'User'],
@@ -109,8 +107,7 @@ class Prompt extends Model {
         ]);
     }
 
-    public function periodicCharacterRewards()
-    {
+    public function periodicCharacterRewards() {
         return $this->hasMany('App\Models\PeriodicReward', 'object_id')->where([
             ['object_type', class_basename($this)],
             ['recipient_type', 'Character'],
@@ -386,7 +383,7 @@ class Prompt extends Model {
     public function getSubmissionCount($user) {
         return $this->submissions()->where('user_id', $user->id)->where('status', 'approved')->count();
     }
-    
+
     /**
      * Get an array of how many prompts the user has completed in general.
      *

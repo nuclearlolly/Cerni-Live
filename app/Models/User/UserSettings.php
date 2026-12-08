@@ -13,7 +13,7 @@ class UserSettings extends Model {
      */
     protected $fillable = [
         'is_fto', 'submission_count', 'banned_at', 'ban_reason', 'birthday_setting',
-        'deactivate_reason', 'deactivated_at', 'content_warning_visibility', 'allow_profile_comments', 'team_id', 'is_guide_active', 'character_comments', 'myo_comments', 
+        'deactivate_reason', 'deactivated_at', 'content_warning_visibility', 'allow_profile_comments', 'team_id', 'is_guide_active', 'character_comments', 'myo_comments',
         'selected_character_id', 'border_settings', 'strike_count',
         'deactivate_reason', 'deactivated_at', 'stack_auto_selected', 'theme_id',
     ];
@@ -31,8 +31,8 @@ class UserSettings extends Model {
      * @var array
      */
     protected $casts = [
-        'banned_at'      => 'datetime',
-        'deactivated_at' => 'datetime',
+        'banned_at'       => 'datetime',
+        'deactivated_at'  => 'datetime',
         'border_settings' => 'array',
     ];
 
@@ -59,16 +59,14 @@ class UserSettings extends Model {
     /**
      * Get the team this set of settings belongs to.
      */
-    public function team()
-    {
+    public function team() {
         return $this->belongsTo(EventTeam::class, 'team_id');
     }
 
     /**
      * Get the character the user has selected if appropriate.
      */
-    public function selectedCharacter()
-    {
+    public function selectedCharacter() {
         return $this->belongsTo('App\Models\Character\Character', 'selected_character_id')->visible();
     }
 }

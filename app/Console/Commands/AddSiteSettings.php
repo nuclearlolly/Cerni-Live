@@ -82,7 +82,7 @@ class AddSiteSettings extends Command {
         $this->addSiteSetting('group_currency', 1, 'ID of the group currency to award from gallery submissions (if enabled).');
 
         $this->addSiteSetting('claymore_cooldown', 15, 'Number of days to add to the cooldown timer when a pet/weapon/gear is attached.');
-        
+
         $this->addSiteSetting('birthday_item', 1, 'ID of item to be granted to a user on their birth month. Suggestion is to set this to a box type item.');
 
         $this->addSiteSetting('event_currency', 1, 'ID of the currency used for events.');
@@ -94,25 +94,26 @@ class AddSiteSettings extends Command {
         $this->addSiteSetting('event_teams', 0, '0: Teams are not enabled, even if set. 1: Teams are enabled.');
 
         $this->addSiteSetting('event_weighting', 0, '0: Score is not weighted depending on number of team members, 1: Score is weighted. Does not impact raw currency amounts.');
-        
+
         $this->addSiteSetting('site_season', 0, 'ID of the season the site is currently experiencing.');
 
         $this->addSiteSetting('site_weather', 0, 'ID of the weather the site is currently experiencing.');
 
         $this->addSiteSetting('site_weather_cycle', 0, '0 = Do not cycle, 1 = Daily, 2 = Weekly, 3 = Monthly');
-        
-        if(!DB::table('site_settings')->where('key', 'character_title_display')->exists()) {
+
+        if (!DB::table('site_settings')->where('key', 'character_title_display')->exists()) {
             DB::table('site_settings')->insert([
                 [
-                    'key' => 'character_title_display',
-                    'value' => 0,
-                    'description' => '0: Characters\' titles only display in their image info. 1: Characters\'s titles display alongside their category, species, rarity.'
-                ]
+                    'key'         => 'character_title_display',
+                    'value'       => 0,
+                    'description' => '0: Characters\' titles only display in their image info. 1: Characters\'s titles display alongside their category, species, rarity.',
+                ],
 
             ]);
-            $this->info("Added:   character_title_display / Default: 0");
+            $this->info('Added:   character_title_display / Default: 0');
+        } else {
+            $this->line('Skipped: character_title_display');
         }
-        else $this->line("Skipped: character_title_display");
 
         $this->line("\nSite settings up to date!");
 
@@ -150,11 +151,11 @@ class AddSiteSettings extends Command {
         $this->addSiteSetting('allow_users_to_delete_profile_comments', 0, '0: Users cannot delete profile comments, 1: Users can delete profile comments.');
 
         $this->addSiteSetting('carousel_speed', 10000, 'Speed of the carousel in milliseconds.');
-        
+
         $this->addSiteSetting('ajax_search_core_tables', '', 'Auto-generated', false);
 
         $this->addSiteSetting('ajax_search_custom_tables', '', 'Auto-generated', false);
-        
+
         $this->addSiteSetting('weekly_reset_day', 1, 'Default day of week for weekly limit resets (0=Sunday, 1=Monday, 2=Tuesday, 3=Wednesday, 4=Thursday, 5=Friday, 6=Saturday).');
 
         $this->line("\nSite settings up to date!");

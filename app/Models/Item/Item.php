@@ -3,8 +3,6 @@
 namespace App\Models\Item;
 
 use App\Models\Model;
-use App\Models\Item\ItemCategory;
-use App\Models\Item\ItemSubcategory;
 use App\Models\Prompt\Prompt;
 use App\Models\Rarity;
 use App\Models\Shop\Shop;
@@ -20,7 +18,7 @@ class Item extends Model {
      */
     protected $fillable = [
         'item_category_id', 'name', 'has_image', 'description', 'parsed_description', 'allow_transfer', 'image_extension',
-        'data', 'reference_url', 'artist_alias', 'artist_url', 'artist_id', 'is_released', 'hash', 'is_deletable', 'is_recorded', 'item_subcategory_id'
+        'data', 'reference_url', 'artist_alias', 'artist_url', 'artist_id', 'is_released', 'hash', 'is_deletable', 'is_recorded', 'item_subcategory_id',
     ];
 
     protected $appends = ['image_url'];
@@ -56,16 +54,16 @@ class Item extends Model {
      * @var array
      */
     public static $createRules = [
-        'item_category_id'   => 'nullable',
+        'item_category_id'    => 'nullable',
         'item_subcategory_id' => 'nullable',
-        'name'               => 'required|unique:items|between:3,100',
-        'description'        => 'nullable',
-        'image'              => 'mimes:png,gif,jpg,jpeg,webp,apng',
-        'rarity_id'          => 'nullable',
-        'reference_url'      => 'nullable|between:3,200',
-        'uses'               => 'nullable|between:3,250',
-        'release'            => 'nullable|between:3,100',
-        'currency_quantity'  => 'nullable|integer|min:1',
+        'name'                => 'required|unique:items|between:3,100',
+        'description'         => 'nullable',
+        'image'               => 'mimes:png,gif,jpg,jpeg,webp,apng',
+        'rarity_id'           => 'nullable',
+        'reference_url'       => 'nullable|between:3,200',
+        'uses'                => 'nullable|between:3,250',
+        'release'             => 'nullable|between:3,100',
+        'currency_quantity'   => 'nullable|integer|min:1',
 
     ];
 
@@ -75,15 +73,15 @@ class Item extends Model {
      * @var array
      */
     public static $updateRules = [
-        'item_category_id'  => 'nullable',
+        'item_category_id'    => 'nullable',
         'item_subcategory_id' => 'nullable',
-        'name'              => 'required|between:3,100',
-        'description'       => 'nullable',
-        'image'             => 'mimes:png,gif,jpg,jpeg,webp,apng',
-        'reference_url'     => 'nullable|between:3,200',
-        'uses'              => 'nullable|between:3,250',
-        'release'           => 'nullable|between:3,100',
-        'currency_quantity' => 'nullable|integer|min:1',
+        'name'                => 'required|between:3,100',
+        'description'         => 'nullable',
+        'image'               => 'mimes:png,gif,jpg,jpeg,webp,apng',
+        'reference_url'       => 'nullable|between:3,200',
+        'uses'                => 'nullable|between:3,250',
+        'release'             => 'nullable|between:3,100',
+        'currency_quantity'   => 'nullable|integer|min:1',
     ];
 
     /**********************************************************************************************
@@ -99,11 +97,10 @@ class Item extends Model {
         return $this->belongsTo(ItemCategory::class, 'item_category_id');
     }
 
-      /**
+    /**
      * Get the subcategory the item belongs to.
      */
-    public function subcategory()
-    {
+    public function subcategory() {
         return $this->belongsTo('App\Models\Item\ItemSubcategory', 'item_subcategory_id');
     }
 
@@ -171,12 +168,13 @@ class Item extends Model {
     /**
      * Scope a query to sort items in subcategory order.
      *
-     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @param \Illuminate\Database\Eloquent\Builder $query
+     *
      * @return \Illuminate\Database\Eloquent\Builder
      */
-    public function scopeSortSubcategory($query)
-    {
+    public function scopeSortSubcategory($query) {
         $ids = ItemSubcategory::orderBy('sort', 'DESC')->pluck('id')->toArray();
+
         return count($ids) ? $query->orderByRaw(DB::raw('FIELD(item_subcategory_id, '.implode(',', $ids).')')) : $query;
     }
 
@@ -447,28 +445,40 @@ class Item extends Model {
      *
      * @return bool
      */
-    public function getCanDonateAttribute()
-    {
-        if(!$this->allow_transfer) return 0;
+    public function getCanDonateAttribute() {
+        if (!$this->allow_transfer) {
+            return 0;
+        }
         $setting = Config::get('lorekeeper.settings.donation_shop.item_donations');
-        switch($setting) {
+        switch ($setting) {
             case 0:
                 return 1;
                 break;
             case 1:
-                if($this->category->can_donate) return 1;
-                else return 0;
+                if ($this->category->can_donate) {
+                    return 1;
+                } else {
+                    return 0;
+                }
                 break;
             case 2:
-                if($this->hasTag('donateable')) return 1;
-                else return 0;
+                if ($this->hasTag('donateable')) {
+                    return 1;
+                } else {
+                    return 0;
+                }
                 break;
             case 3:
-                if($this->category->can_donate) return 1;
-                elseif($this->hasTag('donateable')) return 1;
-                else return 0;
+                if ($this->category->can_donate) {
+                    return 1;
+                } elseif ($this->hasTag('donateable')) {
+                    return 1;
+                } else {
+                    return 0;
+                }
                 break;
-        };
+        }
+
         return 0;
     }
 

@@ -2,19 +2,14 @@
 
 namespace App\Models;
 
-use Config;
-use DB;
-use App\Models\Model;
-
-class TemplateTag extends Model
-{
+class TemplateTag extends Model {
     /**
      * The attributes that are mass assignable.
      *
      * @var array
      */
     protected $fillable = [
-        'name', 'tag', 'data'
+        'name', 'tag', 'data',
     ];
 
     /**
@@ -30,30 +25,28 @@ class TemplateTag extends Model
      * @var array
      */
     public static $createRules = [
-        'tag' => 'required',
+        'tag'  => 'required',
         'name' => 'required|between:3,100',
     ];
-    
+
     /**
      * Validation rules for updating.
      *
      * @var array
      */
     public static $updateRules = [
-        'tag' => 'required',
+        'tag'  => 'required',
         'name' => 'required|between:3,100',
     ];
 
     /**********************************************************************************************
-    
+
         RELATIONS
 
     **********************************************************************************************/
 
-
-
     /**********************************************************************************************
-    
+
         SCOPES
 
     **********************************************************************************************/
@@ -61,28 +54,27 @@ class TemplateTag extends Model
     /**
      * Scope a query to retrieve only a certain tag.
      *
-     * @param  \Illuminate\Database\Eloquent\Builder  $query
-     * @param  string                                 $tag
+     * @param \Illuminate\Database\Eloquent\Builder $query
+     * @param string                                $tag
+     *
      * @return \Illuminate\Database\Eloquent\Builder
      */
-    public function scopeType($query, $tag)
-    {
+    public function scopeType($query, $tag) {
         return $query->where('tag', $tag);
     }
 
     /**********************************************************************************************
-    
+
         ACCESSORS
 
     **********************************************************************************************/
-    
+
     /**
      * Gets the URL of the tag's editing page.
      *
      * @return string
      */
-    public function getAdminUrlAttribute()
-    {
+    public function getAdminUrlAttribute() {
         return url('admin/templates/edit/'.$this->id);
     }
 
@@ -91,8 +83,7 @@ class TemplateTag extends Model
      *
      * @return array
      */
-    public function getDataAttribute()
-    {
+    public function getDataAttribute() {
         return json_decode($this->attributes['data'], true);
     }
 
@@ -101,14 +92,14 @@ class TemplateTag extends Model
      *
      * @return mixed
      */
-    public function getServiceAttribute()
-    {
-        $class = 'App\Services\Templates\\' . str_replace(' ', '', ucwords(str_replace('_', ' ', $this->tag))) . 'Service';
-        return class_exists($class) ? (new $class()) : null;
+    public function getServiceAttribute() {
+        $class = 'App\Services\Templates\\'.str_replace(' ', '', ucwords(str_replace('_', ' ', $this->tag))).'Service';
+
+        return class_exists($class) ? (new $class) : null;
     }
 
     /**********************************************************************************************
-    
+
         OTHER FUNCTIONS
 
     **********************************************************************************************/
@@ -119,7 +110,7 @@ class TemplateTag extends Model
      * @return mixed
      */
     public function getTemplate() {
-        return method_exists($this->service, 'getTemplate') ? $this->service?->getTemplate($this) : "templates." . $this->tag;
+        return method_exists($this->service, 'getTemplate') ? $this->service?->getTemplate($this) : 'templates.'.$this->tag;
     }
 
     /**

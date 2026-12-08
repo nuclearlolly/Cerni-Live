@@ -68,7 +68,7 @@ function getAssetModelString($type, $namespaced = true) {
                 return 'Pet';
             }
             break;
-            
+
         case 'raffle_tickets': case 'raffle':
             if ($namespaced) {
                 return '\App\Models\Raffle\Raffle';
@@ -126,9 +126,9 @@ function getAssetModelString($type, $namespaced = true) {
             break;
 
         case 'borders':
-            if($namespaced) {
-                 return '\App\Models\Border\Border';
-            } else { 
+            if ($namespaced) {
+                return '\App\Models\Border\Border';
+            } else {
                 return 'Border';
             }
             break;
@@ -563,12 +563,13 @@ function fillUserAssets($assets, $sender, $recipient, $logType, $data, &$lootRol
                     return false;
                 }
             }
-        }
-        elseif($key == 'borders' && count($contents))
-        {
-            $service = new \App\Services\BorderService;
-            foreach($contents as $asset)
-                if(!$service->creditBorder($sender, $recipient, null, $logType, $data, $asset['asset'])) return false;
+        } elseif ($key == 'borders' && count($contents)) {
+            $service = new App\Services\BorderService;
+            foreach ($contents as $asset) {
+                if (!$service->creditBorder($sender, $recipient, null, $logType, $data, $asset['asset'])) {
+                    return false;
+                }
+            }
         }
     }
 
@@ -760,7 +761,7 @@ function fillCharacterAssets($assets, $sender, $recipient, $logType, $data, $sub
 }
 
 function encodeForDataColumn($data) {
-    // The data will be stored as an asset table, json_encode()d. 
+    // The data will be stored as an asset table, json_encode()d.
     // First build the asset table, then prepare it for storage.
     $assets = createAssetsArray();
     foreach ($data['rewardable_type'] as $key => $r) {
@@ -791,116 +792,137 @@ function getRewardsString($rewards) {
     foreach ($rewards as $assetType) {
         if (isset($assetType)) {
             foreach ($assetType as $asset) {
-                array_push($result_elements, $asset['asset']->name . (class_basename($asset['asset']) == 'Raffle' ? ' (Raffle Ticket)' : '') . " x" . $asset['quantity']);
+                array_push($result_elements, $asset['asset']->name.(class_basename($asset['asset']) == 'Raffle' ? ' (Raffle Ticket)' : '').' x'.$asset['quantity']);
             }
         }
     }
+
     return implode(', ', $result_elements);
 }
 
 /**
  * Rolls on a loot-table esque rewards setup.
+ *
+ * @param mixed $loot
+ * @param mixed $quantity
  */
-function rollRewards($loot, $quantity = 1)
-{
+function rollRewards($loot, $quantity = 1) {
     $rewards = createAssetsArray();
 
     $totalWeight = 0;
-    foreach($loot as $l) $totalWeight += $l->weight;
+    foreach ($loot as $l) {
+        $totalWeight += $l->weight;
+    }
 
-    for($i = 0; $i < $quantity; $i++)
-    {
+    for ($i = 0; $i < $quantity; $i++) {
         $roll = mt_rand(0, $totalWeight - 1);
         $result = null;
         $prev = null;
         $count = 0;
-        foreach($loot as $l)
-        {
+        foreach ($loot as $l) {
             $count += $l->weight;
 
-            if($roll < $count)
-            {
+            if ($roll < $count) {
                 $result = $l;
                 break;
             }
             $prev = $l;
         }
-        if(!$result) $result = $prev;
+        if (!$result) {
+            $result = $prev;
+        }
 
-        if($result) {
+        if ($result) {
             // If this is chained to another loot table, roll on that table
-            if($result->rewardable_type == 'LootTable') $rewards = mergeAssetsArrays($rewards, $result->reward->roll($result->quantity));
-            elseif($result->rewardable_type == 'ItemCategory' || $result->rewardable_type == 'ItemCategoryRarity') $rewards = mergeAssetsArrays($rewards, rollCategory($result->rewardable_id, $result->quantity, (isset($result->data['criteria']) ? $result->data['criteria'] : null), (isset($result->data['rarity']) ? $result->data['rarity'] : null)));
-            elseif($result->rewardable_type == 'ItemRarity') $rewards = mergeAssetsArrays($rewards, rollRarityItem($result->quantity, $result->data['criteria'], $result->data['rarity']));
-            else addAsset($rewards, $result->reward, $result->quantity);
+            if ($result->rewardable_type == 'LootTable') {
+                $rewards = mergeAssetsArrays($rewards, $result->reward->roll($result->quantity));
+            } elseif ($result->rewardable_type == 'ItemCategory' || $result->rewardable_type == 'ItemCategoryRarity') {
+                $rewards = mergeAssetsArrays($rewards, rollCategory($result->rewardable_id, $result->quantity, ($result->data['criteria'] ?? null), ($result->data['rarity'] ?? null)));
+            } elseif ($result->rewardable_type == 'ItemRarity') {
+                $rewards = mergeAssetsArrays($rewards, rollRarityItem($result->quantity, $result->data['criteria'], $result->data['rarity']));
+            } else {
+                addAsset($rewards, $result->reward, $result->quantity);
+            }
         }
     }
+
     return $rewards;
 }
 
 /**
  * Rolls on an item category.
  *
- * @param  int    $id
- * @param  int    $quantity
- * @param  string $condition
- * @param  string $rarity
- * @return \Illuminate\Support\Collection
+ * @param int        $id
+ * @param int        $quantity
+ * @param string     $rarity
+ * @param mixed|null $criteria
+ *
+ * @return Illuminate\Support\Collection
  */
-function rollCategory($id, $quantity = 1, $criteria = null, $rarity = null)
-{
+function rollCategory($id, $quantity = 1, $criteria = null, $rarity = null) {
     $rewards = createAssetsArray();
 
-    if(isset($criteria) && $criteria && isset($rarity) && $rarity) {
-        if(config('lorekeeper.extensions.item_entry_expansion.loot_tables.alternate_filtering')) $loot = Item::where('item_category_id', $id)->released()->whereNotNull('data')->where('data->rarity', $criteria, $rarity)->get();
-        else $loot = Item::where('item_category_id', $id)->released()->whereNotNull('data')->whereRaw('JSON_EXTRACT(`data`, \'$.rarity\')'. $criteria . $rarity)->get();
+    if (isset($criteria) && $criteria && isset($rarity) && $rarity) {
+        if (config('lorekeeper.extensions.item_entry_expansion.loot_tables.alternate_filtering')) {
+            $loot = Item::where('item_category_id', $id)->released()->whereNotNull('data')->where('data->rarity', $criteria, $rarity)->get();
+        } else {
+            $loot = Item::where('item_category_id', $id)->released()->whereNotNull('data')->whereRaw('JSON_EXTRACT(`data`, \'$.rarity\')'.$criteria.$rarity)->get();
+        }
+    } else {
+        $loot = Item::where('item_category_id', $id)->released()->get();
     }
-    else $loot = Item::where('item_category_id', $id)->released()->get();
-    if(!$loot->count()) throw new \Exception('There are no items to select from!');
+    if (!$loot->count()) {
+        throw new Exception('There are no items to select from!');
+    }
 
     $totalWeight = $loot->count();
 
-    for($i = 0; $i < $quantity; $i++)
-    {
+    for ($i = 0; $i < $quantity; $i++) {
         $roll = mt_rand(0, $totalWeight - 1);
         $result = $loot[$roll];
 
-        if($result) {
+        if ($result) {
             // If this is chained to another loot table, roll on that table
             addAsset($rewards, $result, 1);
         }
     }
+
     return $rewards;
 }
 
 /**
  * Rolls on an item rarity.
  *
- * @param  int    $quantity
- * @param  string $condition
- * @param  string $rarity
- * @return \Illuminate\Support\Collection
+ * @param int    $quantity
+ * @param string $rarity
+ * @param mixed  $criteria
+ *
+ * @return Illuminate\Support\Collection
  */
-function rollRarityItem($criteria, $rarity, $quantity = 1)
-{
+function rollRarityItem($criteria, $rarity, $quantity = 1) {
     $rewards = createAssetsArray();
 
-    if(config('lorekeeper.extensions.item_entry_expansion.loot_tables.alternate_filtering')) $loot = Item::released()->whereNotNull('data')->where('data->rarity', $criteria, $rarity)->get();
-    else $loot = Item::released()->whereNotNull('data')->whereRaw('JSON_EXTRACT(`data`, \'$.rarity\')'. $criteria . $rarity)->get();
-    if(!$loot->count()) throw new \Exception('There are no items to select from!');
+    if (config('lorekeeper.extensions.item_entry_expansion.loot_tables.alternate_filtering')) {
+        $loot = Item::released()->whereNotNull('data')->where('data->rarity', $criteria, $rarity)->get();
+    } else {
+        $loot = Item::released()->whereNotNull('data')->whereRaw('JSON_EXTRACT(`data`, \'$.rarity\')'.$criteria.$rarity)->get();
+    }
+    if (!$loot->count()) {
+        throw new Exception('There are no items to select from!');
+    }
 
     $totalWeight = $loot->count();
 
-    for($i = 0; $i < $quantity; $i++)
-    {
+    for ($i = 0; $i < $quantity; $i++) {
         $roll = mt_rand(0, $totalWeight - 1);
         $result = $loot[$roll];
 
-        if($result) {
+        if ($result) {
             // If this is chained to another loot table, roll on that table
             addAsset($rewards, $result, 1);
         }
     }
+
     return $rewards;
 }
 
@@ -1059,15 +1081,15 @@ function getRewardLootData($showData, $recipient = 'User', $useCustomSelectize =
                     ]),
                 ];
             });
-            } elseif ($rewardKey == 'Pet') {
-                $data = $query->get()->sortBy(['parent_id', 'fullName'])->pluck('fullName', 'id')->toArray();
+        } elseif ($rewardKey == 'Pet') {
+            $data = $query->get()->sortBy(['parent_id', 'fullName'])->pluck('fullName', 'id')->toArray();
+        } else {
+            if ($rewardKey == 'Character') {
+                $data = $query->get()->pluck('fullName', 'id')->toArray();
             } else {
-                if ($rewardKey == 'Character') {
-                    $data = $query->get()->pluck('fullName', 'id')->toArray();
-                } else {
-                    $data = $query->pluck('name', 'id')->toArray();
-                }
+                $data = $query->pluck('name', 'id')->toArray();
             }
+        }
 
         // Finally, add the data to the array.
         $rewardLootData[$rewardKey] = $data;

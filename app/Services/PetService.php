@@ -6,9 +6,9 @@ use App\Models\Pet\Pet;
 use App\Models\Pet\PetCategory;
 use App\Models\Pet\PetEvolution;
 use App\Models\Pet\PetLevel;
+use App\Models\Rarity;
 use App\Models\User\UserPet;
 use App\Models\User\UserPetLevel;
-use App\Models\Rarity;
 use DB;
 
 class PetService extends Service {
@@ -186,8 +186,8 @@ class PetService extends Service {
                 throw new \Exception('The selected pet category is invalid.');
             }
 
-            if(isset($data['rarity_id']) && $data['rarity_id'] && !Rarity::where('id', $data['rarity_id'])->exists()) {
-                throw new \Exception("The selected rarity is invalid.");
+            if (isset($data['rarity_id']) && $data['rarity_id'] && !Rarity::where('id', $data['rarity_id'])->exists()) {
+                throw new \Exception('The selected rarity is invalid.');
             }
 
             $data = $this->populateData($data);
@@ -231,8 +231,8 @@ class PetService extends Service {
             if (isset($data['pet_category_id']) && $data['pet_category_id'] == 'none') {
                 $data['pet_category_id'] = null;
             }
-            if(isset($data['rarity_id']) && $data['rarity_id'] && !Rarity::where('id', $data['rarity_id'])->exists()) {
-                throw new \Exception("The selected rarity is invalid.");
+            if (isset($data['rarity_id']) && $data['rarity_id'] && !Rarity::where('id', $data['rarity_id'])->exists()) {
+                throw new \Exception('The selected rarity is invalid.');
             }
 
             // More specific validation

@@ -17,14 +17,14 @@ use App\Models\Species\Subtype;
 use App\Models\User\User;
 use App\Models\User\UserItem;
 use Carbon\Carbon;
+use Config;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Intervention\Image\Facades\Image;
-use Config;
-use League\ColorExtractor\Palette;
-use League\ColorExtractor\ColorExtractor;
 use League\ColorExtractor\Color;
+use League\ColorExtractor\ColorExtractor;
+use League\ColorExtractor\Palette;
 
 class DesignUpdateManager extends Service {
     /*
@@ -70,7 +70,7 @@ class DesignUpdateManager extends Service {
                 'rarity_id'     => $character->image->rarity_id,
                 'species_id'    => $character->image->species_id,
                 'subtype_ids'   => $character->image->subtypes()->pluck('subtype_id'),
-                'theme'         => $character->image->theme
+                'theme'         => $character->image->theme,
             ];
 
             $request = CharacterDesignUpdate::create($data);
@@ -380,8 +380,9 @@ class DesignUpdateManager extends Service {
 
             $rarity = ($request->character->is_myo_slot && $request->character->image->rarity_id) ? $request->character->image->rarity : Rarity::find($data['rarity_id']);
             $species = ($request->character->is_myo_slot && $request->character->image->species_id) ? $request->character->image->species : Species::find($data['species_id']);
-            if(isset($data['title_id']) && $data['title_id']) 
+            if (isset($data['title_id']) && $data['title_id']) {
                 $title = ($request->character->is_myo_slot && $request->character->image->title_id) ? $request->character->image->title_id : CharacterTitle::where('id', $data['title_id'])->first();
+            }
             if (($request->character->is_myo_slot && count($request->character->image->subtypes))) {
                 $subtypes = $request->character->image->subtypes()->pluck('subtype_id')->toArray();
             } else {
@@ -409,22 +410,25 @@ class DesignUpdateManager extends Service {
                 throw new \Exception('Invalid species selected.');
             }
 
-            if (isset($title) && !$title) throw new \Exception("Invalid title selected.");
+            if (isset($title) && !$title) {
+                throw new \Exception('Invalid title selected.');
+            }
 
-            //check theme stuff if enabled
-            if(isset($data['theme']) && $data['theme'])
-            {
-                //if enabled unique
-                if(Config::get('lorekeeper.extensions.character_theme.is_unique')){
+            // check theme stuff if enabled
+            if (isset($data['theme']) && $data['theme']) {
+                // if enabled unique
+                if (Config::get('lorekeeper.extensions.character_theme.is_unique')) {
                     $imageQuery = CharacterImage::images(Auth::check() ? Auth::user() : null)->with('features')->with('rarity')->with('species')->with('features');
 
-                    if($imageQuery->where('theme', $data['theme'])->exists()) throw new \Exception(ucfirst(__('character_theme.theme')).' must be unique.');
+                    if ($imageQuery->where('theme', $data['theme'])->exists()) {
+                        throw new \Exception(ucfirst(__('character_theme.theme')).' must be unique.');
+                    }
                 }
-            }
-            elseif(Config::get('lorekeeper.extensions.character_theme.is_required')){
+            } elseif (Config::get('lorekeeper.extensions.character_theme.is_required')) {
                 throw new \Exception(ucfirst(__('character_theme.theme')).' is required.');
+            } else {
+                $data['theme'] = null;
             }
-            else $data['theme'] = null;
 
             // Clear old features
             $request->features()->delete();
@@ -456,7 +460,7 @@ class DesignUpdateManager extends Service {
             $request->rarity_id = $rarity->id;
             $request->subtype_ids = $subtypes ?? null;
             $request->has_features = 1;
-            $request->theme = isset($data['theme']) ? $data['theme'] : null;
+            $request->theme = $data['theme'] ?? null;
             $request->title_id = isset($data['title_id']) && $data['title_id'] ? ($data['title_id'] != 'custom' ? $data['title_id'] : null) : null;
             $request->title_data = ($title || $data['title_id'] == 'custom') && isset($data['title_data']) && isset($data['title_data']['full']) ? json_encode($data['title_data']) : null;
             $request->save();
@@ -618,16 +622,16 @@ class DesignUpdateManager extends Service {
                 'rarity_id'          => $request->rarity_id,
                 'sort'               => 0,
                 'title_id'           => isset($request->title_id) && $request->title_id ? $request->title_id : null,
-                'title_data'         => isset($request->title_data) ? json_encode($request->title_data) : null
+                'title_data'         => isset($request->title_data) ? json_encode($request->title_data) : null,
             ]);
 
-                        // Add old image titles to the new image
+            // Add old image titles to the new image
             $image->titles()->createMany($request->character->image->titles->map(function ($title) use ($image) {
                 return [
                     'title_id'           => $title->title_id,
                     'character_image_id' => $image->id,
                     'data'               => $title->data,
-                            ];
+                ];
             })->toArray());
 
             // do subtype stuff

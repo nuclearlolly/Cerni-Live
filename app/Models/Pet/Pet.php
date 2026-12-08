@@ -3,9 +3,9 @@
 namespace App\Models\Pet;
 
 use App\Models\Model;
+use App\Models\Rarity;
 use App\Models\User\UserPet;
 use Illuminate\Support\Facades\DB;
-use App\Models\Rarity;
 
 class Pet extends Model {
     /**
@@ -93,7 +93,7 @@ class Pet extends Model {
     /**
      * Get the rarity of the pet.
      */
-     public function rarity() {
+    public function rarity() {
         return $this->belongsTo(Rarity::class);
     }
 

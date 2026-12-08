@@ -2,12 +2,8 @@
 
 namespace App\Models\Loot;
 
-use App\Models\Award\Award;
-use App\Models\Currency\Currency;
 use App\Models\Item\Item;
-use App\Models\Item\ItemCategory;
 use App\Models\Model;
-use App\Models\Pet\Pet;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 
 class Loot extends Model {
@@ -86,9 +82,11 @@ class Loot extends Model {
      *
      * @return array
      */
-    public function getDataAttribute()
-    {
-        if (!$this->attributes['data']) return null;
+    public function getDataAttribute() {
+        if (!$this->attributes['data']) {
+            return null;
+        }
+
         return json_decode($this->attributes['data'], true);
     }
 
@@ -97,15 +95,15 @@ class Loot extends Model {
      *
      * @return string
      */
-    public function getDisplayNameAttribute()
-    {
+    public function getDisplayNameAttribute() {
         // Adds spaces to the rewardable_type between capital letters
         $displayType = preg_replace('/(?<!\ )[A-Z]/', ' $0', $this->rewardable_type);
 
-        if($this->rewardable_type == 'None')
+        if ($this->rewardable_type == 'None') {
             return 'No Loot Drop';
-        else
+        } else {
             return $displayType.' : <a href="'.$this->reward->url.'">'.$this->reward->name.'</a>';
+        }
     }
 
     /**
@@ -113,12 +111,13 @@ class Loot extends Model {
      *
      * @return string
      */
-    public function getDropRateAttribute()
-    {
-        $totalWeight = Loot::where('loot_table_id', $this->loot_table_id)->sum('weight');
+    public function getDropRateAttribute() {
+        $totalWeight = self::where('loot_table_id', $this->loot_table_id)->sum('weight');
         $dropRate = $this->weight / $totalWeight * 100;
-        return number_format((float)$dropRate, 2, '.', '').'%';
+
+        return number_format((float) $dropRate, 2, '.', '').'%';
     }
+
     /**
      * Override the rewardable type value
      * we get None for site functions, but null for database relationship.

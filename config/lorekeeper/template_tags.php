@@ -16,17 +16,17 @@ return [
     */
 
     'pure' => [
-        'name' => 'Pure HTML',
-        'description' => 'Allows you to add any sort of premade html for easy reuse across the whole site via a template tag.'
+        'name'        => 'Pure HTML',
+        'description' => 'Allows you to add any sort of premade html for easy reuse across the whole site via a template tag.',
     ],
     'dialogue' => [
-        'name' => 'Dialogue',
-        'description' => 'Allows the creation of dialogue to be clicked through by users.'
+        'name'        => 'Dialogue',
+        'description' => 'Allows the creation of dialogue to be clicked through by users.',
     ],
     'world_expansion_card' => [
-        'name' => 'World Expansion Card',
+        'name'        => 'World Expansion Card',
         'description' => 'Allows you to easily add a little preview card of any world extension object of your choice.',
-        'requires' => '\App\Services\WorldExpansion\WorldExpansionService'
+        'requires'    => '\App\Services\WorldExpansion\WorldExpansionService',
     ],
 
 ];

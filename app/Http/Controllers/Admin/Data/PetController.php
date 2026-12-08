@@ -10,11 +10,11 @@ use App\Models\Pet\PetDropData;
 use App\Models\Pet\PetEvolution;
 use App\Models\Pet\PetLevel;
 use App\Models\Pet\PetLevelPet;
+use App\Models\Rarity;
 use App\Models\User\UserPet;
 use App\Services\PetDropService;
 use App\Services\PetService;
 use Illuminate\Http\Request;
-use App\Models\Rarity;
 use Illuminate\Support\Facades\Auth;
 
 class PetController extends Controller {
@@ -182,7 +182,7 @@ class PetController extends Controller {
         return view('admin.pets.pets', [
             'pets'       => $query->paginate(20)->appends($request->query()),
             'categories' => ['none' => 'Any Category'] + PetCategory::orderBy('name', 'DESC')->pluck('name', 'id')->toArray(),
-            'rarities' => ['none' => 'Any Rarity'] + Rarity::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
+            'rarities'   => ['none' => 'Any Rarity'] + Rarity::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
         ]);
     }
 
@@ -193,9 +193,9 @@ class PetController extends Controller {
      */
     public function getCreatePet() {
         return view('admin.pets.create_edit_pet', [
-            'pet'        => new Pet,
-            'pets'       => Pet::orderBy('name', 'DESC')->whereNull('parent_id')->pluck('name', 'id')->toArray(),
-            'categories' => ['none' => 'No category'] + PetCategory::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
+            'pet'         => new Pet,
+            'pets'        => Pet::orderBy('name', 'DESC')->whereNull('parent_id')->pluck('name', 'id')->toArray(),
+            'categories'  => ['none' => 'No category'] + PetCategory::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
             'rarities'    => Rarity::orderBy('rarities.sort', 'DESC')->pluck('name', 'id')->toArray(),
         ]);
     }
@@ -214,9 +214,9 @@ class PetController extends Controller {
         }
 
         return view('admin.pets.create_edit_pet', [
-            'pet'        => $pet,
-            'pets'       => Pet::orderBy('name', 'DESC')->whereNull('parent_id')->where('id', '!=', $id)->pluck('name', 'id')->toArray(),
-            'categories' => ['none' => 'No category'] + PetCategory::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
+            'pet'         => $pet,
+            'pets'        => Pet::orderBy('name', 'DESC')->whereNull('parent_id')->where('id', '!=', $id)->pluck('name', 'id')->toArray(),
+            'categories'  => ['none' => 'No category'] + PetCategory::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
             'rarities'    => Rarity::orderBy('rarities.sort', 'DESC')->pluck('name', 'id')->toArray(),
         ]);
     }

@@ -69,7 +69,7 @@ Route::group(['prefix' => 'user', 'namespace' => 'Users'], function () {
     Route::get('{name}/bank', 'UserController@getUserBank');
     Route::get('{name}/awardcase', 'UserController@getUserAwardCase');
     Route::get('{name}/borders', 'UserController@getUserBorders');
-    
+
     Route::get('{name}/currency-logs', 'UserController@getUserCurrencyLogs');
     Route::get('{name}/item-logs', 'UserController@getUserItemLogs');
     Route::get('{name}/pet-logs', 'UserController@getUserPetLogs');
@@ -82,7 +82,7 @@ Route::group(['prefix' => 'user', 'namespace' => 'Users'], function () {
     Route::get('{name}/border-logs', 'UserController@getUserBorderLogs');
 });
 
-# STAFF TEAM
+// STAFF TEAM
 Route::group(['prefix' => 'team'], function () {
     Route::get('/', 'BrowseController@getTeamIndex');
 });
@@ -111,7 +111,7 @@ Route::group(['prefix' => 'character', 'namespace' => 'Characters'], function ()
     Route::get('{slug}/submissions', 'CharacterController@getCharacterSubmissions');
     Route::get('{slug}/gallery', 'CharacterController@getCharacterGallery');
     Route::get('{slug}/pets', 'CharacterController@getCharacterPets');
-    # lineage
+    // lineage
     Route::get('{slug}/lineage', 'CharacterLineageController@getCharacterLineage');
 });
 
@@ -191,12 +191,12 @@ Route::group(['prefix' => 'shops'], function () {
     Route::get('donation-shop/{id}', 'ShopController@getDonationShopStock')->where(['id' => '[0-9]+']);
 });
 
-Route::group(['prefix' => __('dailies.dailies')], function() {
+Route::group(['prefix' => __('dailies.dailies')], function () {
     Route::get('/', 'DailyController@getIndex');
     Route::get('{id}', 'DailyController@getDaily')->where(['id' => '[0-9]+']);
 });
 
-Route::group(['prefix' => 'event-tracking'], function() {
+Route::group(['prefix' => 'event-tracking'], function () {
     Route::get('/', 'EventController@getEventTracking');
 });
 
@@ -252,7 +252,7 @@ Route::group(['prefix' => 'reports', 'namespace' => 'Users'], function () {
 /**************************************************************************************************
     FAQ
 **************************************************************************************************/
-Route::group(['prefix' => 'faq',], function () {
+Route::group(['prefix' => 'faq'], function () {
     Route::get('/{id?}', 'BrowseController@getFaq')->where(['id' => '[0-9]+']);
     Route::get('/modal/{id}', 'BrowseController@getFaqQuestion')->where(['id' => '[0-9]+']);
     Route::get('/search', 'BrowseController@getFaqSearch');
@@ -262,11 +262,10 @@ Route::group(['prefix' => 'faq',], function () {
    World Expansion
 **************************************************************************************************/
 
-Route::group(['prefix' => 'world', 'namespace' => 'WorldExpansion'], function() {
-
+Route::group(['prefix' => 'world', 'namespace' => 'WorldExpansion'], function () {
     Route::get('info', 'WorldExpansionController@getIndex');
     Route::get('glossary', 'WorldExpansionController@getGlossary');
-    
+
     Route::get('locations', 'LocationController@getLocations');
     Route::get('locations/{id}', 'LocationController@getLocation');
     Route::get('locations/{id}/submissions', 'LocationController@getLocationSubmissions');
@@ -313,7 +312,7 @@ Route::get('asearch', 'SearchController@siteSearch');
 /**************************************************************************************************
     Terms accept
 **************************************************************************************************/
-Route::group(['prefix' => 'terms'], function() {
+Route::group(['prefix' => 'terms'], function () {
     Route::get('/accept', 'TermsController@acceptTerms');
 });
 
