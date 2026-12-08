@@ -254,9 +254,14 @@ class Shop extends Model {
      * @param mixed $id
      */
     public function displayStockCosts($id) {
-        return $this->stock()->where('id', $id)->first()->displayCosts();
+    $stock = $this->relationLoaded('stock')
+        ? $this->stock->firstWhere('id', $id)
+        : $this->stock()->with('costs')->find($id);
+
+    return $stock ? $stock->displayCosts() : null;
     }
-/**
+    
+    /**
      * Gets a random quote from the shop's quotes data.
      *
      * @return string

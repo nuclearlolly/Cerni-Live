@@ -102,55 +102,96 @@ public function getIndex() {
         }
 
         // Get all types of stock in the shop and combine their categories
-$stock_types = ShopStock::where('shop_id', $shop->id)->pluck('stock_type')->unique();
+            $stock_types = ShopStock::where('shop_id', $shop->id)->pluck('stock_type')->unique();
 
-$stocks = ['all' => collect()];
+            $stocks = ['all' => collect()];
 
-foreach ($stock_types as $type) {
-    // Get the model for the stock type (item, pet, etc.)
-    $type = strtolower($type);
-    $model = getAssetModelString($type);
+            foreach ($stock_types as $type) {
+                // Get the model for the stock type (item, pet, etc.)
+                    $type = strtolower($type);
+                    $model = getAssetModelString($type);
 
-    // Get the category model
-    $categoryClass = $model . 'Category';
+                // Prepare the stock query
+                    $stockQuery = $shop->displayStock($model, $type)
+                        ->where('stock_type', $type);
 
-    if (!class_exists($categoryClass)) {
-        $stock = $shop->displayStock($model, $type)
-            ->where('stock_type', $type)
-            ->orderBy('name')
-            ->get()
-            ->groupBy($type . '_category_id');
-    } else {
-        // Get the categories for this stock type
-        $stock_category = $categoryClass::orderBy('sort', 'DESC')->get();
+                // Eager-load item relationships to prevent duplicate queries
+                    if ($type === 'item') {
+                        $stockQuery->with(['subcategory', 'category', 'rarity']);
+                    }
 
-        // Order the stock by category, then by name
-        $stock = count($stock_category)
-            ? $shop->displayStock($model, $type)
-                ->where('stock_type', $type)
-                ->orderByRaw('FIELD(' . $type . '_category_id,' . implode(',', $stock_category->pluck('id')->toArray()) . ')')
-                ->orderBy('name')
-                ->get()
-                ->groupBy($type . '_category_id')
-            : $shop->displayStock($model, $type)
-                ->where('stock_type', $type)
-                ->orderBy('name')
-                ->get()
-                ->groupBy($type . '_category_id');
+                // Get the category model
+                    $categoryClass = $model . 'Category';
+            
+                    if (!class_exists($categoryClass)) {
+                        $stock = $stockQuery
+                            ->orderBy('name')
+                            ->get()
+                            ->groupBy($type . '_category_id');
+                    } else {
+                        // Get the categories for this stock type
+                        $stock_category = $categoryClass::orderBy('sort', 'DESC')->get();
 
-        // Put miscellaneous categories last
-        $stock = $stock->sortBy(function ($item, $key) {
-            return $key == '' ? 1 : 0;
-        });
+                        // Order the stock by category, then by name
+                        $stock = count($stock_category)
+                            ? $stockQuery
+                                ->orderByRaw('FIELD(' . $type . '_category_id,' . implode(',', $stock_category->pluck('id')->toArray()) . ')')
+                                ->orderBy('name')
+                                ->get()
+                                ->groupBy($type . '_category_id')
+                            : $stockQuery
+                                ->orderBy('name')
+                                ->get()
+                                ->groupBy($type . '_category_id');
+
+                        // Put miscellaneous categories last
+                        $stock = $stock->sortBy(function ($item, $key) {
+                            return $key == '' ? 1 : 0;
+                        });
+                    }
+
+                // Combine categories while keeping pet and item category IDs separate
+                foreach ($stock as $categoryId => $categoryItems) {
+                    $key = $type . '_' . ($categoryId === null || $categoryId === '' ? 'misc' : $categoryId);
+    
+                    $stocks['all']->put($key, $categoryItems);
+                }
+            }
+
+            // Preload stock costs for display
+$stockIds = $stocks['all']->flatten(1)
+    ->pluck('pivot.id')
+    ->filter()
+    ->unique();
+
+$shopStocks = ShopStock::whereIn('id', $stockIds)
+    ->with('costs')
+    ->get();
+
+// Group costs by type to retrieve their assets in batches
+$costs = $shopStocks->pluck('costs')->flatten();
+
+foreach ($costs as $cost) {
+    $cost->setRelation('item', null);
+}
+
+foreach ($costs->groupBy('cost_type') as $costType => $typeCosts) {
+    $model = getAssetModelString(strtolower($costType));
+
+    if (!$model || !class_exists($model)) {
+        continue;
     }
 
-    // Combine categories while keeping pet and item category IDs separate
-    foreach ($stock as $categoryId => $categoryItems) {
-        $key = $type . '_' . ($categoryId === null || $categoryId === '' ? 'misc' : $categoryId);
+    $assets = $model::whereIn('id', $typeCosts->pluck('cost_id')->unique())
+        ->get()
+        ->keyBy('id');
 
-        $stocks['all']->put($key, $categoryItems);
+    foreach ($typeCosts as $cost) {
+        $cost->setRelation('item', $assets->get($cost->cost_id));
     }
 }
+
+$shop->setRelation('stock', $shopStocks);
 
         return view('shops.shop', [
             'shop'       => $shop,
