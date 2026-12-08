@@ -9,7 +9,9 @@
 @endsection
 
 @section('meta-desc')
-    {!! isset($item->category) && $item->category ? '(Category: ' . $item->category->name . ')' : '' !!} @if(isset($item->subcategory) && $item->subcategory) <p><strong>Subcategory:</strong> {{ $item->subcategory->name }}</p> @endif {!! isset($item->rarity) && $item->rarity ? '(Rarity: ' . $item->rarity . ')' : '' !!} {!! substr(strip_tags($item->description), 0, 200) !!} {!! isset($item->uses) && $item->uses ? '(Uses: ' . $item->uses . ')' : '' !!}
+    {!! isset($item->category) && $item->category ? '(Category: ' . $item->category->name . ')' : '' !!} @if (isset($item->subcategory) && $item->subcategory)
+        <p><strong>Subcategory:</strong> {{ $item->subcategory->name }}</p>
+    @endif {!! isset($item->rarity) && $item->rarity ? '(Rarity: ' . $item->rarity . ')' : '' !!} {!! substr(strip_tags($item->description), 0, 200) !!} {!! isset($item->uses) && $item->uses ? '(Uses: ' . $item->uses . ')' : '' !!}
 @endsection
 
 @section('content')
@@ -51,9 +53,9 @@
                                             </p>
                                         </div>
                                     @endif
-                                    @if(isset($item->subcategory) && $item->subcategory)
+                                    @if (isset($item->subcategory) && $item->subcategory)
                                         <div class="col-md">
-                                            <p><strong>Subcategory:</strong> <a href="{{  $item->subcategory->searchUrl }}">{!! $item->subcategory->name !!}</a></p>
+                                            <p><strong>Subcategory:</strong> <a href="{{ $item->subcategory->searchUrl }}">{!! $item->subcategory->name !!}</a></p>
                                         </div>
                                     @endif
                                     @if (config('lorekeeper.extensions.item_entry_expansion.extra_fields'))

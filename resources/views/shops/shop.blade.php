@@ -18,7 +18,7 @@
         @if ($shop->has_image)
             <img src="{{ $shop->shopImageUrl }}" style="max-width:5%" alt="{{ $shop->name }}" />
         @endif
-        {{ $shop->name }} 
+        {{ $shop->name }}
     </h1>
 
     @if ($shop->use_coupons)
@@ -35,18 +35,18 @@
         <p>{!! $shop->parsed_description !!}</p>
     </div>
     @if (isset($shop->quotes) && $shop->quotes)
-    <div class="row align-items-center justify-content-center" style="padding-bottom:18px;">
-        <div class="col-md-3 text-center speech-icon">
-            <img id="shopQuoteImage" class="img-fluid img-thumbnail" style="width:190px; height:190px;">
-        </div>
-        <div class="col-md-8">
-            <div class="speech card" style="padding-top:0px;">
-                <div class="quote-display card-body">
-                    <p class="quote mb-0"></p>
+        <div class="row align-items-center justify-content-center" style="padding-bottom:18px;">
+            <div class="col-md-3 text-center speech-icon">
+                <img id="shopQuoteImage" class="img-fluid img-thumbnail" style="width:190px; height:190px;">
+            </div>
+            <div class="col-md-8">
+                <div class="speech card" style="padding-top:0px;">
+                    <div class="quote-display card-body">
+                        <p class="quote mb-0"></p>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
     @endif
 
     @foreach ($stocks as $type => $stock)
@@ -151,7 +151,7 @@
 
                 var quoteData = @json($shop->randomQuote);
                 displayQuote(0, [quoteData.quote]);
-                
+
                 $('#shopQuoteImage').attr('src', quoteData.image);
             @endif
         });

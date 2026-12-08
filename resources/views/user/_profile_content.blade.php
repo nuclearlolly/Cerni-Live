@@ -5,48 +5,47 @@
 <div class="header"><img class="header-img" style="border: 7px double #FFE9EF; border-radius: 20px;  background-image: url('{{ $user->profileImgUrl }}'); background-position: top middle; text-align: center; background-size: cover;"></div>
 
 <div class="profile-section">
-        @if (isset($user->profile->status_message) && $user->profile->status_message)
-    <div class="status-message">
-        {{ $user->profile->status_message }}
-        <div class="status-set small">
-            Updated {!! pretty_date($user->profile->status_set_on) !!}
+    @if (isset($user->profile->status_message) && $user->profile->status_message)
+        <div class="status-message">
+            {{ $user->profile->status_message }}
+            <div class="status-set small">
+                Updated {!! pretty_date($user->profile->status_set_on) !!}
+            </div>
         </div>
-    </div>
     @endif
     @if (isset($user->border))
-    <div class="pfp avatar rounded btn" style="margin-top: -100px; border:0px !important;">{!! $user->userBorder() !!}</div>
+        <div class="pfp avatar rounded btn" style="margin-top: -100px; border:0px !important;">{!! $user->userBorder() !!}</div>
     @else
-    <div class="pfp" style="margin-top: -100px;"><img class="avatar rounded btn" img src="/images/avatars/{{ $user->avatar }}"></div>
+        <div class="pfp" style="margin-top: -100px;"><img class="avatar rounded btn" img src="/images/avatars/{{ $user->avatar }}"></div>
     @endif
-   <div class="username">
-    <div class="d-flex align-items-baseline flex-wrap">
-        <h1 class="mb-0 mr-2">
-            {!! $user->displayName !!}
-        </h1>
-        <h5 class="mb-0 d-flex align-items-center mr-2">
-            @if ($user->profile->pronouns)
-                <span class="mr-2">{{ $user->profile->pronouns }}</span>
-            @endif
-            <span>
-                {!! $user->isOnline() !!}
-            </span>
-        </h5>
-        <h1 class="mb-0" style="line-height: 1;">
-            <a href="{{ url('reports/new?url=') . $user->url }}">
-                <i class="fas fa-exclamation-triangle fa-xs" data-toggle="tooltip" title="Click here to report this user." style="opacity: 50%; font-size: 0.5em;"></i>
-            </a>
-        </h1>
-        @if (Auth::check() && Auth::user()->id != $user->id)
-            {!! Form::open(['route' => ['user.watch', $user->id], 'class' => 'd-inline ml-2']) !!}
-                <button type="submit"
-                    class="btn {{ Auth::user()->isWatching($user->id) ? 'btn-outline-danger' : 'btn-primary' }}">
+    <div class="username">
+        <div class="d-flex align-items-baseline flex-wrap">
+            <h1 class="mb-0 mr-2">
+                {!! $user->displayName !!}
+            </h1>
+            <h5 class="mb-0 d-flex align-items-center mr-2">
+                @if ($user->profile->pronouns)
+                    <span class="mr-2">{{ $user->profile->pronouns }}</span>
+                @endif
+                <span>
+                    {!! $user->isOnline() !!}
+                </span>
+            </h5>
+            <h1 class="mb-0" style="line-height: 1;">
+                <a href="{{ url('reports/new?url=') . $user->url }}">
+                    <i class="fas fa-exclamation-triangle fa-xs" data-toggle="tooltip" title="Click here to report this user." style="opacity: 50%; font-size: 0.5em;"></i>
+                </a>
+            </h1>
+            @if (Auth::check() && Auth::user()->id != $user->id)
+                {!! Form::open(['route' => ['user.watch', $user->id], 'class' => 'd-inline ml-2']) !!}
+                <button type="submit" class="btn {{ Auth::user()->isWatching($user->id) ? 'btn-outline-danger' : 'btn-primary' }}">
                     <i class="fas {{ Auth::user()->isWatching($user->id) ? 'fa-eye-slash' : 'fa-eye' }} mr-1"></i>
                     {{ Auth::user()->isWatching($user->id) ? 'Unwatch' : 'Watch' }}
                 </button>
-            {!! Form::close() !!}
-        @endif
+                {!! Form::close() !!}
+            @endif
+        </div>
     </div>
-</div>
 </div>
 
 <div class="card" style="margin-bottom:15px;">
@@ -94,7 +93,7 @@
 </div>
 <div class="row d-flex align-items-stretch">
     <div class="col-md-2 d-flex" style="margin-bottom:15px;">
-        <div class="card profile-assets-card flex-fill" >
+        <div class="card profile-assets-card flex-fill">
             <div class="card-header text-center">
                 <h5><i class="fas fa-piggy-bank"></i> Bank</h5>
             </div>
@@ -244,12 +243,12 @@
                     <div class="col-md-3 col-6 text-center">
                         <div>
                             @if ((Auth::check() && Auth::user()->settings->content_warning_visibility == 0 && isset($character->character_warning)) || (isset($character->character_warning) && !Auth::check()))
-                            <div class="shine-thumb-container">
-                                <a href="{{ $character->url }}"><img src="{{ asset('images/content-warning.png') }}" class="img-thumbnail" alt="Content Warning - {{ $character->fullName }}" /></a>
+                                <div class="shine-thumb-container">
+                                    <a href="{{ $character->url }}"><img src="{{ asset('images/content-warning.png') }}" class="img-thumbnail" alt="Content Warning - {{ $character->fullName }}" /></a>
                                 </div>
                             @else
-                            <div class="shine-thumb-container">
-                                <a href="{{ $character->url }}"><img src="{{ $character->image->thumbnailUrl }}" class="img-thumbnail" alt="{{ $character->fullName }}" /></a>
+                                <div class="shine-thumb-container">
+                                    <a href="{{ $character->url }}"><img src="{{ $character->image->thumbnailUrl }}" class="img-thumbnail" alt="{{ $character->fullName }}" /></a>
                                 </div>
                             @endif
                         </div>
@@ -262,11 +261,11 @@
                         </div>
                         {!! config('lorekeeper.extensions.badges_on_user_character_page') ? $character->miniBadge : '' !!}
                         <div class="small">
-                {!! $character->image->species_id ? $character->image->species->displayName : 'No Species' !!} ・ {!! $character->image->rarity_id ? $character->image->rarity->displayName : 'No Rarity' !!} ・ {!! $character->displayOwner !!}
-                @if (count($character->image->content_warnings ?? []) && (!Auth::check() || (Auth::check() && Auth::user()->settings->content_warning_visibility < 2)))
-                    <p class="mb-0"><span class="text-danger mr-1"><strong>Character Warning:</strong></span> {{ implode(', ', $character->image->content_warnings) }}</p>
-                @endif
-            </div>
+                            {!! $character->image->species_id ? $character->image->species->displayName : 'No Species' !!} ・ {!! $character->image->rarity_id ? $character->image->rarity->displayName : 'No Rarity' !!} ・ {!! $character->displayOwner !!}
+                            @if (count($character->image->content_warnings ?? []) && (!Auth::check() || (Auth::check() && Auth::user()->settings->content_warning_visibility < 2)))
+                                <p class="mb-0"><span class="text-danger mr-1"><strong>Character Warning:</strong></span> {{ implode(', ', $character->image->content_warnings) }}</p>
+                            @endif
+                        </div>
                         @if ((Auth::check() && Auth::user()->settings->content_warning_visibility < 2 && isset($character->character_warning)) || (isset($character->character_warning) && !Auth::check()))
                             <div class="small">
                                 <p><span class="text-danger"><strong>Character Warning:</strong></span> {!! nl2br(htmlentities($character->character_warning)) !!}</p>
@@ -278,18 +277,18 @@
         @endforeach
         <div class="text-right"><a href="{{ $user->url . '/characters' }}">View all...</a></div>
     </div>
-@if ($user->settings->allow_profile_comments)
+    @if ($user->settings->allow_profile_comments)
 </div>
-    <div class="card" style="border-top-right-radius: 1.8em; border-top-left-radius: 1.7em; box-shadow: 0px 0px 6px 3px rgba(70, 0, 136, 0.08); padding-bottom: 0px;">
-        <button class="collapsible text-center">
-            <h5>Show Comments ▾</h5>
-        </button>
-        <div class="content" style="border-bottom-right-radius: 0em; border-bottom-left-radius: 0em; padding-left: 30px;
+<div class="card" style="border-top-right-radius: 1.8em; border-top-left-radius: 1.7em; box-shadow: 0px 0px 6px 3px rgba(70, 0, 136, 0.08); padding-bottom: 0px;">
+    <button class="collapsible text-center">
+        <h5>Show Comments ▾</h5>
+    </button>
+    <div class="content" style="border-bottom-right-radius: 0em; border-bottom-left-radius: 0em; padding-left: 30px;
   padding-right: 30px; background-color: #5114a200;">
-            <hr>
-            @comments(['model' => $user->profile, 'perPage' => 5])
-        </div>
+        <hr>
+        @comments(['model' => $user->profile, 'perPage' => 5])
     </div>
+</div>
 @endif
 
 @if ($deactivated)
@@ -297,10 +296,9 @@
 @endif
 
 <style>
-
     body.modal-open .main-content {
-    backdrop-filter: none;
-}
+        backdrop-filter: none;
+    }
 
     .header-img {
         width: 100%;

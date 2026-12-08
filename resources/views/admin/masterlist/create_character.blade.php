@@ -248,7 +248,7 @@
         </div>
 
         <div class="form-group">
-            {!! Form::label('Character Sex') !!} 
+            {!! Form::label('Character Sex') !!}
             {!! Form::select('sex', [null => 'Select Sex', 'Male' => 'Male', 'Female' => 'Female'], old('sex'), ['class' => 'form-control', 'id' => 'sex']) !!}
         </div>
 
@@ -303,27 +303,27 @@
                 </div>
             </div>
         </div>
-    @if(!$isMyo)
-    <div class="row no-gutters">
-        <div class="col-md-6 pr-2">
-            <div class="form-group">
-                {!! Form::label('Character Occupation (Optional)') !!}
-                {!! Form::select('title_id', $titles, old('title_id'), ['class' => 'form-control', 'id' => 'charTitle']) !!}
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group" id="titleOptions">
-                {!! Form::label('Extra Info/Custom Occupation (Optional)') !!} {!! add_help('If \'custom title\' is selected, this will be displayed as the title. If a preexisting title is selected, it will be displayed in addition to it. The short version is only used in the case of a custom title.') !!}
-                <div class="d-flex">
-                    {!! Form::text('title_data[full]', null, ['class' => 'form-control mr-2', 'placeholder' => 'Full Occupation']) !!}
-                    @if(Settings::get('character_title_display'))
-                        {!! Form::text('title_data[short]', null, ['class' => 'form-control mr-2', 'placeholder' => 'Short Occupation (Optional)']) !!}
-                    @endif
+        @if (!$isMyo)
+            <div class="row no-gutters">
+                <div class="col-md-6 pr-2">
+                    <div class="form-group">
+                        {!! Form::label('Character Occupation (Optional)') !!}
+                        {!! Form::select('title_id', $titles, old('title_id'), ['class' => 'form-control', 'id' => 'charTitle']) !!}
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group" id="titleOptions">
+                        {!! Form::label('Extra Info/Custom Occupation (Optional)') !!} {!! add_help('If \'custom title\' is selected, this will be displayed as the title. If a preexisting title is selected, it will be displayed in addition to it. The short version is only used in the case of a custom title.') !!}
+                        <div class="d-flex">
+                            {!! Form::text('title_data[full]', null, ['class' => 'form-control mr-2', 'placeholder' => 'Full Occupation']) !!}
+                            @if (Settings::get('character_title_display'))
+                                {!! Form::text('title_data[short]', null, ['class' => 'form-control mr-2', 'placeholder' => 'Short Occupation (Optional)']) !!}
+                            @endif
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </div>
-    @endif
+        @endif
 
         <div class="text-right">
             {!! Form::submit('Create Character', ['class' => 'btn btn-primary']) !!}

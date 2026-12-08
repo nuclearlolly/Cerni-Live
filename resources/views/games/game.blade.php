@@ -15,8 +15,8 @@
     <div class="text-center mb-3">
         <div class="card">
             <div class="card-body">
-        {!! $game->description !!}
-        <p>You have played {{ $gameScore ? $gameScore->times_played : 0 }}/{{ $game->times_playable }} times {{ $timeframe }}.</p>
+                {!! $game->description !!}
+                <p>You have played {{ $gameScore ? $gameScore->times_played : 0 }}/{{ $game->times_playable }} times {{ $timeframe }}.</p>
             </div>
         </div>
     </div>

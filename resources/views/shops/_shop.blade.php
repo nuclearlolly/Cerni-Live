@@ -14,16 +14,16 @@
             <span class="badge badge-pill badge-success">FTO Shop</span>
         @endif
     </div>
-                @if (isset($shop->blurb) && $shop->blurb)
-                    <div class="card" style="margin-top:15px;">
-                        <div class="card-header img-fluid font-weight-bold py-1" role="button" data-toggle="collapse" data-target="#collapse{{ $shop->id }}" aria-conrols="collapse{{ $shop->id }}">
-                            Show Shop Info ▾
-                        </div>
-                        <div class="collapse" id="collapse{{ $shop->id }}">
-                            <div class="shop-blurb p-2">
-                                {!! $shop->parsed_blurb !!}
-                            </div>
-                        </div>
-                    </div>
-                @endif
+    @if (isset($shop->blurb) && $shop->blurb)
+        <div class="card" style="margin-top:15px;">
+            <div class="card-header img-fluid font-weight-bold py-1" role="button" data-toggle="collapse" data-target="#collapse{{ $shop->id }}" aria-conrols="collapse{{ $shop->id }}">
+                Show Shop Info ▾
+            </div>
+            <div class="collapse" id="collapse{{ $shop->id }}">
+                <div class="shop-blurb p-2">
+                    {!! $shop->parsed_blurb !!}
+                </div>
+            </div>
+        </div>
+    @endif
 </div>

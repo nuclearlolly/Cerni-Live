@@ -1,6 +1,6 @@
 <div class="text-center">
     @if ($daily->has_image)
-        <img src="{{ $daily->dailyImageUrl }}" style="max-width:100%" alt="{{ $daily->name }}" class="img-fluid"/>
+        <img src="{{ $daily->dailyImageUrl }}" style="max-width:100%" alt="{{ $daily->name }}" class="img-fluid" />
     @endif
     <div class="card" style="margin-bottom:25px;">
         <div class="card-body text-center">
@@ -76,11 +76,12 @@
                                 @foreach ($rewards as $reward)
                                     <div class="p-2">
                                         @if ($reward->rewardImage)
-                                    @if ($step > ($timer->step ?? 0))
-                                        <div class="row text-center justify-content-center btn"><img src="{{ $reward->rewardImage }}" alt="{{ $reward->reward()->first()->name }}" style="max-width:100px;width:100%; padding-top:0px; filter: grayscale(50%)  blur(.15em); opacity: 0.75;"/></div>
-                                        @else
-                                        <div class="row text-center justify-content-center btn"><img src="{{ $reward->rewardImage }}" alt="{{ $reward->reward()->first()->name }}" style="max-width:100px;width:100%; padding-top:0px;" /></div>
-                                    @endif
+                                            @if ($step > ($timer->step ?? 0))
+                                                <div class="row text-center justify-content-center btn"><img src="{{ $reward->rewardImage }}" alt="{{ $reward->reward()->first()->name }}"
+                                                        style="max-width:100px;width:100%; padding-top:0px; filter: grayscale(50%)  blur(.15em); opacity: 0.75;" /></div>
+                                            @else
+                                                <div class="row text-center justify-content-center btn"><img src="{{ $reward->rewardImage }}" alt="{{ $reward->reward()->first()->name }}" style="max-width:100px;width:100%; padding-top:0px;" /></div>
+                                            @endif
                                         @endif
                                         <div class="row text-center justify-content-center">{{ $reward->quantity }} {{ $reward->reward()->first()->name }}</div>
 

@@ -74,7 +74,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="MyWebSite" />
     <link rel="manifest" href="/site.webmanifest" />
-    
+
     <!-- Styles -->
     <link href="{{ mix('css/app.css') }}" rel="stylesheet">
     <link href="{{ asset('css/lorekeeper.css?v=' . filemtime(public_path('css/lorekeeper.css'))) }}" rel="stylesheet">
@@ -165,9 +165,9 @@
         @include('layouts._nav')
         @if (View::hasSection('sidebar'))
             <div class="site-mobile-header bg-secondary"><a href="#" class="btn btn-sm btn-outline-light" id="mobileMenuButton">Menu <i class="fas fa-caret-right ml-1"></i></a>
-                @if ( View::hasSection('second-sidebar') )
-			<a href="#" class="btn btn-sm btn-outline-light" id="secondMobileMenuButton">Second Menu<i class="fas fa-caret-right ml-1"></i></a>
- 		        @endif
+                @if (View::hasSection('second-sidebar'))
+                    <a href="#" class="btn btn-sm btn-outline-light" id="secondMobileMenuButton">Second Menu<i class="fas fa-caret-right ml-1"></i></a>
+                @endif
             </div>
         @endif
 
@@ -209,7 +209,7 @@
                         @include('layouts._footer')
                     </div>
                 </div>
-                 <div class="second-sidebar col-lg-2" id="secondsidebar">
+                <div class="second-sidebar col-lg-2" id="secondsidebar">
                     @yield('second-sidebar')
                 </div>
             </div>
@@ -245,128 +245,128 @@
             });
 
             $(document).ready(function() {
-                $('[data-toggle="tooltip"]').tooltip({
-                    html: true
-                });
+                        $('[data-toggle="tooltip"]').tooltip({
+                            html: true
+                        });
 
-                class BlurValid extends $.colorpicker.Extension {
-                    constructor(colorpicker, options = {}) {
-                        super(colorpicker, options);
+                        class BlurValid extends $.colorpicker.Extension {
+                            constructor(colorpicker, options = {}) {
+                                super(colorpicker, options);
 
-                        if (this.colorpicker.inputHandler.hasInput()) {
-                            const onBlur = function(colorpicker, fallback) {
-                                return () => {
-                                    colorpicker.setValue(colorpicker.blurFallback._original.color);
+                                if (this.colorpicker.inputHandler.hasInput()) {
+                                    const onBlur = function(colorpicker, fallback) {
+                                        return () => {
+                                            colorpicker.setValue(colorpicker.blurFallback._original.color);
+                                        }
+                                    };
+                                    this.colorpicker.inputHandler.input[0].addEventListener('blur', onBlur(this.colorpicker));
                                 }
-                            };
-                            this.colorpicker.inputHandler.input[0].addEventListener('blur', onBlur(this.colorpicker));
+                            }
+
+                            onInvalid(e) {
+                                const color = this.colorpicker.colorHandler.getFallbackColor();
+                                if (color._original.valid)
+                                    this.colorpicker.blurFallback = color;
+                            }
                         }
-                    }
 
-                    onInvalid(e) {
-                        const color = this.colorpicker.colorHandler.getFallbackColor();
-                        if (color._original.valid)
-                            this.colorpicker.blurFallback = color;
-                    }
-                }
+                        $.colorpicker.extensions.blurvalid = BlurValid;
+                        console.log($['colorpicker'].extensions);
 
-                $.colorpicker.extensions.blurvalid = BlurValid;
-                console.log($['colorpicker'].extensions);
+                        $('.cp').colorpicker({
+                            'autoInputFallback': false,
+                            'autoHexInputFallback': false,
+                            'format': 'auto',
+                            'useAlpha': true,
+                            extensions: [{
+                                name: 'blurValid'
+                            }]
+                        });
 
-                $('.cp').colorpicker({
-                    'autoInputFallback': false,
-                    'autoHexInputFallback': false,
-                    'format': 'auto',
-                    'useAlpha': true,
-                    extensions: [{
-                        name: 'blurValid'
-                    }]
-                });
-
-                tinymce.init({
-                    selector: '.wysiwyg',
-                    height: 500,
-                    menubar: false,
-                    convert_urls: false,
-                    plugins: [
-                        'advlist autolink lists link image charmap print preview anchor',
-                        'searchreplace visualblocks code fullscreen spoiler',
-                        'insertdatetime media table paste code help wordcount'
-                    ],
-                    toolbar: 'undo redo | formatselect | bold italic backcolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image | spoiler-add spoiler-remove | removeformat | code',
-                    content_css: [
-                        '{{ asset('css/app.css') }}',
-                        '{{ asset('css/lorekeeper.css?v=' . filemtime(public_path('css/lorekeeper.css'))) }}',
-                        '{{ asset('css/all.min.css') }}',
-                        {!! file_exists(public_path() . '/css/custom.css') ? "'" . asset('css/custom.css?v=') . filemtime(public_path('css/custom.css')) . "'," : '' !!}
-                        {!! $theme?->cssUrl ? "'" . asset($theme?->cssUrl) . "'," : '' !!}
-                        {!! $conditionalTheme?->cssUrl ? "'" . asset($conditionalTheme?->cssUrl) . "'," : '' !!}
-                        {!! $decoratorTheme?->cssUrl ? "'" . asset($decoratorTheme?->cssUrl) . "'," : '' !!}
-                    ],
-                    content_style: `
+                        tinymce.init({
+                            selector: '.wysiwyg',
+                            height: 500,
+                            menubar: false,
+                            convert_urls: false,
+                            plugins: [
+                                'advlist autolink lists link image charmap print preview anchor',
+                                'searchreplace visualblocks code fullscreen spoiler',
+                                'insertdatetime media table paste code help wordcount'
+                            ],
+                            toolbar: 'undo redo | formatselect | bold italic backcolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image | spoiler-add spoiler-remove | removeformat | code',
+                            content_css: [
+                                '{{ asset('css/app.css') }}',
+                                '{{ asset('css/lorekeeper.css?v=' . filemtime(public_path('css/lorekeeper.css'))) }}',
+                                '{{ asset('css/all.min.css') }}',
+                                {!! file_exists(public_path() . '/css/custom.css') ? "'" . asset('css/custom.css?v=') . filemtime(public_path('css/custom.css')) . "'," : '' !!}
+                                {!! $theme?->cssUrl ? "'" . asset($theme?->cssUrl) . "'," : '' !!}
+                                {!! $conditionalTheme?->cssUrl ? "'" . asset($conditionalTheme?->cssUrl) . "'," : '' !!}
+                                {!! $decoratorTheme?->cssUrl ? "'" . asset($decoratorTheme?->cssUrl) . "'," : '' !!}
+                            ],
+                            content_style: `
                         {!! str_replace(['<style>', '</style>'], '', view('layouts.editable_theme', ['theme' => $theme])) !!}
                         {!! isset($conditionalTheme) && $conditionalTheme ? str_replace(['<style>', '</style>'], '', view('layouts.editable_theme', ['theme' => $conditionalTheme])) : '' !!}
                         {!! isset($decoratorTheme) && $decoratorTheme ? str_replace(['<style>', '</style>'], '', view('layouts.editable_theme', ['theme' => $decoratorTheme])) : '' !!}
                     `,
-                    spoiler_caption: 'Toggle Spoiler',
-                    target_list: false
-                });
-                bsCustomFileInput.init();
-                var $mobileMenuButton = $('#mobileMenuButton');
-                var $sidebar = $('#sidebar');
-                $('#mobileMenuButton').on('click', function(e) {
-                    e.preventDefault();
-                    $sidebar.toggleClass('active');
-                });
+                            spoiler_caption: 'Toggle Spoiler',
+                            target_list: false
+                        });
+                        bsCustomFileInput.init();
+                        var $mobileMenuButton = $('#mobileMenuButton');
+                        var $sidebar = $('#sidebar');
+                        $('#mobileMenuButton').on('click', function(e) {
+                            e.preventDefault();
+                            $sidebar.toggleClass('active');
+                        });
 
-                var $secondMobileMenuButton = $('#secondMobileMenuButton');
-                var $secondsidebar = $('#secondsidebar');
-                $('#secondMobileMenuButton').on('click', function(e) {
-                    e.preventDefault();
-                    $secondsidebar.toggleClass('active');
-                });
+                        var $secondMobileMenuButton = $('#secondMobileMenuButton');
+                        var $secondsidebar = $('#secondsidebar');
+                        $('#secondMobileMenuButton').on('click', function(e) {
+                            e.preventDefault();
+                            $secondsidebar.toggleClass('active');
+                        });
 
-                $('.inventory-log-stack').on('click', function(e) {
-                    e.preventDefault();
-                    loadModal("{{ url('items') }}/" + $(this).data('id') + "?read_only=1", $(this).data('name'));
-                });
+                        $('.inventory-log-stack').on('click', function(e) {
+                            e.preventDefault();
+                            loadModal("{{ url('items') }}/" + $(this).data('id') + "?read_only=1", $(this).data('name'));
+                        });
 
-                $('.spoiler-text').hide();
-                $('.spoiler-toggle').click(function() {
-                    $(this).next().toggle();
-                });
+                        $('.spoiler-text').hide();
+                        $('.spoiler-toggle').click(function() {
+                            $(this).next().toggle();
+                        });
 
-                $(document).ready(function() {
-                var $imageMaps = $('img[usemap]');
-                // loop through each element
-                $imageMaps.each(function() {
-                    // get the map name
-                    var mapName = $(this).attr('usemap').replace('#', '');
-                    // get the map object
-                    var $map = $('map[name="' + mapName + '"]');
-                    // resize image map
-                    $map.imageMapResize();
-                });
-            });
+                        $(document).ready(function() {
+                            var $imageMaps = $('img[usemap]');
+                            // loop through each element
+                            $imageMaps.each(function() {
+                                // get the map name
+                                var mapName = $(this).attr('usemap').replace('#', '');
+                                // get the map object
+                                var $map = $('map[name="' + mapName + '"]');
+                                // resize image map
+                                $map.imageMapResize();
+                            });
+                        });
 
-            $('.tooltip-bot, .tooltip-bot a, .nav-social-links a').tooltip({
-                placement: "top"
-            });
+                        $('.tooltip-bot, .tooltip-bot a, .nav-social-links a').tooltip({
+                            placement: "top"
+                        });
 
-            $(document).mousemove(function(e) {
-                // check if $('#Image-Maps-Com-process-map') exists
-                if ($('#Image-Maps-Com-process-map').length == 0) {
-                    return;
-                }
-                var mouseX = e.pageX - $('#Image-Maps-Com-process-map').offset().left;
-                var mouseY = e.pageY - $('#Image-Maps-Com-process-map').offset().top - 5;
-                $('.tooltip').css({
-                    'top': mouseY,
-                    'left': mouseX
-                }).fadeIn('slow');
-            });
+                        $(document).mousemove(function(e) {
+                            // check if $('#Image-Maps-Com-process-map') exists
+                            if ($('#Image-Maps-Com-process-map').length == 0) {
+                                return;
+                            }
+                            var mouseX = e.pageX - $('#Image-Maps-Com-process-map').offset().left;
+                            var mouseY = e.pageY - $('#Image-Maps-Com-process-map').offset().top - 5;
+                            $('.tooltip').css({
+                                'top': mouseY,
+                                'left': mouseX
+                            }).fadeIn('slow');
+                        });
 
-            $(' .modal').appendTo("body")
+                        $(' .modal').appendTo("body")
         </script>
     </div>
 </body>

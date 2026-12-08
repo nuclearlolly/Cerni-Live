@@ -72,8 +72,8 @@
         {!! $submission->parsed_text !!}
     @endif
     @if (isset($submission->parsed_text) && $submission->parsed_text)
-        @if($submission->parsed_text)
-        <strong title="Word Count">Word Count:</strong> {{ str_word_count(strip_tags($submission->parsed_text )) }} words
+        @if ($submission->parsed_text)
+            <strong title="Word Count">Word Count:</strong> {{ str_word_count(strip_tags($submission->parsed_text)) }} words
         @endif
         </div>
         </div>
@@ -120,7 +120,7 @@
                                 @if ($submission->prompt_id)
                                     <strong>for</strong> {!! $submission->prompt->displayName !!}
                                 @endif
-                                @if($submission->location_id && ($submission->location->is_active || (Auth::check() && Auth::user()->isStaff)))
+                                @if ($submission->location_id && ($submission->location->is_active || (Auth::check() && Auth::user()->isStaff)))
                                     ・ <strong>Location:</strong> {!! $submission->location->fullDisplayNameUC !!}
                                 @endif
                                 @if ($submission->favorites_count)
@@ -247,8 +247,7 @@
 @endsection
 
 <style>
-
     body.modal-open .main-content {
-    backdrop-filter: none;
-}
+        backdrop-filter: none;
+    }
 </style>

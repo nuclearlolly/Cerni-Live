@@ -35,7 +35,7 @@
     {!! Form::close() !!}
 @endsection
 @section('scripts')
-@include('js._tinymce_wysiwyg')
+    @include('js._tinymce_wysiwyg')
     <script>
         $(document).ready(function() {
             $('#usernameList').selectize();

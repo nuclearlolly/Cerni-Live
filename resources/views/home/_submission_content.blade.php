@@ -355,34 +355,34 @@
                                         No rewards set.
                                     </p>
                                 @endif
-                        @if (isset($character->periodic_data))
-                        <br>
-                            <h5>Bonus Rewards</H5>
-                            <p>{{ $character->character->fullName }} recieved these for submitting a certain amount of times.</p>
-                            <table class="table table-sm">
-                                <thead class="thead-light">
-                                    <tr>
-                                        <th width="70%">Reward</th>
-                                        <th width="30%">Amount</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach (parseAssetData($character->periodic_data) as $key => $type)
-                                        @if (count($type))
+                                @if (isset($character->periodic_data))
+                                    <br>
+                                    <h5>Bonus Rewards</H5>
+                                    <p>{{ $character->character->fullName }} recieved these for submitting a certain amount of times.</p>
+                                    <table class="table table-sm">
+                                        <thead class="thead-light">
                                             <tr>
-                                                <td colspan="2"><strong>{!! strtoupper($key) !!}</strong></td>
+                                                <th width="70%">Reward</th>
+                                                <th width="30%">Amount</th>
                                             </tr>
-                                            @foreach ($type as $asset)
-                                                <tr>
-                                                    <td>{!! $asset['asset']->displayName !!}</td>
-                                                    <td>{{ $asset['quantity'] }}</td>
-                                                </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (parseAssetData($character->periodic_data) as $key => $type)
+                                                @if (count($type))
+                                                    <tr>
+                                                        <td colspan="2"><strong>{!! strtoupper($key) !!}</strong></td>
+                                                    </tr>
+                                                    @foreach ($type as $asset)
+                                                        <tr>
+                                                            <td>{!! $asset['asset']->displayName !!}</td>
+                                                            <td>{{ $asset['quantity'] }}</td>
+                                                        </tr>
+                                                    @endforeach
+                                                @endif
                                             @endforeach
-                                        @endif
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        @endif
+                                        </tbody>
+                                    </table>
+                                @endif
                                 @if ($character->criterion)
                                     <div class="mt-2">
                                         <h3>Criteria Rewards:</h3>

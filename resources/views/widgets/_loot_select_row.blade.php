@@ -46,9 +46,7 @@
         $rewardTypes = getRewardTypes($showData, $recipient);
     }
     if (isset($showThemes) && $showThemes) {
-        $themes = \App\Models\Theme::orderBy('name')
-            ->where('is_user_selectable', 0)
-            ->pluck('name', 'id');
+        $themes = \App\Models\Theme::orderBy('name')->where('is_user_selectable', 0)->pluck('name', 'id');
     }
 @endphp
 

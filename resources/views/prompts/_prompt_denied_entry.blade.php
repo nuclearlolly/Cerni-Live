@@ -24,4 +24,3 @@
             <p>You cannot view any details until you have completed the prerequisite.</p>
         </div>
     </div>
-

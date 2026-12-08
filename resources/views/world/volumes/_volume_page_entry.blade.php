@@ -14,9 +14,9 @@
                                 @include('world.volumes._volume_icons', ['volume' => $volume])
                             </h3>
                             @if ($volume->book)
-                            <div>
-                                <strong>In {{ __('volumes.book') }}: {!! $volume->book->displayName !!}</strong>
-                            </div>
+                                <div>
+                                    <strong>In {{ __('volumes.book') }}: {!! $volume->book->displayName !!}</strong>
+                                </div>
                             @endif
                         </div>
                         <article>

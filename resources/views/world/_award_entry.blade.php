@@ -1,17 +1,16 @@
 <div class="row world-entry align-items-center">
     @if ($award->imageUrl)
-    <div class="col-md-3 world-entry-image text-center">
-        <a href="{{ $award->imageUrl }}" data-lightbox="entry" data-title="{{ $award->displayName }}">
-            <img src="{{ $award->imageUrl }}" class="world-entry-image img-fluid" />
-        </a>
+        <div class="col-md-3 world-entry-image text-center">
+            <a href="{{ $award->imageUrl }}" data-lightbox="entry" data-title="{{ $award->displayName }}">
+                <img src="{{ $award->imageUrl }}" class="world-entry-image img-fluid" />
+            </a>
 
-        @if (isset($award->rarity) && $award->rarity)
-            <div class="mt-2 badge pl-3 pr-3 d-table mx-auto"
-                style="border-radius:2em; {{ $award->rarity->color ? 'background-color: hsla(from #' . $award->rarity->color . ' h s l / 0.2);' : '' }}">
-                <span class="rarity-name">{!! $award->rarity->displayName !!}</span>
-            </div>
-        @endif
-    </div>
+            @if (isset($award->rarity) && $award->rarity)
+                <div class="mt-2 badge pl-3 pr-3 d-table mx-auto" style="border-radius:2em; {{ $award->rarity->color ? 'background-color: hsla(from #' . $award->rarity->color . ' h s l / 0.2);' : '' }}">
+                    <span class="rarity-name">{!! $award->rarity->displayName !!}</span>
+                </div>
+            @endif
+        </div>
     @endif
     <div class="{{ $award->imageUrl ? 'col-md-9' : 'col-12' }}">
         <div class="card mb-2">
@@ -33,21 +32,21 @@
             </div>
             <div class="card-body" style="padding-top: 0px;">
                 <div class="row">
-                @if (isset($award->category) && $award->category)
-                    <div class="col-md-2">
-                        <strong>Category:</strong> {{ $award->category->name }}
-                    </div>
-                @endif
-                @if (isset($award->credits) && $award->credits)
-                    <div class="col-md-3">
-                        <strong>Credits:</strong> 
-                    @foreach ($award->prettyCredits as $credit)
-                        {!! $credit !!}
-                    @endforeach
-                    </div>
-                @endif
+                    @if (isset($award->category) && $award->category)
+                        <div class="col-md-2">
+                            <strong>Category:</strong> {{ $award->category->name }}
+                        </div>
+                    @endif
+                    @if (isset($award->credits) && $award->credits)
+                        <div class="col-md-3">
+                            <strong>Credits:</strong>
+                            @foreach ($award->prettyCredits as $credit)
+                                {!! $credit !!}
+                            @endforeach
+                        </div>
+                    @endif
                 </div>
-            {!! $award->parsed_description !!}
+                {!! $award->parsed_description !!}
             </div>
             @if ((isset($award->source) && $award->source) || (isset($award->data['prompts']) && $award->data['prompts']))
                 <div class="card-header h5">Availability</div>

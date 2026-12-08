@@ -32,9 +32,9 @@
             {{ $submission->user_comments_count }}
             <i class="fas fa-comment"></i>
             {!! Form::close() !!}
-            @if($submission->parsed_text)
-            ・
-               <strong title="Word Count">Word Count:</strong> {{ str_word_count(strip_tags($submission->parsed_text )) }}
+            @if ($submission->parsed_text)
+                ・
+                <strong title="Word Count">Word Count:</strong> {{ str_word_count(strip_tags($submission->parsed_text)) }}
             @endif
         @else
             @if (isset($gallery) && !$gallery)
@@ -48,9 +48,9 @@
             @endif
             {{ $submission->favorites_count }} <i class="fas fa-star" data-toggle="tooltip" title="Favorites"></i> ・
             {{ $submission->user_comments_count }} <i class="fas fa-comment" data-toggle="tooltip" title="Comments"></i>
-            @if($submission->parsed_text)
-            ・
-               <strong title="Word Count">Word Count:</strong> {{ str_word_count(strip_tags($submission->parsed_text )) }}
+            @if ($submission->parsed_text)
+                ・
+                <strong title="Word Count">Word Count:</strong> {{ str_word_count(strip_tags($submission->parsed_text)) }}
             @endif
         @endif
     </div>

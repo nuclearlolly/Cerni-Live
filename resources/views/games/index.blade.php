@@ -8,18 +8,22 @@
     {!! breadcrumbs(['Games' => 'games']) !!}
 
     <h1>
-        <img class="img-fluid" style="max-width:40px;" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmcfyt3-7e6acf13-c5e0-4137-bd8f-12aa50f66720.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG1jZnl0My03ZTZhY2YxMy1jNWUwLTQxMzctYmQ4Zi0xMmFhNTBmNjY3MjAucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.zwCl8iF9cmmIuAmgogAypPwWcFPq9oqjlwuezKNL7ZA"> 
+        <img class="img-fluid" style="max-width:40px;"
+            src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmcfyt3-7e6acf13-c5e0-4137-bd8f-12aa50f66720.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG1jZnl0My03ZTZhY2YxMy1jNWUwLTQxMzctYmQ4Zi0xMmFhNTBmNjY3MjAucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.zwCl8iF9cmmIuAmgogAypPwWcFPq9oqjlwuezKNL7ZA">
         Arcade
     </h1>
 
     <div class="row align-items-center justify-content-center mb-3">
         <div class="col-md-3 text-center speech-icon">
-            <a href="http://localhost/character/NPC-003"><img class="img-thumbnail" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dm5d0re-04666db1-d70f-4339-a1ef-d982527f7cb8.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG01ZDByZS0wNDY2NmRiMS1kNzBmLTQzMzktYTFlZi1kOTgyNTI3ZjdjYjgucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.ME2zVbx3qtkFZbzLYIkPiMiczDTJvfoqa7DS2QxwhbM" style="height: 190px; width: 190px;"></a>
+            <a href="http://localhost/character/NPC-003"><img class="img-thumbnail"
+                    src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dm5d0re-04666db1-d70f-4339-a1ef-d982527f7cb8.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG01ZDByZS0wNDY2NmRiMS1kNzBmLTQzMzktYTFlZi1kOTgyNTI3ZjdjYjgucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.ME2zVbx3qtkFZbzLYIkPiMiczDTJvfoqa7DS2QxwhbM"
+                    style="height: 190px; width: 190px;"></a>
         </div>
         <div class="col-md-8">
             <div class="card speech">
                 <div class="card-body">
-                    <p class="typewriter"> "Ohohoh finally someone who wants to have some fun! Now, do you know how to have some real <strong>fun</strong>? Tricky question right. Anyway, name's <strong>Roxy</strong>; you can come here to have some fun with our minigames, win rewards, and even try your luck! Certain games can be played <strong>daily or weekly.</strong>" </p>
+                    <p class="typewriter"> "Ohohoh finally someone who wants to have some fun! Now, do you know how to have some real <strong>fun</strong>? Tricky question right. Anyway, name's <strong>Roxy</strong>; you can come here to have some fun
+                        with our minigames, win rewards, and even try your luck! Certain games can be played <strong>daily or weekly.</strong>" </p>
                 </div>
             </div>
         </div>

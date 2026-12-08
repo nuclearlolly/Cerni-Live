@@ -10,22 +10,22 @@
                     <div class="col-md-4 col-6 text-center" style="padding-left:9px !important; padding-right:9px !important;">
                         <div class="card h-100">
                             <div class="card-body" style="padding-bottom:5px;">
-                        <h5 class="mb-0">
-                            {!! $news->displayName !!}
-                        </h5>
-                        <span class="small">
-                            {!! $news->post_at ? pretty_date($news->post_at) : pretty_date($news->created_at) !!}
-                        </span>
-                        @if ($textPreview)
-                            <p class="mt-1">
-                                {!! substr(strip_tags(str_replace('<br />', '&nbsp;', $news->parsed_text)), 0, 140) !!}...
-                                <a href="{!! $news->url !!}">Read more...</a>
-                            </p>
-                        @endif
+                                <h5 class="mb-0">
+                                    {!! $news->displayName !!}
+                                </h5>
+                                <span class="small">
+                                    {!! $news->post_at ? pretty_date($news->post_at) : pretty_date($news->created_at) !!}
+                                </span>
+                                @if ($textPreview)
+                                    <p class="mt-1">
+                                        {!! substr(strip_tags(str_replace('<br />', '&nbsp;', $news->parsed_text)), 0, 140) !!}...
+                                        <a href="{!! $news->url !!}">Read more...</a>
+                                    </p>
+                                @endif
+                            </div>
+                        </div>
                     </div>
-                    </div>
-                    </div>
-                {{--
+                    {{--
                     <div class="col-md-4 col-6 text-center news-column" style="color: #9B4027;">
                         <img class="img-fluid" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmszja1-b0e975a9-a3dc-46e2-af5d-6b0974ab1442.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG1zemphMS1iMGU5NzVhOS1hM2RjLTQ2ZTItYWY1ZC02YjA5NzRhYjE0NDIucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.v2e5fjMwoO4iAFpgZO9f0TurMtgt76JyBxT5pvS2GwU">
                         <div class="scroll scroll-card">
