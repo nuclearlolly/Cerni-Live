@@ -4,6 +4,7 @@
     </li>
     <li class="sidebar-section">
         <div class="sidebar-section-header">Prompts</div>
+        <div class="sidebar-item"><a href="{{ url('info/PromptBreakdown') }}" class="{{ set_active('info/PromptBreakdown') }}">Prompt Reward Breakdown</a></div>
         <div class="sidebar-item"><a href="{{ url('prompts/prompt-categories') }}" class="{{ set_active('prompts/prompt-categories*') }}">Prompt Categories</a></div>
         <div class="sidebar-item"><a href="{{ url('prompts/prompts') }}" class="{{ set_active('prompts/prompts*') }}">All Prompts</a></div>
     </li>

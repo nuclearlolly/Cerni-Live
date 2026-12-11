@@ -6,7 +6,7 @@
 
 @section('content')
     {!! breadcrumbs(['World' => 'world', ucfirst(__('volumes.library')) => 'world/' . __('volumes.library')]) !!}
-    <h1><img class="img-fluid" style="max-width:40px;" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmcfyt3-7e6acf13-c5e0-4137-bd8f-12aa50f66720.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG1jZnl0My03ZTZhY2YxMy1jNWUwLTQxMzctYmQ4Zi0xMmFhNTBmNjY3MjAucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.zwCl8iF9cmmIuAmgogAypPwWcFPq9oqjlwuezKNL7ZA"> Library</h1>
+    <h1><img class="img-fluid" style="max-width:40px;" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716169_vhqVbYs0ZYhd3Fk.webp"> Library</h1>
     <div class="row align-items-center justify-content-center mb-3">
         <div class="col-md-3 text-center speech-icon">
             <a href="http://localhost/character/NPC-003"><img class="img-thumbnail" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dm5d0re-04666db1-d70f-4339-a1ef-d982527f7cb8.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG01ZDByZS0wNDY2NmRiMS1kNzBmLTQzMzktYTFlZi1kOTgyNTI3ZjdjYjgucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.ME2zVbx3qtkFZbzLYIkPiMiczDTJvfoqa7DS2QxwhbM" style="height: 190px; width: 190px;"></a>
@@ -14,7 +14,7 @@
         <div class="col-md-8">
             <div class="card speech">
                 <div class="card-body">
-                    <p class="typewriter"> "Ooo a visitor! Welcome to the <strong>Gallery</strong>, here you can find all of the wonderful work our community has done! I am <strong>Vivo</strong>, if you need anything, just yell my name! Oh, you don't know how to use the gallery? No biggie! Click on the <strong>Guide</strong> below to learn how to upload your prompt work!" </p>
+                    <p class="typewriter"> "... Oh, hello, sorry I did not see you. My name is <strong>Noele</strong>, and this is the perhaps the oldest <strong>Library</strong> in this entire land, here you can find all sorts of new and ancient knowledge- and, ah, always feel free to donate any kind of work here- well, as long as it is appropriate of course-" </p>
                 </div>
             </div>
         </div>

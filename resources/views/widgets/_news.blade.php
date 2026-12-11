@@ -49,9 +49,9 @@
                 --}}
                 @endforeach
             @else
-                <div class="text-center">
-                    <h5 class="text-muted">There is no news.</h5>
-                </div>
+            <div class="col-12 text-center">
+                <h5 class="text-muted">There is no news.</h5>
+            </div>
             @endif
         </div>
     </div>

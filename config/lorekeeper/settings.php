@@ -459,7 +459,7 @@ return [
     'show_terms_popup' => 1,
     'terms_popup'      => [
         'title'  => 'Wait a second!',
-        'text'   => 'This website is not suitable for users under 16. By proceeding, you agree to follow the site terms and let us know that you read this message.',
+        'text'   => 'This website is not suitable for users under 18. By proceeding, you agree to follow the site terms and let us know that you read this message.',
         'button' => 'Accept',
     ],
 

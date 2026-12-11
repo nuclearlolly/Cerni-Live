@@ -1,6 +1,4 @@
 @extends('layouts.app')
-<link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 
 @section('title') 
     Anatomy 
@@ -15,7 +13,7 @@
 @section('content')
 {!! breadcrumbs(['World' => 'world', 'Anatomy Guide' => 'Anatomy']) !!}
     <h1>
-        <img class="img-fluid" style="max-width:40px;" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmcfyt3-7e6acf13-c5e0-4137-bd8f-12aa50f66720.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG1jZnl0My03ZTZhY2YxMy1jNWUwLTQxMzctYmQ4Zi0xMmFhNTBmNjY3MjAucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.zwCl8iF9cmmIuAmgogAypPwWcFPq9oqjlwuezKNL7ZA">
+        <img class="img-fluid" style="max-width:40px;" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716169_vhqVbYs0ZYhd3Fk.webp">
         Anatomy Guide
     </h1>
 <div class="card-header">
@@ -36,22 +34,22 @@
     <div class="tab-pane fade show active" id="interact">
         <div class="text-center">
             <svg id="xraySvg" class="img-fluid w-100" style="display:block; width:100%; height:auto;" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet">
-                <image xlink:href="https://f2.toyhou.se/file/f2-toyhou-se/images/122855984_hH9jbIVainu81bo.png?1783492862" x="0" y="0" width="1600" height="900"/>
+                <image xlink:href="https://f2.toyhou.se/file/f2-toyhou-se/images/132716746_TL0rtgP5FXogAQ8.webp" x="0" y="0" width="1600" height="900"/>
 
                 <clipPath id="XrayMask">
                     <circle id="maskCircle" cx="50%" cy="50%" r="10%"/>
                 </clipPath>
 
-                <image clip-path="url(#XrayMask)" xlink:href="https://f2.toyhou.se/file/f2-toyhou-se/images/123123054_PCsj6be6POeRiRo.png?1783492877" x="0" y="0" width="1600" height="900"/>
+                <image clip-path="url(#XrayMask)" xlink:href="https://f2.toyhou.se/file/f2-toyhou-se/images/132716754_LBlhCec74WAzpRX.webp" x="0" y="0" width="1600" height="900"/>
             </svg>
         </div>
     </div>
     <div class="tab-pane fade" id="whole">
-        <img class="img-fluid w-100" style="display:block; width:100%; height:auto;" src="https://f2.toyhou.se/file/f2-toyhou-se/images/122855984_hH9jbIVainu81bo.png?1783492862" alt="">
+        <img class="img-fluid w-100" style="display:block; width:100%; height:auto;" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716746_TL0rtgP5FXogAQ8.webp" alt="">
     </div>
 
     <div class="tab-pane fade" id="skeleton">
-        <img class="img-fluid w-100" style="display:block; width:100%; height:auto;" src="https://f2.toyhou.se/file/f2-toyhou-se/images/123213498_VihHluEQp7MU7TE.png?1783492871" alt="">
+        <img class="img-fluid w-100" style="display:block; width:100%; height:auto;" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716759_K9Duf6b2SRYIi3C.webp" alt="">
     </div>
 </div>
 <div class="alert alert-info mb-3">
@@ -73,7 +71,7 @@
                         <p>Built for speed and evasion, most Cerni aren't built for direct combat; it doesn't make them any less dangerous. Their species has evolved to be incredibly resourceful, and just one wrong move from whoever they are facing may as well mean being impaled by their horn or being torn apart by their sharp canines. The only notable difference between females and males is a very small difference in height, with females being slightly shorter than males by a few inches.</p>
                     </div>
                 </div>
-                <img class="img-fluid mb-2" src="https://f2.toyhou.se/file/f2-toyhou-se/images/122858211_xFQkrR3LzXTD4RK.png?1783060774">
+                <img class="img-fluid mb-2" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716778_LYVV6S13ndmfGXo.webp">
                 <div class="card mb-3">
                     <div class="card-body">
                         <p>Cerni exhibit considerable variation in terms of their height, size, and weight, with these traits being largely determined by genetic factors and lifestyle. Standing anywhere between <strong>4 feet and 7 inches (about 145cm) tall to 6 feet (about 185cm) tall</strong> at the shoulders.</p>
@@ -89,7 +87,7 @@
                 <div class="row align-items-stretch">
                     <div class="col-md-5 pr-lg-2">
                         <div class="text-center">
-                            <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/123276072_umhoz5n5ZWsyu0u.png?1783617467">
+                            <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716788_H0mppZOqu3GpMlU.webp">
                         </div>
                     </div>
                     <div class="col-md-7  pl-lg-2 d-flex flex-column">
@@ -144,7 +142,7 @@
                 <div class="mb-3">
                     <h5 style="padding-bottom:0px;">Mutations</h5>
                     <div class= "text-center mb-1">
-                        <img class="img-fluid img-move" style="max-width:150px;" src="https://f2.toyhou.se/file/f2-toyhou-se/images/122860702_TUdKzXlLLdv9Ehc.png">
+                        <img class="img-fluid img-move" style="max-width:150px;" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716800_Dr2sS2GpRjQTnlr.webp">
                     </div>
                     <div class="card mb-3" style="margin-bottom:10px;">
                         <div class="card-body" style="padding-bottom:10px;">
@@ -208,7 +206,7 @@
                             <div class="card h-100 w-100 d-flex flex-column">
                                 <div class="card-body d-flex flex-column">
                                     <div class="text-center">
-                                        <img class="img-fluid img-move" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                                        <img class="img-fluid img-move" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
                                     </div>
                                     <div class="mt-auto text-center pt-3">
                                         <a href="{{ url('world/species/1/traits') }}" class="btn btn-outline-info">
@@ -226,10 +224,10 @@
                                 <div id="headCarousel" class="carousel slide" data-ride="carousel">
                                     <div class="carousel-inner">
                                         <div class="carousel-item active text-center" >
-                                            <img class=" img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                                            <img class=" img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
                                         </div>
                                         <div class="carousel-item text-center" >
-                                            <img class=" img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                                            <img class=" img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
                                         </div>
                                     </div>
                                     <a class="carousel-control-prev" href="#headCarousel" role="button" data-slide="prev">
@@ -252,7 +250,7 @@
                             <div class="d-flex flex-column flex-fill">
                                 <h3 class="h4" style="margin-bottom:0px;">Horn</h3>
                                 <div class="text-center">
-                                    <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                                    <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
                                 </div>
                                 <div class="card mb-3 flex-fill d-flex flex-column">
                                     <div class="card-body" style="padding-bottom:10px;">
@@ -271,7 +269,7 @@
                             <div class="d-flex flex-column flex-fill">
                                 <h3 class="h4" style="margin-bottom:0px;">Mouth</h3>
                                     <div class="text-center">
-                                        <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                                        <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
                                     </div>
                                     <div class="card mb-3 flex-fill d-flex flex-column">
                                         <div class="card-body" style="padding-bottom:10px;">
@@ -286,7 +284,7 @@
                             <div class="d-flex flex-column flex-fill">
                                 <h3 class="h4" style="margin-bottom:0px;">Eyes</h3>
                                 <div class="text-center">
-                                    <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                                    <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
                                 </div>
                                 <div class="card mb-3 flex-fill d-flex flex-column">
                                     <div class="card-body" style="padding-bottom:10px;">
@@ -305,7 +303,7 @@
                             <div class="d-flex flex-column flex-fill">
                                 <h3 class="h4" style="margin-bottom:0px;">Ears</h3>
                                 <div class="text-center">
-                                    <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                                    <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
                                 </div>
                                 <div class="card mb-3 flex-fill d-flex flex-column">
                                     <div class="card-body" style="padding-bottom:10px;">
@@ -324,7 +322,7 @@
                             <div class="d-flex flex-column flex-fill">
                                 <h3 class="h4" style="margin-bottom:0px;">Nose</h3>
                                     <div class="text-center">
-                                        <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                                        <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
                                     </div>
                                     <div class="card mb-3 flex-fill d-flex flex-column">
                                         <div class="card-body" style="padding-bottom:10px;">
@@ -339,7 +337,7 @@
                             <div class="d-flex flex-column flex-fill">
                                 <h3 class="h4" style="margin-bottom:0px;">Coat</h3>
                                 <div class="text-center">
-                                    <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                                    <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
                                 </div>
                                 <div class="card mb-3 flex-fill d-flex flex-column">
                                     <div class="card-body" style="padding-bottom:10px;">
@@ -361,7 +359,7 @@
                             <div class="d-flex flex-column flex-fill">
                                 <h3 class="h4" style="margin-bottom:0px;">Hooves</h3>
                                 <div class="text-center">
-                                    <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                                    <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
                                 </div>
                                 <div class="card mb-3 flex-fill d-flex flex-column">
                                     <div class="card-body" style="padding-bottom:10px;">
@@ -380,7 +378,7 @@
                             <div class="d-flex flex-column flex-fill">
                                 <h3 class="h4" style="margin-bottom:0px;">Tail</h3>
                                     <div class="text-center">
-                                        <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                                        <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
                                     </div>
                                     <div class="card mb-3 flex-fill d-flex flex-column">
                                         <div class="card-body" style="padding-bottom:10px;">
@@ -670,7 +668,7 @@
                                 <div class="row align-items-stretch mb-2">
                                     <div class="col-md-5 pr-lg-0">
                                         <div class="text-center" style="padding:0px;">
-                                            <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                                            <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
                                         </div>
                                     </div>
                                     <div class="col-md-7 pl-lg-0 d-flex flex-column">
@@ -690,7 +688,7 @@
                                     </div>
                                     <div class="col-md-6 pr-lg-0">
                                         <div class="text-center" style="padding:0px;">
-                                            <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                                            <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
                                         </div>
                                     </div>
                                 </div>
@@ -711,7 +709,7 @@
                                     </div>
                                     <div class="col-md-6 pr-lg-0">
                                         <div class="text-center" style="padding:0px;">
-                                            <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                                            <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
                                         </div>
                                     </div>
                                 </div>
@@ -726,7 +724,7 @@
                                 <div class="row align-items-stretch mb-2">
                                     <div class="col-md-5 pr-lg-0">
                                         <div class="text-center" style="padding:0px;">
-                                            <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                                            <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
                                         </div>
                                     </div>
                                     <div class="col-md-7 pl-lg-0 d-flex flex-column">
@@ -754,7 +752,7 @@
                                     </div>
                                     <div class="col-md-6 pr-lg-0">
                                         <div class="text-center" style="padding:0px;">
-                                            <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                                            <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
                                         </div>
                                     </div>
                                 </div>
@@ -769,7 +767,7 @@
                                 <div class="row align-items-stretch mb-2">
                                     <div class="col-md-6 pr-lg-0">
                                         <div class="text-center" style="padding:0px;">
-                                            <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                                            <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
                                         </div>
                                     </div>
                                     <div class="col-md-6 pl-lg-0 d-flex flex-column">
@@ -796,7 +794,7 @@
                                     </div>
                                     <div class="col-md-6 pr-lg-0">
                                         <div class="text-center" style="padding:0px;">
-                                            <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                                            <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
                                         </div>
                                     </div>
                                 </div>
@@ -816,7 +814,7 @@
                     <div class="row align-items-stretch mb-2">
                         <div class="col-md-2 pr-lg-0">
                             <div class="text-center" style="padding:0px;">
-                                <img class="img-fluid" src="http://localhost:8000/images/data/traits/1-cH1rX95TXy-image.png">
+                                <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
                             </div>
                         </div>
                         <div class="col-md-10 pl-lg-0 d-flex flex-column">

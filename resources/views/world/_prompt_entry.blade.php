@@ -31,9 +31,9 @@
                     <p class="text-info">Submissions to this prompt are hidden.</p>
                 @endif
             </div>
-            <h4>Rewards</h4>
+            <h4>Fixed Rewards</h4>
             @if(!count($prompt->rewards))
-                No rewards.
+                No fixed rewards. 
             @else
                 <table class="table table-sm">
                     <thead>

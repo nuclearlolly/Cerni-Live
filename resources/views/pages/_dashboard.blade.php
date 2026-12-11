@@ -5,29 +5,37 @@
         <img src="/images/avatars/{{ Auth::user()->avatar }}" class="img-fluid img-move rounded" style="max-height:170px" alt="{{ Auth::user()->name }}'s Avatar" />
     </div>
     <div class="col-md-4">
-        <h4><img class="img-fluid img-move" style="max-width:30px;" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a7ad07f-4b02-4a9f-baec-6981cebc1ebb/dmcfyt3-7e6acf13-c5e0-4137-bd8f-12aa50f66720.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85YTdhZDA3Zi00YjAyLTRhOWYtYmFlYy02OTgxY2ViYzFlYmIvZG1jZnl0My03ZTZhY2YxMy1jNWUwLTQxMzctYmQ4Zi0xMmFhNTBmNjY3MjAucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.zwCl8iF9cmmIuAmgogAypPwWcFPq9oqjlwuezKNL7ZA"> Welcome back</h4>
+        <h4><img class="img-fluid img-move" style="max-width:30px;" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716169_vhqVbYs0ZYhd3Fk.webp"> Welcome back</h4>
         <h2>{!! Auth::user()->displayName !!}!</h2>
     </div>
     <div class="col-6 col-md-2 text-center align-items-center" style="margin-bottom:10px; padding:0px !important;">
-        <a href="{{ url(__('dailies.dailies')) }}"><img class="img-fluid img-move" src="http://localhost:8000/images/currency.png" style="height:120px; width:120px," /></a>
+        <a href="{{ url(__('dailies.dailies')) }}"><img class="img-fluid img-move" src="{{ asset('images/currency.png') }}" style="height:120px; width:120px," /></a>
         <h5 class="card-title"><a href="{{ url(__('dailies.dailies')) }}">My characters</a></h5>
     </div>
     <div class="col-6 col-md-2 text-center align-items-center" style="margin-bottom:10px; padding:0px !important;">
-        <a href="{{ url('prompts/prompts') }}"><img class="img-fluid img-move" src="https://f2.toyhou.se/file/f2-toyhou-se/images/118407844_IIPwdBuszpzfiyS.png" style="height:120px; width:120px" /></a>
+        <a href="{{ url('prompts/prompts') }}"><img class="img-fluid img-move" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716136_SZpdJIQKsZkP00T.webp" style="height:120px; width:120px" /></a>
         <h5 class="card-title"><a href="{{ url('prompts/prompts') }}">My Inventory</a></h5>
     </div>
     <div class="col-6 col-md-2 text-center align-items-center" style="margin-bottom:10px; padding:0px !important;">
-        <a href="{{ url(__('dailies.dailies')) }}"><img class="img-fluid img-move" src="https://f2.toyhou.se/file/f2-toyhou-se/images/118391506_Pr1gpCfxG8A04cJ.png?1776214952" style="height:120px; width:120px" /></a>
+        <a href="{{ url(__('dailies.dailies')) }}"><img class="img-fluid img-move" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716146_a3UfiaZCrCDtEMp.webp" style="height:120px; width:120px" /></a>
         <h5 class="card-title"><a href="{{ url(__('dailies.dailies')) }}">My Bank</a></h5>
     </div>
 </div>
+<hr> 
 <div class="card text-center" style="margin-bottom: 15px;">
     <div class="card-header" style="padding-bottom:0px;">
         <h5><i class="fas fa-users"></i> User Ads</h5>
     </div>
     <div class="card-body" style="padding-top:0px;">
         @include('layouts._user_ads')
-        <div class="col-12"><a class="float-right" href="{{ url('user_ads') }}">View all Recent User Ads...</a></div>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+            <a href="https://www.cerniarpg.com/user_ads/new" class="btn btn-primary btn-sm">
+        <i class="fas fa-plus"></i> Make a new ad!
+    </a>
+    <a href="{{ url('user_ads') }}">
+        View all Recent User Ads...
+    </a>
+</div>
     </div>
 </div>
 <div class="row align-items-stretch">

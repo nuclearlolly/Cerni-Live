@@ -6,7 +6,7 @@
 {!! breadcrumbs(['Shops' => 'shops', 'Donation Shop' => 'shops/donation-shop']) !!}
 
 <h1>
-    Donation Shop
+    Charity
     <img src="{{ asset('images/donation_shop.png') }}" style="max-width:5%" />
 </h1>
 

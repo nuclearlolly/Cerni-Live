@@ -17,29 +17,36 @@
 </div>
 
 <script>
+
+@if ($randomAd)
+    let adInterval = setInterval(loadRandomAd, 10000);
+
     function loadRandomAd() {
         const container = document.getElementById('random-ad');
-
-        container.style.opacity = 0;
 
         fetch('/random-ad')
             .then(response => response.json())
             .then(ad => {
-                if (ad) {
-                    setTimeout(() => {
-                        container.innerHTML = `
-                            <i class="fas fa-bullhorn"></i>
-                            <strong>${ad.user}:</strong>
-                            ${ad.text}
-                        `;
-
-                        container.style.opacity = 1;
-                    }, 300);
+                if (!ad) {
+                    clearInterval(adInterval);
+                    return;
                 }
+
+                container.style.opacity = 0;
+
+                setTimeout(() => {
+                    container.innerHTML = `
+                        <i class="fas fa-bullhorn"></i>
+                        <strong>${ad.user}:</strong>
+                        ${ad.text}
+                    `;
+
+                    container.style.opacity = 1;
+                }, 300);
             });
     }
+@endif
 
-    setInterval(loadRandomAd, 10000);
 </script>
 
 <style>

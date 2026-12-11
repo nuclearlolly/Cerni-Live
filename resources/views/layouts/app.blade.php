@@ -164,12 +164,22 @@
 
         @include('layouts._nav')
         @if (View::hasSection('sidebar'))
-            <div class="site-mobile-header bg-secondary"><a href="#" class="btn btn-sm btn-outline-light" id="mobileMenuButton">Menu <i class="fas fa-caret-right ml-1"></i></a>
-                @if ( View::hasSection('second-sidebar') )
-			<a href="#" class="btn btn-sm btn-outline-light" id="secondMobileMenuButton">Second Menu<i class="fas fa-caret-right ml-1"></i></a>
- 		        @endif
-            </div>
+    <div class="site-mobile-header bg-secondary">
+        <button type="button" class="btn btn-sm btn-outline-light"
+    id="mobileMenuButton"
+    onclick="document.getElementById('sidebar').classList.toggle('active')">
+    Menu <i class="fas fa-caret-right ml-1"></i>
+</button>
+
+        @if (View::hasSection('second-sidebar'))
+            <button type="button" class="btn btn-sm btn-outline-light"
+    id="secondMobileMenuButton"
+    onclick="document.getElementById('secondsidebar').classList.toggle('active')">
+    Second Menu <i class="fas fa-caret-right ml-1"></i>
+</button>
         @endif
+    </div>
+@endif
 
         <main class="container-fluid" id="main" style="padding-bottom: 35px; padding-top: 35px;">
             <div class="row">
@@ -312,19 +322,6 @@
                     target_list: false
                 });
                 bsCustomFileInput.init();
-                var $mobileMenuButton = $('#mobileMenuButton');
-                var $sidebar = $('#sidebar');
-                $('#mobileMenuButton').on('click', function(e) {
-                    e.preventDefault();
-                    $sidebar.toggleClass('active');
-                });
-
-                var $secondMobileMenuButton = $('#secondMobileMenuButton');
-                var $secondsidebar = $('#secondsidebar');
-                $('#secondMobileMenuButton').on('click', function(e) {
-                    e.preventDefault();
-                    $secondsidebar.toggleClass('active');
-                });
 
                 $('.inventory-log-stack').on('click', function(e) {
                     e.preventDefault();
