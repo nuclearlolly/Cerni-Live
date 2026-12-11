@@ -34,6 +34,9 @@ use App\Models\Theme;
 use App\Models\Trade\Trade;
 use App\Models\Volume\Volume;
 use App\Models\WorldExpansion\FactionRankMember;
+use App\Models\Supporter\KofiLog;
+use App\Services\Supporter\KofiManager;
+use App\Services\Supporter\PatreonManager;
 use App\Traits\Commenter;
 use Cache;
 use Carbon\Carbon;
@@ -258,6 +261,13 @@ class User extends Authenticatable implements MustVerifyEmail {
     public function faction() {
         return $this->belongsTo('App\Models\WorldExpansion\Faction', 'faction_id');
     }
+        
+    /**
+     * Get the user's patreon data.
+     */
+    public function patreon() {
+        return $this->hasOne('App\Models\User\UserPatreon', 'user_id');
+    }
 
     /**
      * Get the user's items.
@@ -389,6 +399,13 @@ class User extends Authenticatable implements MustVerifyEmail {
      */
     public function borderBottomLayer() {
         return $this->belongsTo('App\Models\Border\Border', 'bottom_border_id');
+    }
+    
+    /**
+     * Gets all of the user's KoFi contributions.
+     */
+    public function kofis() {
+        return $this->hasMany(KofiLog::class);
     }
 
     /**********************************************************************************************
@@ -550,7 +567,12 @@ class User extends Authenticatable implements MustVerifyEmail {
      * @return string
      */
     public function getDisplayNameAttribute() {
-        return ($this->is_banned ? '<strike>' : '').'<a href="'.$this->url.'" class="display-user" style="'.($this->rank->color ? 'color: #'.$this->rank->color.';' : '').($this->is_deactivated ? 'opacity: 0.5;' : '').'"><i class="'.($this->rank->icon ? $this->rank->icon : 'fas fa-user').' mr-1" style="opacity: 50%;"></i>'.$this->name.'</a>'.($this->is_banned ? '</strike>' : '');
+        return ($this->is_banned ? '<strike>' : '').'<a href="'.$this->url.'" class="display-user" style="'.
+            ($this->rank->color ? 'color: #'.$this->rank->color.';' : '').
+            ($this->is_deactivated ? 'opacity: 0.5;' : '').'">'.
+            (($this->patreon?->active || $this->checkKofiSubscription()) && $this->rank->id != config('lorekeeper.supporters.supporter_rank_id') ? '<i class="'.
+            Rank::find(config('lorekeeper.supporters.supporter_rank_id'))?->icon.' mr-1" data-toggle="tooltip" data-title="Supporter"></i>' : '').
+            '<i class="'.($this->rank->icon ? $this->rank->icon : 'fas fa-user').' mr-1" style="opacity: 50%;"></i>'.$this->name.'</a>'.($this->is_banned ? '</strike>' : '');
     }
 
     /**
@@ -1201,6 +1223,75 @@ class User extends Authenticatable implements MustVerifyEmail {
                 if ($match[1] != [] && strtolower($match[1][0]) == strtolower($alias->alias)) {
                     CharacterImageCreator::find($key)->update(['url' => null, 'user_id' => $this->id]);
                 }
+            }
+        }
+    }
+
+    /**
+     * Checks if the user has an active Ko-Fi subscription for this month.
+     */
+    public function checkKofiSubscription() {
+        if (!config('lorekeeper.supporters.kofi.enabled')) {
+            return false;
+        }
+
+        $log = KofiLog::where('user_id', $this->id)->where('type', 'Subscription')->orderBy('created_at', 'DESC')->first();
+        if (!$log) {
+            return false;
+        }
+
+        // check if $log->created_at - 1 month is before now
+        $date = Carbon::now()->subMonth();
+        if ($log->created_at->lt($date)) {
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * Checks if there are any KoFi contributions credited to the user's email and assigns them to their account accordingly.
+     */
+    public function updateKofis() {
+        // Pluck alias from url and check for matches
+        $kofis = KofiLog::where('user_id', null)->where('data->email', $this->email)->get();
+
+        foreach ($kofis as $kofi) {
+            $kofi->update(['user_id' => $this->id]);
+        }
+
+        // get the user kofis that are shop orders and distribute them if they haven't been claimed
+        $service = new KofiManager;
+        $kofis = $this->kofis()->where('type', 'Shop Order')->where('has_claimed', 0)->get();
+        foreach ($kofis as $kofi) {
+            if (!$service->claimKofiShopOrder($kofi)) {
+                foreach ($service->errors()->getMessages()['error'] as $error) {
+                    flash($error)->error();
+                }
+            }
+        }
+    }
+
+    /**
+     * Checks if the user has claimed their Patreon rewards for the month.
+     */
+    public function checkPatreonRewards() {
+        if (!config('lorekeeper.supporters.patreon.enabled')) {
+            return;
+        }
+
+        $patron = $this->patreon()->where('last_charge_date', '>=', Carbon::now()->startOfMonth())
+            ->where('last_charge_date', '<=', Carbon::now()->endOfMonth())
+            ->where('last_charge_status', 'Paid')
+            ->where('has_claimed', false)->first();
+        if (!$patron) {
+            return;
+        }
+
+        $service = new PatreonManager;
+        if (!$service->claimPatreonRewards($this)) {
+            foreach ($service->errors()->getMessages()['error'] as $error) {
+                flash($error)->error();
             }
         }
     }

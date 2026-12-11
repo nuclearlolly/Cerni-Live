@@ -157,6 +157,10 @@ return [
                 'name' => 'Character Reward Grants',
                 'url'  => 'admin/grants/character-rewards',
             ],
+            [
+                'name' => 'Supporter Rewards',
+                'url'  => 'admin/supporter/rewards',
+            ],
         ],
     ],
     'Foraging' => [

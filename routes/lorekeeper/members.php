@@ -463,3 +463,21 @@ Route::group(['prefix' => 'games'], function () {
 });
 // RAFFLE SELF ENTRY - NEWT
 Route::post('raffles/enter/{id}', 'RaffleController@postSelfEnter');
+/**************************************************************************************************
+    Supporters
+**************************************************************************************************/
+Route::group(['prefix' => 'supporter', 'namespace' => 'Users'], function () {
+    Route::get('/', 'SupporterController@getIndex');
+    // Patreon
+    Route::get('patreon', 'SupporterController@getPatreonIndex');
+    Route::get('patreon/refresh', 'SupporterController@getRefresh');
+    Route::post('patreon/refresh', 'SupporterController@postRefresh');
+    Route::get('patreon/link', 'SupporterController@link');
+    Route::post('patreon/claim', 'SupporterController@claimPatreonRewards');
+    // Ko-fi
+    Route::get('ko-fi', 'SupporterController@getKofiIndex');
+    Route::post('ko-fi/claim', 'SupporterController@claimKofiRewards');
+    Route::post('ko-fi/subscription-claim', 'SupporterController@claimKofiSubRewards');
+    Route::post('ko-fi/{id}', 'SupporterController@claimOldKofiRewards');
+    // webhook route in browse
+});

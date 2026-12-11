@@ -87,4 +87,8 @@ return [
         'name'        => 'Send Mod Mail',
         'description' => 'Allow rank to send mod mail to other site members.',
     ],
+    'manage_supporter' => [
+        'name'        => 'Manage Supporter Rewards',
+        'description' => 'Allow rank to edit the Patreon / Ko-Fi rewards.',
+    ],
 ];

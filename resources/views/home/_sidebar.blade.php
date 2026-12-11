@@ -20,6 +20,7 @@
         <div class="sidebar-item"><a href="{{ url('liked-comments') }}" class="{{ set_active('liked-comments*') }}">Liked Comments</a></div>
         <div class="sidebar-item"><a href="{{ url('collection') }}" class="{{ set_active('collection*') }}">Collections</a></div>
         <div class="sidebar-item"><a href="{{ url('account/watching') }}"><i class="fas fa-follow"></i> Watching</a></div>
+        <div class="sidebar-item"><a href="{{ url('supporter') }}" class="{{ set_active('supporter*') }}">Supporter status</a></div>
     </li>
     <li class="sidebar-section">
         <div class="sidebar-section-header">Mail</div>

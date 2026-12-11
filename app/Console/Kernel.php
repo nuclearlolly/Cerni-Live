@@ -61,6 +61,15 @@ class Kernel extends ConsoleKernel {
             ->daily();
         $schedule->command('reset-game-scores')
             ->daily();
+
+        // Patreon
+        $schedule->command('reset-patron-claim')
+            ->monthly();
+        $schedule->command('refresh-patrons')
+            ->daily();
+        $schedule->command('refresh-patreon-creator-tokens')
+            ->weekly();
+        // End Patreon
     }
 
     /**

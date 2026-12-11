@@ -328,3 +328,7 @@ Route::group(['prefix' => 'doom'], function () {
     Route::get('/', 'DoomController@getGame');
     Route::get('/embed', 'DoomController@getEmbed');
 });
+/**************************************************************************************************
+    Supporters
+**************************************************************************************************/
+Route::post('ko-fi/webhook', 'Users\SupporterController@postKofiWebhook');

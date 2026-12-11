@@ -1084,3 +1084,19 @@ Route::group(['prefix' => 'mail', 'middleware' => 'power:send_mod_mail'], functi
     Route::get('create', 'ModMailController@getCreateMail');
     Route::post('create', 'ModMailController@postCreateMail');
 });
+// SUPPORTER REWARDS
+Route::group(['prefix' => 'supporter', 'middleware' => 'power:manage_patreon'], function () {
+    Route::get('rewards', 'SupporterController@getRewardIndex');
+    Route::get('rewards/create', 'SupporterController@getCreateReward');
+    Route::get('rewards/edit/{id}', 'SupporterController@getEditReward');
+    Route::post('rewards/create', 'SupporterController@postCreateReward');
+    Route::post('rewards/edit/{id}', 'SupporterController@postEditReward');
+
+    // KO-FI
+    // SHOP ORDERS
+    Route::get('rewards/ko-fi/shop-order/create', 'SupporterController@getCreateEditKofiShopOrder');
+    Route::get('rewards/ko-fi/shop-order/edit/{id}', 'SupporterController@getCreateEditKofiShopOrder');
+    Route::post('rewards/ko-fi/shop-order/create', 'SupporterController@postCreateEditKofiShopOrder');
+    Route::post('rewards/ko-fi/shop-order/edit/{id}', 'SupporterController@postCreateEditKofiShopOrder');
+    Route::post('rewards/ko-fi/shop-order/delete/{id}', 'SupporterController@postDeleteKofiShopOrder');
+});

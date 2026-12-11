@@ -157,6 +157,8 @@ class Notification extends Model {
     public const TRADE_PROPOSAL_UPDATED = 281;
     public const TRADE_PROPOSAL_ACCEPTED = 282;
     public const TRADE_PROPOSAL_REJECTED = 283;
+    public const PATREON_REWARD = 499;
+    public const KOFI_REWARD = 500;
     public const CHARACTER_ITEM_GRANT = 501;
     public const CHARACTER_ITEM_REMOVAL = 502;
     public const GALLERY_SUBMISSION_COLLABORATOR = 505;
