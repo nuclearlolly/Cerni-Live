@@ -6,6 +6,13 @@
         @if ($item->has_image)
             <div class="mb-1"><a href="{{ $item->url }}"><img src="{{ $item->imageUrl }}" class="img-fluid" alt="{{ $item->name }}" /></a></div>
         @endif
+        @if (isset($item->rarity) && $item->rarity)
+            <div class="mb-2 badge pl-3 pr-3" style="border-radius:2em; {{ $item->rarity->color ? 'background-color: hsla(from #' . $item->rarity->color . ' h s l / 0.2);' : '' }}">
+                <p class="mb-1 mt-1">
+                    <span class="rarity-name">{!! $item->rarity->displayName !!}</span>
+                </p>
+            </div>
+        @endif
         <div @if (count($item->tags)) class="mb-1" @endif><a href="{{ $item->idUrl }}">{{ $item->name }}</a></div>
         @if (count($item->tags))
             <div>

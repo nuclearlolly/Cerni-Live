@@ -19,10 +19,6 @@
         @endif
         <img class="img-fluid" style="max-width:40px;" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716169_vhqVbYs0ZYhd3Fk.webp"> {{ $page->title }}
     </h1>
-    <div class="mb-4">
-        <div><strong>Created:</strong> {!! format_date($page->created_at) !!}</div>
-        <div><strong>Last updated:</strong> {!! format_date($page->updated_at) !!}</div>
-    </div>
 
     @if ($page->has_image)
         <div class="page-image">

@@ -14,9 +14,9 @@
     </div>
     @endif
     @if (isset($user->border))
-    <div class="pfp avatar rounded btn" style="margin-top: -100px; border:0px !important;">{!! $user->userBorder() !!}</div>
+    <div class="pfp avatar rounded img-move" style="margin-top: -100px; border:0px !important;">{!! $user->userBorder() !!}</div>
     @else
-    <div class="pfp" style="margin-top: -100px;"><img class="avatar rounded btn" img src="/images/avatars/{{ $user->avatar }}"></div>
+    <div class="pfp" style="margin-top: -100px;"><img class="avatar rounded img-move" img src="/images/avatars/{{ $user->avatar }}"></div>
     @endif
    <div class="username">
     <div class="d-flex align-items-baseline flex-wrap">
@@ -75,7 +75,7 @@
     </div>
     @if (isset($user->profile->parsed_text))
         <button class="collapsible text-center" style="padding-top:0px;">
-            <h5> Show Profile ▾</h5>
+            <h5 style="margin-bottom: 0rem;"> Show Profile ▾</h5>
         </button>
         <div class="content" style="border-bottom-right-radius: 0em; border-bottom-left-radius: 0em; padding-left: 30px; padding-right: 30px; background-color: #5114a200;">
             {!! $user->profile->parsed_text !!}
@@ -282,7 +282,7 @@
 </div>
     <div class="card" style="border-top-right-radius: 1.8em; border-top-left-radius: 1.7em; box-shadow: 0px 0px 6px 3px rgba(70, 0, 136, 0.08); padding-bottom: 0px;">
         <button class="collapsible text-center">
-            <h5>Show Comments ▾</h5>
+            <h5 style="margin-bottom: 0rem;">Show Comments ▾</h5>
         </button>
         <div class="content" style="border-bottom-right-radius: 0em; border-bottom-left-radius: 0em; padding-left: 30px;
   padding-right: 30px; background-color: #5114a200;">

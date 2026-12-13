@@ -87,7 +87,7 @@
                                     <div class="dropdown-divider"></div>
                                     <ul class="list-unstyled">
                                         <a class="dropdown-item" a href="{{ url('Anatomy') }}"><i class="fas fa-paw"></i> Anatomy</a>
-                                        <a class="dropdown-item" a href="{{ url('world/species/1/traits') }}"><i class="fas fa-scroll"></i> Traits</a>
+                                        <a class="dropdown-item" a href="https://www.cerniarpg.com/world/species/1/traits"><i class="fas fa-scroll"></i> Traits</a>
                                         <a class="dropdown-item" a href="{{ url('world/info') }}"><i class="fas fa-map"></i> World</a>
                                         <div class="dropdown wip"> <i class="fas fa-lock"></i> Breeding</div>
                                         {{-- ADD LATER <a class="dropdown-item" a href="{{ url('characters/pairings') }}"> <i class="fas fa-palette"></i> Breeding</a> --}}

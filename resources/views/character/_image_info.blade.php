@@ -90,7 +90,7 @@
                     </div>
                     <div class="tab-pane fade" id="profile" style="padding-top:0px;">
                         <button class="collapsible text-center" style="padding-top:0px;">
-                            <h5>Show Profile ▾</h5>
+                            <h5 style="margin-bottom: 0rem;">Show Profile ▾</h5>
                         </button>
                         <div class="content" style="background-color: #5114a200;">
                             {!! $character->profile->parsed_text !!}
@@ -142,7 +142,7 @@
                             </div>
                         @endif
                         <button class="collapsible text-center">
-                            <h5>Show Lineage ▾</h5>
+                            <h5 style="margin-bottom: 0rem;">Show Lineage ▾</h5>
                         </button>
                         <div class="content" style="background-color: #5114a200;">
                             @include('character._tab_lineage', ['character' => $character])

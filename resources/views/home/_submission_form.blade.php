@@ -42,7 +42,7 @@
     @if (config('lorekeeper.settings.allow_gallery_submissions_on_prompts') && !$isClaim)
         <div class="col-md-6">
             <div class="form-group">
-                {!! Form::label('gallery_submission_id', 'Gallery URL (Optional)') !!}
+                {!! Form::label('gallery_submission_id', 'Gallery URL') !!}
                 {!! add_help('Select the gallery submission this prompt is for.') !!}
                 {!! Form::select('gallery_submission_id', $userGallerySubmissions, $submission->data['gallery_submission_id'] ?? (old('gallery_submission_id') ?? Request::get('gallery_submission_id')), [
                     'class' => 'form-control selectize',
@@ -72,40 +72,6 @@
     </div>
 @endif
 
-<div class="card mb-3">
-    <div class="card-header h2">
-        Rewards
-    </div>
-    <div class="card-body">
-        @if ($isClaim)
-            <p>Select the rewards you would like to claim.</p>
-        @else
-            <p>Note that any rewards added here are <u>in addition</u> to the default prompt rewards. If you do not require any additional rewards, you can leave this blank.</p>
-        @endif
-
-        {{-- previous input --}}
-        @if (old('rewardable_type'))
-            @php
-                $loots = [];
-                foreach (old('rewardable_type') as $key => $type) {
-                    if (!isset(old('rewardable_id')[$key])) {
-                        continue;
-                    }
-                    $loots[] = (object) [
-                        'rewardable_type' => $type,
-                        'rewardable_id' => old('rewardable_id')[$key],
-                        'quantity' => old('quantity')[$key] ?? 1,
-                    ];
-                }
-            @endphp
-        @endif
-        @if ($isClaim)
-            @include('widgets._loot_select', ['loots' => $submission->id ? $submission->rewards : $loots ?? null, 'showLootTables' => false, 'showRaffles' => true])
-        @else
-            @include('widgets._loot_select', ['loots' => $submission->id ? $submission->rewards : $loots ?? null, 'showLootTables' => false, 'showRaffles' => false])
-        @endif
-    </div>
-</div>
 
 @if (!$isClaim)
     <div id="criterion-section" class="{{ $submission->prompt_id ? '' : (Request::get('prompt_id') ? '' : 'hide') }}">

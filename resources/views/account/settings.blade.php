@@ -1,3 +1,4 @@
+
 @extends('account.layout')
 
 @section('account-title')
@@ -9,11 +10,11 @@
 
     <h1><img class="img-fluid" style="max-width:40px;" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716169_vhqVbYs0ZYhd3Fk.webp"> Settings</h1>
 
+    {{-- AVATAR --}}
     <div class="card p-3 mb-2">
         <h3>Avatar</h3>
         @if (Auth::user()->isStaff)
-            <div class="alert alert-info">For admins - note that .GIF avatars leave a tmp file in the directory (e.g php2471.tmp). There is an automatic schedule to delete these files.
-            </div>
+            <div class="alert alert-info">For admins - note that .GIF avatars leave a tmp file in the directory (e.g php2471.tmp). There is an automatic schedule to delete these files.</div>
         @endif
         <div class="alert alert-info">
             Allowed avatar image types: jpeg, jpg, gif, png, webp. Max upload size is 1 MB.
@@ -41,6 +42,7 @@
         {!! Form::close() !!}
     </div>
 
+    {{-- PROFILE HEADER IMAGE --}}
     <div class="card p-3 mb-2">
         <h3>Profile Header Image</h3>
         <div class="alert alert-info">
@@ -59,6 +61,7 @@
         {!! Form::close() !!}
     </div>
 
+    {{-- STATUS MESSAGE --}}
     <div class="card p-3 mb-2">
         <h3>Status Message</h3>
         <p>
@@ -94,6 +97,7 @@
         {!! Form::close() !!}
     </div>
 
+    {{-- PROFILE --}}
     <div class="card p-3 mb-2">
         <h3>Profile</h3>
         {!! Form::open(['url' => 'account/profile']) !!}
@@ -111,37 +115,43 @@
         {!! Form::close() !!}
     </div>
 
+    {{-- STAFF PROFILE --}}
     @if (Auth::user()->isStaff)
         @include('widgets._staff_profile_form', ['user' => Auth::user(), 'adminView' => 0])
     @endif
 
+    {{-- BORDER --}}
     <div class="card p-3 mb-2">
         <h3>Border</h3>
         <p>Change your onsite border.</p>
         <p>Standard borders behave as normal. Variants may be different colors or even border styles than the main border. If your chosen main border has a "layer" associated with it, you can layer that image with one of its variant's borders.</p>
         <p>Variants supersede standard borders, and layers supersede variants.</p>
+
         {!! Form::open(['url' => 'account/border']) !!}
         <div class="row">
             <div class="col-md-6 form-group">
                 {!! Form::label('Border') !!}
-                {!! Form::select('border', $borders, Auth::user()->border_id, ['class' => 'form-control', 'id' => 'border']) !!}
+                {!! Form::select('border', $borders ?? [], Auth::user()->border_id, ['class' => 'form-control', 'id' => 'border']) !!}
             </div>
             <div class="col-md-6 form-group">
                 {!! Form::label('Border Variant') !!}
-                {!! Form::select('border_variant_id', $border_variants, Auth::user()->border_variant_id, ['class' => 'form-control', 'id' => 'bordervariant']) !!}
+                {!! Form::select('border_variant_id', $border_variants ?? [], Auth::user()->border_variant_id, ['class' => 'form-control', 'id' => 'bordervariant']) !!}
             </div>
         </div>
-        <div id="layers">
-        </div>
+
+        <div id="layers"></div>
+
         <h4>Border Style</h4>
         <h5>Flip</h5>
         <p>Flip this border (horizontally.)</p>
+
         <div class="row">
             <div class="col-md-6 form-group">
                 {!! Form::checkbox('border_flip', 1, Auth::user()->settings->border_settings['border_flip'] ?? 0, ['class' => 'form-check-input', 'data-toggle' => 'toggle']) !!}
                 {!! Form::label('border_flip', 'Flip Border', ['class' => 'form-check-label ml-3']) !!}
             </div>
         </div>
+
         <div class="text-right">
             {!! Form::submit('Edit', ['class' => 'btn btn-primary']) !!}
         </div>
@@ -149,7 +159,8 @@
 
         <h3 class="text-center">Your Borders</h3>
         <div class="card p-3 mb-2 image-info-box">
-            @if ($default->count())
+
+            @if (isset($default) && $default->count())
                 <h4 class="mb-0">Default</h4>
                 <hr class="mt-0">
                 <div class="row">
@@ -165,7 +176,8 @@
                     @endforeach
                 </div>
             @endif
-            @if (Auth::user()->borders->count())
+
+            @if (Auth::user()->borders && Auth::user()->borders->count())
                 <h4 class="mb-0">Unlocked</h4>
                 <hr class="mt-0">
                 <div class="row">
@@ -181,30 +193,32 @@
                     @endforeach
                 </div>
             @endif
-            @if (Auth::user()->isStaff)
-                @if ($admin->count())
-                    <h4 class="mb-0">Staff-Only</h4>
-                    <hr class="mt-0">
-                    <small>You can see these as a member of staff</small>
-                    <div class="row">
-                        @foreach ($admin as $border)
-                            <div class="col-md-3 col-6 text-center">
-                                <div class="shop-image">
-                                    {!! $border->preview() !!}
-                                </div>
-                                <div class="shop-name mt-1 text-center">
-                                    <h5>{!! $border->displayName !!}</h5>
-                                </div>
+
+            @if (Auth::user()->isStaff && isset($admin) && $admin->count())
+                <h4 class="mb-0">Staff-Only</h4>
+                <hr class="mt-0">
+                <small>You can see these as a member of staff</small>
+                <div class="row">
+                    @foreach ($admin as $border)
+                        <div class="col-md-3 col-6 text-center">
+                            <div class="shop-image">
+                                {!! $border->preview() !!}
                             </div>
-                        @endforeach
-                    </div>
-                @endif
+                            <div class="shop-name mt-1 text-center">
+                                <h5>{!! $border->displayName !!}</h5>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
             @endif
+
         </div>
         <div class="text-right mb-4">
             <a href="{{ url(Auth::user()->url . '/border-logs') }}">View logs...</a>
         </div>
     </div>
+
+    {{-- THEME --}}
     <div class="card p-3 mb-2">
         <h3>Theme</h3>
         <p>Change the way the site looks for you!</p>
@@ -212,31 +226,22 @@
         <div class="form-group row">
             <label class="col-md-3 col-form-label">Base Theme</label>
             <div class="col-md-9">
-                {!! Form::select('theme', $themeOptions, Auth::user()->theme_id ? Auth::user()->theme_id : ($theme ? $theme->id : 0), ['class' => 'form-control']) !!}
-            </div>
-        </div>
-        <div class="form-group row">
-            <label class="col-md-3 col-form-label">Decorator Theme {!! add_help('A second complimentary theme that is layered over your base theme, and usually affects only a few pieces of the site.') !!}</label>
-            <div class="col-md-9">
-                {!! Form::select('decorator_theme', $decoratorThemes, Auth::user()->decorator_theme_id ? Auth::user()->decorator_theme_id : null, ['class' => 'form-control']) !!}
-            </div>
-        </div>
-        <div class="text-right">
-            {!! Form::submit('Edit', ['class' => 'btn btn-primary']) !!}
-        </div>
-        {!! Form::close() !!}
-    </div>
-    <div class="card p-3 mb-2">
-        <h3>Birthday Publicity</h3>
-        {!! Form::open(['url' => 'account/dob']) !!}
-        <div class="form-group row">
-            <label class="col-md-2 col-form-label">Setting</label>
-            <div class="col-md-10">
                 {!! Form::select(
-                    'birthday_setting',
-                    ['0' => '0: No one can see your birthday.', '1' => '1: Members can see your day and month.', '2' => '2: Anyone can see your day and month.', '3' => '3: Full date public.'],
-                    Auth::user()->settings->birthday_setting,
-                    ['class' => 'form-control'],
+                    'theme',
+                    $themeOptions ?? [],
+                    Auth::user()->theme_id ?? 0,
+                    ['class' => 'form-control']
+                ) !!}
+            </div>
+        </div>
+        <div class="form-group row">
+            <label class="col-md-3 col-form-label">Decorator Theme</label>
+            <div class="col-md-9">
+                {!! Form::select(
+                    'decorator_theme',
+                    $decoratorThemes ?? [],
+                    Auth::user()->decorator_theme_id ?? null,
+                    ['class' => 'form-control']
                 ) !!}
             </div>
         </div>
@@ -246,13 +251,24 @@
         {!! Form::close() !!}
     </div>
 
+    {{-- BIRTHDAY PUBLICITY --}}
     <div class="card p-3 mb-2">
-        <h3>Dashboard Guide Visibility</h3>
-        {!! Form::open(['url' => 'account/guide']) !!}
+        <h3>Birthday Publicity</h3>
+        {!! Form::open(['url' => 'account/dob']) !!}
         <div class="form-group row">
             <label class="col-md-2 col-form-label">Setting</label>
             <div class="col-md-10">
-                {!! Form::select('is_guide_active', ['0' => '0: The guide is disabled and not visible on the dashboard page.', '1' => '1: The guide is visible on the dashboard page.'], Auth::user()->settings->is_guide_active, ['class' => 'form-control']) !!}
+                {!! Form::select(
+                    'birthday_setting',
+                    [
+                        '0' => '0: No one can see your birthday.',
+                        '1' => '1: Members can see your day and month.',
+                        '2' => '2: Anyone can see your day and month.',
+                        '3' => '3: Full date public.'
+                    ],
+                    Auth::user()->settings->birthday_setting,
+                    ['class' => 'form-control']
+                ) !!}
             </div>
         </div>
         <div class="text-right">
@@ -261,6 +277,31 @@
         {!! Form::close() !!}
     </div>
 
+    {{-- DASHBOARD GUIDE VISIBILITY --}}
+    <div class="card p-3 mb-2">
+        <h3>Dashboard Guide Visibility</h3>
+        {!! Form::open(['url' => 'account/guide']) !!}
+        <div class="form-group row">
+            <label class="col-md-2 col-form-label">Setting</label>
+            <div class="col-md-10">
+                {!! Form::select(
+                    'is_guide_active',
+                    [
+                        '0' => '0: The guide is disabled and not visible on the dashboard page.',
+                        '1' => '1: The guide is visible on the dashboard page.'
+                    ],
+                    Auth::user()->settings->is_guide_active,
+                    ['class' => 'form-control']
+                ) !!}
+            </div>
+        </div>
+        <div class="text-right">
+            {!! Form::submit('Edit', ['class' => 'btn btn-primary']) !!}
+        </div>
+        {!! Form::close() !!}
+    </div>
+
+    {{-- ALLOW PROFILE COMMENTS --}}
     <div class="card p-3 mb-2">
         <h3>Allow Profile Comments</h3>
         {!! Form::open(['url' => 'account/comments']) !!}
@@ -268,7 +309,15 @@
         <div class="form-group row">
             <label class="col-md-2 col-form-label">Setting</label>
             <div class="col-md-10">
-                {!! Form::select('allow_profile_comments', ['0' => '0: No one can comment on your profile.', '1' => '1: Users can comment on your profile.'], Auth::user()->settings->allow_profile_comments, ['class' => 'form-control']) !!}
+                {!! Form::select(
+                    'allow_profile_comments',
+                    [
+                        '0' => '0: No one can comment on your profile.',
+                        '1' => '1: Users can comment on your profile.'
+                    ],
+                    Auth::user()->settings->allow_profile_comments,
+                    ['class' => 'form-control']
+                ) !!}
             </div>
         </div>
         <div class="text-right">
@@ -277,6 +326,7 @@
         {!! Form::close() !!}
     </div>
 
+    {{-- CHARACTER COMMENTS --}}
     <div class="card p-3 mb-2">
         <h3>Character Comments</h3>
         <p>If enabled, others will be able to comment on your characters and/or MYO slots.</p>
@@ -294,6 +344,8 @@
         </div>
         {!! Form::close() !!}
     </div>
+
+    {{-- AUTO-SELECT FIRST STACK --}}
     <div class="card p-3 mb-2">
         <h3>Auto-Select First Stack</h3>
         {!! Form::open(['url' => 'account/stack-auto-select']) !!}
@@ -307,10 +359,10 @@
                     'stack_auto_selected',
                     [
                         '0' => '0: Disabled. You must select a stack yourself.',
-                        '1' => '1: Enabled. The first stack is used automatically.',
+                        '1' => '1: Enabled. The first stack is used automatically.'
                     ],
                     Auth::user()->settings->stack_auto_selected,
-                    ['class' => 'form-control'],
+                    ['class' => 'form-control']
                 ) !!}
             </div>
         </div>
@@ -320,6 +372,7 @@
         {!! Form::close() !!}
     </div>
 
+    {{-- CHARACTER WARNING VISIBILITY --}}
     <div class="card p-3 mb-2">
         <h3>Character Warning Visibility</h3>
         <p>This setting will change how characters with content warnings are displayed to you.</p>
@@ -329,9 +382,13 @@
             <div class="col-md-10">
                 {!! Form::select(
                     'content_warning_visibility',
-                    ['0' => '0: Character has pop-up warning and censored icons.', '1' => '1: Character has pop-up warnings only.', '2' => '2: No warnings will appear on characters.'],
+                    [
+                        '0' => '0: Character has pop-up warning and censored icons.',
+                        '1' => '1: Character has pop-up warnings only.',
+                        '2' => '2: No warnings will appear on characters.'
+                    ],
                     Auth::user()->settings->content_warning_visibility,
-                    ['class' => 'form-control'],
+                    ['class' => 'form-control']
                 ) !!}
             </div>
         </div>
@@ -341,6 +398,7 @@
         {!! Form::close() !!}
     </div>
 
+    {{-- ADMIN NOTIFICATIONS --}}
     @if (Auth::user()->isStaff && config('lorekeeper.extensions.admin_notifications'))
         <div class="card p-3 mb-2">
             <h3>Admin Notifications</h3>
@@ -348,13 +406,29 @@
             <div class="form-group row">
                 <label class="col-md-2 col-form-label">Setting</label>
                 <div class="col-md-10">
-                    {!! Form::select('admin_notifs', ['0' => '0: Do not show number of notifications.', '1' => '1: Show number of waiting notifications.'], Auth::user()->settings->admin_notifs, ['class' => 'form-control']) !!}
+                    {!! Form::select(
+                        'admin_notifs',
+                        [
+                            '0' => '0: Do not show number of notifications.',
+                            '1' => '1: Show number of waiting notifications.'
+                        ],
+                        Auth::user()->settings->admin_notifs,
+                        ['class' => 'form-control']
+                    ) !!}
                 </div>
             </div>
             <div class="form-group row">
                 <label class="col-md-2 col-form-label">Compact Number</label>
                 <div class="col-md-10">
-                    {!! Form::select('admin_notifs_nr_size', ['0' => '0: Do not make number more compact.', '1' => '1: Make notification number more compact.'], Auth::user()->settings->admin_notifs_nr_size, ['class' => 'form-control']) !!}
+                    {!! Form::select(
+                        'admin_notifs_nr_size',
+                        [
+                            '0' => '0: Do not make number more compact.',
+                            '1' => '1: Make notification number more compact.'
+                        ],
+                        Auth::user()->settings->admin_notifs_nr_size,
+                        ['class' => 'form-control']
+                    ) !!}
                 </div>
             </div>
             <div class="text-right">
@@ -364,6 +438,7 @@
         </div>
     @endif
 
+    {{-- EMAIL ADDRESS --}}
     <div class="card p-3 mb-2">
         <h3>Email Address</h3>
         <p>Changing your email address will require you to re-verify your email address.</p>
@@ -380,6 +455,7 @@
         {!! Form::close() !!}
     </div>
 
+    {{-- CHANGE USERNAME --}}
     @if (config('lorekeeper.settings.allow_username_changes'))
         <div class="card p-3 mb-2">
             <h3>Change Username</h3>
@@ -412,6 +488,7 @@
         </div>
     @endif
 
+    {{-- CHANGE PASSWORD --}}
     <div class="card p-3 mb-2">
         <h3>Change Password</h3>
         {!! Form::open(['url' => 'account/password']) !!}
@@ -439,19 +516,17 @@
         {!! Form::close() !!}
     </div>
 
+    {{-- TWO-FACTOR AUTHENTICATION --}}
     <div class="card p-3 mb-2">
         <h3>Two-Factor Authentication</h3>
-
         <p>Two-factor authentication acts as a second layer of protection for your account. It uses an app on your phone-- such as Google Authenticator-- and information provided by the site to generate a random code that changes frequently.</p>
 
         <div class="alert alert-info">
-            Please note that two-factor authentication is only used when logging in directly to the site (with an email address and password), and not when logging in via an off-site account. If you log in using an off-site account, consider enabling
-            two-factor authentication on that site instead!
+            Please note that two-factor authentication is only used when logging in directly to the site (with an email address and password), and not when logging in via an off-site account. If you log in using an off-site account, consider enabling two-factor authentication on that site instead!
         </div>
 
         @if (!isset(Auth::user()->two_factor_secret))
-            <p>In order to enable two-factor authentication, you will need to scan a QR code with an authenticator app on your phone. Two-factor authentication will not be enabled until you do so and confirm by entering one of the codes provided by your
-                authentication app.</p>
+            <p>In order to enable two-factor authentication, you will need to scan a QR code with an authenticator app on your phone. Two-factor authentication will not be enabled until you do so and confirm by entering one of the codes provided by your authentication app.</p>
             {!! Form::open(['url' => 'account/two-factor/enable']) !!}
             <div class="text-right">
                 {!! Form::submit('Enable', ['class' => 'btn btn-primary']) !!}
@@ -459,7 +534,6 @@
             {!! Form::close() !!}
         @elseif(isset(Auth::user()->two_factor_secret))
             <p>Two-factor authentication is currently enabled.</p>
-
             <h4>Disable Two-Factor Authentication</h4>
             <p>To disable two-factor authentication, you must enter a code from your authenticator app.</p>
             {!! Form::open(['url' => 'account/two-factor/disable']) !!}
@@ -476,6 +550,8 @@
         @endif
     </div>
 @endsection
+
+{{-- MAIN SCRIPTS --}}
 @section('scripts')
     @include('js._tinymce_wysiwyg')
     @include('widgets._datetimepicker_js')
@@ -533,6 +609,7 @@
     @endif
 @endsection
 
+{{-- BORDER AJAX --}}
 @section('scripts')
     @parent
     <script>
@@ -546,6 +623,7 @@
 
         function refreshBorder() {
             var border = $('#border').val();
+
             $.ajax({
                 type: "GET",
                 url: "{{ url('account/check-border') }}?border=" + border,
@@ -555,6 +633,7 @@
             }).fail(function(jqXHR, textStatus, errorThrown) {
                 alert("AJAX call failed: " + textStatus + ", " + errorThrown);
             });
+
             $.ajax({
                 type: "GET",
                 url: "{{ url('account/check-layers') }}?border=" + border,
@@ -568,12 +647,12 @@
     </script>
 @endsection
 
+{{-- SELECTIZE --}}
 @section('scripts')
-@parent
-<script>
-$( document ).ready(function() {
-    $('.selectize').selectize();
-});
-
-</script>
+    @parent
+    <script>
+        $(document).ready(function() {
+            $('.selectize').selectize();
+        });
+    </script>
 @endsection
