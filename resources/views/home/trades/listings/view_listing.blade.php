@@ -136,8 +136,7 @@
 @endsection
 
 <style>
-
     body.modal-open .main-content {
-    backdrop-filter: none;
-}
+        backdrop-filter: none;
+    }
 </style>

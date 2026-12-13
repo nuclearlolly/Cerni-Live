@@ -10,7 +10,7 @@
     <h1>
         <img class="img-fluid" style="max-width:40px;" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716169_vhqVbYs0ZYhd3Fk.webp"> Shops
     </h1>
- 
+
     <div class="row shops-row justify-content-center">
         @foreach ($shops as $shop)
             @if ($shop->is_staff)
@@ -33,7 +33,7 @@
         --}}
     </div>
 
-        @if (count($convertOptions))
+    @if (count($convertOptions))
         <h3>Convert Currency</h3>
         <p>Converting currency is a way to exchange one currency for another. The conversion rates are set by the site administrators and may change over time.</p>
         {!! Form::open(['url' => 'bank/convert']) !!}

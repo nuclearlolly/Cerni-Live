@@ -23,7 +23,7 @@
         <div class="sidebar-item"><a href="{{ $user->url . '/bank' }}" class="{{ set_active('user/' . $user->name . '/bank*') }}">Bank</a></div>
         <div class="sidebar-item"><a href="{{ $user->url . '/pets' }}" class="{{ set_active('user/' . $user->name . '/pets*') }}">Pets</a></div>
         <div class="sidebar-item"><a href="{{ $user->url . '/record-book' }}" class="{{ set_active('user/' . $user->name . '/record-book*') }}">Record Book</a></div>
-        <div class="sidebar-item"><a href="{{ $user->url.'/borders' }}" class="{{ set_active('user/'.$user->name.'/borders*') }}">Borders</a></div>
+        <div class="sidebar-item"><a href="{{ $user->url . '/borders' }}" class="{{ set_active('user/' . $user->name . '/borders*') }}">Borders</a></div>
     </li>
     <li class="sidebar-section">
         <div class="sidebar-section-header">History</div>
@@ -33,7 +33,7 @@
         <div class="sidebar-item"><a href="{{ $user->url . '/currency-logs' }}" class="{{ set_active($user->url . '/currency-logs*') }}">Currency Logs</a></div>
         <div class="sidebar-item"><a href="{{ $user->url . '/award-logs' }}" class="{{ set_active('user/' . $user->name . '/award-logs*') }}">Award Logs</a></div>
         <div class="sidebar-item"><a href="{{ $user->url . '/collection-logs' }}" class="{{ set_active($user->url . '/collection-logs*') }}">Collection Logs</a></div>
-        <div class="sidebar-item"><a href="{{ $user->url.'/border-logs' }}" class="{{ set_active('user/'.$user->name.'/border-logs*') }}">Border Logs</a></div>
+        <div class="sidebar-item"><a href="{{ $user->url . '/border-logs' }}" class="{{ set_active('user/' . $user->name . '/border-logs*') }}">Border Logs</a></div>
         <div class="sidebar-item"><a href="{{ $user->url . '/submissions' }}" class="{{ set_active('user/' . $user->name . '/submissions*') }}">Submissions</a></div>
     </li>
 

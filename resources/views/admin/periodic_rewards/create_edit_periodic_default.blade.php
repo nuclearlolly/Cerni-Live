@@ -38,7 +38,9 @@
 
     {!! Form::close() !!}
 
-    <div class="alert alert-info"><p>You can add both user and character rewards to populate in. You can't convert character rewards to user rewards and vice versa, even when toggling on this default in the user or character reward editor, so make your decisions carefully!</div>
+    <div class="alert alert-info">
+        <p>You can add both user and character rewards to populate in. You can't convert character rewards to user rewards and vice versa, even when toggling on this default in the user or character reward editor, so make your decisions carefully!
+    </div>
 
     @include('widgets._periodic_loot_select', [
         'object' => $default,
@@ -58,7 +60,6 @@
         'reward_key' => 'periodicCharacterRewards',
         'default' => true,
     ])
-
 @endsection
 
 @section('scripts')

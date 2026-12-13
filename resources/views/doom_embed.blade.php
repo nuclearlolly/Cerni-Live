@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <meta charset="utf-8">
 
@@ -7,7 +8,8 @@
     <script src="https://v8.js-dos.com/latest/js-dos.js"></script>
 
     <style>
-        html, body {
+        html,
+        body {
             margin: 0;
             height: 100%;
             overflow: hidden;
@@ -23,15 +25,16 @@
 
 <body>
 
-<div id="dos"></div>
+    <div id="dos"></div>
 
-<script>
-    Dos(document.getElementById("dos"), {
-        url: "/gam/doom.jsdos",
-        style: "hidden",
-        noSocialLinks: true
-    });
-</script>
+    <script>
+        Dos(document.getElementById("dos"), {
+            url: "/gam/doom.jsdos",
+            style: "hidden",
+            noSocialLinks: true
+        });
+    </script>
 
 </body>
+
 </html>

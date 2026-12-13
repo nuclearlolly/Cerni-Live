@@ -106,23 +106,25 @@
                     </div>
 
                     @if ($gallery->prompt_selection == 1 && (!$submission->id || Auth::user()->hasPower('manage_submissions')))
-                    <div class="form-group">
-                        {!! Form::label('prompt_id', ($submission->id && Auth::user()->hasPower('manage_submissions') ? '[Admin] ' : '') . 'Prompt (Optional)', ['class' => 'h5']) !!} {!! add_help(
-                            'This <strong>does not</strong> automatically submit to the selected prompt, and you will need to submit to it separately. The prompt selected here will be displayed on the submission page for future reference. You will not be able to edit this after creating the submission.',
-                        ) !!}
-                        {!! Form::select('prompt_id', $prompts, $submission->prompt_id ?? old('prompt_id'), ['class' => 'form-control selectize', 'id' => 'prompt', 'placeholder' => 'Select a Prompt']) !!}
-                    </div>
+                        <div class="form-group">
+                            {!! Form::label('prompt_id', ($submission->id && Auth::user()->hasPower('manage_submissions') ? '[Admin] ' : '') . 'Prompt (Optional)', ['class' => 'h5']) !!} {!! add_help(
+                                'This <strong>does not</strong> automatically submit to the selected prompt, and you will need to submit to it separately. The prompt selected here will be displayed on the submission page for future reference. You will not be able to edit this after creating the submission.',
+                            ) !!}
+                            {!! Form::select('prompt_id', $prompts, $submission->prompt_id ?? old('prompt_id'), ['class' => 'form-control selectize', 'id' => 'prompt', 'placeholder' => 'Select a Prompt']) !!}
+                        </div>
                     @else
-                    {!! $submission->prompt_id ? '<p><strong>Prompt:</strong> ' . $submission->prompt->displayName . '</p>' : '' !!}
+                        {!! $submission->prompt_id ? '<p><strong>Prompt:</strong> ' . $submission->prompt->displayName . '</p>' : '' !!}
                     @endif
 
-                    @if($gallery->location_selection == 1 && (!$submission->id || Auth::user()->hasPower('manage_submissions')))
-                    <div class="form-group">
-                        {!! Form::label('location_id', ($submission->id && Auth::user()->hasPower('manage_submissions') ? '[Admin] ' : '').'Location (Optional)') !!} {!! add_help('This <strong>does not</strong> automatically submit to the selected location, and you will need to submit to it separately. The location selected here will be displayed on the submission page for future reference. You will not be able to edit this after creating the submission.') !!}
-                        {!! Form::select('location_id', $locations, $submission->location_id, ['class' => 'form-control selectize', 'id' => 'location', 'placeholder' => 'Select a Location']) !!}
-                    </div>
+                    @if ($gallery->location_selection == 1 && (!$submission->id || Auth::user()->hasPower('manage_submissions')))
+                        <div class="form-group">
+                            {!! Form::label('location_id', ($submission->id && Auth::user()->hasPower('manage_submissions') ? '[Admin] ' : '') . 'Location (Optional)') !!} {!! add_help(
+                                'This <strong>does not</strong> automatically submit to the selected location, and you will need to submit to it separately. The location selected here will be displayed on the submission page for future reference. You will not be able to edit this after creating the submission.',
+                            ) !!}
+                            {!! Form::select('location_id', $locations, $submission->location_id, ['class' => 'form-control selectize', 'id' => 'location', 'placeholder' => 'Select a Location']) !!}
+                        </div>
                     @else
-                        {!! $submission->location_id ? '<p><strong>Location:</strong> '.$submission->location->displayName.'</p>' : '' !!}
+                        {!! $submission->location_id ? '<p><strong>Location:</strong> ' . $submission->location->displayName . '</p>' : '' !!}
                     @endif
 
                     <div class="card mb-4" style="margin-top:25px;">
@@ -183,27 +185,27 @@
         </div>
 
         <h3>Characters</h3>
-                <p>
-                    Add the characters included in this piece.
-                    @if (Settings::get('gallery_submissions_reward_currency'))
-                        This helps the staff processing your submission award {!! $currency->displayName !!} for it, so be sure to add every character.
-                    @endif
-                </p>
-                <div id="characters" class="mb-3">
-                    @if ($submission->id)
-                        @foreach ($submission->characters as $character)
-                            @include('galleries._character_select_entry', ['character' => $character, 'characters' => $characters])
-                        @endforeach
-                    @endif
-                    @if (old('slug'))
-                        @foreach (array_unique(old('slug')) as $slug)
-                            @include('galleries._character_select_entry', ['character' => \App\Models\Character\Character::where('slug', $slug)->first(), 'characters' => $characters])
-                        @endforeach
-                    @endif
-                </div>
-                <div class="text-right mb-3">
-                    <a href="#" class="btn btn-outline-info" id="addCharacter">Add Character</a>
-                </div>
+        <p>
+            Add the characters included in this piece.
+            @if (Settings::get('gallery_submissions_reward_currency'))
+                This helps the staff processing your submission award {!! $currency->displayName !!} for it, so be sure to add every character.
+            @endif
+        </p>
+        <div id="characters" class="mb-3">
+            @if ($submission->id)
+                @foreach ($submission->characters as $character)
+                    @include('galleries._character_select_entry', ['character' => $character, 'characters' => $characters])
+                @endforeach
+            @endif
+            @if (old('slug'))
+                @foreach (array_unique(old('slug')) as $slug)
+                    @include('galleries._character_select_entry', ['character' => \App\Models\Character\Character::where('slug', $slug)->first(), 'characters' => $characters])
+                @endforeach
+            @endif
+        </div>
+        <div class="text-right mb-3">
+            <a href="#" class="btn btn-outline-info" id="addCharacter">Add Character</a>
+        </div>
 
         @if ($gallery->criteria->count() > 0)
             <h2 id="criterion-section" class="mt-5">

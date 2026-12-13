@@ -25,8 +25,8 @@
                 <div class="world-entry-text mb-3">
                     <div class="card">
                         <div class="card-body">
-                    {!! $collection->description !!}
-                    </div>
+                            {!! $collection->description !!}
+                        </div>
                     </div>
                 </div>
                 <div class="card mb-3" style="border-top-right-radius: 1.8em; border-top-left-radius: 1.7em; box-shadow: 0px 0px 6px 3px rgba(70, 0, 136, 0.08); padding-bottom: 0px;">
@@ -35,24 +35,24 @@
                     </button>
                     <div class="content" style="border-bottom-right-radius: 0em; border-bottom-left-radius: 0em; padding-left: 30px; padding-right: 30px; background-color: #5114a200;">
                         @include('home.collection._collection_ingredient_entry', ['ingredient' => $collection->ingredient])
-                            @if ($collection->parent_id && Auth::check() && !Auth::user()->hasCollection($collection->id))
-                                <h4> Prerequisite </h4>
-                                    @php
-                                        if (Auth::check()) {
-                                            $completed = DB::table('user_collections')
-                                                ->where('user_id', Auth::user()->id)
-                                                ->where('collection_id', $collection->parent_id)
-                                                ->count();
-                                        }
-                                    @endphp
-                                    @if (!Auth::check() || !$completed)
-                                        <div class="alert alert-danger">This collection requires you to have completed {!! $collection->parent->displayName !!} before you can complete it.</div>
-                                    @else
-                                        <div class="alert alert-success">You've completed {!! $collection->parent->displayName !!} and can complete this collection!</div>
-                                    @endif
-                                @elseif(!Auth::check() && $collection->parent_id)
-                                    <div class="alert alert-danger">This collection requires you to have completed {!! $collection->parent->displayName !!} before you can complete it.</div>
-                                @endif
+                        @if ($collection->parent_id && Auth::check() && !Auth::user()->hasCollection($collection->id))
+                            <h4> Prerequisite </h4>
+                            @php
+                                if (Auth::check()) {
+                                    $completed = DB::table('user_collections')
+                                        ->where('user_id', Auth::user()->id)
+                                        ->where('collection_id', $collection->parent_id)
+                                        ->count();
+                                }
+                            @endphp
+                            @if (!Auth::check() || !$completed)
+                                <div class="alert alert-danger">This collection requires you to have completed {!! $collection->parent->displayName !!} before you can complete it.</div>
+                            @else
+                                <div class="alert alert-success">You've completed {!! $collection->parent->displayName !!} and can complete this collection!</div>
+                            @endif
+                        @elseif(!Auth::check() && $collection->parent_id)
+                            <div class="alert alert-danger">This collection requires you to have completed {!! $collection->parent->displayName !!} before you can complete it.</div>
+                        @endif
                     </div>
                 </div>
             </div>

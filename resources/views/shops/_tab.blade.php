@@ -90,12 +90,7 @@
             @php
                 $firstItem = $categoryItems->first();
                 $isItemCategory = $firstItem instanceof \App\Models\Item\Item;
-                $subcategories = $isItemCategory
-                    ? $categoryItems->pluck('subcategory')
-                        ->filter()
-                        ->unique('id')
-                        ->sortByDesc('sort')
-                    : collect();
+                $subcategories = $isItemCategory ? $categoryItems->pluck('subcategory')->filter()->unique('id')->sortByDesc('sort') : collect();
             @endphp
             <div class="tab-pane fade {{ $stock->count() == 1 ? 'show active' : '' }}" id="category-{{ $categoryId }}" role="tabpanel">
                 @if ($subcategories->count())

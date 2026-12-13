@@ -55,20 +55,21 @@
     </div>
 </div>
 <style>
-a {
-    color: #3c1700;
-}
-a:hover {
-    color: #652a06;
-}
+    a {
+        color: #3c1700;
+    }
 
-h3 a {
-    color: #dc7739 !important;
-}
-h3 a:hover {
-    color: #f39843 !important;
-}
+    a:hover {
+        color: #652a06;
+    }
 
+    h3 a {
+        color: #dc7739 !important;
+    }
+
+    h3 a:hover {
+        color: #f39843 !important;
+    }
 </style>
 <script>
     var coll = document.getElementsByClassName("collapsible");

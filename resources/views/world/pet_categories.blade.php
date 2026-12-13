@@ -7,7 +7,8 @@
 @section('content')
     {!! breadcrumbs(['World' => 'world', 'Pet Categories' => 'world/pet-categories']) !!}
     <h1>
-        <img class="img-fluid" style="max-width:40px;" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716169_vhqVbYs0ZYhd3Fk.webp"> Pet Categories</h1>
+        <img class="img-fluid" style="max-width:40px;" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716169_vhqVbYs0ZYhd3Fk.webp"> Pet Categories
+    </h1>
 
     <div>
         {!! Form::open(['method' => 'GET', 'class' => 'form-inline justify-content-end']) !!}

@@ -15,43 +15,43 @@
 
     <div class="card">
         <div class="card-body">
-    <h3>Incomplete Collections</h3>
-    @if (Auth::user()->incompletedCollections->count())
-            <div class="card-header">
-                <ul class="nav nav-tabs card-header-tabs">
-                    @foreach ($incomplete as $categoryId => $categorycollections)
-                        <li class="nav-item">
-                            <a class="btn nav-link a {{ $loop->first ? 'active' : '' }}" id="categoryTab-{{ isset($categories[$categoryId]) ? $categoryId : 'misc' }}" data-toggle="tab"
-                                href="#collectiontestincomp-{{ isset($categories[$categoryId]) ? $categoryId : 'misc' }}" role="tab">
-                                {!! isset($categories[$categoryId]) ? $categories[$categoryId]->name : 'Miscellaneous' !!}
-                            </a>
-                        </li>
-                    @endforeach
-                </ul>
-            </div>
-            <div class="card-body tab-content" style="padding-bottom: 0rem;">
-                @foreach ($incomplete as $categoryId => $categorycollections)
-                    <div class="tab-pane fade {{ $loop->first ? 'show active' : '' }}" id="collectiontestincomp-{{ isset($categories[$categoryId]) ? $categoryId : 'misc' }}">
-                        @foreach ($categorycollections->chunk(4) as $incomplete)
-                            <div class="row mb-3">
-                                @foreach ($incomplete as $collection)
-                                    @include('home.collection._smaller_collection_card', ['collection' => $collection])
-                                @endforeach
-                            </div>
+            <h3>Incomplete Collections</h3>
+            @if (Auth::user()->incompletedCollections->count())
+                <div class="card-header">
+                    <ul class="nav nav-tabs card-header-tabs">
+                        @foreach ($incomplete as $categoryId => $categorycollections)
+                            <li class="nav-item">
+                                <a class="btn nav-link a {{ $loop->first ? 'active' : '' }}" id="categoryTab-{{ isset($categories[$categoryId]) ? $categoryId : 'misc' }}" data-toggle="tab"
+                                    href="#collectiontestincomp-{{ isset($categories[$categoryId]) ? $categoryId : 'misc' }}" role="tab">
+                                    {!! isset($categories[$categoryId]) ? $categories[$categoryId]->name : 'Miscellaneous' !!}
+                                </a>
+                            </li>
                         @endforeach
-                    </div>
-                @endforeach
-            </div>
-    @else
-        You've completed all current collections!
-    @endif
-    </div>
+                    </ul>
+                </div>
+                <div class="card-body tab-content" style="padding-bottom: 0rem;">
+                    @foreach ($incomplete as $categoryId => $categorycollections)
+                        <div class="tab-pane fade {{ $loop->first ? 'show active' : '' }}" id="collectiontestincomp-{{ isset($categories[$categoryId]) ? $categoryId : 'misc' }}">
+                            @foreach ($categorycollections->chunk(4) as $incomplete)
+                                <div class="row mb-3">
+                                    @foreach ($incomplete as $collection)
+                                        @include('home.collection._smaller_collection_card', ['collection' => $collection])
+                                    @endforeach
+                                </div>
+                            @endforeach
+                        </div>
+                    @endforeach
+                </div>
+            @else
+                You've completed all current collections!
+            @endif
+        </div>
     </div>
 
     <div class="card" style="margin-top:10px;">
         <div class="card-body">
-    <h3>Your Completed Collections</h3>
-    @if (Auth::user()->collections->count())
+            <h3>Your Completed Collections</h3>
+            @if (Auth::user()->collections->count())
                 <ul class="nav nav-tabs card-header-tabs">
                     @foreach ($collections as $categoryId => $categorycollections)
                         <li class="nav-item">
@@ -62,23 +62,23 @@
                         </li>
                     @endforeach
                 </ul>
-            <div class="card-body tab-content" style="margin-top:10px; padding-bottom: 0rem;">
-                @foreach ($collections as $categoryId => $categorycollections)
-                    <div class="tab-pane fade {{ $loop->first ? 'show active' : '' }}" id="collectiontest-{{ isset($categories[$categoryId]) ? $categoryId : 'misc' }}">
-                        @foreach ($categorycollections->chunk(4) as $collection)
-                            <div class="row mb-3">
-                                @foreach ($collection as $collection)
-                                    @include('home.collection._smaller_collection_card', ['collection' => $collection])
-                                @endforeach
-                            </div>
-                        @endforeach
-                    </div>
-                @endforeach
-            </div>
-    @else
-        You haven't completed any collections!
-    @endif
-    </div>
+                <div class="card-body tab-content" style="margin-top:10px; padding-bottom: 0rem;">
+                    @foreach ($collections as $categoryId => $categorycollections)
+                        <div class="tab-pane fade {{ $loop->first ? 'show active' : '' }}" id="collectiontest-{{ isset($categories[$categoryId]) ? $categoryId : 'misc' }}">
+                            @foreach ($categorycollections->chunk(4) as $collection)
+                                <div class="row mb-3">
+                                    @foreach ($collection as $collection)
+                                        @include('home.collection._smaller_collection_card', ['collection' => $collection])
+                                    @endforeach
+                                </div>
+                            @endforeach
+                        </div>
+                    @endforeach
+                </div>
+            @else
+                You haven't completed any collections!
+            @endif
+        </div>
     </div>
     <div class="text-right mb-4">
         <a href="{{ url(Auth::user()->url . '/collection-logs') }}">View logs...</a>
@@ -86,11 +86,11 @@
 @endsection
 <style>
     .a {
-    background-color: rgba(166, 94, 249, 0.48) !important;
-    color: #ffff !important;
-    border-radius: 1.5rem;
-    margin: 8px;
-}
+        background-color: rgba(166, 94, 249, 0.48) !important;
+        color: #ffff !important;
+        border-radius: 1.5rem;
+        margin: 8px;
+    }
 </style>
 
 @section('scripts')
