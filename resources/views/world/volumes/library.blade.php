@@ -176,30 +176,29 @@
 </style>
 @section('scripts')
     <script>
-        
-    document.addEventListener("DOMContentLoaded", () => {
-    const elements = document.querySelectorAll(".typewriter");
-
         document.addEventListener("DOMContentLoaded", () => {
-            const elements = document.querySelectorAll(".typewriter");
+                    const elements = document.querySelectorAll(".typewriter");
 
-            elements.forEach((element, index) => {
-                const fullHTML = element.innerHTML;
-                element.innerHTML = "";
+                    document.addEventListener("DOMContentLoaded", () => {
+                        const elements = document.querySelectorAll(".typewriter");
 
-                let i = 0;
+                        elements.forEach((element, index) => {
+                            const fullHTML = element.innerHTML;
+                            element.innerHTML = "";
 
-                setTimeout(() => {
-                    const typing = setInterval(() => {
-                        element.innerHTML = fullHTML.slice(0, i);
-                        i++;
+                            let i = 0;
 
-                        if (i > fullHTML.length) {
-                            clearInterval(typing);
-                        }
-                    }, 30);
-                }, index * 3500);
-            });
-        });
+                            setTimeout(() => {
+                                const typing = setInterval(() => {
+                                    element.innerHTML = fullHTML.slice(0, i);
+                                    i++;
+
+                                    if (i > fullHTML.length) {
+                                        clearInterval(typing);
+                                    }
+                                }, 30);
+                            }, index * 3500);
+                        });
+                    });
     </script>
 @endsection
