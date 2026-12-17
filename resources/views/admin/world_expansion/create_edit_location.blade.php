@@ -165,7 +165,7 @@
         $(document).ready(function() {
             $('.delete-type-button').on('click', function(e) {
                 e.preventDefault();
-                loadModal("{{ url('admin/world/locations/delete') }}/{{ $location->id }}", 'Delete Location');
+                loadModal("{{ secure_url('admin/world/locations/delete') }}/{{ $location->id }}", 'Delete Location');
             });
             $('.selectize').selectize();
         });
