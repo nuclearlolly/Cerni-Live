@@ -105,8 +105,8 @@ class LocationController extends Controller {
             'locations'    => $query->paginate(20)->appends($request->query()),
             'types'        => ['none' => 'Any Type'] + LocationType::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
             'loctypes'     => LocationType::get(),
-            'user_enabled' => Settings::get('WE_user_locations'),
-            'ch_enabled'   => Settings::get('WE_character_locations'),
+            'user_enabled' => 0,
+            'ch_enabled'   => Settings::get('WE_character_locations') ?: 2,
         ]);
     }
 
@@ -127,7 +127,7 @@ class LocationController extends Controller {
             'location'           => $location,
             'user_enabled'       => Settings::get('WE_user_locations'),
             'loctypes'           => LocationType::get(),
-            'ch_enabled'         => Settings::get('WE_character_locations'),
+            'ch_enabled'         => Settings::get('WE_character_locations') ?: 2,
             'fauna_categories'   => FaunaCategory::get(),
             'flora_categories'   => FloraCategory::get(),
             'event_categories'   => EventCategory::get(),

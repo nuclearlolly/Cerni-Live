@@ -120,7 +120,7 @@ class AccountController extends Controller {
             'user_faction_enabled' => Settings::get('WE_user_factions'),
             'char_enabled'         => Settings::get('WE_character_locations'),
             'char_faction_enabled' => Settings::get('WE_character_factions'),
-            'location_interval' => $interval[Settings::get('WE_change_timelimit')] ?? 'whenever',
+            'location_interval'    => $interval[Settings::get('WE_change_timelimit')] ?? 'whenever',
         ]);
     }
 

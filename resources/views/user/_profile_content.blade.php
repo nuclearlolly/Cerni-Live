@@ -1,4 +1,3 @@
-
 @if ($deactivated)
     <div style="filter:grayscale(1); opacity:0.75">
 @endif

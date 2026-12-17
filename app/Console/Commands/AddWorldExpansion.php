@@ -92,7 +92,7 @@ class AddWorldExpansion extends Command {
                 ],
 
             ]);
-            $this->info('Added:   WE_character_locations / Default: 0');
+            $this->info('Added:   WE_character_locations / Default: 2');
         } else {
             $this->line('Skipped: WE_character_locations');
         }
