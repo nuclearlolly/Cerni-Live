@@ -67,7 +67,7 @@
             </div>
         </div>
     </div>
- 
+
     <div class="card mb-4">
         <div class="card-body text-center">
             <h6 class="mb-0">✧ To learn more about how Prompts work, please check our <a href="https://www.cerniarpg.com/info/Guides">Newbie Guide</a> and <a href="https://www.cerniarpg.com/info/PromptBreakdown">Prompt Breakdown</a>. ✧</h6>

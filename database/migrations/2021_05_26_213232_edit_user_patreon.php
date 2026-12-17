@@ -14,7 +14,7 @@ class EditUserPatreon extends Migration {
             $table->engine = 'InnoDB';
 
             $table->dropForeign(['user_id']);
-            //$table->integer('user_id')->unsigned(false)->change();
+            // $table->integer('user_id')->unsigned(false)->change();
         });
 
         Schema::table('user_patreons', function (Blueprint $table) {

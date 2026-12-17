@@ -1,4 +1,3 @@
-
 @extends('user.layout', ['user' => isset($user) ? $user : null])
 
 @section('profile-title')

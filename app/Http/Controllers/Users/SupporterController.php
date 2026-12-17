@@ -15,7 +15,6 @@ use Patreon\API;
 use Patreon\OAuth;
 
 class SupporterController extends Controller {
-
     /**
      * Gets supporter index page.
      *

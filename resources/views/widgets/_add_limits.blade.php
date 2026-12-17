@@ -36,101 +36,101 @@
 @endphp
 
 
-    <h3>{{ isset($customHeader) ? $customHeader : 'Limits' }}</h3>
+<h3>{{ isset($customHeader) ? $customHeader : 'Limits' }}</h3>
 
-    <p>
-        You can add requirements to this object by clicking "Add Limit" & selecting a requirement from the dropdown below.
-        <br />
-        Requirements are used to determine if a specific action can be performed on an object.
-        <br /><b>Note that the checks for requirements are automatic, but their usage needs to be defined in the code.</b>
-        <br /><b>Dynamic limits are created in the admin panel, but execute their logic in the code.</b>
-    </p>
-    {!! isset($info) ? '<p class="alert alert-info">' . $info . '</p>' : '' !!}
+<p>
+    You can add requirements to this object by clicking "Add Limit" & selecting a requirement from the dropdown below.
+    <br />
+    Requirements are used to determine if a specific action can be performed on an object.
+    <br /><b>Note that the checks for requirements are automatic, but their usage needs to be defined in the code.</b>
+    <br /><b>Dynamic limits are created in the admin panel, but execute their logic in the code.</b>
+</p>
+{!! isset($info) ? '<p class="alert alert-info">' . $info . '</p>' : '' !!}
 
-    {!! Form::open(['url' => 'admin/limits']) !!}
-    {!! Form::hidden('object_model', get_class($object)) !!}
-    {!! Form::hidden('object_id', $object->id) !!}
-    <div class="limit">
-        <div id="limits">
-            @if ($limits)
-                <h5>Limits for {!! $limits->first()->object->displayName !!}</h5>
+{!! Form::open(['url' => 'admin/limits']) !!}
+{!! Form::hidden('object_model', get_class($object)) !!}
+{!! Form::hidden('object_id', $object->id) !!}
+<div class="limit">
+    <div id="limits">
+        @if ($limits)
+            <h5>Limits for {!! $limits->first()->object->displayName !!}</h5>
+        @endif
+        <div class="row border-bottom mb-3">
+            @if (!$hideIsUnlocked)
+                <div class="{{ $hideAutoUnlock ? 'col-md-12' : 'col-md' }} form-group">
+                    {!! Form::label('is_unlocked', 'Is Unlocked?', ['class' => 'form-label font-weight-bold']) !!}
+                    <p>
+                        If this is set to "No", the object will continue to be locked until all requirements are met, every time the user attempts to use or interact with it.
+                        <br />
+                        If this is set to "Yes", the object will be unlocked for the user to interact with indefinitely after the requirements are met once.
+                        <br />
+                        The "Yes" option is good for one-time unlocks such as shops, locations, certain prompts, etc.
+                    </p>
+                    {!! Form::select('is_unlocked', [true => 'Yes', false => 'No'], $limits ? $limits->first()->is_unlocked : false, ['class' => 'form-control']) !!}
+                </div>
+            @else
+                {!! Form::hidden('is_unlocked', $isUnlocked) !!}
             @endif
-            <div class="row border-bottom mb-3">
-                @if (!$hideIsUnlocked)
-                    <div class="{{ $hideAutoUnlock ? 'col-md-12' : 'col-md' }} form-group">
-                        {!! Form::label('is_unlocked', 'Is Unlocked?', ['class' => 'form-label font-weight-bold']) !!}
-                        <p>
-                            If this is set to "No", the object will continue to be locked until all requirements are met, every time the user attempts to use or interact with it.
-                            <br />
-                            If this is set to "Yes", the object will be unlocked for the user to interact with indefinitely after the requirements are met once.
-                            <br />
-                            The "Yes" option is good for one-time unlocks such as shops, locations, certain prompts, etc.
-                        </p>
-                        {!! Form::select('is_unlocked', [true => 'Yes', false => 'No'], $limits ? $limits->first()->is_unlocked : false, ['class' => 'form-control']) !!}
+            @if (!$hideAutoUnlock)
+                <div class="col-md form-group border-left">
+                    {!! Form::label('is_auto_unlocked', 'Automatically Unlock?', ['class' => 'form-label font-weight-bold']) !!} {!! add_help("This only affects objects with 'Is Unlocked?' set to 'Yes'.") !!}
+                    <p>
+                        If this is set to "No", the user must manually unlock the object by interacting with it - ex. clicking on the "Unlock" button.
+                    </p>
+                    <div class="text-warning">
+                        This will prevent the limits from being used as part of a series of actions, ex. prompt submissions.
                     </div>
-                @else
-                    {!! Form::hidden('is_unlocked', $isUnlocked) !!}
-                @endif
-                @if (!$hideAutoUnlock)
-                    <div class="col-md form-group border-left">
-                        {!! Form::label('is_auto_unlocked', 'Automatically Unlock?', ['class' => 'form-label font-weight-bold']) !!} {!! add_help("This only affects objects with 'Is Unlocked?' set to 'Yes'.") !!}
-                        <p>
-                            If this is set to "No", the user must manually unlock the object by interacting with it - ex. clicking on the "Unlock" button.
-                        </p>
-                        <div class="text-warning">
-                            This will prevent the limits from being used as part of a series of actions, ex. prompt submissions.
-                        </div>
-                        <br />
-                        If this is set to "Yes", the object will be automatically unlocked when the user attempts to access them - ex. when a user enters a shop.
-                        <br />
-                        This setting is good for preventing users from being debited before being certain they want to interact with the object.
-                        <div class="text-danger">
-                            This option is not suitable for objects that should have limits as part of an action workflow, ex. prompt submissions.
-                        </div>
-                        {!! Form::select('is_auto_unlocked', [true => 'Yes', false => 'No'], $limits ? $limits->first()->is_auto_unlocked : false, ['class' => 'form-control']) !!}
+                    <br />
+                    If this is set to "Yes", the object will be automatically unlocked when the user attempts to access them - ex. when a user enters a shop.
+                    <br />
+                    This setting is good for preventing users from being debited before being certain they want to interact with the object.
+                    <div class="text-danger">
+                        This option is not suitable for objects that should have limits as part of an action workflow, ex. prompt submissions.
                     </div>
-                @else
-                    {!! Form::hidden('is_auto_unlocked', true) !!}
-                @endif
-            </div>
-            @if ($limits)
-                @foreach ($limits as $limit)
-                    <div class="limit-row row border-bottom mb-3">
-                        <div class="col-md-3 form-group">
-                            {!! Form::label('Limit Type') !!}
-                            {!! Form::select('limit_type[]', $limitTypes, $limit->limit_type, ['class' => 'form-control limit-selectize limit-type', 'placeholder' => 'Select Limit Type']) !!}
-                        </div>
-                        <div class="col-md-4 form-group limit-select">
-                            {!! Form::label('limit_id[]', 'Limit') !!}
-                            {!! Form::select('limit_id[]', $limitData[$limit->limit_type], $limit->limit_id, [
-                                'class' => 'form-control limit-selectize ' . strtolower($limit->limit_type) . '-select',
-                                'placeholder' => 'Select ' . ($limitTypes[$limit->limit_type] ?? 'Limit'),
-                            ]) !!}
-                        </div>
-                        <div class="col-md-4 limit-modifiers {{ in_array($limit->limit_type, $debitableLimits) || in_array($limit->limit_type, $countableLimits) ? '' : 'hide' }}">
-                            <div class="form-group quantity {{ in_array($limit->limit_type, $countableLimits) ? '' : 'hide' }}">
-                                {!! Form::label('Quantity') !!}
-                                {!! Form::number('quantity[]', $limit->quantity, ['class' => 'form-control', 'placeholder' => 'Enter Quantity', 'min' => 0, 'step' => 1]) !!}
-                            </div>
-                            <div class="form-group debit {{ in_array($limit->limit_type, $debitableLimits) ? '' : 'hide' }}">
-                                {!! Form::label('Debit') !!}
-                                {!! Form::select('debit[]', [true => 'Debit', false => 'Don\'t Debit'], $limit->debit, ['class' => 'form-control']) !!}
-                            </div>
-                        </div>
-                        <div class="limit-delete {{ in_array($limit->limit_type, $debitableLimits) || in_array($limit->limit_type, $countableLimits) ? 'col-md-1' : 'col-md-5' }} d-flex align-items-center">
-                            <div class="btn btn-danger remove-limit mx-auto">X</div>
-                        </div>
-                    </div>
-                @endforeach
+                    {!! Form::select('is_auto_unlocked', [true => 'Yes', false => 'No'], $limits ? $limits->first()->is_auto_unlocked : false, ['class' => 'form-control']) !!}
+                </div>
+            @else
+                {!! Form::hidden('is_auto_unlocked', true) !!}
             @endif
         </div>
-        <div class="btn btn-secondary" id="add-limit">Add Limit</div>
         @if ($limits)
-            <i class="fas fa-trash text-danger float-right mt-2 mx-2 fa-2x" data-toggle="tooltip" title="To delete limits, simply remove all existing limits and click 'Edit Limits'"></i>
+            @foreach ($limits as $limit)
+                <div class="limit-row row border-bottom mb-3">
+                    <div class="col-md-3 form-group">
+                        {!! Form::label('Limit Type') !!}
+                        {!! Form::select('limit_type[]', $limitTypes, $limit->limit_type, ['class' => 'form-control limit-selectize limit-type', 'placeholder' => 'Select Limit Type']) !!}
+                    </div>
+                    <div class="col-md-4 form-group limit-select">
+                        {!! Form::label('limit_id[]', 'Limit') !!}
+                        {!! Form::select('limit_id[]', $limitData[$limit->limit_type], $limit->limit_id, [
+                            'class' => 'form-control limit-selectize ' . strtolower($limit->limit_type) . '-select',
+                            'placeholder' => 'Select ' . ($limitTypes[$limit->limit_type] ?? 'Limit'),
+                        ]) !!}
+                    </div>
+                    <div class="col-md-4 limit-modifiers {{ in_array($limit->limit_type, $debitableLimits) || in_array($limit->limit_type, $countableLimits) ? '' : 'hide' }}">
+                        <div class="form-group quantity {{ in_array($limit->limit_type, $countableLimits) ? '' : 'hide' }}">
+                            {!! Form::label('Quantity') !!}
+                            {!! Form::number('quantity[]', $limit->quantity, ['class' => 'form-control', 'placeholder' => 'Enter Quantity', 'min' => 0, 'step' => 1]) !!}
+                        </div>
+                        <div class="form-group debit {{ in_array($limit->limit_type, $debitableLimits) ? '' : 'hide' }}">
+                            {!! Form::label('Debit') !!}
+                            {!! Form::select('debit[]', [true => 'Debit', false => 'Don\'t Debit'], $limit->debit, ['class' => 'form-control']) !!}
+                        </div>
+                    </div>
+                    <div class="limit-delete {{ in_array($limit->limit_type, $debitableLimits) || in_array($limit->limit_type, $countableLimits) ? 'col-md-1' : 'col-md-5' }} d-flex align-items-center">
+                        <div class="btn btn-danger remove-limit mx-auto">X</div>
+                    </div>
+                </div>
+            @endforeach
         @endif
-        {!! Form::submit(($limits ? 'Edit' : 'Create') . ' Limits', ['class' => 'btn btn-primary float-right']) !!}
     </div>
-    {!! Form::close() !!}
+    <div class="btn btn-secondary" id="add-limit">Add Limit</div>
+    @if ($limits)
+        <i class="fas fa-trash text-danger float-right mt-2 mx-2 fa-2x" data-toggle="tooltip" title="To delete limits, simply remove all existing limits and click 'Edit Limits'"></i>
+    @endif
+    {!! Form::submit(($limits ? 'Edit' : 'Create') . ' Limits', ['class' => 'btn btn-primary float-right']) !!}
+</div>
+{!! Form::close() !!}
 
 
 <div id="limitRow">

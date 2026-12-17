@@ -1,12 +1,8 @@
-
 @php
     $hasCategoryTabs = $stock->contains(function ($categoryItems) {
         $firstItem = $categoryItems->first();
 
-        return !(
-            $firstItem instanceof \App\Models\Item\Item
-            && $categoryItems->pluck('subcategory')->filter()->isNotEmpty()
-        );
+        return !($firstItem instanceof \App\Models\Item\Item && $categoryItems->pluck('subcategory')->filter()->isNotEmpty());
     });
 @endphp
 
@@ -25,8 +21,7 @@
                 @foreach ($stock as $categoryId => $categoryItems)
                     @php
                         $firstItem = $categoryItems->first();
-                        $hasSubcategories = $firstItem instanceof \App\Models\Item\Item
-                            && $categoryItems->pluck('subcategory')->filter()->isNotEmpty();
+                        $hasSubcategories = $firstItem instanceof \App\Models\Item\Item && $categoryItems->pluck('subcategory')->filter()->isNotEmpty();
                     @endphp
 
                     @if (!$hasSubcategories)
@@ -47,8 +42,7 @@
                 @foreach ($stock as $categoryId => $categoryItems)
                     @php
                         $firstItem = $categoryItems->first();
-                        $hasSubcategories = $firstItem instanceof \App\Models\Item\Item
-                            && $categoryItems->pluck('subcategory')->filter()->isNotEmpty();
+                        $hasSubcategories = $firstItem instanceof \App\Models\Item\Item && $categoryItems->pluck('subcategory')->filter()->isNotEmpty();
                     @endphp
 
                     <div class="mt-2">
