@@ -87,7 +87,7 @@ class AddWorldExpansion extends Command {
             DB::table('site_settings')->insert([
                 [
                     'key'         => 'WE_character_locations',
-                    'value'       => 0,
+                    'value'       => 2,
                     'description' => '0: Characters do not have locations. 1: Characters\' locations are the same as their owners. 2: Users can edit their own character locations. 3: Only admins can edit character locations.',
                 ],
 

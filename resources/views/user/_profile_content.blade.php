@@ -1,23 +1,28 @@
+
 @if ($deactivated)
     <div style="filter:grayscale(1); opacity:0.75">
 @endif
 
-<div class="header"><img class="header-img" style="border: 7px double #FFE9EF; border-radius: 20px;  background-image: url('{{ $user->profileImgUrl }}'); background-position: top middle; text-align: center; background-size: cover;"></div>
+<div class="header"><img class="header-img" style="border: 7px double #FFE9EF; border-radius: 20px; background-image: url('{{ $user->profileImgUrl }}'); background-position: top middle; text-align: center; background-size: cover;"></div>
 
 <div class="profile-section">
-    @if (isset($user->profile->status_message) && $user->profile->status_message)
-        <div class="status-message">
-            {{ $user->profile->status_message }}
-            <div class="status-set small">
-                Updated {!! pretty_date($user->profile->status_set_on) !!}
+    <div class="profile-avatar-wrapper">
+        @if (isset($user->profile->status_message) && $user->profile->status_message)
+            <div class="status-message">
+                {{ $user->profile->status_message }}
+                <div class="status-set small">
+                    Updated {!! pretty_date($user->profile->status_set_on) !!}
+                </div>
             </div>
-        </div>
-    @endif
-    @if (isset($user->border))
-        <div class="pfp avatar rounded img-move" style="margin-top: -100px; border:0px !important;">{!! $user->userBorder() !!}</div>
-    @else
-        <div class="pfp" style="margin-top: -100px;"><img class="avatar rounded img-move" img src="/images/avatars/{{ $user->avatar }}"></div>
-    @endif
+        @endif
+
+        @if (isset($user->border))
+            <div class="pfp avatar rounded img-move" style="border:0px !important;">{!! $user->userBorder() !!}</div>
+        @else
+            <div class="pfp"><img class="avatar rounded img-move" src="/images/avatars/{{ $user->avatar }}"></div>
+        @endif
+    </div>
+
     <div class="username">
         <div class="d-flex align-items-baseline flex-wrap">
             <h1 class="mb-0 mr-2">
@@ -91,6 +96,7 @@
         </div>
     @endif
 </div>
+
 <div class="row d-flex align-items-stretch">
     <div class="col-md-2 d-flex" style="margin-bottom:15px;">
         <div class="card profile-assets-card flex-fill">
@@ -165,6 +171,7 @@
         </div>
     </div>
 </div>
+
 <div class="card-deck mb-3 profile-assets" style="clear:both;">
     <div class="card profile-assets-card" style="margin-right: 4px;">
         <div class="card-header text-center">
@@ -330,9 +337,33 @@
         margin-top: -40px;
     }
 
+    .profile-avatar-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex: 0 0 160px;
+        width: 160px;
+        height: auto;
+        margin-top: -100px;
+    }
+
+    .profile-avatar-wrapper .status-message {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        transform: none;
+        width: max-content;
+        max-width: 90vw;
+        margin: 0 auto 8px;
+        z-index: 5;
+    }
+
     .pfp {
         width: 160px;
         height: 160px;
+        flex-shrink: 0;
         border-radius: 50%;
         background-size: cover;
         background-position: center;
@@ -371,22 +402,17 @@
             overflow: visible;
         }
 
-        .status-message {
-            position: absolute;
-            left: 0;
-            right: 0;
-            margin: 0 auto;
-            width: fit-content;
-            max-width: 90%;
-            transform: none;
-            top: -90px;
+        .profile-avatar-wrapper {
+            width: 120px;
+            flex: 0 0 auto;
+            margin-top: -40px;
         }
 
         .pfp {
             width: 120px;
             height: 120px;
-            margin-top: -40px !important;
-            margin-bottom: 0px;
+            margin-top: 0 !important;
+            margin-bottom: 0;
         }
 
         .username h1 {

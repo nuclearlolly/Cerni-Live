@@ -172,31 +172,39 @@
         color: #ffba60 !important;
     }
 </style>
+
 @section('scripts')
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-                    const elements = document.querySelectorAll(".typewriter");
+            const elements = document.querySelectorAll(".typewriter");
 
-                    document.addEventListener("DOMContentLoaded", () => {
-                        const elements = document.querySelectorAll(".typewriter");
+            elements.forEach((element, index) => {
+                const originalContent = element.cloneNode(true);
+                element.innerHTML = "";
 
-                        elements.forEach((element, index) => {
-                            const fullHTML = element.innerHTML;
-                            element.innerHTML = "";
+                const typeNode = async (source, target) => {
+                    for (const node of source.childNodes) {
+                        if (node.nodeType === Node.TEXT_NODE) {
+                            const textNode = document.createTextNode("");
+                            target.appendChild(textNode);
 
-                            let i = 0;
+                            for (const char of node.textContent) {
+                                textNode.textContent += char;
+                                await new Promise(resolve => setTimeout(resolve, 30));
+                            }
+                        } else if (node.nodeType === Node.ELEMENT_NODE) {
+                            const newElement = node.cloneNode(false);
+                            target.appendChild(newElement);
+                            await typeNode(node, newElement);
+                        }
+                    }
+                };
 
-                            setTimeout(() => {
-                                const typing = setInterval(() => {
-                                    element.innerHTML = fullHTML.slice(0, i);
-                                    i++;
-
-                                    if (i > fullHTML.length) {
-                                        clearInterval(typing);
-                                    }
-                                }, 30);
-                            }, index * 3500);
-                        });
-                    });
+                setTimeout(() => {
+                    typeNode(originalContent, element);
+                }, index * 3500);
+            });
+        });
     </script>
 @endsection
+
