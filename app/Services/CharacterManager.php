@@ -2072,45 +2072,6 @@ class CharacterManager extends Service {
     }
 
     /**
-     * Updates a character's lineage.
-     *
-     * @param array     $data
-     * @param Character $character
-     * @param User      $user
-     * @param bool      $isAdmin
-     *
-     * @return bool
-     */
-    public function updateCharacterLineage($data, $character, $user, $isAdmin = false) {
-        DB::beginTransaction();
-
-        try {
-            if (!$user->hasPower('manage_characters')) {
-                throw new \Exception('You do not have the required permissions to do this.');
-            }
-
-            if (!$character->lineage) {
-                return $this->handleCharacterLineage($data, $character);
-            } else {
-                $character->lineage->update([
-                    'parent_1_id'   => $data['parent_1_id'] ?? null,
-                    'parent_1_name' => $data['parent_1_id'] ? null : ($data['parent_1_name'] ?? null),
-                    'parent_1_id'   => $data['parent_2_id'] ?? null,
-                    'parent_2_name' => $data['parent_2_id'] ? null : ($data['parent_2_name'] ?? null),
-                    'depth'         => $data['depth'] ?? 0,
-                ]);
-            }
-            // CUSTOM ANCESTRY - TODO
-
-            return $this->commitReturn(true);
-        } catch (\Exception $e) {
-            $this->setError('error', $e->getMessage());
-        }
-
-        return $this->rollbackReturn(false);
-    }
-
-    /**
      * Handles character data.
      *
      * @param array $data

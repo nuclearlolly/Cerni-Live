@@ -9,16 +9,16 @@
         <h2>{!! Auth::user()->displayName !!}!</h2>
     </div>
     <div class="col-6 col-md-2 text-center align-items-center" style="margin-bottom:10px; padding:0px !important;">
-        <a href="{{ url(__('dailies.dailies')) }}"><img class="img-fluid img-move" src="{{ asset('images/currency.png') }}" style="height:120px; width:120px," /></a>
-        <h5 class="card-title"><a href="{{ url(__('dailies.dailies')) }}">My characters</a></h5>
+        <a href="{{ url('characters') }}"><img class="img-fluid img-move" src="{{ asset('images/currency.png') }}" style="height:120px; width:120px," /></a>
+        <h5 class="card-title"><a href="{{ url('characters') }}">My characters</a></h5>
     </div>
     <div class="col-6 col-md-2 text-center align-items-center" style="margin-bottom:10px; padding:0px !important;">
-        <a href="{{ url('prompts/prompts') }}"><img class="img-fluid img-move" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716136_SZpdJIQKsZkP00T.webp" style="height:120px; width:120px" /></a>
-        <h5 class="card-title"><a href="{{ url('prompts/prompts') }}">My Inventory</a></h5>
+        <a href="{{ url('inventory') }}"><img class="img-fluid img-move" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716136_SZpdJIQKsZkP00T.webp" style="height:120px; width:120px" /></a>
+        <h5 class="card-title"><a href="{{ url('inventory') }}">My Inventory</a></h5>
     </div>
     <div class="col-6 col-md-2 text-center align-items-center" style="margin-bottom:10px; padding:0px !important;">
-        <a href="{{ url(__('dailies.dailies')) }}"><img class="img-fluid img-move" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716146_a3UfiaZCrCDtEMp.webp" style="height:120px; width:120px" /></a>
-        <h5 class="card-title"><a href="{{ url(__('dailies.dailies')) }}">My Bank</a></h5>
+        <a href="{{ url('bank') }}"><img class="img-fluid img-move" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716146_a3UfiaZCrCDtEMp.webp" style="height:120px; width:120px" /></a>
+        <h5 class="card-title"><a href="{{ url('bank') }}">My Bank</a></h5>
     </div>
 </div>
 <hr> 

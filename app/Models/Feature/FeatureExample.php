@@ -27,7 +27,7 @@ class FeatureExample extends Model {
      * @var array
      */
     public static $createRules = [
-        'image' => 'mimes:png',
+        'image' => 'mimes:png,gif,jpg,jpeg,webp,apng',
     ];
 
     /**
@@ -36,7 +36,7 @@ class FeatureExample extends Model {
      * @var array
      */
     public static $updateRules = [
-        'image' => 'mimes:png',
+        'image' => 'mimes:png,gif,jpg,jpeg,webp,apng',
     ];
 
     /**********************************************************************************************

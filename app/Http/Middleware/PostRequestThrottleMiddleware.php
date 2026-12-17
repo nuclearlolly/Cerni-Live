@@ -25,7 +25,7 @@ class PostRequestThrottleMiddleware {
 
         $key = $request->user()?->id ?: $request->ip();
         $key .= $request->fullUrl(); // add current url to key to prevent rate limiting on different pages
-        $maxAttempts = 1;
+        $maxAttempts = $request->is('criteria/rewards/*') ? 10 : 1;
         $decaySeconds = 10;
 
         if (RateLimiter::tooManyAttempts($key, $maxAttempts)) {

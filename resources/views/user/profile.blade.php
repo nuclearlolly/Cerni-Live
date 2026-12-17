@@ -1,3 +1,4 @@
+
 @extends('user.layout', ['user' => isset($user) ? $user : null])
 
 @section('profile-title')
@@ -12,10 +13,6 @@
 @section('profile-content')
     {!! breadcrumbs(['Users' => 'users', $user->name => $user->url]) !!}
 
-    @if (Auth::check() && Auth::user()->id != $user->id && config('lorekeeper.mod_mail.allow_user_mail'))
-        <a class="btn btn-primary btn-sm float-right" href="{{ url('mail/new?recipient_id=' . $user->id) }}"><i class="fas fa-envelope"></i> Message User</a>
-    @endif
-
     @if (mb_strtolower($user->name) != mb_strtolower($name))
         <div class="alert alert-info">This user has changed their name to <strong>{{ $user->name }}</strong>.</div>
     @endif
@@ -27,6 +24,14 @@
     @if (Auth::check() && Auth::user()->isStaff)
         <div class="alert alert-warning">
             This user has received {{ $user->settings->strike_count }} strike{{ $user->settings->strike_count == 1 ? '' : 's' }}.
+        </div>
+    @endif
+
+    @if (Auth::check() && Auth::user()->id != $user->id && config('lorekeeper.mod_mail.allow_user_mail'))
+        <div class="text-right mb-2">
+            <a class="btn btn-primary btn-sm" href="{{ url('mail/new?recipient_id=' . $user->id) }}">
+                <i class="fas fa-envelope"></i> Message User
+            </a>
         </div>
     @endif
 

@@ -14,7 +14,7 @@
             <h5 class="mb-3"><i class="fas fa-search text-green mr-2"></i>Quick Search</h5>
             <div class="row">
                 <div class="col-md-4 mb-3">
-                    Prompt Name:
+                    Trait Name:
                     <div class="input-group">
                         <div class="input-group-prepend">
                             <span class="input-group-text"><i class="fas fa-tasks"></i></span>

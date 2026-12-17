@@ -31,7 +31,7 @@ class Bookshelf extends Model {
      */
     public static $createRules = [
         'name'  => 'required|unique:bookshelves',
-        'image' => 'mimes:png',
+        'image' => 'mimes:png,gif,jpg,jpeg,webp,apng',
     ];
 
     /**
@@ -41,7 +41,7 @@ class Bookshelf extends Model {
      */
     public static $updateRules = [
         'name'  => 'required',
-        'image' => 'mimes:png',
+        'image' => 'mimes:png,gif,jpg,jpeg,webp,apng',
     ];
 
     /**********************************************************************************************

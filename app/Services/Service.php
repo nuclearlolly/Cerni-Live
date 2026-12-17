@@ -306,7 +306,7 @@ abstract class Service {
     public function configureImageDriver($imagePath) {
         try {
             $imageProperties = getimagesize($imagePath);
-            if ($imageProperties && ($imageProperties[0] > 2000 || $imageProperties[1] > 2000)) {
+            if ($imageProperties && ($imageProperties[0] > 4500 || $imageProperties[1] > 4500)) {
                 Config::set('image.driver', 'imagick');
             }
         } catch (\Exception $e) {

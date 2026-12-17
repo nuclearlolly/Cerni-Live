@@ -15,7 +15,6 @@
         </div>
         <div class="card-body" style="clear:both;">
             <p>You can create <strong>{{ $keytitle }} {{ $recipient }} periodic rewards</strong> once the {{ $objectname }} has been made.</p>
-            </p>
         </div>
     </div>
 @else

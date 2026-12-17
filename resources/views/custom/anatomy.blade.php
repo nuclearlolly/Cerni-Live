@@ -67,24 +67,27 @@
             <div class="card-body" style="padding-top:0px;">
                 <div class="card mb-2">
                     <div class="card-body" style="padding-bottom:10px;">
-                        <p>Cerni are a fictional deer-like species, inspired mainly by unicorns; Normally lean and tall, they have a natural charm to them, elegance ingrained deep into their kind. Of course, you have a few outliers here and there, but being such proud creatures, most traditional Cerni might prefer dying over admitting the possibility of flaws in their kind, which made the lives of such outliers much more challenging before recent times.</p>
-                        <p>Built for speed and evasion, most Cerni aren't built for direct combat; it doesn't make them any less dangerous. Their species has evolved to be incredibly resourceful, and just one wrong move from whoever they are facing may as well mean being impaled by their horn or being torn apart by their sharp canines. The only notable difference between females and males is a very small difference in height, with females being slightly shorter than males by a few inches.</p>
+                        <p>Cerni are a <strong>fictional deer-like</strong> species, inspired mainly by <strong>unicorns</strong>; Normally lean and tall, they have a natural charm to them, elegance ingrained deep into their kind. Of course, you have a few outliers here and there, but being such proud creatures, most traditional Cerni might prefer dying over admitting the possibility of flaws in their kind, which made the lives of such outliers much more challenging before recent times.</p>
+                        <p>But ever since the end of the <strong>Wild Ages</strong>, society has become much more welcoming of those who do not fit that mold, as survival no longer lies on being the most fit for the enviroment; you can find great variety in body proportions, sizes, etc fairly easy now.</p>
+                        <p>Built for speed and evasion with their admirable agility, most Cerni aren't built for direct combat; it doesn't make them any less dangerous. Their species has evolved to be incredibly resourceful, and just one wrong move from whoever they are facing may as well mean being impaled by their horn or being torn apart by their sharp canines; though most avoid using their horns in such way, as despite 
+                            them being very strong and resistant, there is always the risk of one's horn cracking, or, at worse, <strong>breaking</strong>, which may as well be a death sentence even to this day depending on how close to the base it breaks.</p>
+                        <p>The only notable difference between females and males is a very small difference in height, with females being slightly shorter than males by a few inches.</p>
                     </div>
                 </div>
-                <img class="img-fluid mb-2" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716778_LYVV6S13ndmfGXo.webp">
+                <img class="img-fluid mb-3" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716778_LYVV6S13ndmfGXo.webp">
                 <div class="card mb-3">
                     <div class="card-body">
                         <p>Cerni exhibit considerable variation in terms of their height, size, and weight, with these traits being largely determined by genetic factors and lifestyle. Standing anywhere between <strong>4 feet and 7 inches (about 145cm) tall to 6 feet (about 185cm) tall</strong> at the shoulders.</p>
                         <div class="alert alert-info mb-0">
                             <div class="pr-2">
                                 <em class="fas fa-exclamation"></em>
-                                Certain mutations, such as <strong>Beast Sized</strong> and <strong>Miniature</strong>, make it possible for Cerni to have different heights and body proportions; make sure to read their descriptions!
+                                Certain mutations, such as <strong>Beast Sized</strong> and <strong>Miniature</strong>, make it possible for Cerni to have different heights and body proportions; make sure to read their descriptions before designing your cerni!
                             </div>
                         </div>
                     </div>
                 </div>
                 <h3>Do prosthetics exist in Cerni?</h3>
-                <div class="row align-items-stretch">
+                <div class="row align-items-stretch mt-2">
                     <div class="col-md-5 pr-lg-2">
                         <div class="text-center">
                             <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716788_H0mppZOqu3GpMlU.webp">
@@ -93,13 +96,14 @@
                     <div class="col-md-7  pl-lg-2 d-flex flex-column">
                         <div class="card flex-grow-1">
                             <div class="card-body" style="padding-bottom:10px;">
-                                <p>Injury can happen to any creature, even Cerni, and some may be life-changing. Losing a leg, an eye, a chunk of your horn, or simply born like it- Luckily, many individuals have pushed for technological advances to help those with disabilities!</p>
-                                <p>While not every Cerni may have access to the most advanced prosthetics on the market, there are many other options; prosthetics made of wood and other natural resources that can be found easily enough are very common among poverty, while those with better social status get to have ones made of a mix of hard and fine metals.</p>
+                                <p>Injury can happen to any creature, even Cerni, and some may be life-changing. Losing a leg, an eye, a chunk of your horn, or simply born with something missing or not as quite as it should be- Luckily, many individuals have pushed for technological advances to help those with disabilities!</p>
+                                <p>While not every Cerni may have access to the most advanced prosthetics on the market for obvious reasons, there are many other options; prosthetics made of carved common wood and other natural resources like cheap metal that can be found easily enough are very common among poverty, while those with better social status get to have ones made of a mix of hard and fine metals,
+                                    and have it be as decorated as they wish; some cerni make a living out of taking commissions for these kinds of services.</p>
                             </div>
                             <div class="alert alert-info mb-0" style="border-top-left-radius:0px; border-top-right-radius:0px; box-shadow: rgba(70, 0, 136, 0) 0px 0px 6px 3px;">
                                 <div class="pr-2">
                                     <em class="fas fa-info-circle"></em>
-                                    No items are required to give your Cerni prosthetics, however, the prosthetic must resemble the original body part (Example: You can't replace a missing hoof with a hand prosthetic).
+                                    No items are required to give your Cerni prosthetics, however, the prosthetic must resemble the original body part (Example: You can't replace a missing hoof with a hand prosthetic), we also ask to avoid too futuristic looking prosthetics.
                                 </div>
                             </div>    
                         </div>
@@ -118,7 +122,7 @@
     <div class="col-lg-4 mb-3 pl-lg-2">
         <div class="card h-100">
             <div class="card-header text-center" style="padding-bottom:0px;">
-                <h4>What are Cosmetics and Mutations?</h4>
+                <h4>What are Cosmetics, Mutations, and Hybrid Traits?</h4>
             </div>
             <div class="card-body" style="padding-top:0px;">
                 <div class="mb-3">
@@ -128,9 +132,8 @@
                     </div>
                     <div class="card mb-3" style="margin-bottom:10px;">
                         <div class="card-body" style="padding-bottom:10px;">
-                            <p>Cosmetics are purely visual traits that Cerni have access to, allowing them to more easily change their looks to their liking. Cosmetic Traits can be bought at the <strong>Glamour & Beauty Cosmetics</strong> shop.</p>
-                            <p>It is very common for Cerni of all ages to make use of it, be it for aesthetic reasons, look more unique, those who are not so happy with their own appearance, etc. It is very popular among the younger folk!</p>
-                            <p>Cosmetic Traits can be added and removed from a Cerni at any point without the addition of any item. They cannot be passed down to offspring.</p>
+                            <p>Cosmetics are purely visual traits, allowing cerni to more easily change their looks to their liking. Cosmetic Traits can be bought at the <strong>Glamour & Beauty Cosmetics</strong>.</p>
+                            <p>➺ Cosmetic Traits cannot be passed down to offspring.</p>
                         </div>
                     </div>
                     <div class= "text-center">
@@ -146,14 +149,32 @@
                     </div>
                     <div class="card mb-3" style="margin-bottom:10px;">
                         <div class="card-body" style="padding-bottom:10px;">
-                            <p>Mutations are traits Cerni are born with lore-wise (but can be added to existing Cerni at any point); they are extremely rare and looked down upon, mainly because of the implications they may have, as many Cerni believe such to be some sort of divine punishment. Even with no proof of such. Mutation Traits can be bought at the <strong>Bio Alterations Laboratory</strong> shop.</p>
-                            <p>To remove a mutation that has been inherited/added to a Cerni, users are required to attach a <strong>Design Change</strong> token to their submission.</p>
-                            <p>Mutations have a 5% chance of being inherited; this percentage can be increased by using <strong>Tender Kin</strong> as a boost item (increases it to 15%).</p>
+                            <p>Mutations are traits Cerni are born with lore-wise; they are quite uncommon and frowned upon at times, mainly because of the implications they may have, as many Cerni believe such to be some sort of divine punishment. Mutations can be bought at the <strong>Bio Alterations Laboratory</strong>.</p>
+                            <p>➺ To remove a mutation that has been inherited/added to a Cerni, users are required to attach a <strong>Design Change</strong> token to their submission.</p>
+                            <p>➺ Mutations have a 5% chance of being inherited; this percentage can be increased by using <strong>Tender Kin</strong> as a boost item (increases it to 15%).</p>
                         </div>
                     </div>
                     <div class= "text-center">
                         <a href="https://www.cerniarpg.com/world/species/1/traits" class="btn btn-outline-info">
                             View all Mutations
+                        </a>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <h5 style="padding-bottom:0px;">Hybrid Traits</h5>
+                    <div class= "text-center mb-1">
+                        <img class="img-fluid img-move" style="max-width:150px;" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716800_Dr2sS2GpRjQTnlr.webp">
+                    </div>
+                    <div class="card mb-3" style="margin-bottom:10px;">
+                        <div class="card-body" style="padding-bottom:10px;">
+                            <p>Hybrid traits are traits Cerni are born with lore-wise; they are <strong>extremely</strong> rare, and can only be obtained through certain events. Many hybrids hide their identities, because of how judgmental society tends to be towards them.</p>
+                            <p>➺ To remove a hybrid trait that has been inherited/added to a Cerni, users are required to attach a <strong>Design Change</strong> token to their submission.</p>
+                            <p>➺ Hybrid traits have a 2% chance of being inherited; this percentage can be increased by using <strong>Tender Kin</strong> as a boost item (increases it to 6%).</p>
+                        </div>
+                    </div>
+                    <div class= "text-center">
+                        <a href="https://www.cerniarpg.com/world/species/1/traits" class="btn btn-outline-info">
+                            View all Hybrid Traits
                         </a>
                     </div>
                 </div>
@@ -206,7 +227,7 @@
                             <div class="card h-100 w-100 d-flex flex-column">
                                 <div class="card-body d-flex flex-column">
                                     <div class="text-center">
-                                        <img class="img-fluid img-move" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
+                                        <img class="img-fluid img-move" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132852265_LmjOzgLSlwMLS8F.webp">
                                     </div>
                                     <div class="mt-auto text-center pt-3">
                                         <a href="https://www.cerniarpg.com/world/species/1/traits" class="btn btn-outline-info">
@@ -219,15 +240,15 @@
                     </div>
                     <div class="row mb-3 align-items-stretch">
                         <div class="col-lg-4 pr-lg-2 d-flex">
-                            <div class="d-flex flex-column flex-fill">
+                            <div class="d-flex flex-column">
                                 <h3 class="h4" style="margin-bottom:0px;">Head</h3>
                                 <div id="headCarousel" class="carousel slide" data-ride="carousel">
                                     <div class="carousel-inner">
                                         <div class="carousel-item active text-center" >
-                                            <img class=" img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
+                                            <img class=" img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132852265_LmjOzgLSlwMLS8F.webp">
                                         </div>
                                         <div class="carousel-item text-center" >
-                                            <img class=" img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
+                                            <img class=" img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132852265_LmjOzgLSlwMLS8F.webp">
                                         </div>
                                     </div>
                                     <a class="carousel-control-prev" href="#headCarousel" role="button" data-slide="prev">
@@ -247,10 +268,10 @@
                             </div>
                         </div>
                         <div class="col-lg-4 pl-lg-2 pr-lg-2 d-flex">
-                            <div class="d-flex flex-column flex-fill">
+                            <div class="d-flex flex-column">
                                 <h3 class="h4" style="margin-bottom:0px;">Horn</h3>
                                 <div class="text-center">
-                                    <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
+                                    <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132852265_LmjOzgLSlwMLS8F.webp">
                                 </div>
                                 <div class="card mb-3 flex-fill d-flex flex-column">
                                     <div class="card-body" style="padding-bottom:10px;">
@@ -266,10 +287,10 @@
                             </div>
                         </div>
                         <div class="col-lg-4 pl-lg-2 d-flex">
-                            <div class="d-flex flex-column flex-fill">
+                            <div class="d-flex flex-column">
                                 <h3 class="h4" style="margin-bottom:0px;">Mouth</h3>
                                     <div class="text-center">
-                                        <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
+                                        <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132852265_LmjOzgLSlwMLS8F.webp">
                                     </div>
                                     <div class="card mb-3 flex-fill d-flex flex-column">
                                         <div class="card-body" style="padding-bottom:10px;">
@@ -281,10 +302,10 @@
                         </div>
                     <div class="row mb-3 align-items-stretch">
                         <div class="col-lg-4 pr-lg-2 d-flex">
-                            <div class="d-flex flex-column flex-fill">
+                            <div class="d-flex flex-column">
                                 <h3 class="h4" style="margin-bottom:0px;">Eyes</h3>
                                 <div class="text-center">
-                                    <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
+                                    <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132852265_LmjOzgLSlwMLS8F.webp">
                                 </div>
                                 <div class="card mb-3 flex-fill d-flex flex-column">
                                     <div class="card-body" style="padding-bottom:10px;">
@@ -300,10 +321,10 @@
                             </div>
                         </div>
                         <div class="col-lg-4 pl-lg-2 pr-lg-2 d-flex">
-                            <div class="d-flex flex-column flex-fill">
+                            <div class="d-flex flex-column">
                                 <h3 class="h4" style="margin-bottom:0px;">Ears</h3>
                                 <div class="text-center">
-                                    <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
+                                    <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132852265_LmjOzgLSlwMLS8F.webp">
                                 </div>
                                 <div class="card mb-3 flex-fill d-flex flex-column">
                                     <div class="card-body" style="padding-bottom:10px;">
@@ -319,10 +340,10 @@
                             </div>
                         </div>
                         <div class="col-lg-4 pl-lg-2 d-flex">
-                            <div class="d-flex flex-column flex-fill">
+                            <div class="d-flex flex-column">
                                 <h3 class="h4" style="margin-bottom:0px;">Nose</h3>
                                     <div class="text-center">
-                                        <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
+                                        <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132852265_LmjOzgLSlwMLS8F.webp">
                                     </div>
                                     <div class="card mb-3 flex-fill d-flex flex-column">
                                         <div class="card-body" style="padding-bottom:10px;">
@@ -334,10 +355,10 @@
                         </div>
                     <div class="row mb-3 align-items-stretch">
                         <div class="col-lg-4 pr-lg-2 d-flex">
-                            <div class="d-flex flex-column flex-fill">
+                            <div class="d-flex flex-column">
                                 <h3 class="h4" style="margin-bottom:0px;">Coat</h3>
                                 <div class="text-center">
-                                    <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
+                                    <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132852265_LmjOzgLSlwMLS8F.webp">
                                 </div>
                                 <div class="card mb-3 flex-fill d-flex flex-column">
                                     <div class="card-body" style="padding-bottom:10px;">
@@ -356,10 +377,10 @@
                             </div>
                         </div>
                         <div class="col-lg-4 pl-lg-2 pr-lg-2 d-flex">
-                            <div class="d-flex flex-column flex-fill">
+                            <div class="d-flex flex-column">
                                 <h3 class="h4" style="margin-bottom:0px;">Hooves</h3>
                                 <div class="text-center">
-                                    <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
+                                    <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132852265_LmjOzgLSlwMLS8F.webp">
                                 </div>
                                 <div class="card mb-3 flex-fill d-flex flex-column">
                                     <div class="card-body" style="padding-bottom:10px;">
@@ -375,10 +396,10 @@
                             </div>
                         </div>
                         <div class="col-lg-4 pl-lg-2 d-flex">
-                            <div class="d-flex flex-column flex-fill">
+                            <div class="d-flex flex-column">
                                 <h3 class="h4" style="margin-bottom:0px;">Tail</h3>
                                     <div class="text-center">
-                                        <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
+                                        <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132852265_LmjOzgLSlwMLS8F.webp">
                                     </div>
                                     <div class="card mb-3 flex-fill d-flex flex-column">
                                         <div class="card-body" style="padding-bottom:10px;">
@@ -392,7 +413,7 @@
                 <div class="tab-pane fade" id="colors">
                     <div class="row align-items-stretch">
                     <div class="col-lg-6 pr-lg-2 d-flex">
-                            <div class="d-flex flex-column flex-fill">
+                            <div class="d-flex flex-column">
                                 <h3 class="h4 mb-2" style="margin-bottom:0px;">Skin</h3>
                                 <div class="text-center mb-2">
                                     <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132746104_5BAHSmH4qfqamiJ.webp">
@@ -400,9 +421,9 @@
                                 <div class="card mb-3 flex-fill d-flex flex-column">
                                     <div class="card-body" style="padding-bottom:10px;">
                                         <p style="margin-bottom:0px;">Cerni's skin must always be a natural color, such as the one shown above; you can do minor tweaks to the gradients on top,
- but avoid stepping too far from it and risk it looking unnatural, such as making it too saturated, etc. Cerni can also have things such as freckles,
- beauty spots, etc; those still have to be a natural color, same for scars. The only exception being tattoos, which can be done for free
- without the need to attach any items to it.
+                                         but avoid stepping too far from it and risk it looking unnatural, such as making it too saturated, etc. Cerni can also have things such as freckles,
+                                         beauty spots, etc; those still have to be a natural color, same for scars. The only exception being tattoos, which can be done for free
+                                         without the need to attach any items to it.
                                         </p>
                                     </div>
                                     <div class="alert alert-info mb-0" style="border-top-left-radius:0px; border-top-right-radius:0px; box-shadow: rgba(70, 0, 136, 0) 0px 0px 6px 3px;">
@@ -415,16 +436,16 @@
                             </div>
                         </div>
                         <div class="col-lg-6 pl-lg-2 d-flex">
-                            <div class="d-flex flex-column flex-fill">
-                                <h3 class="h4" style="margin-bottom:0px;">Markings</h3>
-                                <div class="text-center">
+                            <div class="d-flex flex-column">
+                                <h3 class="h4 mb-2" style="margin-bottom:0px;">Markings</h3>
+                                <div class="text-center mb-2">
                                     <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132746104_5BAHSmH4qfqamiJ.webp">
                                 </div>
                                 <div class="card mb-3 flex-fill d-flex flex-column">
                                     <div class="card-body" style="padding-bottom:10px;">
                                         <p style="margin-bottom:0px;">Cerni can have all sorts of markings, as long as they can be found in <strong>real life mammals</strong>. They can also be combined
- and tweaked a little for more unique markings, like stripes that are a little more wavy, etc. While certain markings can be found in real animals that resemble
- shapes like hearts, stars, etc. If they look too defined, you will need <strong>Shaping Paint</strong>.</p>
+                                         and tweaked a little for more unique markings, like stripes that are a little more wavy, etc. While certain markings can be found in real animals that resemble
+                                         shapes like hearts, stars, etc. If they look too defined, you will need <strong>Shaping Paint</strong>.</p>
                                     </div>
                                     <div class="alert alert-info mb-0" style="border-top-left-radius:0px; border-top-right-radius:0px; box-shadow: rgba(70, 0, 136, 0) 0px 0px 6px 3px;">
                                         <div class="pr-2">
@@ -456,161 +477,161 @@
                             <h5>Show Natural Coat Colors ▾</h5>
                         </button>
                         <div class="content" style="border-bottom-right-radius: 0em; border-bottom-left-radius: 0em; padding-left: 30px; padding-right: 30px; background-color: #5114a200;">            
-                            <div class="row align-items-stretch pl-lg-3">
-                                <div class="d-flex flex-fill mb-2">
-                                    <div class="d-flex flex-column flex-fill">
+                            <div class="row justify-content-center">
+                                <div class="col-auto mb-2">
+                                    <div class="d-flex flex-column">
                                         <img class="img-fluid" style="max-width:162px;" 
                                         src="https://f2.toyhou.se/file/f2-toyhou-se/images/132746148_vTP6sI63pCaxz0N.webp">
                                     </div>
                                 </div>
-                                <div class="d-flex flex-fill mb-2">
-                                    <div class="d-flex flex-column flex-fill">
+                                <div class="col-auto mb-2">
+                                    <div class="d-flex flex-column">
                                         <img class="img-fluid" style="max-width:162px;" 
                                         src="https://f2.toyhou.se/file/f2-toyhou-se/images/132746184_fVubZOXWqkXcyep.webp">
                                     </div>
                                 </div>
-                                <div class="d-flex flex-fill mb-2">
-                                    <div class="d-flex flex-column flex-fill">
+                                <div class="col-auto mb-2">
+                                    <div class="d-flex flex-column">
                                         <img class="img-fluid" style="max-width:162px;" 
                                         src="https://f2.toyhou.se/file/f2-toyhou-se/images/132746188_bDTwLzkaAKHgVP9.webp">
                                     </div>
                                 </div>
-                                <div class="d-flex flex-fill mb-2">
-                                    <div class="d-flex flex-column flex-fill">
+                                <div class="col-auto mb-2">
+                                    <div class="d-flex flex-column">
                                         <img class="img-fluid" style="max-width:162px;" 
                                         src="https://f2.toyhou.se/file/f2-toyhou-se/images/132746197_ETuArtOTPcVSzGn.webp">
                                     </div>
                                 </div>
-                                <div class="d-flex flex-fill mb-2">
-                                    <div class="d-flex flex-column flex-fill">
+                                <div class="col-auto mb-2">
+                                    <div class="d-flex flex-column">
                                         <img class="img-fluid" style="max-width:162px;" 
                                         src="https://f2.toyhou.se/file/f2-toyhou-se/images/132746208_62jxdp3G6o0uCZb.webp">
                                     </div>
                                 </div>
                             </div>
-                            <div class="row align-items-stretch pl-lg-3">
-                                <div class="d-flex flex-fill mb-2">
-                                    <div class="d-flex flex-column flex-fill">
+                            <div class="row justify-content-center">
+                                <div class="col-auto mb-2">
+                                    <div class="d-flex flex-column">
                                         <img class="img-fluid" style="max-width:162px;" 
                                         src="https://f2.toyhou.se/file/f2-toyhou-se/images/132746214_NX1yj2CSyujJ0YM.webp">
                                     </div>
                                 </div>
-                                <div class="d-flex flex-fill mb-2">
-                                    <div class="d-flex flex-column flex-fill">
+                                <div class="col-auto mb-2">
+                                    <div class="d-flex flex-column">
                                         <img class="img-fluid" style="max-width:162px;" 
                                         src="https://f2.toyhou.se/file/f2-toyhou-se/images/132746219_q5V5QIZBu7chZNK.webp">
                                     </div>
                                 </div>
-                                <div class="d-flex flex-fill mb-2">
-                                    <div class="d-flex flex-column flex-fill">
+                                <div class="col-auto mb-2">
+                                    <div class="d-flex flex-column">
                                         <img class="img-fluid" style="max-width:162px;" 
                                         src="https://f2.toyhou.se/file/f2-toyhou-se/images/132746222_xLV4pCEXbmkeHN0.webp">
                                     </div>
                                 </div>
-                                <div class="d-flex flex-fill mb-2">
-                                    <div class="d-flex flex-column flex-fill">
+                                <div class="col-auto mb-2">
+                                    <div class="d-flex flex-column">
                                         <img class="img-fluid" style="max-width:162px;" 
                                         src="https://f2.toyhou.se/file/f2-toyhou-se/images/132746228_UnVtXtT7yqXkiVu.webp">
                                     </div>
                                 </div>
-                                <div class="d-flex flex-fill mb-2">
-                                    <div class="d-flex flex-column flex-fill">
+                                <div class="col-auto mb-2">
+                                    <div class="d-flex flex-column">
                                         <img class="img-fluid" style="max-width:162px;" 
                                         src="https://f2.toyhou.se/file/f2-toyhou-se/images/132746237_a8ZdZfZhOnfWK3Z.webp">
                                     </div>
                                 </div>
                             </div>
-                            <div class="row align-items-stretch pl-lg-3">                   
-                                <div class="d-flex flex-fill mb-2">
-                                    <div class="d-flex flex-column flex-fill">
+                            <div class="row justify-content-center">                   
+                                <div class="col-auto mb-2">
+                                    <div class="d-flex flex-column">
                                         <img class="img-fluid" style="max-width:162px;" 
                                         src="https://f2.toyhou.se/file/f2-toyhou-se/images/132746240_oytSqbkTG98KKzX.webp">
                                     </div>
                                 </div>
-                                <div class="d-flex flex-fill mb-2">
-                                    <div class="d-flex flex-column flex-fill">
+                                <div class="col-auto mb-2">
+                                    <div class="d-flex flex-column">
                                         <img class="img-fluid" style="max-width:162px;" 
                                         src="https://f2.toyhou.se/file/f2-toyhou-se/images/132746276_Nyt3QLJC8eng3er.webp">
                                     </div>
                                 </div>
-                                <div class="d-flex flex-fill mb-2">
-                                    <div class="d-flex flex-column flex-fill">
+                                <div class="col-auto mb-2">
+                                    <div class="d-flex flex-column">
                                         <img class="img-fluid" style="max-width:162px;" 
                                         src="https://f2.toyhou.se/file/f2-toyhou-se/images/132746279_fu7EtOERVtb5Zso.webp">
                                     </div>
                                 </div>
-                                <div class="d-flex flex-fill mb-2">
-                                    <div class="d-flex flex-column flex-fill">
+                                <div class="col-auto mb-2">
+                                    <div class="d-flex flex-column">
                                         <img class="img-fluid" style="max-width:162px;" 
                                         src="https://f2.toyhou.se/file/f2-toyhou-se/images/132746324_5FWjTV51gauNWl2.webp">
                                     </div>
                                 </div>
-                                <div class="d-flex flex-fill mb-2">
-                                    <div class="d-flex flex-column flex-fill">
+                                <div class="col-auto mb-2">
+                                    <div class="d-flex flex-column">
                                         <img class="img-fluid" style="max-width:162px;" 
                                         src="https://f2.toyhou.se/file/f2-toyhou-se/images/132746328_mnNDk3yAckJFs1Q.webp">
                                     </div>
                                 </div>
                             </div>
-                            <div class="row align-items-stretch pl-lg-3">
-                                <div class="d-flex flex-fill mb-2">
-                                    <div class="d-flex flex-column flex-fill">
+                            <div class="row justify-content-center">
+                                <div class="col-auto mb-2">
+                                    <div class="d-flex flex-column">
                                         <img class="img-fluid" style="max-width:162px;" 
                                         src="https://f2.toyhou.se/file/f2-toyhou-se/images/132746332_5Pg6kWMKetOtrV3.webp">
                                     </div>
                                 </div>
-                                <div class="d-flex flex-fill mb-2">
-                                    <div class="d-flex flex-column flex-fill">
+                                <div class="col-auto mb-2">
+                                    <div class="d-flex flex-column">
                                         <img class="img-fluid" style="max-width:162px;" 
                                         src="https://f2.toyhou.se/file/f2-toyhou-se/images/132746336_5kUP4NAIKrvfb0J.webp">
                                     </div>
                                 </div>
-                                <div class="d-flex flex-fill mb-2">
-                                    <div class="d-flex flex-column flex-fill">
+                                <div class="col-auto mb-2">
+                                    <div class="d-flex flex-column">
                                         <img class="img-fluid" style="max-width:162px;" 
                                         src="https://f2.toyhou.se/file/f2-toyhou-se/images/132746338_5Kcbz833U6ENcNL.webp">
                                     </div>
                                 </div>
-                                <div class="d-flex flex-fill mb-2">
-                                    <div class="d-flex flex-column flex-fill">
+                                <div class="col-auto mb-2">
+                                    <div class="d-flex flex-column">
                                         <img class="img-fluid" style="max-width:162px;" 
                                         src="https://f2.toyhou.se/file/f2-toyhou-se/images/132746342_xN6SXKDwoCxQnJ9.webp">
                                     </div>
                                 </div>
-                                <div class="d-flex flex-fill mb-2">
-                                    <div class="d-flex flex-column flex-fill">
+                                <div class="col-auto mb-2">
+                                    <div class="d-flex flex-column">
                                         <img class="img-fluid" style="max-width:162px;" 
                                         src="https://f2.toyhou.se/file/f2-toyhou-se/images/132746345_DXVVyWIFgkeh7XX.webp">
                                     </div>
                                 </div> 
                             </div>
-                            <div class="row align-items-stretch pl-lg-3">                   
-                                <div class="d-flex flex-fill mb-2">
-                                    <div class="d-flex flex-column flex-fill">
+                            <div class="row justify-content-center">                   
+                                <div class="col-auto mb-2">
+                                    <div class="d-flex flex-column">
                                         <img class="img-fluid" style="max-width:162px;" 
                                         src="https://f2.toyhou.se/file/f2-toyhou-se/images/132746367_M8NnMOhDfXDtu2x.webp">
                                     </div>
                                 </div>
-                                <div class="d-flex flex-fill mb-2">
-                                    <div class="d-flex flex-column flex-fill">
+                                <div class="col-auto mb-2">
+                                    <div class="d-flex flex-column">
                                         <img class="img-fluid" style="max-width:162px;" 
                                         src="https://f2.toyhou.se/file/f2-toyhou-se/images/132746371_le2wiRW9gz5oCb8.webp">
                                     </div>
                                 </div>
-                                <div class="d-flex flex-fill mb-2">
-                                    <div class="d-flex flex-column flex-fill">
+                                <div class="col-auto mb-2">
+                                    <div class="d-flex flex-column">
                                         <img class="img-fluid" style="max-width:162px;" 
                                         src="https://f2.toyhou.se/file/f2-toyhou-se/images/132746375_LhmDpy4tCYnmHNC.webp">
                                     </div>
                                 </div>
-                                <div class="d-flex flex-fill mb-2">
-                                    <div class="d-flex flex-column flex-fill">
+                                <div class="col-auto mb-2">
+                                    <div class="d-flex flex-column">
                                         <img class="img-fluid" style="max-width:162px;" 
                                         src="https://f2.toyhou.se/file/f2-toyhou-se/images/132746380_gW0IGtBeXVbrwqy.webp">
                                     </div>
                                 </div>
-                                <div class="d-flex flex-fill mb-2">
-                                    <div class="d-flex flex-column flex-fill">
+                                <div class="col-auto mb-2">
+                                    <div class="d-flex flex-column">
                                         <img class="img-fluid" style="max-width:162px;" 
                                         src="https://f2.toyhou.se/file/f2-toyhou-se/images/132746384_3ciSG9tpWNuD559.webp">
                                     </div>
@@ -636,7 +657,7 @@
                                 <div class="row align-items-stretch mb-2">
                                     <div class="col-md-5 pr-lg-0">
                                         <div class="text-center" style="padding:0px;">
-                                            <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
+                                            <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132852265_LmjOzgLSlwMLS8F.webp">
                                         </div>
                                     </div>
                                     <div class="col-md-7 pl-lg-0 d-flex flex-column">
@@ -656,7 +677,7 @@
                                     </div>
                                     <div class="col-md-6 pr-lg-0">
                                         <div class="text-center" style="padding:0px;">
-                                            <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
+                                            <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132852265_LmjOzgLSlwMLS8F.webp">
                                         </div>
                                     </div>
                                 </div>
@@ -677,7 +698,7 @@
                                     </div>
                                     <div class="col-md-6 pr-lg-0">
                                         <div class="text-center" style="padding:0px;">
-                                            <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
+                                            <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132852265_LmjOzgLSlwMLS8F.webp">
                                         </div>
                                     </div>
                                 </div>
@@ -692,7 +713,7 @@
                                 <div class="row align-items-stretch mb-2">
                                     <div class="col-md-5 pr-lg-0">
                                         <div class="text-center" style="padding:0px;">
-                                            <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
+                                            <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132852265_LmjOzgLSlwMLS8F.webp">
                                         </div>
                                     </div>
                                     <div class="col-md-7 pl-lg-0 d-flex flex-column">
@@ -720,7 +741,7 @@
                                     </div>
                                     <div class="col-md-6 pr-lg-0">
                                         <div class="text-center" style="padding:0px;">
-                                            <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
+                                            <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132852265_LmjOzgLSlwMLS8F.webp">
                                         </div>
                                     </div>
                                 </div>
@@ -735,7 +756,7 @@
                                 <div class="row align-items-stretch mb-2">
                                     <div class="col-md-6 pr-lg-0">
                                         <div class="text-center" style="padding:0px;">
-                                            <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
+                                            <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132852265_LmjOzgLSlwMLS8F.webp">
                                         </div>
                                     </div>
                                     <div class="col-md-6 pl-lg-0 d-flex flex-column">
@@ -762,7 +783,7 @@
                                     </div>
                                     <div class="col-md-6 pr-lg-0">
                                         <div class="text-center" style="padding:0px;">
-                                            <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
+                                            <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132852265_LmjOzgLSlwMLS8F.webp">
                                         </div>
                                     </div>
                                 </div>
@@ -782,7 +803,7 @@
                     <div class="row align-items-stretch mb-2">
                         <div class="col-md-2 pr-lg-0">
                             <div class="text-center" style="padding:0px;">
-                                <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716933_lIIa1j19urGdYZi.webp">
+                                <img class="img-fluid" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132852265_LmjOzgLSlwMLS8F.webp">
                             </div>
                         </div>
                         <div class="col-md-10 pl-lg-0 d-flex flex-column">

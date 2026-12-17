@@ -7,9 +7,9 @@
 @section('content')
     {!! breadcrumbs(['Prompts' => 'prompts', 'All Prompts' => 'prompts/prompts']) !!}
     <h1><img class="img-fluid" style="max-width:40px;" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716169_vhqVbYs0ZYhd3Fk.webp"> All Prompts</h1>
-<div>
+
     {!! Form::open(['method' => 'GET', 'class' => '']) !!}
-    <div class="card mb-4">
+    <div class="card mb-2">
         <div class="card-body">
             <h5 class="mb-3"><i class="fas fa-search text-green mr-2"></i>Quick Search</h5>
             <div class="row">
@@ -66,7 +66,12 @@
         {!! Form::close() !!}
         </div>
     </div>
-</div>  
+ 
+    <div class="card mb-4">
+        <div class="card-body text-center">
+            <h6 class="mb-0">✧ To learn more about how Prompts work, please check our <a href="https://www.cerniarpg.com/info/Guides">Newbie Guide</a> and <a href="https://www.cerniarpg.com/info/PromptBreakdown">Prompt Breakdown</a>. ✧</h6>
+        </div>
+    </div>
 
         {!! $prompts->render() !!}
         @foreach ($prompts as $prompt)

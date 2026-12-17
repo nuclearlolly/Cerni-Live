@@ -71,17 +71,22 @@ h3 a:hover {
 
 </style>
 <script>
-    var coll = document.getElementsByClassName("collapsible");
-    var i;
+    if (!window.bookCollapsibleInitialized) {
+        window.bookCollapsibleInitialized = true;
 
-    for (i = 0; i < coll.length; i++) {
-        coll[i].addEventListener("click", function() {
-            this.classList.toggle("active");
-            var content = this.nextElementSibling;
+        document.addEventListener('click', function(event) {
+            const button = event.target.closest('.collapsible');
+
+            if (!button) return;
+
+            button.classList.toggle('active');
+
+            const content = button.nextElementSibling;
+
             if (content.style.maxHeight) {
                 content.style.maxHeight = null;
             } else {
-                content.style.maxHeight = content.scrollHeight + "px";
+                content.style.maxHeight = content.scrollHeight + 'px';
             }
         });
     }

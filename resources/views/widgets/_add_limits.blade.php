@@ -35,7 +35,7 @@
     }
 @endphp
 
-<div class="card p-4 mb-3 mt-3" id="limit-card">
+
     <h3>{{ isset($customHeader) ? $customHeader : 'Limits' }}</h3>
 
     <p>
@@ -57,7 +57,7 @@
             @endif
             <div class="row border-bottom mb-3">
                 @if (!$hideIsUnlocked)
-                    <div class="col-md form-group">
+                    <div class="{{ $hideAutoUnlock ? 'col-md-12' : 'col-md' }} form-group">
                         {!! Form::label('is_unlocked', 'Is Unlocked?', ['class' => 'form-label font-weight-bold']) !!}
                         <p>
                             If this is set to "No", the object will continue to be locked until all requirements are met, every time the user attempts to use or interact with it.
@@ -76,6 +76,7 @@
                         {!! Form::label('is_auto_unlocked', 'Automatically Unlock?', ['class' => 'form-label font-weight-bold']) !!} {!! add_help("This only affects objects with 'Is Unlocked?' set to 'Yes'.") !!}
                         <p>
                             If this is set to "No", the user must manually unlock the object by interacting with it - ex. clicking on the "Unlock" button.
+                        </p>
                         <div class="text-warning">
                             This will prevent the limits from being used as part of a series of actions, ex. prompt submissions.
                         </div>
@@ -86,7 +87,6 @@
                         <div class="text-danger">
                             This option is not suitable for objects that should have limits as part of an action workflow, ex. prompt submissions.
                         </div>
-                        </p>
                         {!! Form::select('is_auto_unlocked', [true => 'Yes', false => 'No'], $limits ? $limits->first()->is_auto_unlocked : false, ['class' => 'form-control']) !!}
                     </div>
                 @else
@@ -131,7 +131,7 @@
         {!! Form::submit(($limits ? 'Edit' : 'Create') . ' Limits', ['class' => 'btn btn-primary float-right']) !!}
     </div>
     {!! Form::close() !!}
-</div>
+
 
 <div id="limitRow">
     <div class="limit-row row border-bottom mb-3 hide">
@@ -157,12 +157,7 @@
     </div>
 </div>
 
-<div id="rows" class="hide">
-    {!! Form::label('limit_id[]', 'Limit', ['class' => 'limit-label']) !!}
-    @foreach ($limitTypes as $limitKey => $limitName)
-        {!! Form::select('limit_id[]', $limitData[$limitKey], null, ['class' => 'form-control limit ' . strtolower($limitKey) . '-select', 'placeholder' => 'Select ' . $limitName]) !!}
-    @endforeach
-</div>
+
 
 <script>
     $(document).ready(function() {
