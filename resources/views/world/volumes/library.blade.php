@@ -16,8 +16,7 @@
         <div class="col-md-8">
             <div class="card speech">
                 <div class="card-body">
-                    <p class="typewriter"> "... Oh, hello, sorry I did not see you. My name is <strong>Noele</strong>, and this is the perhaps the oldest <strong>Library</strong> in this entire land, here you can find all sorts of new and ancient
-                        knowledge- and, ah, always feel free to donate any kind of work here- well, as long as it is appropriate of course-" </p>
+                    <p class="typewriter"> "... Oh, hello, sorry I did not see you. My name is <strong>Noele</strong>, and this is the perhaps the oldest <strong>Library</strong> in this entire land, here you can find all sorts of new and ancient knowledge- and, ah, always feel free to donate any kind of work here- well, as long as it is appropriate of course-" </p>
                 </div>
             </div>
         </div>
@@ -55,7 +54,6 @@
                         {!! Form::select('tags[]', $tags, Request::get('tags'), [
                             'id' => 'tagList',
                             'class' => 'form-control',
-                            'multiple',
                             'placeholder' => 'Tag(s)',
                         ]) !!}
                     </div>
@@ -176,10 +174,6 @@
 </style>
 @section('scripts')
     <script>
-        
-    document.addEventListener("DOMContentLoaded", () => {
-    const elements = document.querySelectorAll(".typewriter");
-
         document.addEventListener("DOMContentLoaded", () => {
             const elements = document.querySelectorAll(".typewriter");
 
