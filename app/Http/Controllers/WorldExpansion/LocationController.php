@@ -127,7 +127,7 @@ class LocationController extends Controller {
             'location'           => $location,
             'user_enabled'       => Settings::get('WE_user_locations'),
             'loctypes'           => LocationType::get(),
-            'ch_enabled'         => Settings::get('WE_character_locations'),
+            'ch_enabled'         => Settings::get('WE_character_locations') ?: 2,
             'fauna_categories'   => FaunaCategory::get(),
             'flora_categories'   => FloraCategory::get(),
             'event_categories'   => EventCategory::get(),
