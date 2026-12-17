@@ -18,7 +18,7 @@ class AddPatreonTables extends Migration {
 
             // if you want to tier lock
             $table->integer('tier')->unsigned()->default(0);
-            //$table->foreign('prompt_id')->references('id')->on('prompts');
+            // $table->foreign('prompt_id')->references('id')->on('prompts');
         });
 
         Schema::create('user_patreons', function (Blueprint $table) {

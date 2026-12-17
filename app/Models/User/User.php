@@ -30,11 +30,11 @@ use App\Models\Rank\Rank;
 use App\Models\Report\Report;
 use App\Models\Shop\ShopLog;
 use App\Models\Submission\Submission;
+use App\Models\Supporter\KofiLog;
 use App\Models\Theme;
 use App\Models\Trade\Trade;
 use App\Models\Volume\Volume;
 use App\Models\WorldExpansion\FactionRankMember;
-use App\Models\Supporter\KofiLog;
 use App\Services\Supporter\KofiManager;
 use App\Services\Supporter\PatreonManager;
 use App\Traits\Commenter;
@@ -261,7 +261,7 @@ class User extends Authenticatable implements MustVerifyEmail {
     public function faction() {
         return $this->belongsTo('App\Models\WorldExpansion\Faction', 'faction_id');
     }
-        
+
     /**
      * Get the user's patreon data.
      */
@@ -400,7 +400,7 @@ class User extends Authenticatable implements MustVerifyEmail {
     public function borderBottomLayer() {
         return $this->belongsTo('App\Models\Border\Border', 'bottom_border_id');
     }
-    
+
     /**
      * Gets all of the user's KoFi contributions.
      */

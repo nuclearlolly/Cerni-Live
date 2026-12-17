@@ -145,7 +145,7 @@ class PatreonManager extends Service {
                     if (!$patron_info->refresh_token) {
                         flash('Could not use refresh token. Please login again.')->warning();
                     } else {
-                        $oAuth = new OAuth();
+                        $oAuth = new OAuth;
                         $refresh = $oAuth->refresh_token($patron_info->refresh_token, url('supporter/patreon/link'));
 
                         $new_access_token = $refresh['access_token'] ?? null;
