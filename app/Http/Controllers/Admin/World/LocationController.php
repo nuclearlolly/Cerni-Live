@@ -176,7 +176,7 @@ class LocationController extends Controller {
             'location'     => new Location,
             'types'        => $types,
             'locations'    => Location::all()->pluck('name', 'id')->toArray(),
-            'ch_enabled' => Settings::get('WE_character_locations') ?: 2,
+            'ch_enabled'   => Settings::get('WE_character_locations') ?: 2,
             'user_enabled' => 0,
         ]);
     }
@@ -198,7 +198,7 @@ class LocationController extends Controller {
             'location'     => $location,
             'types'        => LocationType::all()->pluck('name', 'id')->toArray(),
             'locations'    => Location::all()->where('id', '!=', $location->id)->pluck('name', 'id')->toArray(),
-            'ch_enabled' => Settings::get('WE_character_locations') ?: 2,
+            'ch_enabled'   => Settings::get('WE_character_locations') ?: 2,
             'user_enabled' => 0,
         ]);
     }

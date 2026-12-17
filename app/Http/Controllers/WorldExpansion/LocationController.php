@@ -106,7 +106,7 @@ class LocationController extends Controller {
             'types'        => ['none' => 'Any Type'] + LocationType::orderBy('sort', 'DESC')->pluck('name', 'id')->toArray(),
             'loctypes'     => LocationType::get(),
             'user_enabled' => 0,
-            'ch_enabled' => Settings::get('WE_character_locations') ?: 2,
+            'ch_enabled'   => Settings::get('WE_character_locations') ?: 2,
         ]);
     }
 
