@@ -1,4 +1,3 @@
-
 @extends('account.layout')
 
 @section('account-title')
@@ -65,7 +64,8 @@
     <div class="card p-3 mb-2">
         <h3>Status Message</h3>
         <p>
-            This message will be displayed on your profile if set. Should be kept short at a maximum of about 255 characters, does not support html. You can optionally indicate when you would like your status message to automatically clear (Minimum of one hour ahead). If you would
+            This message will be displayed on your profile if set. Should be kept short at a maximum of about 255 characters, does not support html. You can optionally indicate when you would like your status message to automatically clear (Minimum of
+            one hour ahead). If you would
             like your status message to stay indefinitely, leave the 'Clear Status On' field blank.
         </p>
         <p>
@@ -226,23 +226,13 @@
         <div class="form-group row">
             <label class="col-md-3 col-form-label">Base Theme</label>
             <div class="col-md-9">
-                {!! Form::select(
-                    'theme',
-                    $themeOptions ?? [],
-                    Auth::user()->theme_id ?? 0,
-                    ['class' => 'form-control']
-                ) !!}
+                {!! Form::select('theme', $themeOptions ?? [], Auth::user()->theme_id ?? 0, ['class' => 'form-control']) !!}
             </div>
         </div>
         <div class="form-group row">
             <label class="col-md-3 col-form-label">Decorator Theme</label>
             <div class="col-md-9">
-                {!! Form::select(
-                    'decorator_theme',
-                    $decoratorThemes ?? [],
-                    Auth::user()->decorator_theme_id ?? null,
-                    ['class' => 'form-control']
-                ) !!}
+                {!! Form::select('decorator_theme', $decoratorThemes ?? [], Auth::user()->decorator_theme_id ?? null, ['class' => 'form-control']) !!}
             </div>
         </div>
         <div class="text-right">
@@ -264,10 +254,10 @@
                         '0' => '0: No one can see your birthday.',
                         '1' => '1: Members can see your day and month.',
                         '2' => '2: Anyone can see your day and month.',
-                        '3' => '3: Full date public.'
+                        '3' => '3: Full date public.',
                     ],
                     Auth::user()->settings->birthday_setting,
-                    ['class' => 'form-control']
+                    ['class' => 'form-control'],
                 ) !!}
             </div>
         </div>
@@ -288,10 +278,10 @@
                     'is_guide_active',
                     [
                         '0' => '0: The guide is disabled and not visible on the dashboard page.',
-                        '1' => '1: The guide is visible on the dashboard page.'
+                        '1' => '1: The guide is visible on the dashboard page.',
                     ],
                     Auth::user()->settings->is_guide_active,
-                    ['class' => 'form-control']
+                    ['class' => 'form-control'],
                 ) !!}
             </div>
         </div>
@@ -313,10 +303,10 @@
                     'allow_profile_comments',
                     [
                         '0' => '0: No one can comment on your profile.',
-                        '1' => '1: Users can comment on your profile.'
+                        '1' => '1: Users can comment on your profile.',
                     ],
                     Auth::user()->settings->allow_profile_comments,
-                    ['class' => 'form-control']
+                    ['class' => 'form-control'],
                 ) !!}
             </div>
         </div>
@@ -359,10 +349,10 @@
                     'stack_auto_selected',
                     [
                         '0' => '0: Disabled. You must select a stack yourself.',
-                        '1' => '1: Enabled. The first stack is used automatically.'
+                        '1' => '1: Enabled. The first stack is used automatically.',
                     ],
                     Auth::user()->settings->stack_auto_selected,
-                    ['class' => 'form-control']
+                    ['class' => 'form-control'],
                 ) !!}
             </div>
         </div>
@@ -385,10 +375,10 @@
                     [
                         '0' => '0: Character has pop-up warning and censored icons.',
                         '1' => '1: Character has pop-up warnings only.',
-                        '2' => '2: No warnings will appear on characters.'
+                        '2' => '2: No warnings will appear on characters.',
                     ],
                     Auth::user()->settings->content_warning_visibility,
-                    ['class' => 'form-control']
+                    ['class' => 'form-control'],
                 ) !!}
             </div>
         </div>
@@ -410,10 +400,10 @@
                         'admin_notifs',
                         [
                             '0' => '0: Do not show number of notifications.',
-                            '1' => '1: Show number of waiting notifications.'
+                            '1' => '1: Show number of waiting notifications.',
                         ],
                         Auth::user()->settings->admin_notifs,
-                        ['class' => 'form-control']
+                        ['class' => 'form-control'],
                     ) !!}
                 </div>
             </div>
@@ -424,10 +414,10 @@
                         'admin_notifs_nr_size',
                         [
                             '0' => '0: Do not make number more compact.',
-                            '1' => '1: Make notification number more compact.'
+                            '1' => '1: Make notification number more compact.',
                         ],
                         Auth::user()->settings->admin_notifs_nr_size,
-                        ['class' => 'form-control']
+                        ['class' => 'form-control'],
                     ) !!}
                 </div>
             </div>
@@ -522,11 +512,13 @@
         <p>Two-factor authentication acts as a second layer of protection for your account. It uses an app on your phone-- such as Google Authenticator-- and information provided by the site to generate a random code that changes frequently.</p>
 
         <div class="alert alert-info">
-            Please note that two-factor authentication is only used when logging in directly to the site (with an email address and password), and not when logging in via an off-site account. If you log in using an off-site account, consider enabling two-factor authentication on that site instead!
+            Please note that two-factor authentication is only used when logging in directly to the site (with an email address and password), and not when logging in via an off-site account. If you log in using an off-site account, consider enabling
+            two-factor authentication on that site instead!
         </div>
 
         @if (!isset(Auth::user()->two_factor_secret))
-            <p>In order to enable two-factor authentication, you will need to scan a QR code with an authenticator app on your phone. Two-factor authentication will not be enabled until you do so and confirm by entering one of the codes provided by your authentication app.</p>
+            <p>In order to enable two-factor authentication, you will need to scan a QR code with an authenticator app on your phone. Two-factor authentication will not be enabled until you do so and confirm by entering one of the codes provided by your
+                authentication app.</p>
             {!! Form::open(['url' => 'account/two-factor/enable']) !!}
             <div class="text-right">
                 {!! Form::submit('Enable', ['class' => 'btn btn-primary']) !!}
