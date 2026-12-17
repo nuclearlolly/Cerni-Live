@@ -1,7 +1,5 @@
 @php
-    $randomAd = \App\Models\UserAds::with('user')
-        ->inRandomOrder()
-        ->first();
+    $randomAd = \App\Models\UserAds::with('user')->inRandomOrder()->first();
 @endphp
 
 <div class="row">
@@ -17,36 +15,34 @@
 </div>
 
 <script>
+    @if ($randomAd)
+        let adInterval = setInterval(loadRandomAd, 10000);
 
-@if ($randomAd)
-    let adInterval = setInterval(loadRandomAd, 10000);
+        function loadRandomAd() {
+            const container = document.getElementById('random-ad');
 
-    function loadRandomAd() {
-        const container = document.getElementById('random-ad');
+            fetch('/random-ad')
+                .then(response => response.json())
+                .then(ad => {
+                    if (!ad) {
+                        clearInterval(adInterval);
+                        return;
+                    }
 
-        fetch('/random-ad')
-            .then(response => response.json())
-            .then(ad => {
-                if (!ad) {
-                    clearInterval(adInterval);
-                    return;
-                }
+                    container.style.opacity = 0;
 
-                container.style.opacity = 0;
-
-                setTimeout(() => {
-                    container.innerHTML = `
+                    setTimeout(() => {
+                        container.innerHTML = `
                         <i class="fas fa-bullhorn"></i>
                         <strong>${ad.user}:</strong>
                         ${ad.text}
                     `;
 
-                    container.style.opacity = 1;
-                }, 300);
-            });
-    }
-@endif
-
+                        container.style.opacity = 1;
+                    }, 300);
+                });
+        }
+    @endif
 </script>
 
 <style>

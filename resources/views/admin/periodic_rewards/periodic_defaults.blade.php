@@ -1,7 +1,7 @@
 @extends('admin.layout')
 
 @section('admin-title')
-   Default Periodic Rewards
+    Default Periodic Rewards
 @endsection
 
 @section('admin-content')
@@ -13,7 +13,7 @@
 
     <h2>Default Periodic Rewards</h2>
     <p>
-        These are default periodic reward groups that you can auto-populate into other areas. You can have as many default groups as you want, and they can even contain the same rewards as another group-- just with different preset values. 
+        These are default periodic reward groups that you can auto-populate into other areas. You can have as many default groups as you want, and they can even contain the same rewards as another group-- just with different preset values.
     </p>
 
     <div>
@@ -29,7 +29,7 @@
                     </div>
                     <div>
                         <a href="{{ url('admin/data/periodic-defaults/edit/' . $default->id) }}" class="btn btn-info text-white mr-2"><i class="fas fa-pencil-alt"></i></a>
-                        
+
                     </div>
                 </div>
             </div>

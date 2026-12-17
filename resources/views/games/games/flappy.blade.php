@@ -17,7 +17,7 @@
         </h4>
     </div>
     <div class="card-body p-0">
-        @if($leaderboard->count())
+        @if ($leaderboard->count())
             <div class="table-responsive">
                 <table class="table mb-0">
                     <thead>
@@ -28,10 +28,10 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach($leaderboard as $score)
+                        @foreach ($leaderboard as $score)
                             <tr>
                                 <td>
-                                    @if($score->rank == 1)
+                                    @if ($score->rank == 1)
                                         🥇
                                     @elseif($score->rank == 2)
                                         🥈
@@ -60,8 +60,8 @@
             </div>
         @endif
     </div>
-    @if($currentUserScore)
-        @if(!$currentUserInTopFive)
+    @if ($currentUserScore)
+        @if (!$currentUserInTopFive)
             <div class="card-body">
                 <div class="d-flex align-items-center justify-content-between">
                     <strong>Your Rank</strong>
@@ -83,4 +83,3 @@
         @endif
     @endif
 </div>
-

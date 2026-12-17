@@ -144,7 +144,7 @@
                             $(this).load('{{ url('submissions/counts/character') }}/' + $prompt.val() + '/' + characterSlug);
                         });
                     });
-                    
+
                     if ($gallery.val() != '') {
                         $galleryVal = $gallery.val() ?? null;
                         $galleryPreview.load('{{ url('submissions/new/gallery/') }}/' + $galleryVal);

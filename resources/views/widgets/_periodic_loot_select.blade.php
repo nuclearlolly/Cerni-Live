@@ -1,7 +1,7 @@
 @php
     //idk what to name this variable, it's in case you want to add an addition to the title ($keytitle user rewards) given that now we have reward keys for multiple attachments to the same model
 
-    //so instead of just periodic rewards you could add some other textual identifier for another purpose so you won't confuse yourself with multiple identical fields.
+//so instead of just periodic rewards you could add some other textual identifier for another purpose so you won't confuse yourself with multiple identical fields.
     if (!isset($keytitle)) {
         $keytitle = '';
     }

@@ -21,7 +21,7 @@
         <h5 class="card-title"><a href="{{ url('bank') }}">My Bank</a></h5>
     </div>
 </div>
-<hr> 
+<hr>
 <div class="card text-center" style="margin-bottom: 15px;">
     <div class="card-header" style="padding-bottom:0px;">
         <h5><i class="fas fa-users"></i> User Ads</h5>
@@ -30,12 +30,12 @@
         @include('layouts._user_ads')
         <div class="d-flex justify-content-between align-items-center mt-3">
             <a href="https://www.cerniarpg.com/user_ads/new" class="btn btn-primary btn-sm">
-        <i class="fas fa-plus"></i> Make a new ad!
-    </a>
-    <a href="{{ url('user_ads') }}">
-        View all Recent User Ads...
-    </a>
-</div>
+                <i class="fas fa-plus"></i> Make a new ad!
+            </a>
+            <a href="{{ url('user_ads') }}">
+                View all Recent User Ads...
+            </a>
+        </div>
     </div>
 </div>
 <div class="row align-items-stretch">
@@ -59,7 +59,7 @@
 <div class="row align-items-stretch" style="padding-top:15px;">
     <div class="col-lg-6 mb-2 d-flex pr-lg-2">
         @include('widgets._recent_gallery_submissions', [
-            'gallerySubmissions' => $gallerySubmissions
+            'gallerySubmissions' => $gallerySubmissions,
         ])
     </div>
     <div class="col-lg-6 mb-2 d-flex pl-lg-2">
@@ -69,64 +69,53 @@
             </div>
             <div class="card-body d-flex flex-column">
                 @php
-                $characters = App\Models\Character\Character::select('characters.*')
-                    ->join('character_images', 'character_images.id', '=', 'characters.character_image_id')
-                    ->orderBy('character_images.created_at', 'DESC')
-                    ->myo()
-                    ->where('characters.is_visible', 1)
-                    ->take(6)
-                    ->get()
-                    ->chunk(2);
+                    $characters = App\Models\Character\Character::select('characters.*')
+                        ->join('character_images', 'character_images.id', '=', 'characters.character_image_id')
+                        ->orderBy('character_images.created_at', 'DESC')
+                        ->myo()
+                        ->where('characters.is_visible', 1)
+                        ->take(6)
+                        ->get()
+                        ->chunk(2);
                 @endphp
-                <div id="newCharactersCarousel"
-                 class="carousel slide"
-                 data-ride="carousel"
-                 data-interval="5000">
-                <div class="carousel-inner">
-                    @foreach($characters as $slideIndex => $slide)
-                        <div class="carousel-item {{ $slideIndex == 0 ? 'active' : '' }}">
-                            <div class="row flex-grow-1">
-                                @foreach($slide as $character)
-                                    <div class="col-md-6 col-6 mb-3">
-                                        <div class="text-center">
-                                            <a href="{{ $character->url }}">
-                                                <div class="shine-thumb-container">
-                                                    <img src="{{ $character->image->thumbnailUrl }}"
-                                                         class="img-thumbnail"
-                                                         alt="{{ $character->slug }}">
-                                                </div>
-                                            </a>
+                <div id="newCharactersCarousel" class="carousel slide" data-ride="carousel" data-interval="5000">
+                    <div class="carousel-inner">
+                        @foreach ($characters as $slideIndex => $slide)
+                            <div class="carousel-item {{ $slideIndex == 0 ? 'active' : '' }}">
+                                <div class="row flex-grow-1">
+                                    @foreach ($slide as $character)
+                                        <div class="col-md-6 col-6 mb-3">
+                                            <div class="text-center">
+                                                <a href="{{ $character->url }}">
+                                                    <div class="shine-thumb-container">
+                                                        <img src="{{ $character->image->thumbnailUrl }}" class="img-thumbnail" alt="{{ $character->slug }}">
+                                                    </div>
+                                                </a>
+                                            </div>
+                                            <div class="mt-1">
+                                                <a href="{{ $character->url }}" class="h5 mb-0">
+                                                    {{ $character->slug }}
+                                                </a>
+                                            </div>
+                                            {!! config('lorekeeper.extensions.badges_on_user_character_page') ? $character->miniBadge : '' !!}
+                                            <div class="small">
+                                                {!! $character->image->species_id ? $character->image->species->displayName : 'No Species' !!}
+                                                ・{!! $character->displayOwner !!}
+                                            </div>
                                         </div>
-                                        <div class="mt-1">
-                                            <a href="{{ $character->url }}" class="h5 mb-0">
-                                                {{ $character->slug }}
-                                            </a>
-                                        </div>
-                                        {!! config('lorekeeper.extensions.badges_on_user_character_page') ? $character->miniBadge : '' !!}
-                                        <div class="small">
-                                            {!! $character->image->species_id ? $character->image->species->displayName : 'No Species' !!}
-                                            ・{!! $character->displayOwner !!}
-                                        </div>
-                                    </div>
-                                @endforeach
+                                    @endforeach
+                                </div>
                             </div>
-                        </div>
-                    @endforeach
-                </div>
-                <a class="carousel-control-prev"
-                   href="#newCharactersCarousel"
-                   role="button"
-                   data-slide="prev">
-                    <span class="carousel-control-prev-icon"></span>
-                    <span class="sr-only">Previous</span>
-                </a>
-                <a class="carousel-control-next"
-                   href="#newCharactersCarousel"
-                   role="button"
-                   data-slide="next">
-                    <span class="carousel-control-next-icon"></span>
-                    <span class="sr-only">Next</span>
-                </a>
+                        @endforeach
+                    </div>
+                    <a class="carousel-control-prev" href="#newCharactersCarousel" role="button" data-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                        <span class="sr-only">Previous</span>
+                    </a>
+                    <a class="carousel-control-next" href="#newCharactersCarousel" role="button" data-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                        <span class="sr-only">Next</span>
+                    </a>
                 </div>
                 <div class="mt-auto text-right">
                     <a href="/masterlist">

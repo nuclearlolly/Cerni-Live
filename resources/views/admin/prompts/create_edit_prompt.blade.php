@@ -201,7 +201,7 @@
 
     {!! Form::close() !!}
 
-        @include('widgets._periodic_loot_select', [
+    @include('widgets._periodic_loot_select', [
         'object' => $prompt,
         'action' => 'submission',
         'objectname' => 'prompt',
@@ -303,7 +303,7 @@
             }
 
             $('.criterion-select').on('change', loadForm);
-            
+
             $('[name="limit_period"]').on('change', function() {
                 $('#resetDayRow').toggle($(this).val() === 'Week');
             });

@@ -7,6 +7,6 @@
         @endforeach
     </li>
     <li class="sidebar-section">
-            <div class="sidebar-item"><a href="{{'/games'}}" >Go back to Games</a></div>
+        <div class="sidebar-item"><a href="{{ '/games' }}">Go back to Games</a></div>
     </li>
 </ul>

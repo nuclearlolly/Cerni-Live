@@ -21,7 +21,7 @@
     $(document).ready(function() {
         var $lootTable = $('#{{ $prefix }}lootTableBody');
         var $lootRow = $('#{{ $prefix }}lootRow').find('.loot-row');
-        @if(isset($showBorders) && $showBorders)
+        @if (isset($showBorders) && $showBorders)
             var $borderSelect = $('#lootRowData').find('.border-select');
         @endif
         //The clone "itemSelect" etc variables here are no longer necessary, and can be deleted
@@ -38,7 +38,7 @@
         @endif
         attachRemoveListener($('#{{ $prefix }}lootTableBody .remove-loot-button'));
 
-        @if(isset($showBorders) && $showBorders)
+        @if (isset($showBorders) && $showBorders)
             else if (val == 'Border') $clone = $borderSelect.clone();
         @endif
         @if (isset($showThemes) && $showThemes)
