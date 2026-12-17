@@ -21,7 +21,8 @@
         <div class="col-md-8">
             <div class="card speech">
                 <div class="card-body">
-                    <p class="typewriter"> "Ohohoh finally someone who wants to have some fun! Now, do you know how to have some real <strong>fun</strong>? Tricky question right. Anyway, name's <strong>Roxy</strong>; you can come here to have some fun with our minigames, win rewards, and even try your luck! Certain games can be played <strong>daily or weekly.</strong>" </p>
+                    <p class="typewriter"> "Ohohoh finally someone who wants to have some fun! Now, do you know how to have some real <strong>fun</strong>? Tricky question right. Anyway, name's <strong>Roxy</strong>; you can come here to have some fun
+                        with our minigames, win rewards, and even try your luck! Certain games can be played <strong>daily or weekly.</strong>" </p>
                 </div>
             </div>
         </div>
