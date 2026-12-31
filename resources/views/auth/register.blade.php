@@ -20,7 +20,7 @@
             </div>
             @foreach ($altRegistrations as $provider => $site)
                 @if (isset($site['login']) && $site['login'])
-                    <div class="row">
+                    <div class="row mt-3">
                         <div class="col-md-6 offset-md-4">
                             <a href="{{ url('/login/redirect/' . $provider) }}" class="btn btn-primary btn-block"><i class="{{ $site['icon'] }} mr-2"></i> Register With {{ ucfirst($provider) }}</a>
                         </div>

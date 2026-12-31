@@ -52,10 +52,10 @@
             <img class="img-fluid w-100" style="display:block; width:100%; height:auto;" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716759_K9Duf6b2SRYIi3C.webp" alt="">
         </div>
     </div>
-    <div class="alert alert-info mb-3">
+    <div class="alert alert-info mb-2">
         <div class="pr-2">
             <em class="fas fa-info-circle"></em>
-            This fullbody can be downloaded as an official base on our <strong>Ko-fi shop</strong>! You can also find other official bases there.
+            This fullbody can be downloaded as an official base on our <strong>Ko-fi shop</strong>! You can also find other bases and even a free <strong>poseable 3D model</strong> there.
         </div>
     </div>
     <div class="row align-items-stretch">

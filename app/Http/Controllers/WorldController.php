@@ -419,6 +419,14 @@ class WorldController extends Controller {
         }
 
         $features = $species->features()->visible(Auth::user() ?? null)->with('rarity', 'subtypes');
+
+        $allowedRarities = Rarity::whereIn('name', [
+            'Dominant',
+            'Recessive',
+            'Hybrid',
+        ])->pluck('id');
+
+        $features->whereIn('rarity_id', $allowedRarities);
         $features = count($categories) ?
             $features->orderByRaw('FIELD(feature_category_id,'.implode(',', $categories->pluck('id')->toArray()).')') :
             $features;
