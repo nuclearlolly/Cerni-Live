@@ -7,14 +7,12 @@
 @section('user_ads-content')
     {!! breadcrumbs(['User Ads' => 'user_ads', 'Create Ad' => 'user_ads/new']) !!}
 
+    <h1><img class="img-fluid" style="max-width:40px;" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716169_vhqVbYs0ZYhd3Fk.webp"> Create User Ad</h1>
     <div class="text-right mb-3">
         <a class="btn btn-primary" href="{{ url('user_ads') }}">
             <i class="fas fa-plus"></i> Back to User Ads Index
         </a>
     </div>
-
-    <h1><img class="img-fluid" style="max-width:40px;" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716169_vhqVbYs0ZYhd3Fk.webp"> Create User Ad</h1>
-
     <div class="alert alert-warning">
         Please note: User ads cannot be edited once they are posted. You are able to delete your own ad.
     </div>
