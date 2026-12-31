@@ -1,5 +1,5 @@
 <div class="row world-entry">
-        @if ($feature->has_image)
+    @if ($feature->has_image)
         <div class="col-md-3">
             <div class="world-entry-image">
                 <a href="{{ $feature->imageUrl }}" data-lightbox="entry" data-title="{{ $feature->name }}">
