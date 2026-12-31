@@ -98,7 +98,11 @@
                     </a>
                 </p>
             @endif
+            <div class="card mb-2" style="margin-top: 2px;">
+                                    <div class="card-body" style="padding-bottom: 0.50rem;">
             {!! $item->parsed_description !!}
+            </div>
+            </div>
             @if ($item->hasTag('border'))
                 <div class="mb-2">
                     <a data-toggle="collapse" href="#border{{ $item->id }}" class="h5">Unlocks Borders <i class="fas fa-caret-down"></i></a>

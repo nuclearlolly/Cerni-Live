@@ -1,15 +1,29 @@
 <div class="row world-entry">
-    @if ($feature->has_image)
-        <div class="col-md-3 world-entry-image">
-            <a href="{{ $feature->imageUrl }}" data-lightbox="entry" data-title="{{ $feature->name }}">
-                <img src="{{ $feature->imageUrl }}" class="world-entry-image" alt="{{ $feature->name }}" />
-            </a>
+        @if ($feature->has_image)
+        <div class="col-md-3">
+            <div class="world-entry-image">
+                <a href="{{ $feature->imageUrl }}" data-lightbox="entry" data-title="{{ $feature->name }}">
+                    <img src="{{ $feature->imageUrl }}" class="world-entry-image" alt="{{ $feature->name }}" />
+                </a>
+            </div>
+
+            @if (isset($feature->rarity) && $feature->rarity)
+                <div class="mt-2 text-center">
+                    <div class="badge pl-3 pr-3" style="border-radius:2em; {{ $feature->rarity->color ? 'background-color: hsla(from #' . $feature->rarity->color . ' h s l / 0.2);' : '' }}">
+                        <p class="mb-1 mt-1">
+                            <span class="rarity-name">{!! $feature->rarity->displayName !!}</span>
+                        </p>
+                    </div>
+                </div>
+            @endif
+
             @if ($feature->exampleImages->count() == 1)
                 <div class="text-center">
                     <hr>
                     <h5>Example</h5>
-                    <a href="{{ $feature->singleExample->imageUrl }}" data-lightbox="entry" data-title="{{ $feature->name . ' example' }}"><img src="{{ $feature->singleExample->imageUrl }}" class="world-entry-image"
-                            alt="{{ $feature->name . ' example' }}" style="max-height:10em;" /></a>
+                    <a href="{{ $feature->singleExample->imageUrl }}" data-lightbox="entry" data-title="{{ $feature->name . ' example' }}">
+                        <img src="{{ $feature->singleExample->imageUrl }}" class="world-entry-image" alt="{{ $feature->name . ' example' }}" style="max-height:10em;" />
+                    </a>
                     @if ($feature->singleExample->summary)
                         <br>
                         {{ $feature->singleExample->summary }}
@@ -29,7 +43,9 @@
                             <div class="carousel-inner">
                                 @foreach ($feature->exampleImages as $example)
                                     <div class="carousel-item {{ $loop->first ? 'active' : '' }}">
-                                        <a href="{{ $example->imageUrl }}" data-lightbox="entry" data-title="{{ $feature->name . ' example' }}"><img class="d-block w-100" style="max-width: 14em;" src="{{ $example->imageUrl }}"></a>
+                                        <a href="{{ $example->imageUrl }}" data-lightbox="entry" data-title="{{ $feature->name . ' example' }}">
+                                            <img class="d-block w-100" style="max-width: 14em;" src="{{ $example->imageUrl }}">
+                                        </a>
                                         @if ($example->summary)
                                             {{ $example->summary }}
                                         @endif
