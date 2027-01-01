@@ -217,7 +217,7 @@
                         <div>
                             <h5>Traits</h5>
                         </div>
-                        <div class="mb-3 image-info-box" style="max-height: 200px;">
+                        <div class="mb-3 image-info-box" style="max-height: 265px;">
                             @if (config('lorekeeper.extensions.traits_by_category'))
                                 <div>
                                     @php
