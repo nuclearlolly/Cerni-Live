@@ -4,6 +4,7 @@ namespace App\Models\Border;
 
 use App\Models\Item\ItemTag;
 use App\Models\Model;
+use App\Models\Rarity;
 use App\Models\User\User;
 use Auth;
 
@@ -14,7 +15,7 @@ class Border extends Model {
      * @var array
      */
     protected $fillable = [
-        'name', 'description', 'parsed_description', 'is_default', 'border_category_id', 'is_active', 'border_style', 'admin_only', 'parent_id', 'border_type', 'artist_id', 'artist_url',
+        'name', 'description', 'parsed_description', 'is_default', 'border_category_id', 'rarity_id', 'is_active', 'border_style', 'admin_only', 'parent_id', 'border_type', 'artist_id', 'artist_url',
     ];
 
     /**
@@ -35,6 +36,7 @@ class Border extends Model {
         'name'         => 'required|unique:borders|between:3,100',
         'image'        => 'required|mimes:jpeg,jpg,gif,png',
         'border_style' => 'required',
+        'rarity_id'    => 'nullable|exists:rarities,id',
     ];
 
     /**
@@ -46,6 +48,7 @@ class Border extends Model {
         'name'         => 'required|between:3,100',
         'image'        => 'nullable|mimes:jpeg,jpg,gif,png',
         'border_style' => 'required',
+        'rarity_id'    => 'nullable|exists:rarities,id',
     ];
 
     /**********************************************************************************************
@@ -137,6 +140,13 @@ class Border extends Model {
      */
     public function category() {
         return $this->belongsTo('App\Models\Border\BorderCategory', 'border_category_id');
+    }
+
+    /**
+     * Get the rarity the border belongs to.
+     */
+    public function rarity() {
+        return $this->belongsTo(Rarity::class);
     }
 
     /**
@@ -236,7 +246,7 @@ class Border extends Model {
     }
 
     /**
-     * Gets the URL of the model's image.
+     * Gets the URL to the file directory containing the model's image.
      *
      * @return string
      */

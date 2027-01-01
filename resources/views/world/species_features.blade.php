@@ -12,7 +12,7 @@
             <div class="card mb-3 flex-grow-1">
                 <div class="card-body">
                     <p>This is a visual index of all <strong>{!! $species->displayName !!} Base Traits</strong>. Click a trait to view more info on it!</p>
-                    <p>Traits can be combined in many ways, as long as they do not become a trait of a higher rarity. Some specific combinations also allows for unique usages of certain traits (Example: Long Ears and Flatten Ears). If unsure, always
+                    <p>Traits can be combined in many ways, as long as they do not become a trait of a higher rarity. Some specific combinations also allows for unique usages of certain traits (Example: Long Ears and Droopy Ears). If unsure, always
                         reach out for a member of our staff.</p>
                     <p><a class="display-rarity" style="color: #f56dafff;">Dominant Traits</a> are free and can be used as wished, <a class="display-rarity" style="color: #62cdf4ff;">Recessive Traits</a> however require a <strong>Trait Token</strong>, those
                         can be found in the <a href="https://www.cerniarpg.com/shops/2">User Station.</a> or through specific tasks such as Dailies, Prompts, etc.</p>

@@ -26,13 +26,19 @@
     <h3>Basic Information</h3>
 
     <div class="row">
-        <div class="col-md-6">
+        <div class="col-md-4">
             <div class="form-group">
                 {!! Form::label('Name') !!}
                 {!! Form::text('name', $border->name, ['class' => 'form-control']) !!}
             </div>
         </div>
-        <div class="col-md-6">
+        <div class="col-md-4">
+            <div class="form-group">
+                {!! Form::label('Rarity') !!}
+                {!! Form::select('rarity_id', $rarities, $border->rarity_id, ['class' => 'form-control']) !!}
+            </div>
+        </div>
+        <div class="col-md-4">
             <div class="form-group">
                 {!! Form::label('Border Category (Optional)') !!}
                 {!! Form::select('border_category_id', $categories, $border->border_category_id, ['class' => 'form-control']) !!}
