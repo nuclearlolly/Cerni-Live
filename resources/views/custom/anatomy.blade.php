@@ -613,7 +613,8 @@
                         <div class="alert alert-info mb-0">
                             <div class="pr-2">
                                 <em class="fas fa-info-circle"></em>
-                               When submitting your cerni, make sure to include the color palette for their natural colors even if they aren't visible. We ask for <strong>at max 6 natural colors displayed</strong>; there can be more, but only 6 will count for their genetics.
+                                When submitting your cerni, make sure to include the color palette for their natural colors even if they aren't visible. We ask for <strong>at max 6 natural colors displayed</strong>; there can be more, but only 6 will
+                                count for their genetics.
                             </div>
                         </div>
                     </div>

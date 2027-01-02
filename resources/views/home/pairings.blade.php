@@ -40,28 +40,28 @@
         {!! $pairings->render() !!}
         <div class="card">
             <div class="card-body">
-        <div class="table-responsive">
-            <table class="table">
-                <thead>
-                    <tr>
-                        <th width="15%">Character 1</th>
-                        <th width="15%">Character 2</th>
-                        <th width="25%">Items</th>
-                        <th>Status</th>
-                        @if (Request::get('type') != 'closed')
-                            <th width="20%">Actions</th>
-                        @endif
-                        <th>Created</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($pairings as $pair)
-                        @include('home._pairing_row', ['pair' => $pair])
-                    @endforeach
-                </tbody>
-            </table>
-        </div>
-        </div>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th width="15%">Character 1</th>
+                                <th width="15%">Character 2</th>
+                                <th width="25%">Items</th>
+                                <th>Status</th>
+                                @if (Request::get('type') != 'closed')
+                                    <th width="20%">Actions</th>
+                                @endif
+                                <th>Created</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($pairings as $pair)
+                                @include('home._pairing_row', ['pair' => $pair])
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
         {!! $pairings->render() !!}
     @endif

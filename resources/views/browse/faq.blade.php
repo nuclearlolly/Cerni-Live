@@ -14,31 +14,31 @@
         </div>
     </div>
     <div class="card mb-4">
-            <div class="card-body">
-                <h5 class="mb-2"><i class="fas fa-search text-green mr-2"></i>Quick Search</h5>
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        Search by Keyword(s):
-                        <div class="input-group">
-                            <div class="input-group-prepend">
-                                <span class="input-group-text"><i class="fas fa-coins"></i></span>
-                            </div>
-                            {!! Form::text('name', Request::get('name'), ['class' => 'form-control', 'placeholder' => 'Name']) !!}
-                            {!! Form::text('content', null, ['class' => 'form-control', 'id' => 'search', 'placeholder' => 'Search by Keyword(s)']) !!}
+        <div class="card-body">
+            <h5 class="mb-2"><i class="fas fa-search text-green mr-2"></i>Quick Search</h5>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    Search by Keyword(s):
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fas fa-coins"></i></span>
                         </div>
+                        {!! Form::text('name', Request::get('name'), ['class' => 'form-control', 'placeholder' => 'Name']) !!}
+                        {!! Form::text('content', null, ['class' => 'form-control', 'id' => 'search', 'placeholder' => 'Search by Keyword(s)']) !!}
                     </div>
-                    <div class="col-md-6 mb-3">
-                        Categories:
-                        <div class="input-group">
-                            <div class="input-group-prepend">
-                                <span class="input-group-text"><i class="fas fa-list"></i></span>
-                            </div>
-                            {!! Form::select('tags[]', $tags, null, ['class' => 'form-control', 'multiple', 'id' => 'tags', 'placeholder' => 'Select Categories']) !!}
+                </div>
+                <div class="col-md-6 mb-3">
+                    Categories:
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fas fa-list"></i></span>
                         </div>
+                        {!! Form::select('tags[]', $tags, null, ['class' => 'form-control', 'multiple', 'id' => 'tags', 'placeholder' => 'Select Categories']) !!}
                     </div>
                 </div>
             </div>
         </div>
+    </div>
     <div id="results" class="mb-3">
         @include('browse._faq_content', ['faqs' => $faqs])
     </div>

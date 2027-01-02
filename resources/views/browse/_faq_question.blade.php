@@ -16,10 +16,10 @@
     </h4>
     <div class="card">
         <div class="card-body">
-        {!! $faq->parsed_answer !!}
-        <div class="float-right">
-            <b>Last Updated:</b> {!! pretty_date($faq->updated_at) !!}
-        </div>
+            {!! $faq->parsed_answer !!}
+            <div class="float-right">
+                <b>Last Updated:</b> {!! pretty_date($faq->updated_at) !!}
+            </div>
         </div>
     </div>
 </div>
