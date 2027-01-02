@@ -241,17 +241,17 @@ class UserPet extends Model {
     /**
      * Changes the evolution to the one named after the pet's level, if there is one.
      *
-     * @param string $levelName
+     * @param mixed $level
      */
     public function syncEvolution($level) {
-    // Level 1 (Baby) = original picture, level 2 = stage 1, level 3 = stage 2
-    $evolution = $this->pet->evolutions()->where('evolution_stage', $level - 1)->first();
+        // Level 1 (Baby) = original picture, level 2 = stage 1, level 3 = stage 2
+        $evolution = $this->pet->evolutions()->where('evolution_stage', $level - 1)->first();
 
-    if ($evolution) {
-        $this->evolution_id = $evolution->id;
-        $this->save();
+        if ($evolution) {
+            $this->evolution_id = $evolution->id;
+            $this->save();
+        }
     }
-}
 
     /**
      * Get the url for the pet's custom page.
