@@ -7,18 +7,38 @@
 @section('content')
     {!! breadcrumbs(['FAQ' => 'faq']) !!}
     <h1><img class="img-fluid" style="max-width:40px;" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716169_vhqVbYs0ZYhd3Fk.webp"> FAQ</h1>
-    <p>
-        You can search the FAQ by tag, category, or keyword. If you can't find what you're looking for, feel free to reach out to staff.
-    </p>
-
-    {{-- search bar --}}
-    <div class="form-group">
-        {!! Form::text('content', null, ['class' => 'form-control col-md-8 mx-auto', 'id' => 'search', 'placeholder' => 'Search by Keyword(s)']) !!}
+    <div class="alert alert-info mb-3">
+        <div class="pr-2">
+            <em class="fas fa-info-circle"></em>
+            You can search the FAQ by tag, category, or keyword. If you can't find what you're looking for, feel free to reach out to staff.
+        </div>
     </div>
-    <div class="form-group">
-        {!! Form::select('tags[]', $tags, null, ['class' => 'form-control col-md-6 mx-auto', 'multiple', 'id' => 'tags', 'placeholder' => 'Select Categories']) !!}
-    </div>
-
+    <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="mb-2"><i class="fas fa-search text-green mr-2"></i>Quick Search</h5>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        Search by Keyword(s):
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fas fa-coins"></i></span>
+                            </div>
+                            {!! Form::text('name', Request::get('name'), ['class' => 'form-control', 'placeholder' => 'Name']) !!}
+                            {!! Form::text('content', null, ['class' => 'form-control', 'id' => 'search', 'placeholder' => 'Search by Keyword(s)']) !!}
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        Categories:
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fas fa-list"></i></span>
+                            </div>
+                            {!! Form::select('tags[]', $tags, null, ['class' => 'form-control', 'multiple', 'id' => 'tags', 'placeholder' => 'Select Categories']) !!}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     <div id="results" class="mb-3">
         @include('browse._faq_content', ['faqs' => $faqs])
     </div>

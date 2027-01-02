@@ -12,19 +12,26 @@
             <h1>
                 <img class="img-fluid" style="max-width:40px;" src="https://f2.toyhou.se/file/f2-toyhou-se/images/132716169_vhqVbYs0ZYhd3Fk.webp"> Foraging
             </h1>
-            <p>Welcome to foraging! Here you can choose an area to check for goodies.</p>
-            <p>
+            <div class="card mb-3">
+            <div class="card-body">
+            <p><strong>Welcome to foraging! Here you can choose an area to check for goodies.</strong></p>
+                
                 Goods will be claimable after you return from scavenging! Usually, about
                 {{-- convert integer to minutes using carbon (multiple integer by 60) --}}
                 {{ config('lorekeeper.foraging.forage_time') . ' minute' . (config('lorekeeper.foraging.forage_time') > 1 ? 's' : '') }}
                 is the amount of time it takes to check out an area.
-            </p>
+            </div>
+            </div>
             @if ($user->foraging->foraged_at)
-                <p>
-                    Last Foraged: {!! pretty_date($user->foraging->foraged_at) !!}
+            <div class="card">
+            <div class="card-body">
+
+                    <strong>Last Foraged:</strong> {!! pretty_date($user->foraging->foraged_at) !!}
                     <br>
-                    Foraging Stamina Left: {{ $user->foraging->stamina }}
-                </p>
+                    <strong>Foraging Stamina Left:</strong> {{ $user->foraging->stamina }}
+
+                </div>
+                </div>
             @endif
         </div>
         @if (config('lorekeeper.foraging.use_characters') && !$user->foraging->distribute_at)

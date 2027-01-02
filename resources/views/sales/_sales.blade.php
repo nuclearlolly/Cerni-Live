@@ -1,4 +1,5 @@
 <div class="card mb-3">
+    <div class="card-body">
     <div class="card-header">
         <x-admin-edit title="Sale" :object="$sales" />
         <h2 class="card-title mb-0">
@@ -14,7 +15,6 @@
 
 
     @if ($sales->characters()->count())
-</div>
 
 <div class="row mb-2">
     @foreach ($sales->characters as $character)
@@ -61,4 +61,6 @@
             </div>
         @endif
     @endif
+</div>
+</div>
 </div>

@@ -33,6 +33,27 @@
             {!! Form::label('pronouns', 'Pronouns') !!}
             {!! Form::text('pronouns', $character->profile->pronouns, ['class' => 'form-control']) !!}
         </div>
+        @if ($character->image)
+            @php
+                $nextChange = $character->next_sex_change;
+                $sexLocked = !Auth::user()->hasPower('manage_characters') && $nextChange && $nextChange->isFuture();
+            @endphp
+            <div class="form-group">
+                {!! Form::label('sex', 'Sex') !!}
+                {!! Form::select('sex', ($character->image->sex ? [] : ['' => 'Not set']) + ['Female' => 'Female', 'Male' => 'Male'], $character->image->sex, ['class' => 'form-control'] + ($sexLocked ? ['disabled' => 'disabled'] : [])) !!}
+                <small class="text-muted">
+                    @if ($sexLocked)
+                        You can change this again on {{ $nextChange->format('d M Y, H:i') }}.
+                    @else
+                        This can be changed once a month.
+                    @endif
+                </small>
+            </div>
+            <div class="form-group">
+                {!! Form::label('occupation', 'Occupation') !!}
+                {!! Form::text('occupation', $character->image->title_data['full'] ?? null, ['class' => 'form-control', 'maxlength' => 100]) !!}
+            </div>
+        @endif
         @if (config('lorekeeper.extensions.character_TH_profile_link'))
             <div class="form-group">
                 {!! Form::label('link', 'Profile Link') !!}

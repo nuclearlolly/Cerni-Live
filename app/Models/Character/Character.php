@@ -56,6 +56,7 @@ class Character extends Model {
      */
     protected $casts = [
         'transferrable_at' => 'datetime',
+        'sex_changed_at'   => 'datetime',
     ];
 
     /**
@@ -614,6 +615,13 @@ class Character extends Model {
         }
 
         return null;
+    }
+
+    /**
+     * When the owner can next change the character's sex.
+     */
+    public function getNextSexChangeAttribute() {
+        return $this->sex_changed_at ? $this->sex_changed_at->copy()->addMonthNoOverflow() : null;
     }
 
     /**********************************************************************************************

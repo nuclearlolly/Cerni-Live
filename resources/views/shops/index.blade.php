@@ -35,6 +35,8 @@
 
     @if (count($convertOptions))
         <h3>Convert Currency</h3>
+        <div class="card">
+            <div class="card-body">
         <p>Converting currency is a way to exchange one currency for another. The conversion rates are set by the site administrators and may change over time.</p>
         {!! Form::open(['url' => 'bank/convert']) !!}
         <div class="form-group">
@@ -50,6 +52,8 @@
 
         <div class="text-right">
             {!! Form::submit('Convert', ['class' => 'btn btn-primary']) !!}
+        </div>
+        </div>
         </div>
         {!! Form::close() !!}
     @endif

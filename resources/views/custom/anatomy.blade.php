@@ -147,7 +147,7 @@
                             </div>
                         </div>
                         <div class= "text-center">
-                            <a href="https://www.cerniarpg.com/world/species/1/traits" class="btn btn-outline-info">
+                            <a href="https://www.cerniarpg.com/world/traits?name=&feature_category_id=7&rarity_id=none&sort=category" class="btn btn-outline-info">
                                 View all Cosmetics
                             </a>
                         </div>
@@ -166,7 +166,7 @@
                             </div>
                         </div>
                         <div class= "text-center">
-                            <a href="https://www.cerniarpg.com/world/species/1/traits" class="btn btn-outline-info">
+                            <a href="https://www.cerniarpg.com/world/traits?name=&feature_category_id=6&rarity_id=none&sort=category" class="btn btn-outline-info">
                                 View all Mutations
                             </a>
                         </div>
@@ -185,7 +185,7 @@
                             </div>
                         </div>
                         <div class= "text-center">
-                            <a href="https://www.cerniarpg.com/world/species/1/traits" class="btn btn-outline-info">
+                            <a href="https://www.cerniarpg.com/world/traits?name=&feature_category_id=5&rarity_id=none&sort=category" class="btn btn-outline-info">
                                 View all Hybrid Traits
                             </a>
                         </div>
@@ -608,6 +608,12 @@
                                         </div>
                                     </div>
                                 </div>
+                            </div>
+                        </div>
+                        <div class="alert alert-info mb-0">
+                            <div class="pr-2">
+                                <em class="fas fa-info-circle"></em>
+                               When submitting your cerni, make sure to include the color palette for their natural colors even if they aren't visible. We ask for <strong>at max 6 natural colors displayed</strong>; there can be more, but only 6 will count for their genetics.
                             </div>
                         </div>
                     </div>

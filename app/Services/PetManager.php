@@ -433,6 +433,9 @@ class PetManager extends Service {
                 $pet->level->bonding = 0;
                 $pet->level->save();
 
+                // change the evolution (picture) to match the new level
+                $pet->syncEvolution($pet->level->bonding_level);
+
                 flash('Your pet has leveled up! They are now level '.$pet->level->bonding_level.'.')->success();
             } else {
                 $pet->level->bonding = $bonding;
@@ -552,6 +555,10 @@ class PetManager extends Service {
 
                 // check if user has item
                 $item = UserItem::find($stack_id);
+                if (!$item || $item->user_id != $pet->user_id) {
+                    throw new \Exception('Invalid item selected.');
+                }
+
                 $service = new InventoryManager;
                 if (!$service->debitStack($pet->user, 'Used to change pet evolution', ['data' => 'Used to change '.$pet->pet->name.' evolution'], $item, 1)) {
                     foreach ($service->errors()->getMessages()['error'] as $error) {

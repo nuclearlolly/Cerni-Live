@@ -60,12 +60,9 @@
                         </div>
                     </div>
                     <div class="col-md-6">
+                        {!! Form::hidden('title_id', 'custom') !!}
                         <div class="masterlist-search-field">
-                            {!! Form::label('title_id', 'Title: ') !!}
-                            {!! Form::select('title_id', $titles, Request::get('title_id'), ['class' => 'form-control', 'id' => 'customTitle']) !!}
-                        </div>
-                        <div class="masterlist-search-field" id="customTitleOptions">
-                            {!! Form::label('title_data', 'Custom Title: ') !!}
+                            {!! Form::label('title_data', 'Occupation: ', ['style' => 'display: block; margin-bottom: .5rem;']) !!}
                             {!! Form::text('title_data', Request::get('title_data'), ['class' => 'form-control']) !!}
                         </div>
                     </div>

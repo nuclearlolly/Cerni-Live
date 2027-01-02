@@ -1104,45 +1104,49 @@ class CharacterManager extends Service {
         return $this->rollbackReturn(false);
     }
 
-    /**
-     * Sorts a user's characters.
-     *
-     * @param array $data
-     * @param User  $user
-     *
-     * @return bool
-     */
-    public function sortCharacters($data, $user) {
-        DB::beginTransaction();
+    
+/**
+ * Sorts a user's characters.
+ *
+ * @param array $data
+ * @param User  $user
+ *
+ * @return bool
+ */
+public function sortCharacters($data, $user) {
+    DB::beginTransaction();
 
-        try {
-            $ids = array_reverse(explode(',', $data['sort']));
-            $folders = array_reverse($data['folder_ids']);
+    try {
+        $ids = array_reverse(explode(',', $data['sort']));
+        $folders = array_reverse($data['folder_ids']);
 
-            $characters = Character::myo(0)->whereIn('id', $ids)->where('user_id', $user->id)->where('is_visible', 1)->orderBy(DB::raw('FIELD(id, '.implode(',', $ids).')'))->get();
+        $characters = Character::myo(0)->whereIn('id', $ids)->where('user_id', $user->id)->where('is_visible', 1)->orderBy(DB::raw('FIELD(id, '.implode(',', $ids).')'))->get();
 
-            if (count($characters) != count($ids)) {
-                throw new \Exception('Invalid character included in sorting order.');
-            }
-
-            $order = array_flip($ids);
-            foreach ($characters as $character) {
-                $character->sort = $count;
-                if ($folders[$count] == 'None') {
-                    $character->folder_id = null;
-                } else {
-                    $character->folder_id = $folders[$count];
-                }
-                $character->save();
-            }
-
-            return $this->commitReturn(true);
-        } catch (\Exception $e) {
-            $this->setError('error', $e->getMessage());
+        if (count($characters) != count($ids)) {
+            throw new \Exception('Invalid character included in sorting order.');
         }
 
-        return $this->rollbackReturn(false);
+        $count = 0;
+        foreach ($characters as $character) {
+            $character->sort = $count;
+            if ($folders[$count] == 'None') {
+                $character->folder_id = null;
+            } else {
+                $character->folder_id = $folders[$count];
+            }
+            $character->save();
+
+            $count++;
+        }
+
+        return $this->commitReturn(true);
+    } catch (\Exception $e) {
+        $this->setError('error', $e->getMessage());
     }
+
+    return $this->rollbackReturn(false);
+}
+
 
     /**
      * Sorts a character's pets.
@@ -1481,6 +1485,10 @@ class CharacterManager extends Service {
             $character->profile->pronouns = $data['pronouns'];
             $character->profile->save();
 
+            if (!$character->is_myo_slot && $character->image) {
+                $this->updateProfileSexAndOccupation($data, $character, $user);
+            }
+
             if ($isAdmin && isset($data['alert_user']) && $character->is_visible && $character->user_id) {
                 Notifications::create('CHARACTER_PROFILE_EDIT', $character->user, [
                     'character_name' => $character->name,
@@ -1506,6 +1514,45 @@ class CharacterManager extends Service {
         }
 
         return $this->rollbackReturn(false);
+    }
+
+    /**
+     * Updates sex and occupation (custom title) from the profile editor.
+     */
+    private function updateProfileSexAndOccupation($data, $character, $user) {
+        $image = $character->image;
+        $isStaff = $user->hasPower('manage_characters');
+
+        if (!empty($data['sex']) && $data['sex'] !== $image->sex) {
+            if (!$isStaff && $character->next_sex_change && $character->next_sex_change->isFuture()) {
+                throw new \Exception('You can change this character\'s sex again on '.$character->next_sex_change->format('d M Y, H:i').'.');
+            }
+
+            $old = $image->sex ?? 'Not set';
+            $image->sex = $data['sex'];
+            $image->save();
+
+            // Staff changes don't start a cooldown
+            if (!$isStaff) {
+                $character->sex_changed_at = Carbon::now();
+                $character->save();
+            }
+
+            $this->createLog($user->id, null, null, null, $character->id, 'Sex Updated', $old.' → '.$image->sex, 'character');
+        }
+
+        if (array_key_exists('occupation', $data)) {
+            $old = $image->title_data['full'] ?? null;
+            $new = trim($data['occupation'] ?? '') ?: null;
+
+            if ($new !== $old) {
+                $image->title_id = null;
+                $image->title_data = $new ? json_encode(['full' => $new]) : null;
+                $image->save();
+
+                $this->createLog($user->id, null, null, null, $character->id, 'Occupation Updated', $new ?? 'Removed', 'character');
+            }
+        }
     }
 
     /**
@@ -2032,44 +2079,47 @@ class CharacterManager extends Service {
         return true;
     }
 
-    /**
-     * Updates a character's lineage.
-     *
-     * @param array     $data
-     * @param Character $character
-     * @param User      $user
-     * @param bool      $isAdmin
-     *
-     * @return bool
-     */
-    public function updateCharacterLineage($data, $character, $user, $isAdmin = false) {
-        DB::beginTransaction();
+    
+/**
+ * Updates a character's lineage.
+ *
+ * @param array     $data
+ * @param Character $character
+ * @param User      $user
+ * @param bool      $isAdmin
+ *
+ * @return bool
+ */
+public function updateCharacterLineage($data, $character, $user, $isAdmin = false) {
+    DB::beginTransaction();
 
-        try {
-            if (!$user->hasPower('manage_characters')) {
-                throw new \Exception('You do not have the required permissions to do this.');
-            }
-
-            if (!$character->lineage) {
-                return $this->handleCharacterLineage($data, $character);
-            } else {
-                $character->lineage->update([
-                    'parent_1_id'   => $data['parent_1_id'] ?? null,
-                    'parent_1_name' => $data['parent_1_id'] ? null : ($data['parent_1_name'] ?? null),
-                    'parent_1_id'   => $data['parent_2_id'] ?? null,
-                    'parent_2_name' => $data['parent_2_id'] ? null : ($data['parent_2_name'] ?? null),
-                    'depth'         => $data['depth'] ?? 0,
-                ]);
-            }
-            // CUSTOM ANCESTRY - TODO
-
-            return $this->commitReturn(true);
-        } catch (\Exception $e) {
-            $this->setError('error', $e->getMessage());
+    try {
+        if (!$user->hasPower('manage_characters')) {
+            throw new \Exception('You do not have the required permissions to do this.');
         }
 
-        return $this->rollbackReturn(false);
+        if (!$character->lineage) {
+            return $this->handleCharacterLineage($data, $character);
+        } else {
+            $character->lineage->update([
+                'parent_1_id'   => $data['parent_1_id'] ?? null,
+                'parent_1_name' => !empty($data['parent_1_id']) ? null : ($data['parent_1_name'] ?? null),
+                'parent_2_id'   => $data['parent_2_id'] ?? null,
+                'parent_2_name' => !empty($data['parent_2_id']) ? null : ($data['parent_2_name'] ?? null),
+                'depth'         => $data['depth'] ?? 0,
+            ]);
+        }
+
+        // CUSTOM ANCESTRY - TODO
+
+        return $this->commitReturn(true);
+    } catch (\Exception $e) {
+        $this->setError('error', $e->getMessage());
     }
+
+    return $this->rollbackReturn(false);
+}
+
 
     /**
      * Handles character data.

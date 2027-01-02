@@ -86,7 +86,7 @@ class UserPet extends Model {
      * Get the pet's pet drop data.
      */
     public function drops() {
-        if (!$this->pet->dropData) {
+        if (!$this->pet?->dropData) {
             return $this->belongsTo('App\Models\Loot\Loot', 'rewardable_id', 'loot_table_id')->whereNull('loot_table_id');
         }
         if (!PetDrop::where('user_pet_id', $this->id)->first()) {
@@ -237,6 +237,21 @@ class UserPet extends Model {
         OTHER FUNCTIONS
 
     **********************************************************************************************/
+
+    /**
+     * Changes the evolution to the one named after the pet's level, if there is one.
+     *
+     * @param string $levelName
+     */
+    public function syncEvolution($level) {
+    // Level 1 (Baby) = original picture, level 2 = stage 1, level 3 = stage 2
+    $evolution = $this->pet->evolutions()->where('evolution_stage', $level - 1)->first();
+
+    if ($evolution) {
+        $this->evolution_id = $evolution->id;
+        $this->save();
+    }
+}
 
     /**
      * Get the url for the pet's custom page.

@@ -223,9 +223,12 @@ class CharacterController extends Controller {
             abort(404);
         }
 
-        $request->validate(CharacterProfile::$rules);
+        $request->validate(CharacterProfile::$rules + [
+            'sex'        => 'nullable|in:Male,Female',
+            'occupation' => ['nullable', 'string', 'max:100', 'not_regex:/[<>"]/'],
+        ]);
 
-        if ($service->updateCharacterProfile($request->only(['name', 'link', 'text', 'pronouns', 'is_gift_art_allowed', 'is_gift_writing_allowed', 'is_trading', 'alert_user', 'is_links_open', 'comment_override', 'location', 'faction']), $this->character, Auth::user(), !$isOwner)) {
+        if ($service->updateCharacterProfile($request->only(['name', 'link', 'text', 'pronouns', 'is_gift_art_allowed', 'is_gift_writing_allowed', 'is_trading', 'alert_user', 'is_links_open', 'comment_override', 'location', 'faction', 'sex', 'occupation']), $this->character, Auth::user(), !$isOwner)) {
             flash('Profile edited successfully.')->success();
         } else {
             foreach ($service->errors()->getMessages()['error'] as $error) {
